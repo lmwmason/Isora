@@ -1,0 +1,74 @@
+"""PipResolver against a local wheel directory: no network needed."""
+
+import pytest
+
+from isora import partition
+from isora.exceptions import NoMatchingDistribution, ResolutionImpossible
+from isora.resolver import IndexConfig, PipResolver
+
+from ..fixtures.wheels import build_wheel
+
+pytestmark = pytest.mark.slow
+
+
+@pytest.fixture(scope="module")
+def wheels(tmp_path_factory):
+    d = tmp_path_factory.mktemp("wheels")
+    build_wheel(d, "base-lib", "1.0")
+    build_wheel(d, "base-lib", "2.0")
+    build_wheel(d, "old-app", "1.0", ["base-lib<2"])
+    build_wheel(d, "old-app", "2.0", ["base-lib>=2"])
+    build_wheel(d, "new-app", "1.0", ["base-lib>=2"])
+    build_wheel(d, "neutral", "1.0", ["base-lib"])
+    build_wheel(d, "extras", "1.0", ['neutral ; extra == "more"'])
+    return d
+
+
+@pytest.fixture
+def pip(wheels):
+    return PipResolver(IndexConfig(find_links=(str(wheels),), no_index=True))
+
+
+def test_resolve_transitive_with_hashes(pip):
+    res = pip.resolve(["neutral"])
+    assert res.pins() == ["base-lib==2.0", "neutral==1.0"]
+    assert all(p.hashes for p in res.packages)
+    assert all("/" not in (p.source or "") for p in res.packages)
+
+
+def test_conflict_is_classified(pip):
+    with pytest.raises(ResolutionImpossible):
+        pip.resolve(["old-app<2", "new-app"])
+    with pytest.raises(ResolutionImpossible):
+        pip.resolve(["base-lib==1.0", "base-lib==2.0"])
+
+
+def test_missing_is_not_a_conflict(pip):
+    with pytest.raises(NoMatchingDistribution):
+        pip.resolve(["does-not-exist"])
+
+
+def test_extras(pip):
+    assert "neutral" in {p.name for p in pip.resolve(["extras[more]"]).packages}
+
+
+def test_versions_listing(pip):
+    assert pip.versions("base-lib") == ["2.0", "1.0"]
+
+
+def test_partition_and_repair_with_real_pip(pip):
+    plan = partition(["old-app<2", "new-app", "neutral"], pip, strategy="exact")
+    assert len(plan.environments) == 2
+    plan.validate(pip)
+    from isora.repair import repair_roots
+
+    plans = repair_roots(pip, ["old-app<2", "new-app"], limit=10)
+    assert plans[0].kind == "constraint-change" and plans[0].resolution is not None
+    assert any(p.kind == "partition" for p in plans)
+
+
+def test_cached_resolver_with_constraints(wheels):
+    r = PipResolver(
+        IndexConfig(find_links=(str(wheels),), no_index=True), constraints=["base-lib<2"]
+    )
+    assert r.resolve(["neutral"]).get("base-lib").version == "1.0"

@@ -22,7 +22,9 @@ from .base import IndexConfig, Resolution, ResolvedPackage, sanitize_url
 __all__ = ["PipResolver", "merge_requirements"]
 
 
-def merge_requirements(requirements: Sequence[str], env: dict[str, str] | None) -> list[str]:
+def merge_requirements(
+    requirements: Sequence[str], env: dict[str, str] | None, merged_out: set[str] | None = None
+) -> list[str]:
     """Drop requirements whose marker is false for ``env`` and merge duplicate names.
 
     pip rejects the same name twice on one command line, so specifiers and
@@ -31,6 +33,7 @@ def merge_requirements(requirements: Sequence[str], env: dict[str, str] | None) 
     ``None`` (unknown target interpreter), are passed through unchanged.
     """
     merged: dict[str, tuple[set[str], list[str]]] = {}
+    seen_names: set[str] = set()
     passthrough: list[str] = []
     for text in requirements:
         req = parse_requirement(text)
@@ -43,7 +46,11 @@ def merge_requirements(requirements: Sequence[str], env: dict[str, str] | None) 
         if req.url:
             passthrough.append(str(req))
             continue
-        extras, specs = merged.setdefault(normalize_name(req.name), (set(), []))
+        key = normalize_name(req.name)
+        if key in merged and merged_out is not None:
+            merged_out.add(key)
+        seen_names.add(key)
+        extras, specs = merged.setdefault(key, (set(), []))
         extras.update(req.extras)
         specs.extend(str(s) for s in req.specifier)
     out = []
@@ -130,7 +137,8 @@ class PipResolver:
             ResolutionError: pip could not run or produced unusable output.
         """
         env = None if self.python else {k: str(v) for k, v in default_environment().items()}
-        reqs = merge_requirements(requirements, env)
+        multi: set[str] = set()
+        reqs = merge_requirements(requirements, env, multi)
         canon = tuple(sorted(canonical_requirement(r) for r in requirements))
         if not reqs:
             return Resolution(canon, (), env or {})
@@ -156,7 +164,7 @@ class PipResolver:
             if cfile is not None:
                 os.unlink(cfile)
         if proc.returncode != 0:
-            raise _classify(proc.stderr, canon)
+            raise _classify(proc.stderr, canon, multi)
         try:
             report = json.loads(proc.stdout)
         except ValueError as exc:
@@ -164,13 +172,15 @@ class PipResolver:
         return _from_report(report, canon)
 
 
-def _classify(stderr: str, reqs: tuple[str, ...]) -> ResolutionError:
+def _classify(stderr: str, reqs: tuple[str, ...], multi: set[str]) -> ResolutionError:
     low = stderr.lower()
     text = stderr.strip()
     summary = next(
         (ln.strip() for ln in stderr.splitlines() if ln.startswith("ERROR:")), "pip failed"
     )
     if "resolutionimpossible" in low or "conflicting dependencies" in low:
+        return ResolutionImpossible(summary, reqs, text)
+    if any(f"requirement {name}" in low for name in multi) and "from versions:" in low:
         return ResolutionImpossible(summary, reqs, text)
     if "no matching distribution" in low or "could not find a version" in low:
         return NoMatchingDistribution(summary, reqs, text)
