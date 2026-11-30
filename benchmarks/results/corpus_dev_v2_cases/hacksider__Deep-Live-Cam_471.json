@@ -4,18 +4,26 @@
  "ecosystem": "opencv",
  "roots_source": "low-confidence-first-listed-version",
  "n_roots": 6,
+ "python_search": {
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "unsupported"
+ },
+ "python_evaluated": "3.12",
  "dated": {
   "verdict": "unsupported",
-  "seconds": 2.304832952999277,
-  "message": "ERROR: Could not find a version that satisfies the requirement insightface==0.7.3 (from versions: 0.2.1)"
+  "seconds": 0.5042094210075447,
+  "message": "ERROR: Could not find a version that satisfies the requirement insightface==0.7.3 (from versions: 0.2.1)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
  },
  "current": {
   "verdict": "unsupported",
-  "seconds": 1.1598039840027923,
+  "seconds": 0.45049480799934827,
   "message": "ERROR: Could not find a version that satisfies the requirement insightface==0.7.3 (from versions: 0.2.1, 1.0, 1.0.1, 2.0, 2.1)"
  },
  "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
- "wall_seconds": 3.464849141993909,
- "peak_rss_mib_self": 23.390625,
- "peak_rss_mib_children": 43.6640625
+ "wall_seconds": 2.1312371710082516,
+ "peak_rss_mib_self": 23.171875,
+ "peak_rss_mib_children": 43.60546875
 }

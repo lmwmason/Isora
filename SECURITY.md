@@ -1,6 +1,6 @@
 # Security
 
-Isora analyzes dependency metadata and, in the planned runtime, would run subprocesses. It is
+Isora analyzes dependency metadata and, for `verify`, `matrix`, `run` and `Session`, installs packages and runs subprocesses. It is
 not a sandbox for untrusted code: virtual environments and subprocesses do not provide security
 isolation. Installing packages runs third-party build code.
 

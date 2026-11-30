@@ -4,18 +4,27 @@
  "ecosystem": "opencv",
  "roots_source": "cannot-install-line",
  "n_roots": 3,
+ "python_search": {
+  "3.13": "unsupported",
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "unsupported"
+ },
+ "python_evaluated": "3.13",
  "dated": {
   "verdict": "unsupported",
-  "seconds": 1.944798066993826,
-  "message": "ERROR: Could not find a version that satisfies the requirement fairscale>=0.4.4 (from versions: none)"
+  "seconds": 0.9873977859970182,
+  "message": "ERROR: Could not find a version that satisfies the requirement fairscale>=0.4.4 (from versions: none)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
  },
  "current": {
   "verdict": "unsupported",
-  "seconds": 1.1090178809972713,
+  "seconds": 0.40104365001025144,
   "message": "ERROR: Could not find a version that satisfies the requirement fairscale>=0.4.4 (from versions: none)"
  },
  "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
- "wall_seconds": 3.0540079759957734,
- "peak_rss_mib_self": 23.3984375,
- "peak_rss_mib_children": 45.3359375
+ "wall_seconds": 4.013157098001102,
+ "peak_rss_mib_self": 23.13671875,
+ "peak_rss_mib_children": 45.14453125
 }

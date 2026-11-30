@@ -4,18 +4,26 @@
  "ecosystem": "langchain",
  "roots_source": "cannot-install-line",
  "n_roots": 2,
+ "python_search": {
+  "3.13": "unsupported",
+  "3.12": "resolvable",
+  "3.11": "resolvable",
+  "3.10": "resolvable",
+  "3.9": "resolvable"
+ },
+ "python_evaluated": "3.12",
  "dated": {
-  "verdict": "unsupported",
-  "seconds": 5.672156070009805,
-  "message": "ERROR: Ignored the following versions that require a different python version: 0.5.12 Requires-Python >=3.7,<3.12; 0.5.13 Requires-Python >=3.7,<3.12; 0.5.14 Requires-Python >=3.7,<3.13"
+  "verdict": "resolvable",
+  "seconds": 7.532227666000836,
+  "message": null
  },
  "current": {
-  "verdict": "unsupported",
-  "seconds": 4.301951223009382,
-  "message": "ERROR: Ignored the following yanked versions: 2.4.0"
+  "verdict": "resolvable",
+  "seconds": 5.957809350002208,
+  "message": null
  },
  "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
- "wall_seconds": 9.974281289003557,
- "peak_rss_mib_self": 23.33203125,
- "peak_rss_mib_children": 93.65625
+ "wall_seconds": 36.521484544995474,
+ "peak_rss_mib_self": 28.4140625,
+ "peak_rss_mib_children": 134.2578125
 }

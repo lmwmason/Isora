@@ -4,18 +4,64 @@
  "ecosystem": "pandas",
  "roots_source": "low-confidence-first-listed-version",
  "n_roots": 3,
+ "python_search": {
+  "3.14": "unsupported",
+  "3.12": "conflict"
+ },
+ "python_evaluated": "3.12",
  "dated": {
-  "verdict": "unsupported",
-  "seconds": 3.610567470997921,
-  "message": "ERROR: Ignored the following versions that require a different python version: 4.0.0 Requires-Python >=3.7,<3.11; 4.1.0 Requires-Python >=3.7,<3.12; 4.1.1 Requires-Python >=3.7,<3.12; 4.1.2 Requires-Python >=3.7,<3.12; 4.10.0 Requires-Python >=3.7,<3.13; 4.11.0 Requires-Python >=3.7,<3.13; 4.12.0 Re"
+  "verdict": "conflict",
+  "seconds": 3.966811881007743,
+  "message": "ERROR: Cannot install numpy==2.3.3, pandas==2.3.3 and ydata-profiling==4.17.0 because these package versions have conflicting dependencies."
  },
  "current": {
-  "verdict": "unsupported",
-  "seconds": 2.831399230999523,
-  "message": "ERROR: Ignored the following versions that require a different python version: 4.0.0 Requires-Python >=3.7,<3.11; 4.1.0 Requires-Python >=3.7,<3.12; 4.1.1 Requires-Python >=3.7,<3.12; 4.1.2 Requires-Python >=3.7,<3.12; 4.10.0 Requires-Python >=3.7,<3.13; 4.11.0 Requires-Python >=3.7,<3.13; 4.12.0 Re"
+  "verdict": "conflict",
+  "seconds": 3.087701113996445,
+  "message": "ERROR: Cannot install numpy==2.3.3, pandas==2.3.3 and ydata-profiling==4.17.0 because these package versions have conflicting dependencies."
  },
- "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
- "wall_seconds": 6.442205714993179,
- "peak_rss_mib_self": 23.08984375,
- "peak_rss_mib_children": 62.84375
+ "explain": {
+  "seconds": 27.505420839006547,
+  "error": null,
+  "core": [
+   "numpy==2.3.3",
+   "ydata-profiling==4.17.0"
+  ],
+  "core_size": 2,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 16,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [
+   "numpy"
+  ],
+  "culprit_agrees_with_report": true
+ },
+ "repair": {
+  "seconds": 82.63022149101016,
+  "error": null,
+  "n_plans": 2,
+  "n_constraint_plans": 1,
+  "any_constraint_repair": true,
+  "partition_offered": true,
+  "top_kind": "constraint-change",
+  "top_changes": 1,
+  "min_changes_among_candidates": 1,
+  "top_relaxes_user_constraint": true,
+  "top_cost": 18.2,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": 0
+ },
+ "partition": {
+  "seconds": 0.0689171220001299,
+  "error": null,
+  "environments": 2,
+  "exact_environments": 2,
+  "exact_seconds": 0.07295788200281095
+ },
+ "resolver_calls": 63,
+ "wall_seconds": 121.55090140999528,
+ "peak_rss_mib_self": 48.87890625,
+ "peak_rss_mib_children": 119.75390625
 }

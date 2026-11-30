@@ -4,18 +4,22 @@
  "ecosystem": "fastapi",
  "roots_source": "low-confidence-first-listed-version",
  "n_roots": 2,
+ "python_search": {
+  "3.13": "conflict"
+ },
+ "python_evaluated": "3.13",
  "dated": {
   "verdict": "conflict",
-  "seconds": 2.7639215929957572,
+  "seconds": 0.7680422700068448,
   "message": "ERROR: Cannot install fastapi==0.110.1 and starlette==0.40.0 because these package versions have conflicting dependencies."
  },
  "current": {
   "verdict": "conflict",
-  "seconds": 2.3119140260096174,
+  "seconds": 0.5569077809923328,
   "message": "ERROR: Cannot install fastapi==0.110.1 and starlette==0.40.0 because these package versions have conflicting dependencies."
  },
  "explain": {
-  "seconds": 13.10989532500389,
+  "seconds": 2.2292946399975335,
   "error": null,
   "core": [
    "fastapi==0.110.1",
@@ -33,7 +37,7 @@
   "culprit_agrees_with_report": true
  },
  "repair": {
-  "seconds": 63.3034862850036,
+  "seconds": 17.03830015301355,
   "error": null,
   "n_plans": 8,
   "n_constraint_plans": 8,
@@ -49,14 +53,14 @@
   "unnecessary_changes_top": 0
  },
  "partition": {
-  "seconds": 0.009871489004581235,
+  "seconds": 0.0041220010025426745,
   "error": null,
   "environments": 2,
   "exact_environments": 2,
-  "exact_seconds": 0.00833350801258348
+  "exact_seconds": 0.004142206002143212
  },
  "resolver_calls": 48,
- "wall_seconds": 81.50910660800582,
- "peak_rss_mib_self": 33.6171875,
- "peak_rss_mib_children": 100.62109375
+ "wall_seconds": 20.60134700400522,
+ "peak_rss_mib_self": 33.640625,
+ "peak_rss_mib_children": 100.59375
 }

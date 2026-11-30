@@ -4,57 +4,47 @@
  "ecosystem": "langchain",
  "roots_source": "low-confidence-first-listed-version",
  "n_roots": 5,
+ "python_search": {
+  "3.13": "conflict"
+ },
+ "python_evaluated": "3.13",
  "dated": {
   "verdict": "conflict",
-  "seconds": 10.56209568399936,
+  "seconds": 6.14472163800383,
   "message": "ERROR: Cannot install langchain-openai==0.3.1, libvisualwebarena==0.0.15, libwebarena==0.0.4, litellm==1.63.6 and openai~=1.58.1 because these package versions have conflicting dependencies."
  },
  "current": {
   "verdict": "conflict",
-  "seconds": 6.738911588996416,
+  "seconds": 6.592682399001205,
   "message": "ERROR: Cannot install langchain-openai==0.3.1, libvisualwebarena==0.0.15, libwebarena==0.0.4, litellm==1.63.6 and openai~=1.58.1 because these package versions have conflicting dependencies."
  },
  "explain": {
-  "seconds": 97.47265375900315,
-  "error": null,
-  "core": [
-   "litellm==1.63.6",
-   "openai~=1.58.1"
-  ],
-  "core_size": 2,
-  "minimum_cardinality": true,
-  "higher_order": false,
-  "evidence_lines": 4,
-  "core_is_unsat": true,
-  "core_inclusion_minimal": true,
-  "culprit_packages": [
-   "openai"
-  ],
-  "culprit_agrees_with_report": true
+  "seconds": 272.048622376009,
+  "error": "ResolutionError: pip failed"
  },
  "repair": {
-  "seconds": 525.8987982539984,
+  "seconds": 253.93507994301035,
   "error": null,
-  "n_plans": 8,
-  "n_constraint_plans": 8,
-  "any_constraint_repair": true,
+  "n_plans": 0,
+  "n_constraint_plans": 0,
+  "any_constraint_repair": false,
   "partition_offered": false,
-  "top_kind": "constraint-change",
-  "top_changes": 1,
-  "min_changes_among_candidates": 1,
-  "top_relaxes_user_constraint": true,
-  "top_cost": 17.9,
+  "top_kind": null,
+  "top_changes": null,
+  "min_changes_among_candidates": null,
+  "top_relaxes_user_constraint": null,
+  "top_cost": null,
   "budget_exhausted": false,
   "validated_all": true,
-  "unnecessary_changes_top": 0
+  "unnecessary_changes_top": null
  },
  "partition": {
-  "seconds": 0.0778042540041497,
-  "error": null,
-  "environments": 2
+  "seconds": 7.7299161160044605,
+  "error": "NoMatchingDistribution: ERROR: Could not find a version that satisfies the requirement libvisualwebarena==0.0.15 (from versions: none)",
+  "environments": null
  },
- "resolver_calls": 88,
- "wall_seconds": 640.7519168900035,
- "peak_rss_mib_self": 81.77734375,
- "peak_rss_mib_children": 144.05859375
+ "resolver_calls": 28,
+ "wall_seconds": 546.451253332998,
+ "peak_rss_mib_self": 30.47265625,
+ "peak_rss_mib_children": 126.6171875
 }

@@ -4,18 +4,22 @@
  "ecosystem": "langchain",
  "roots_source": "low-confidence-first-listed-version",
  "n_roots": 2,
+ "python_search": {
+  "3.12": "conflict"
+ },
+ "python_evaluated": "3.12",
  "dated": {
   "verdict": "conflict",
-  "seconds": 6.282031922004535,
+  "seconds": 1.3163153040077304,
   "message": "ERROR: Cannot install langchain==0.1.4 and langsmith==0.1.40 because these package versions have conflicting dependencies."
  },
  "current": {
   "verdict": "conflict",
-  "seconds": 5.429363306000596,
+  "seconds": 1.0497826089995215,
   "message": "ERROR: Cannot install langchain==0.1.4 and langsmith==0.1.40 because these package versions have conflicting dependencies."
  },
  "explain": {
-  "seconds": 21.86023127900262,
+  "seconds": 7.556951365011628,
   "error": null,
   "core": [
    "langchain==0.1.4",
@@ -33,7 +37,7 @@
   "culprit_agrees_with_report": true
  },
  "repair": {
-  "seconds": 136.7747774830059,
+  "seconds": 39.920466776995454,
   "error": null,
   "n_plans": 3,
   "n_constraint_plans": 2,
@@ -49,14 +53,14 @@
   "unnecessary_changes_top": 0
  },
  "partition": {
-  "seconds": 0.06426799799373839,
+  "seconds": 0.010807893995661288,
   "error": null,
   "environments": 2,
   "exact_environments": 2,
-  "exact_seconds": 0.041927575002773665
+  "exact_seconds": 0.010955280988127925
  },
  "resolver_calls": 48,
- "wall_seconds": 170.45440986499307,
- "peak_rss_mib_self": 76.078125,
- "peak_rss_mib_children": 126.76171875
+ "wall_seconds": 49.86586756601173,
+ "peak_rss_mib_self": 76.8671875,
+ "peak_rss_mib_children": 125.43359375
 }

@@ -4,18 +4,26 @@
  "ecosystem": "scipy",
  "roots_source": "message-and-user-requested",
  "n_roots": 2,
+ "python_search": {
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "unsupported"
+ },
+ "python_evaluated": "3.12",
  "dated": {
   "verdict": "unsupported",
-  "seconds": 2.336496067000553,
-  "message": "ERROR: Could not find a version that satisfies the requirement scipy==1.4.1 (from versions: 1.11.2, 1.11.3, 1.11.4, 1.12.0rc1, 1.12.0rc2, 1.12.0, 1.13.0rc1, 1.13.0)"
+  "seconds": 0.5605164259904996,
+  "message": "ERROR: Could not find a version that satisfies the requirement scipy==1.4.1 (from versions: 1.11.2, 1.11.3, 1.11.4, 1.12.0rc1, 1.12.0rc2, 1.12.0, 1.13.0rc1, 1.13.0)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
  },
  "current": {
   "verdict": "unsupported",
-  "seconds": 1.9480072160076816,
+  "seconds": 0.5774557830009144,
   "message": "ERROR: Ignored the following yanked versions: 1.14.0rc1"
  },
  "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
- "wall_seconds": 4.284674399998039,
- "peak_rss_mib_self": 23.171875,
- "peak_rss_mib_children": 53.97265625
+ "wall_seconds": 2.955184417995042,
+ "peak_rss_mib_self": 23.28125,
+ "peak_rss_mib_children": 54.09765625
 }

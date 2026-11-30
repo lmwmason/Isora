@@ -4,18 +4,22 @@
  "ecosystem": "pydantic",
  "roots_source": "low-confidence-first-listed-version",
  "n_roots": 3,
+ "python_search": {
+  "3.13": "conflict"
+ },
+ "python_evaluated": "3.13",
  "dated": {
   "verdict": "conflict",
-  "seconds": 4.053918623001664,
+  "seconds": 0.9175022300041746,
   "message": "ERROR: Cannot install fastmcp==2.11.1 and pydantic==2.10.6 because these package versions have conflicting dependencies."
  },
  "current": {
   "verdict": "conflict",
-  "seconds": 1.7992253959964728,
+  "seconds": 0.6186911370023154,
   "message": "ERROR: Cannot install fastmcp==2.11.1 and pydantic==2.10.6 because these package versions have conflicting dependencies."
  },
  "explain": {
-  "seconds": 10.919673347991193,
+  "seconds": 2.9115069760009646,
   "error": null,
   "core": [
    "fastmcp==2.11.1"
@@ -30,7 +34,7 @@
   "culprit_agrees_with_report": null
  },
  "repair": {
-  "seconds": 43.85905676300172,
+  "seconds": 12.862203347001923,
   "error": null,
   "n_plans": 1,
   "n_constraint_plans": 1,
@@ -46,14 +50,14 @@
   "unnecessary_changes_top": 0
  },
  "partition": {
-  "seconds": 2.8211683469999116,
+  "seconds": 0.5181583560042782,
   "error": "NoMatchingDistribution: ERROR: Could not find a version that satisfies the requirement pyperclip>=1.9.0 (from fastmcp) (from versions: none)",
   "environments": null,
   "exact_environments": null,
-  "exact_seconds": 3.0620706729969243
+  "exact_seconds": 0.7465883730037604
  },
  "resolver_calls": 25,
- "wall_seconds": 68.18011323100654,
- "peak_rss_mib_self": 32.36328125,
- "peak_rss_mib_children": 102.6484375
+ "wall_seconds": 19.13282838599116,
+ "peak_rss_mib_self": 33.01171875,
+ "peak_rss_mib_children": 102.32421875
 }

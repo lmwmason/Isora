@@ -4,18 +4,22 @@
  "ecosystem": "langchain",
  "roots_source": "low-confidence-first-listed-version",
  "n_roots": 2,
+ "python_search": {
+  "3.14": "conflict"
+ },
+ "python_evaluated": "3.14",
  "dated": {
   "verdict": "conflict",
-  "seconds": 2.7625728490093024,
+  "seconds": 0.5478877199930139,
   "message": "ERROR: Cannot install langchain-openai==0.3.10 and openai==1.58.1 because these package versions have conflicting dependencies."
  },
  "current": {
   "verdict": "conflict",
-  "seconds": 2.8393853059969842,
+  "seconds": 0.43419996699958574,
   "message": "ERROR: Cannot install langchain-openai==0.3.10 and openai==1.58.1 because these package versions have conflicting dependencies."
  },
  "explain": {
-  "seconds": 25.673929577998933,
+  "seconds": 5.5276725470030215,
   "error": null,
   "core": [
    "langchain-openai==0.3.10",
@@ -33,7 +37,7 @@
   "culprit_agrees_with_report": true
  },
  "repair": {
-  "seconds": 45.38042114999553,
+  "seconds": 13.989350351999747,
   "error": null,
   "n_plans": 3,
   "n_constraint_plans": 2,
@@ -49,14 +53,14 @@
   "unnecessary_changes_top": 0
  },
  "partition": {
-  "seconds": 0.031621575995814055,
+  "seconds": 0.011100922987679951,
   "error": null,
   "environments": 2,
   "exact_environments": 2,
-  "exact_seconds": 0.02093966701067984
+  "exact_seconds": 0.010663808992831036
  },
  "resolver_calls": 48,
- "wall_seconds": 76.71054414800892,
- "peak_rss_mib_self": 75.3515625,
- "peak_rss_mib_children": 112.7578125
+ "wall_seconds": 20.521514382999158,
+ "peak_rss_mib_self": 75.1015625,
+ "peak_rss_mib_children": 112.46484375
 }

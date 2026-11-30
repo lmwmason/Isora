@@ -4,18 +4,25 @@
  "ecosystem": "pandas",
  "roots_source": "low-confidence-first-listed-version",
  "n_roots": 4,
+ "python_search": {
+  "3.11": "unsupported",
+  "3.12": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "conflict"
+ },
+ "python_evaluated": "3.9",
  "dated": {
   "verdict": "conflict",
-  "seconds": 3.383380097002373,
+  "seconds": 8.292352968986961,
   "message": "ERROR: Cannot install numpy==1.26.4 and opencv-python==4.12.0.88 because these package versions have conflicting dependencies."
  },
  "current": {
   "verdict": "conflict",
-  "seconds": 2.2405673379980726,
+  "seconds": 0.5715810249967035,
   "message": "ERROR: Cannot install numpy==1.26.4 and opencv-python==4.12.0.88 because these package versions have conflicting dependencies."
  },
  "explain": {
-  "seconds": 23.173587347002467,
+  "seconds": 11.842043211989221,
   "error": null,
   "core": [
    "numpy==1.26.4",
@@ -33,7 +40,7 @@
   "culprit_agrees_with_report": true
  },
  "repair": {
-  "seconds": 81.3553189989907,
+  "seconds": 38.36664329300402,
   "error": null,
   "n_plans": 8,
   "n_constraint_plans": 8,
@@ -43,20 +50,20 @@
   "top_changes": 1,
   "min_changes_among_candidates": 1,
   "top_relaxes_user_constraint": true,
-  "top_cost": 18.11,
+  "top_cost": 15.0,
   "budget_exhausted": false,
   "validated_all": true,
   "unnecessary_changes_top": 0
  },
  "partition": {
-  "seconds": 0.0052893999963998795,
+  "seconds": 0.0010971570009132847,
   "error": null,
   "environments": 2,
   "exact_environments": 2,
-  "exact_seconds": 4.572718365001492
+  "exact_seconds": 1.4818465329881292
  },
  "resolver_calls": 85,
- "wall_seconds": 114.73253128299257,
- "peak_rss_mib_self": 44.76171875,
- "peak_rss_mib_children": 65.56640625
+ "wall_seconds": 83.97269864000555,
+ "peak_rss_mib_self": 44.7578125,
+ "peak_rss_mib_children": 67.4609375
 }

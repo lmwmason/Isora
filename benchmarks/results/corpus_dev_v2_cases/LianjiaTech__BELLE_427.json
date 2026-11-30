@@ -4,18 +4,26 @@
  "ecosystem": "transformers",
  "roots_source": "low-confidence-first-listed-version",
  "n_roots": 2,
+ "python_search": {
+  "3.10": "unsupported",
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.9": "unsupported"
+ },
+ "python_evaluated": "3.10",
  "dated": {
   "verdict": "unsupported",
-  "seconds": 2.1796552980085835,
-  "message": "ERROR: Ignored the following yanked versions: 4.14.0, 4.25.0"
+  "seconds": 7.826019901011023,
+  "message": "ERROR: Could not find a version that satisfies the requirement safetensors==0.3.0 (from versions: none)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
  },
  "current": {
   "verdict": "unsupported",
-  "seconds": 1.7690816599933896,
-  "message": "ERROR: Ignored the following yanked versions: 4.14.0, 4.25.0, 4.46.0, 4.52.0, 4.57.0, 5.10.0"
+  "seconds": 7.7724840699956985,
+  "message": "ERROR: Could not find a version that satisfies the requirement safetensors==0.3.0 (from versions: none)"
  },
  "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
- "wall_seconds": 3.948934271989856,
- "peak_rss_mib_self": 23.078125,
- "peak_rss_mib_children": 51.23046875
+ "wall_seconds": 38.866609011995024,
+ "peak_rss_mib_self": 23.3125,
+ "peak_rss_mib_children": 44.1015625
 }

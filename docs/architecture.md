@@ -25,16 +25,16 @@ Boundaries: analysis and planning are read-only. Only `environment`, `verify`,
 
 | Layer | Package | Status |
 |-------|---------|--------|
-| Data models | `metadata`, `resolver.base`, `graph` | implemented |
-| Resolution | `resolver` (pip backend, in-memory backend, cache) | implemented |
-| Partitioning | `partition` (greedy, exact, explanations) | implemented |
-| Lockfile | `lockfile` (schema v1) | implemented |
-| Project/manifests | `project` | planned (Priority A) |
-| Impact, repair, diff | `impact`, `repair`, `diff` | planned (Priority A) |
-| Verification, matrix | `verification`, `matrix` | planned (Priority B) |
-| Environments | `environment` | planned |
-| Runtime, transport, proxy, memory | `runtime`, `transport`, `proxy`, `memory` | planned (design in this file) |
-| CLI | `cli` | planned |
+| Data models | `metadata`, `resolver.base`, `graph`, `reporting` | implemented |
+| Resolution | `resolver` (pip report, in-memory, cache, pip discovery) | implemented |
+| Analysis | `analysis` (check, minimal conflict cores, causal chains) | implemented |
+| Project/manifests | `project` (pyproject, requirements, uv.lock, poetry.lock, installed) | implemented |
+| Impact, repair, diff | `impact`, `repair`, `diff` | implemented |
+| Partitioning | `partitioning` (greedy best-of-3, exact), `lockfile` | implemented |
+| Environments | `environment` (venv + pip/uv, hashes, locks, atomic completion) | implemented |
+| Verification, matrix | `verification`, `matrix` | implemented |
+| Runtime | `runtime` (worker), `transport` (codec), `proxy`, `memory` (shm), `session` | implemented |
+| CLI | `cli` | implemented |
 
 ## Partitioning
 
@@ -43,9 +43,16 @@ statement. Feasibility is monotone; every group is verified by a full resolver
 call; `exact` is branch-and-bound limited to 12 units; `greedy` is a heuristic
 and is never presented as optimal.
 
-## Runtime design (planned)
+## Runtime
 
-Persistent subprocess workers speaking length-prefixed frames over pipes. No
-pickle: a tagged JSON header plus out-of-band binary buffers. Objects other
-than None/bool/int/float/str/bytes/list/tuple/dict (and optional NumPy arrays)
-cross as handles with explicit release. Process isolation is not a sandbox.
+Each environment gets one persistent subprocess worker (`runtime/worker.py` host side,
+`runtime/child.py` inside the environment, stdlib only). Messages are length-prefixed frames
+over the worker's stdin/stdout: a tagged JSON header plus out-of-band binary buffers
+(`transport/codec.py`). There is **no pickle**. Values of exact type None/bool/int/float/str/
+bytes/list/tuple/dict (and NumPy arrays of bool/int/uint/float/complex dtype) are copied;
+every other object becomes a handle (`proxy/remote.py`) that is reference counted and released
+on garbage collection. Large arrays can use a shared-memory hand-off on POSIX (one copy, not
+zero-copy); Windows falls back to the pipe. Worker stdout is redirected to stderr so user prints
+cannot corrupt the protocol. Timeouts terminate the worker (a running call cannot be
+interrupted safely); crashes are detected by EOF on the channel. Process isolation separates
+dependencies; it is not a security sandbox.

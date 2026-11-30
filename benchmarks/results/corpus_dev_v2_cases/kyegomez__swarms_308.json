@@ -4,18 +4,26 @@
  "ecosystem": "pydantic",
  "roots_source": "low-confidence-first-listed-version",
  "n_roots": 3,
+ "python_search": {
+  "3.10": "unsupported",
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.9": "unsupported"
+ },
+ "python_evaluated": "3.10",
  "dated": {
   "verdict": "unsupported",
-  "seconds": 2.541323582001496,
-  "message": "ERROR: Could not find a version that satisfies the requirement simpleaichat==0.2.2 (from versions: none)"
+  "seconds": 0.902419419013313,
+  "message": "ERROR: Could not find a version that satisfies the requirement simpleaichat==0.2.2 (from versions: none)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
  },
  "current": {
   "verdict": "unsupported",
-  "seconds": 1.7004041750042234,
+  "seconds": 0.6060141119960463,
   "message": "ERROR: Ignored the following versions that require a different python version: 1.5.0 Requires-Python <4.0.0,>=3.11.0; 1.5.1 Requires-Python <4.0.0,>=3.11.0; 1.5.2 Requires-Python <4.0.0,>=3.11.0"
  },
  "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
- "wall_seconds": 4.241884175004088,
- "peak_rss_mib_self": 23.046875,
- "peak_rss_mib_children": 54.50390625
+ "wall_seconds": 3.403859794998425,
+ "peak_rss_mib_self": 23.25,
+ "peak_rss_mib_children": 54.3515625
 }

@@ -4,18 +4,22 @@
  "ecosystem": "pytorch",
  "roots_source": "cannot-install-line",
  "n_roots": 2,
+ "python_search": {
+  "3.9": "conflict"
+ },
+ "python_evaluated": "3.9",
  "dated": {
   "verdict": "conflict",
-  "seconds": 5.4181417240033625,
+  "seconds": 2.114434732007794,
   "message": "ERROR: Cannot install torch==2.0.1 and torchvision==0.15.1 because these package versions have conflicting dependencies."
  },
  "current": {
   "verdict": "conflict",
-  "seconds": 4.869045437008026,
+  "seconds": 0.9802980179956648,
   "message": "ERROR: Cannot install torch==2.0.1 and torchvision==0.15.1 because these package versions have conflicting dependencies."
  },
  "explain": {
-  "seconds": 13.72452465200331,
+  "seconds": 6.100239638995845,
   "error": null,
   "core": [
    "torch==2.0.1",
@@ -33,7 +37,7 @@
   "culprit_agrees_with_report": null
  },
  "repair": {
-  "seconds": 64.95169776299736,
+  "seconds": 16.742475759005174,
   "error": null,
   "n_plans": 3,
   "n_constraint_plans": 2,
@@ -49,14 +53,14 @@
   "unnecessary_changes_top": 0
  },
  "partition": {
-  "seconds": 0.04077143099857494,
+  "seconds": 0.008044367001275532,
   "error": null,
   "environments": 2,
   "exact_environments": 2,
-  "exact_seconds": 0.039678804998402484
+  "exact_seconds": 0.007777119011734612
  },
  "resolver_calls": 48,
- "wall_seconds": 89.04562619799981,
- "peak_rss_mib_self": 33.734375,
- "peak_rss_mib_children": 67.62890625
+ "wall_seconds": 25.953727186002652,
+ "peak_rss_mib_self": 33.625,
+ "peak_rss_mib_children": 68.13671875
 }

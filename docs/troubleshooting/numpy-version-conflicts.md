@@ -50,5 +50,5 @@ isora partition --json
 
 ## Limitations
 
-- Running two NumPy versions inside one program (the isolation runtime) is **planned, not implemented**. `isora partition` currently produces the environment plan only.
+- Running NumPy 1.26.4 and 2.2.0 in one program works through `isora.Session` (verified locally on CPython 3.12; see `examples/numpy_two_versions.py`). Arrays cross the process boundary as copies. Both versions need wheels for the chosen interpreter: 1.26.4 has none for CPython 3.13+.
 - Impact analysis resolves for the interpreter running Isora; wheels available for other Pythons are not considered.

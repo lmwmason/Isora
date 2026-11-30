@@ -4,18 +4,27 @@
  "ecosystem": "pytorch",
  "roots_source": "low-confidence-first-listed-version",
  "n_roots": 8,
+ "python_search": {
+  "3.13": "unsupported",
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "unsupported"
+ },
+ "python_evaluated": "3.13",
  "dated": {
   "verdict": "unsupported",
-  "seconds": 2.991965519002406,
-  "message": "ERROR: Ignored the following versions that require a different python version: 0.55.2 Requires-Python <3.5"
+  "seconds": 0.8128493379917927,
+  "message": "ERROR: Ignored the following versions that require a different python version: 0.55.2 Requires-Python <3.5",
+  "reason": "python-version"
  },
  "current": {
   "verdict": "unsupported",
-  "seconds": 1.6487710470100865,
+  "seconds": 0.6053194440028165,
   "message": "ERROR: Ignored the following versions that require a different python version: 0.55.2 Requires-Python <3.5"
  },
  "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
- "wall_seconds": 4.640887781002675,
- "peak_rss_mib_self": 23.15234375,
- "peak_rss_mib_children": 56.28125
+ "wall_seconds": 4.4023261349939276,
+ "peak_rss_mib_self": 23.5078125,
+ "peak_rss_mib_children": 59.15234375
 }

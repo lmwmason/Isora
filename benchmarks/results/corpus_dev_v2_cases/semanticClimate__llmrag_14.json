@@ -4,18 +4,22 @@
  "ecosystem": "langchain",
  "roots_source": "cannot-install-line",
  "n_roots": 2,
+ "python_search": {
+  "3.13": "conflict"
+ },
+ "python_evaluated": "3.13",
  "dated": {
   "verdict": "conflict",
-  "seconds": 4.1030319160054205,
+  "seconds": 1.2005535589996725,
   "message": "ERROR: Cannot install langchain-core==0.1.33 and langchain==0.0.348 because these package versions have conflicting dependencies."
  },
  "current": {
   "verdict": "conflict",
-  "seconds": 3.475741535992711,
+  "seconds": 1.1068053970084293,
   "message": "ERROR: Cannot install langchain-core==0.1.33 and langchain==0.0.348 because these package versions have conflicting dependencies."
  },
  "explain": {
-  "seconds": 4.703310828990652,
+  "seconds": 1.234740066996892,
   "error": null,
   "core": [
    "langchain==0.0.348"
@@ -30,7 +34,7 @@
   "culprit_agrees_with_report": null
  },
  "repair": {
-  "seconds": 67.80324036700767,
+  "seconds": 16.96008074400015,
   "error": null,
   "n_plans": 1,
   "n_constraint_plans": 1,
@@ -46,14 +50,14 @@
   "unnecessary_changes_top": 0
  },
  "partition": {
-  "seconds": 5.533306124998489,
+  "seconds": 1.971436651001568,
   "error": "NoMatchingDistribution: ERROR: Ignored the following versions that require a different python version: 0.5.12 Requires-Python >=3.7,<3.12; 0.5.13 Requires-Python >=3.7,<3.12; 0.5.14 Requires-Python >=3.7,<3.13",
   "environments": null,
   "exact_environments": null,
-  "exact_seconds": 6.685993356004474
+  "exact_seconds": 1.4034401230019284
  },
  "resolver_calls": 24,
- "wall_seconds": 98.0235431970068,
- "peak_rss_mib_self": 34.8203125,
- "peak_rss_mib_children": 115.6796875
+ "wall_seconds": 25.38036003000161,
+ "peak_rss_mib_self": 35.1328125,
+ "peak_rss_mib_children": 115.9375
 }

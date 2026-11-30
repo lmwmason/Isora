@@ -4,18 +4,26 @@
  "ecosystem": "scipy",
  "roots_source": "cannot-install-line",
  "n_roots": 2,
+ "python_search": {
+  "3.14": "unsupported",
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "resolvable"
+ },
+ "python_evaluated": "3.9",
  "dated": {
-  "verdict": "unsupported",
-  "seconds": 2.395157727005426,
-  "message": "ERROR: Ignored the following yanked versions: 2.4.0"
+  "verdict": "resolvable",
+  "seconds": 0.6616878780041588,
+  "message": null
  },
  "current": {
-  "verdict": "unsupported",
-  "seconds": 1.8027969679969829,
-  "message": "ERROR: Ignored the following yanked versions: 2.4.0"
+  "verdict": "resolvable",
+  "seconds": 0.7658604189928155,
+  "message": null
  },
  "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
- "wall_seconds": 4.1981323569925735,
- "peak_rss_mib_self": 23.0,
- "peak_rss_mib_children": 58.28515625
+ "wall_seconds": 3.9476485369959846,
+ "peak_rss_mib_self": 23.28515625,
+ "peak_rss_mib_children": 62.59375
 }

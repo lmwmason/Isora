@@ -4,18 +4,25 @@
  "ecosystem": "fastapi",
  "roots_source": "cannot-install-line",
  "n_roots": 3,
+ "python_search": {
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "conflict"
+ },
+ "python_evaluated": "3.9",
  "dated": {
   "verdict": "conflict",
-  "seconds": 8.106503944989527,
+  "seconds": 9.268159728002502,
   "message": "ERROR: Cannot install fastapi==0.104.1, gradio==4.40.0 and pydantic==1.10.15 because these package versions have conflicting dependencies."
  },
  "current": {
   "verdict": "conflict",
-  "seconds": 13.68133159900026,
+  "seconds": 1.5405676950031193,
   "message": "ERROR: Cannot install fastapi==0.104.1, gradio==4.40.0 and pydantic==1.10.15 because these package versions have conflicting dependencies."
  },
  "explain": {
-  "seconds": 31.816234115991392,
+  "seconds": 9.519475587003399,
   "error": null,
   "core": [
    "gradio==4.40.0",
@@ -33,7 +40,7 @@
   "culprit_agrees_with_report": true
  },
  "repair": {
-  "seconds": 176.83643093200226,
+  "seconds": 70.06335068399494,
   "error": null,
   "n_plans": 8,
   "n_constraint_plans": 8,
@@ -49,14 +56,14 @@
   "unnecessary_changes_top": 0
  },
  "partition": {
-  "seconds": 0.09186091199808288,
+  "seconds": 0.031884416996035725,
   "error": null,
   "environments": 2,
   "exact_environments": 2,
-  "exact_seconds": 0.09437219699611887
+  "exact_seconds": 0.031981135995010845
  },
  "resolver_calls": 63,
- "wall_seconds": 230.62871536200691,
- "peak_rss_mib_self": 43.0078125,
- "peak_rss_mib_children": 130.15234375
+ "wall_seconds": 114.02035320400319,
+ "peak_rss_mib_self": 42.8828125,
+ "peak_rss_mib_children": 130.9140625
 }

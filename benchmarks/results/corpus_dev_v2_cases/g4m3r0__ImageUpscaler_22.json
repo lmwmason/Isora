@@ -4,18 +4,27 @@
  "ecosystem": "tensorflow",
  "roots_source": "low-confidence-first-listed-version",
  "n_roots": 2,
+ "python_search": {
+  "3.13": "unsupported",
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "unsupported"
+ },
+ "python_evaluated": "3.13",
  "dated": {
   "verdict": "unsupported",
-  "seconds": 2.529244164004922,
-  "message": "ERROR: Could not find a version that satisfies the requirement tensorflow-intel==2.12.1 (from versions: 0.0.1)"
+  "seconds": 0.6312049309926806,
+  "message": "ERROR: Could not find a version that satisfies the requirement tensorflow-intel==2.12.1 (from versions: 0.0.1)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
  },
  "current": {
   "verdict": "unsupported",
-  "seconds": 2.4231714920024388,
+  "seconds": 0.3439493639889406,
   "message": "ERROR: Could not find a version that satisfies the requirement tensorflow-intel==2.12.1 (from versions: 0.0.1)"
  },
  "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
- "wall_seconds": 4.9526300900033675,
+ "wall_seconds": 2.644140251999488,
  "peak_rss_mib_self": 23.22265625,
- "peak_rss_mib_children": 46.34765625
+ "peak_rss_mib_children": 46.55078125
 }

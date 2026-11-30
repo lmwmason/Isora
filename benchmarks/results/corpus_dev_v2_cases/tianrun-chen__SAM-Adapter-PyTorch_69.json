@@ -4,18 +4,64 @@
  "ecosystem": "numpy",
  "roots_source": "low-confidence-first-listed-version",
  "n_roots": 7,
+ "python_search": {
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "conflict"
+ },
+ "python_evaluated": "3.9",
  "dated": {
-  "verdict": "unsupported",
-  "seconds": 1.9191582079947693,
-  "message": "ERROR: Could not find a version that satisfies the requirement numpy~=1.20.3 (from versions: 1.26.0, 1.26.1, 1.26.2, 1.26.3, 1.26.4)"
+  "verdict": "conflict",
+  "seconds": 1.5582968090020586,
+  "message": "ERROR: Cannot install imageio==2.9.0, numpy~=1.20.3 and onnxruntime==1.14.1 because these package versions have conflicting dependencies."
  },
  "current": {
-  "verdict": "unsupported",
-  "seconds": 2.0257665530079976,
-  "message": "ERROR: Ignored the following yanked versions: 2.4.0"
+  "verdict": "conflict",
+  "seconds": 0.994907164000324,
+  "message": "ERROR: Cannot install imageio==2.9.0, numpy~=1.20.3 and onnxruntime==1.14.1 because these package versions have conflicting dependencies."
  },
- "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
- "wall_seconds": 3.945072885006084,
- "peak_rss_mib_self": 23.05078125,
- "peak_rss_mib_children": 58.765625
+ "explain": {
+  "seconds": 11.967384855990531,
+  "error": null,
+  "core": [
+   "numpy~=1.20.3",
+   "opencv-python==4.7.0.72"
+  ],
+  "core_size": 2,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 8,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [
+   "numpy"
+  ],
+  "culprit_agrees_with_report": true
+ },
+ "repair": {
+  "seconds": 33.66768788199988,
+  "error": null,
+  "n_plans": 8,
+  "n_constraint_plans": 8,
+  "any_constraint_repair": true,
+  "partition_offered": false,
+  "top_kind": "constraint-change",
+  "top_changes": 1,
+  "min_changes_among_candidates": 1,
+  "top_relaxes_user_constraint": true,
+  "top_cost": 21.84,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": 0
+ },
+ "partition": {
+  "seconds": 0.0018420819978928193,
+  "error": null,
+  "environments": 2
+ },
+ "resolver_calls": 130,
+ "wall_seconds": 50.09040312899742,
+ "peak_rss_mib_self": 44.8125,
+ "peak_rss_mib_children": 66.83984375
 }

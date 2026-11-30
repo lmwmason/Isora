@@ -42,4 +42,4 @@ isora impact "python:3.11" --json
 
 ## Limitations
 
-A compatibility *matrix* over several interpreters (`isora matrix`) is planned, not implemented. Isora never downloads interpreters.
+`isora matrix --python 3.11,3.12 --vary "numpy==1.26.4,2.2.0"` plans first (no work without `--allow-install`) and skips Pythons that are not installed. Isora never downloads interpreters.

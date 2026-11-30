@@ -4,18 +4,26 @@
  "ecosystem": "pytorch",
  "roots_source": "cannot-install-line",
  "n_roots": 4,
+ "python_search": {
+  "3.13": "resolvable",
+  "3.12": "resolvable",
+  "3.11": "resolvable",
+  "3.10": "resolvable",
+  "3.9": "resolvable"
+ },
+ "python_evaluated": "3.13",
  "dated": {
   "verdict": "resolvable",
-  "seconds": 11.999160003004363,
+  "seconds": 2.4394175839988748,
   "message": null
  },
  "current": {
   "verdict": "resolvable",
-  "seconds": 7.806780058002914,
+  "seconds": 2.012521928991191,
   "message": null
  },
  "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
- "wall_seconds": 19.806286078004632,
- "peak_rss_mib_self": 25.51171875,
- "peak_rss_mib_children": 73.15625
+ "wall_seconds": 12.384330401997431,
+ "peak_rss_mib_self": 25.87109375,
+ "peak_rss_mib_children": 73.5546875
 }

@@ -4,18 +4,26 @@
  "ecosystem": "comfyui",
  "roots_source": "message-and-user-requested",
  "n_roots": 2,
+ "python_search": {
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "unsupported"
+ },
+ "python_evaluated": "3.12",
  "dated": {
   "verdict": "unsupported",
-  "seconds": 3.1299119440081995,
-  "message": "ERROR: Could not find a version that satisfies the requirement fairscale>=0.4.4 (from versions: none)"
+  "seconds": 0.5300778809905751,
+  "message": "ERROR: Could not find a version that satisfies the requirement fairscale>=0.4.4 (from versions: none)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
  },
  "current": {
   "verdict": "unsupported",
-  "seconds": 2.5243819169991184,
+  "seconds": 0.3303210159938317,
   "message": "ERROR: Could not find a version that satisfies the requirement fairscale>=0.4.4 (from versions: none)"
  },
  "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
- "wall_seconds": 5.65445578598883,
- "peak_rss_mib_self": 23.265625,
- "peak_rss_mib_children": 43.6328125
+ "wall_seconds": 1.9143007910024608,
+ "peak_rss_mib_self": 23.25390625,
+ "peak_rss_mib_children": 43.703125
 }

@@ -34,4 +34,4 @@ isora partition plugin-a plugin-b plugin-c --exact --json
 
 ## Limitations
 
-Creating the environments and calling between them (`isolate`, `run`, the `Session` runtime) is **planned, not implemented**. Process isolation would not be a security sandbox.
+`isora isolate --allow-install` creates the environments and `isora.Session` runs them side by side (calls and results are copied or become handles; callbacks from a worker into the host are not supported). Process isolation would not be a security sandbox.

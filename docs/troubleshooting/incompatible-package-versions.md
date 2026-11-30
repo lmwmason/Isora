@@ -34,4 +34,4 @@ isora repair --strategy minimal-movement --json
 
 ## Limitations
 
-Isora cannot detect runtime API breakage. Test-based verification (`isora verify`) is planned, not implemented; until then run your own tests on any plan.
+Isora cannot detect runtime API breakage. Use `isora verify --plan N --test "pytest -q" --with pytest --allow-install --allow-tests` to install a plan in a separate environment and run your tests there; the record says `test-verified` only if they pass. Tests execute your code and third-party code; a virtual environment is not a sandbox.

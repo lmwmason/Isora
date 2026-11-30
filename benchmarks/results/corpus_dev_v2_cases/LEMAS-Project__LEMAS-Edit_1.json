@@ -4,18 +4,27 @@
  "ecosystem": "transformers",
  "roots_source": "low-confidence-first-listed-version",
  "n_roots": 2,
+ "python_search": {
+  "3.14": "unsupported",
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "unsupported"
+ },
+ "python_evaluated": "3.14",
  "dated": {
   "verdict": "unsupported",
-  "seconds": 2.1523433230031515,
-  "message": "ERROR: Could not find a version that satisfies the requirement audiocraft==1.2.0 (from versions: none)"
+  "seconds": 7.845145207000314,
+  "message": "ERROR: Could not find a version that satisfies the requirement audiocraft==1.2.0 (from versions: none)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
  },
  "current": {
   "verdict": "unsupported",
-  "seconds": 1.5063049220043467,
+  "seconds": 7.757223943001009,
   "message": "ERROR: Could not find a version that satisfies the requirement audiocraft==1.2.0 (from versions: none)"
  },
  "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
- "wall_seconds": 3.658875117995194,
- "peak_rss_mib_self": 22.62890625,
- "peak_rss_mib_children": 45.52734375
+ "wall_seconds": 46.758286908996524,
+ "peak_rss_mib_self": 23.51171875,
+ "peak_rss_mib_children": 44.11328125
 }

@@ -4,18 +4,22 @@
  "ecosystem": "pydantic",
  "roots_source": "low-confidence-first-listed-version",
  "n_roots": 4,
+ "python_search": {
+  "3.12": "conflict"
+ },
+ "python_evaluated": "3.12",
  "dated": {
   "verdict": "conflict",
-  "seconds": 10.889296255991212,
+  "seconds": 7.0245740879909135,
   "message": "ERROR: Cannot install anthropic==0.34.2, langchain-core==0.2.39, langchain==0.2.7 and pydantic==2.7.3 because these package versions have conflicting dependencies."
  },
  "current": {
   "verdict": "conflict",
-  "seconds": 11.37895949499216,
+  "seconds": 9.682615532001364,
   "message": "ERROR: Cannot install anthropic==0.34.2, langchain-core==0.2.39, langchain==0.2.7 and pydantic==2.7.3 because these package versions have conflicting dependencies."
  },
  "explain": {
-  "seconds": 49.594514625001466,
+  "seconds": 42.45337526699586,
   "error": null,
   "core": [
    "langchain==0.2.7",
@@ -34,7 +38,7 @@
   "culprit_agrees_with_report": true
  },
  "repair": {
-  "seconds": 257.0213113409991,
+  "seconds": 393.6531180769962,
   "error": null,
   "n_plans": 8,
   "n_constraint_plans": 8,
@@ -50,14 +54,14 @@
   "unnecessary_changes_top": 0
  },
  "partition": {
-  "seconds": 0.03551434399560094,
-  "error": null,
-  "environments": 2,
-  "exact_environments": 2,
-  "exact_seconds": 34.42470742599107
+  "seconds": 61.297507358001894,
+  "error": "NoMatchingDistribution: ERROR: Could not find a version that satisfies the requirement distro<2,>=1.7.0 (from anthropic) (from versions: none)",
+  "environments": null,
+  "exact_environments": null,
+  "exact_seconds": 95.61221262800973
  },
- "resolver_calls": 84,
- "wall_seconds": 363.3459211070003,
- "peak_rss_mib_self": 75.1484375,
- "peak_rss_mib_children": 128.7109375
+ "resolver_calls": 56,
+ "wall_seconds": 609.7251308559935,
+ "peak_rss_mib_self": 75.359375,
+ "peak_rss_mib_children": 125.515625
 }

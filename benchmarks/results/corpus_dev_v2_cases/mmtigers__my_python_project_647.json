@@ -4,18 +4,22 @@
  "ecosystem": "pydantic",
  "roots_source": "low-confidence-first-listed-version",
  "n_roots": 2,
+ "python_search": {
+  "3.14": "conflict"
+ },
+ "python_evaluated": "3.14",
  "dated": {
   "verdict": "conflict",
-  "seconds": 4.631902509994688,
+  "seconds": 1.119187530988711,
   "message": "ERROR: Cannot install pydantic-core==2.49.0 and pydantic==2.13.5 because these package versions have conflicting dependencies."
  },
  "current": {
   "verdict": "conflict",
-  "seconds": 2.865459428008762,
+  "seconds": 0.9099650980060687,
   "message": "ERROR: Cannot install pydantic-core==2.49.0 and pydantic==2.13.5 because these package versions have conflicting dependencies."
  },
  "explain": {
-  "seconds": 13.056854191003367,
+  "seconds": 3.20899899599317,
   "error": null,
   "core": [
    "pydantic==2.13.5",
@@ -33,7 +37,7 @@
   "culprit_agrees_with_report": true
  },
  "repair": {
-  "seconds": 59.71818688399799,
+  "seconds": 16.82095268901321,
   "error": null,
   "n_plans": 5,
   "n_constraint_plans": 4,
@@ -49,14 +53,14 @@
   "unnecessary_changes_top": 0
  },
  "partition": {
-  "seconds": 0.002395557996351272,
+  "seconds": 0.0013103119999868795,
   "error": null,
   "environments": 2,
   "exact_environments": 2,
-  "exact_seconds": 0.0023170950007624924
+  "exact_seconds": 0.0012049009965267032
  },
  "resolver_calls": 46,
- "wall_seconds": 80.27896189500461,
- "peak_rss_mib_self": 71.3046875,
- "peak_rss_mib_children": 99.21875
+ "wall_seconds": 22.062186219991418,
+ "peak_rss_mib_self": 71.16796875,
+ "peak_rss_mib_children": 99.078125
 }

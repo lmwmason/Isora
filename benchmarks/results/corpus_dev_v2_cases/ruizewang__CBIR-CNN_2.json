@@ -4,18 +4,26 @@
  "ecosystem": "scipy",
  "roots_source": "cannot-install-line",
  "n_roots": 5,
+ "python_search": {
+  "3.10": "unsupported",
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.9": "unsupported"
+ },
+ "python_evaluated": "3.10",
  "dated": {
   "verdict": "unsupported",
-  "seconds": 2.2731916239863494,
-  "message": "ERROR: Could not find a version that satisfies the requirement gast==0.2.0 (from versions: 0.3.3, 0.4.0, 0.5.0, 0.5.1, 0.5.2, 0.5.3)"
+  "seconds": 0.641888233993086,
+  "message": "ERROR: Could not find a version that satisfies the requirement gast==0.2.0 (from versions: 0.3.3, 0.4.0, 0.5.0, 0.5.1, 0.5.2, 0.5.3)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
  },
  "current": {
   "verdict": "unsupported",
-  "seconds": 1.5906732260045828,
+  "seconds": 0.33739763899939135,
   "message": "ERROR: Could not find a version that satisfies the requirement gast==0.2.0 (from versions: 0.3.3, 0.4.0, 0.5.0, 0.5.1, 0.5.2, 0.5.3, 0.5.4, 0.5.5, 0.6.0, 0.7.0)"
  },
  "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
- "wall_seconds": 3.8641064569965238,
- "peak_rss_mib_self": 23.16796875,
- "peak_rss_mib_children": 43.69140625
+ "wall_seconds": 2.1928899019985693,
+ "peak_rss_mib_self": 23.3125,
+ "peak_rss_mib_children": 43.71875
 }
