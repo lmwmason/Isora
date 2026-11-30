@@ -1,0 +1,59 @@
+{
+ "id": "GEM-benchmark/NL-Augmenter#320",
+ "split": "dev",
+ "ecosystem": "opencv",
+ "roots_source": "cannot-install-line",
+ "n_roots": 2,
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 2.835054098002729,
+  "message": "ERROR: Cannot install opencv-python==4.5.3.56 and trdg==1.7.0 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 1.7199712040019222,
+  "message": "ERROR: Cannot install opencv-python==4.5.3.56 and trdg==1.7.0 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 1.6417522270057816,
+  "error": null,
+  "core": [
+   "trdg==1.7.0"
+  ],
+  "core_size": 1,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 0,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [],
+  "culprit_agrees_with_report": null
+ },
+ "repair": {
+  "seconds": 15.382538598001702,
+  "error": null,
+  "n_plans": 0,
+  "n_constraint_plans": 0,
+  "any_constraint_repair": false,
+  "partition_offered": false,
+  "top_kind": null,
+  "top_changes": null,
+  "min_changes_among_candidates": null,
+  "top_relaxes_user_constraint": null,
+  "top_cost": null,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": null
+ },
+ "partition": {
+  "seconds": 1.434151125009521,
+  "error": "NoMatchingDistribution: ERROR: Could not find a version that satisfies the requirement numpy<1.17,>=1.16.4 (from trdg) (from versions: 1.19.3, 1.19.4, 1.19.5, 1.20.0, 1.20.1, 1.20.2, 1.20.3, 1.21.0, 1.21.1, 1.21.2)",
+  "environments": null,
+  "exact_environments": null,
+  "exact_seconds": 0.9622155800025212
+ },
+ "resolver_calls": 23,
+ "wall_seconds": 25.38713328698941,
+ "peak_rss_mib_self": 29.02734375,
+ "peak_rss_mib_children": 64.96484375
+}

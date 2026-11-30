@@ -1,0 +1,62 @@
+{
+ "id": "righteousrenegade/mick.ai#3",
+ "split": "dev",
+ "ecosystem": "langchain",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 3.1413279050029814,
+  "message": "ERROR: Cannot install langchain==0.1.4 and langsmith==0.1.40 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 2.3098603340040427,
+  "message": "ERROR: Cannot install langchain==0.1.4 and langsmith==0.1.40 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 11.460498293003184,
+  "error": null,
+  "core": [
+   "langchain==0.1.4",
+   "langsmith==0.1.40"
+  ],
+  "core_size": 2,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 5,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [
+   "langsmith"
+  ],
+  "culprit_agrees_with_report": true
+ },
+ "repair": {
+  "seconds": 57.03875985900231,
+  "error": null,
+  "n_plans": 3,
+  "n_constraint_plans": 2,
+  "any_constraint_repair": true,
+  "partition_offered": true,
+  "top_kind": "constraint-change",
+  "top_changes": 1,
+  "min_changes_among_candidates": 1,
+  "top_relaxes_user_constraint": true,
+  "top_cost": 18.57,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": 0
+ },
+ "partition": {
+  "seconds": 0.009940492003806867,
+  "error": null,
+  "environments": 2,
+  "exact_environments": 2,
+  "exact_seconds": 0.010098927989020012
+ },
+ "resolver_calls": 48,
+ "wall_seconds": 73.97131940099644,
+ "peak_rss_mib_self": 76.33203125,
+ "peak_rss_mib_children": 126.90234375
+}

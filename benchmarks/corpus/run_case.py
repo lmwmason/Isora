@@ -53,8 +53,18 @@ def verdict(resolver, roots) -> tuple[str, str]:
         return "error", str(exc)[:300]
 
 
-def make_resolver(case, dated: bool):
-    args = ["--python-version", case["python_used"], "--only-binary=:all:"]
+PY_FALLBACKS = ["3.12", "3.11", "3.10", "3.9"]
+
+
+def reason(message: str) -> str:
+    low = message.lower()
+    if "different python" in low or "requires a different python" in low:
+        return "python-version"
+    return "no-installable-wheel (sdist-only, yanked or absent)"
+
+
+def make_resolver(case, dated: bool, python: str | None = None):
+    args = ["--python-version", python or case["python_used"], "--only-binary=:all:"]
     inner = PipResolver(
         IndexConfig(),
         extra_args=args,

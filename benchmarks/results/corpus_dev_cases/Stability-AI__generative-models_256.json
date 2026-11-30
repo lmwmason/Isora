@@ -1,0 +1,21 @@
+{
+ "id": "Stability-AI/generative-models#256",
+ "split": "dev",
+ "ecosystem": "pytorch",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 6,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 1.191347850006423,
+  "message": "ERROR: Could not find a version that satisfies the requirement clip==1.0 (from versions: none)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 0.7400779369927477,
+  "message": "ERROR: Could not find a version that satisfies the requirement clip==1.0 (from versions: none)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 1.9315799080068246,
+ "peak_rss_mib_self": 23.21875,
+ "peak_rss_mib_children": 45.3046875
+}

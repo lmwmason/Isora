@@ -1,0 +1,21 @@
+{
+ "id": "NVIDIA/tacotron2#453",
+ "split": "dev",
+ "ecosystem": "numpy",
+ "roots_source": "cannot-install-line",
+ "n_roots": 5,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 1.1977392840053653,
+  "message": "ERROR: Could not find a version that satisfies the requirement librosa==0.6.0 (from versions: 0.7.0rc1)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 0.6641542120050872,
+  "message": "ERROR: Ignored the following versions that require a different python version: 1.0.0 Requires-Python >=3.12; 1.0.0rc0 Requires-Python >=3.12; 1.0.1 Requires-Python >=3.12"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 1.8620095280057285,
+ "peak_rss_mib_self": 23.2109375,
+ "peak_rss_mib_children": 45.484375
+}

@@ -1,0 +1,62 @@
+{
+ "id": "LykosAI/StabilityMatrix#829",
+ "split": "dev",
+ "ecosystem": "fastapi",
+ "roots_source": "cannot-install-line",
+ "n_roots": 3,
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 4.719393077000859,
+  "message": "ERROR: Cannot install fastapi==0.104.1, gradio==4.40.0 and pydantic==1.10.15 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 3.371366374005447,
+  "message": "ERROR: Cannot install fastapi==0.104.1, gradio==4.40.0 and pydantic==1.10.15 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 15.365673161999439,
+  "error": null,
+  "core": [
+   "gradio==4.40.0",
+   "pydantic==1.10.15"
+  ],
+  "core_size": 2,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 5,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [
+   "pydantic"
+  ],
+  "culprit_agrees_with_report": true
+ },
+ "repair": {
+  "seconds": 102.1846462340036,
+  "error": null,
+  "n_plans": 8,
+  "n_constraint_plans": 8,
+  "any_constraint_repair": true,
+  "partition_offered": false,
+  "top_kind": "constraint-change",
+  "top_changes": 1,
+  "min_changes_among_candidates": 1,
+  "top_relaxes_user_constraint": true,
+  "top_cost": 23.14,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": 0
+ },
+ "partition": {
+  "seconds": 0.0377247749856906,
+  "error": null,
+  "environments": 2,
+  "exact_environments": 2,
+  "exact_seconds": 0.03864682000130415
+ },
+ "resolver_calls": 63,
+ "wall_seconds": 125.71844698300993,
+ "peak_rss_mib_self": 43.3203125,
+ "peak_rss_mib_children": 130.41015625
+}

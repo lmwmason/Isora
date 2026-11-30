@@ -1,0 +1,21 @@
+{
+ "id": "hacksider/Deep-Live-Cam#471",
+ "split": "dev",
+ "ecosystem": "opencv",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 6,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 1.293818147998536,
+  "message": "ERROR: Could not find a version that satisfies the requirement insightface==0.7.3 (from versions: 0.2.1)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 0.8792913740035146,
+  "message": "ERROR: Could not find a version that satisfies the requirement insightface==0.7.3 (from versions: 0.2.1, 1.0, 1.0.1, 2.0, 2.1)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 2.1732020750059746,
+ "peak_rss_mib_self": 23.26953125,
+ "peak_rss_mib_children": 43.8359375
+}

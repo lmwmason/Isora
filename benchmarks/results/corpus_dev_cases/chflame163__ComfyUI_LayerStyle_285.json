@@ -1,0 +1,21 @@
+{
+ "id": "chflame163/ComfyUI_LayerStyle#285",
+ "split": "dev",
+ "ecosystem": "comfyui",
+ "roots_source": "message-and-user-requested",
+ "n_roots": 2,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 1.0686758350057062,
+  "message": "ERROR: Could not find a version that satisfies the requirement fairscale>=0.4.4 (from versions: none)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 0.5583842119958717,
+  "message": "ERROR: Could not find a version that satisfies the requirement fairscale>=0.4.4 (from versions: none)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 1.627165578000131,
+ "peak_rss_mib_self": 23.0078125,
+ "peak_rss_mib_children": 43.46875
+}

@@ -1,0 +1,75 @@
+{
+ "id": "arsfeld/nixos#377",
+ "split": "dev",
+ "ecosystem": "pytorch",
+ "roots_source": "cannot-install-line",
+ "n_roots": 2,
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 5.272079600996221,
+  "message": "ERROR: Cannot install torch==2.9.1 and torchvision==0.20.1 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 1.6012629839970032,
+  "message": "ERROR: Cannot install torch==2.9.1 and torchvision==0.20.1 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 8.298867957986658,
+  "error": null,
+  "core": [
+   "torch==2.9.1",
+   "torchvision==0.20.1"
+  ],
+  "core_size": 2,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 56,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [
+   "nvidia-cublas-cu12",
+   "nvidia-cuda-cupti-cu12",
+   "nvidia-cuda-nvrtc-cu12",
+   "nvidia-cuda-runtime-cu12",
+   "nvidia-cudnn-cu12",
+   "nvidia-cufft-cu12",
+   "nvidia-curand-cu12",
+   "nvidia-cusolver-cu12",
+   "nvidia-cusparse-cu12",
+   "nvidia-nccl-cu12",
+   "nvidia-nvjitlink-cu12",
+   "nvidia-nvtx-cu12",
+   "sympy",
+   "torch"
+  ],
+  "culprit_agrees_with_report": null
+ },
+ "repair": {
+  "seconds": 32.68741211599263,
+  "error": null,
+  "n_plans": 5,
+  "n_constraint_plans": 4,
+  "any_constraint_repair": true,
+  "partition_offered": true,
+  "top_kind": "constraint-change",
+  "top_changes": 1,
+  "min_changes_among_candidates": 1,
+  "top_relaxes_user_constraint": true,
+  "top_cost": 18.4,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": 0
+ },
+ "partition": {
+  "seconds": 0.015562688000500202,
+  "error": null,
+  "environments": 2,
+  "exact_environments": 2,
+  "exact_seconds": 0.017400911994627677
+ },
+ "resolver_calls": 46,
+ "wall_seconds": 47.89338821200363,
+ "peak_rss_mib_self": 33.48828125,
+ "peak_rss_mib_children": 69.12109375
+}

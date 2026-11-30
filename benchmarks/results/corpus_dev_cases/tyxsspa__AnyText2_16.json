@@ -1,0 +1,21 @@
+{
+ "id": "tyxsspa/AnyText2#16",
+ "split": "dev",
+ "ecosystem": "pytorch",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 8,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 1.9857932110026013,
+  "message": "ERROR: Ignored the following versions that require a different python version: 0.55.2 Requires-Python <3.5"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 1.2598612149886321,
+  "message": "ERROR: Ignored the following versions that require a different python version: 0.55.2 Requires-Python <3.5"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 3.2458050429995637,
+ "peak_rss_mib_self": 23.27734375,
+ "peak_rss_mib_children": 56.55859375
+}

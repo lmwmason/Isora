@@ -1,0 +1,21 @@
+{
+ "id": "mehdiborji/nanoranger#7",
+ "split": "dev",
+ "ecosystem": "numpy",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 1.379086676010047,
+  "message": "ERROR: Could not find a version that satisfies the requirement numpy==1.20.0 (from versions: 1.23.2, 1.23.3, 1.23.4, 1.23.5, 1.24.0, 1.24.1, 1.24.2, 1.24.3, 1.24.4, 1.25.0, 1.25.1, 1.25.2, 1.26.0, 1.26.1, 1.26.2, 1.26.3, 1.26.4, 2.0.0, 2.0.1, 2.0.2, 2.1.0)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 1.065078870000434,
+  "message": "ERROR: Ignored the following yanked versions: 2.4.0"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 2.444293360997108,
+ "peak_rss_mib_self": 22.96875,
+ "peak_rss_mib_children": 58.7578125
+}

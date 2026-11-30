@@ -1,0 +1,21 @@
+{
+ "id": "LianjiaTech/BELLE#427",
+ "split": "dev",
+ "ecosystem": "transformers",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 1.9407342359918403,
+  "message": "ERROR: Ignored the following yanked versions: 4.14.0, 4.25.0"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 1.0186080640123691,
+  "message": "ERROR: Ignored the following yanked versions: 4.14.0, 4.25.0, 4.46.0, 4.52.0, 4.57.0, 5.10.0"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 2.959520395990694,
+ "peak_rss_mib_self": 23.390625,
+ "peak_rss_mib_children": 52.51171875
+}

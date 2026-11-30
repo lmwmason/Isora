@@ -1,0 +1,21 @@
+{
+ "id": "pytorch/executorch#9307",
+ "split": "dev",
+ "ecosystem": "pytorch",
+ "roots_source": "cannot-install-line",
+ "n_roots": 4,
+ "dated": {
+  "verdict": "resolvable",
+  "seconds": 3.7182369279908016,
+  "message": null
+ },
+ "current": {
+  "verdict": "resolvable",
+  "seconds": 3.421232983993832,
+  "message": null
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 7.139732955998625,
+ "peak_rss_mib_self": 25.65234375,
+ "peak_rss_mib_children": 72.625
+}

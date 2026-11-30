@@ -1,0 +1,59 @@
+{
+ "id": "semanticClimate/llmrag#14",
+ "split": "dev",
+ "ecosystem": "langchain",
+ "roots_source": "cannot-install-line",
+ "n_roots": 2,
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 2.2309703909995733,
+  "message": "ERROR: Cannot install langchain-core==0.1.33 and langchain==0.0.348 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 2.4584107419941574,
+  "message": "ERROR: Cannot install langchain-core==0.1.33 and langchain==0.0.348 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 3.3709175779949874,
+  "error": null,
+  "core": [
+   "langchain==0.0.348"
+  ],
+  "core_size": 1,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 0,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [],
+  "culprit_agrees_with_report": null
+ },
+ "repair": {
+  "seconds": 87.27557818801142,
+  "error": null,
+  "n_plans": 1,
+  "n_constraint_plans": 1,
+  "any_constraint_repair": true,
+  "partition_offered": false,
+  "top_kind": "constraint-change",
+  "top_changes": 1,
+  "min_changes_among_candidates": 1,
+  "top_relaxes_user_constraint": true,
+  "top_cost": 15.0,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": 0
+ },
+ "partition": {
+  "seconds": 1.1267940489924513,
+  "error": "NoMatchingDistribution: ERROR: Ignored the following versions that require a different python version: 0.5.12 Requires-Python >=3.7,<3.12; 0.5.13 Requires-Python >=3.7,<3.12; 0.5.14 Requires-Python >=3.7,<3.13",
+  "environments": null,
+  "exact_environments": null,
+  "exact_seconds": 1.109321711002849
+ },
+ "resolver_calls": 24,
+ "wall_seconds": 100.73597166700347,
+ "peak_rss_mib_self": 34.765625,
+ "peak_rss_mib_children": 116.5390625
+}

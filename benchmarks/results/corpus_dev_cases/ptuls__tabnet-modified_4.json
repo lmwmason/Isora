@@ -1,0 +1,21 @@
+{
+ "id": "ptuls/tabnet-modified#4",
+ "split": "dev",
+ "ecosystem": "numpy",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 2.100648879990331,
+  "message": "ERROR: Could not find a version that satisfies the requirement gast==0.2.2 (from tensorflow-gpu) (from versions: 0.3.3, 0.4.0)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 1.2073851299937814,
+  "message": "ERROR: Ignored the following versions that require a different python version: 2.2.0 Requires-Python >=3.8; 2.2.1 Requires-Python >=3.8; 2.2.2 Requires-Python >=3.8; 2.3.0 Requires-Python >=3.8; 2.3.1 Requires-Python >=3.8; 2.4.0 Requires-Python >=3.10; 2.5.0 Requires-Python >=3.10; 2.5.1 Requires-P"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 3.3081576159893302,
+ "peak_rss_mib_self": 22.9765625,
+ "peak_rss_mib_children": 58.296875
+}

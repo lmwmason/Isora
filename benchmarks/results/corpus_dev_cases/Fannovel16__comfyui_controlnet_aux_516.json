@@ -1,0 +1,21 @@
+{
+ "id": "Fannovel16/comfyui_controlnet_aux#516",
+ "split": "dev",
+ "ecosystem": "comfyui",
+ "roots_source": "message-and-user-requested",
+ "n_roots": 2,
+ "dated": {
+  "verdict": "resolvable",
+  "seconds": 6.782595012991806,
+  "message": null
+ },
+ "current": {
+  "verdict": "resolvable",
+  "seconds": 5.799010913993698,
+  "message": null
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 12.581779475003714,
+ "peak_rss_mib_self": 24.6953125,
+ "peak_rss_mib_children": 105.1796875
+}

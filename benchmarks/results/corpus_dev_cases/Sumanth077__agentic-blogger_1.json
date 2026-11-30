@@ -1,0 +1,21 @@
+{
+ "id": "Sumanth077/agentic-blogger#1",
+ "split": "dev",
+ "ecosystem": "langchain",
+ "roots_source": "cannot-install-line",
+ "n_roots": 2,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 3.726724866006407,
+  "message": "ERROR: Ignored the following versions that require a different python version: 0.5.12 Requires-Python >=3.7,<3.12; 0.5.13 Requires-Python >=3.7,<3.12; 0.5.14 Requires-Python >=3.7,<3.13"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 2.6010731749993283,
+  "message": "ERROR: Ignored the following yanked versions: 2.4.0"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 6.327930265993928,
+ "peak_rss_mib_self": 23.34375,
+ "peak_rss_mib_children": 94.546875
+}
