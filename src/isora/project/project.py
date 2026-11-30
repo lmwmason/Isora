@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -84,7 +84,7 @@ class CheckReport:
         lines = [f"{len(self.findings)} finding(s) ({self.origin}):"]
         lines += [f"  [{f.level}] {f.kind}: {f.message}" for f in self.findings]
         if self.explanation:
-            lines += [f"  evidence: {e}" for e in self.explanation.evidence]
+            lines += [f"  {e}" for e in self.explanation.evidence]
         return "\n".join(lines)
 
 
@@ -224,7 +224,34 @@ class Project:
         options.setdefault("protected", self.config.protected)
         if "current" not in options and self.manifest.resolution is not None:
             options["current"] = self.manifest.resolution
-        return repair_roots(self.resolver, self.declared(), strategy=strategy, **options)
+        plans = repair_roots(self.resolver, self.declared(), strategy=strategy, **options)
+        digests = self.file_digests()
+        return [replace(p, digests=digests) for p in plans]
+
+    def file_digests(self) -> dict[str, str]:
+        """SHA-256 of each manifest file, used to detect edits between planning and applying."""
+        import hashlib
+
+        out = {}
+        for name in ("pyproject.toml", "requirements.txt"):
+            text = self._read(name)
+            if text is not None:
+                out[name] = hashlib.sha256(text.encode()).hexdigest()
+        return out
+
+    def apply_repair(self, plan: RepairPlan, *, confirm: bool = False) -> list[str]:
+        """Apply a ``constraint-change`` plan to the manifest files.
+
+        Without ``confirm=True`` nothing is written and the preview lines are returned.
+        With it, files are backed up as ``<file>.isora-bak``, rewritten atomically, and
+        restored automatically if the result no longer resolves.
+
+        Raises:
+            IsoraError: Partition plans, files edited since planning, or ambiguous entries.
+        """
+        from ..repair.apply import apply_plan
+
+        return apply_plan(self, plan, confirm=confirm)
 
     def partition(
         self,

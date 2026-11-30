@@ -9,6 +9,7 @@ import subprocess
 import sys
 from typing import TYPE_CHECKING
 
+from ..exceptions import IsoraError
 from ..metadata import normalize_name
 from .main import EXIT_ENVIRONMENT, EXIT_FINDINGS, EXIT_OK, EXIT_UNRESOLVABLE
 
@@ -107,6 +108,15 @@ def repair(args: argparse.Namespace, out: Out) -> int:
         out.emit({"conflict": False, "plans": []}, msg)
         return EXIT_OK
     plans = proj.repair(args.strategy, limit=args.limit)
+    if args.apply is not None:
+        if not 1 <= args.apply <= len(plans):
+            raise IsoraError(f"--apply {args.apply}: choose a plan between 1 and {len(plans)}")
+        lines = proj.apply_repair(plans[args.apply - 1], confirm=args.yes)
+        head = "Applied:" if args.yes else "Preview (nothing written; add --yes to apply):"
+        out.emit(
+            {"applied": args.yes, "changes": lines}, "\n".join([head, *[f"  {x}" for x in lines]])
+        )
+        return EXIT_OK
     data = {"conflict": True, "check": rep.to_dict(), "plans": [p.to_dict() for p in plans]}
     lines = [rep.render(), ""]
     for i, p in enumerate(plans, 1):

@@ -43,6 +43,7 @@ class CachedResolver:
         self.cache_dir = cache_dir
         self.ttl = ttl
         self._memory: dict[str, Resolution | ResolutionImpossible] = {}
+        self._versions: dict[str, list[str]] = {}
         self.hits = 0
         self.misses = 0
 
@@ -85,6 +86,15 @@ class CachedResolver:
             os.replace(tmp, self.cache_dir / f"{key}.json")
         except OSError:
             return
+
+    def versions(self, name: str) -> list[str]:
+        """Available versions of ``name`` (memoized); raises if the inner resolver cannot list."""
+        if name not in self._versions:
+            inner = getattr(self.inner, "versions", None)
+            if not callable(inner):
+                raise AttributeError("inner resolver cannot list versions")
+            self._versions[name] = list(inner(name))
+        return self._versions[name]
 
     def resolve(self, requirements: Sequence[str]) -> Resolution:
         """Return the cached result for ``requirements`` or delegate to ``inner``."""

@@ -25,8 +25,8 @@ from __future__ import annotations
 import itertools
 from collections.abc import Iterable, Sequence
 
+from ..analysis.conflict import clash_lines
 from ..exceptions import PartitionError, ResolutionImpossible
-from ..graph.explain import find_evidence
 from ..metadata import canonical_requirement, interpreter_info, normalize_name, parse_requirement
 from ..resolver.base import IndexConfig, Resolution, Resolver, fingerprint
 from .plan import EnvironmentSpec, Plan, Separation
@@ -186,13 +186,7 @@ def _separations(
                 if pairs_ok
                 else f"{', '.join(flat)} cannot be installed together"
             )
-        evidence: list[str] = []
-        if explain and len(core) == 2:
-            u, v = sorted(core)
-            ra, rb = oracle.resolution(frozenset({u})), oracle.resolution(frozenset({v}))
-            la, lb = ", ".join(oracle.units[u]), ", ".join(oracle.units[v])
-            if ra and rb:
-                evidence = [e.describe() for e in find_evidence(ra, rb, la, lb)][:6]
+        evidence = clash_lines(oracle.resolver, flat) if explain and len(core) > 1 else []
         if any(p <= core for p in oracle.apart) and core and len(core) == 2:
             for p in oracle.apart:
                 if p <= core:

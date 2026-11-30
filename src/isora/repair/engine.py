@@ -109,6 +109,7 @@ class RepairPlan:
     partition: Plan | None = None
     validated: bool = True
     notes: tuple[str, ...] = field(default=())
+    digests: Mapping[str, str] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         """JSON-safe representation (schema ``isora.repair-plan/1``)."""
@@ -270,6 +271,9 @@ def repair_roots(
         if callable(list_versions):
             try:
                 avail = list(list_versions(name))
+            except AttributeError:
+                avail = []
+                notes.append("resolver cannot list versions; only constraint removal was tried")
             except ResolutionError as exc:
                 notes.append(f"cannot list versions of {name}: {exc}")
                 avail = []
@@ -300,7 +304,7 @@ def repair_roots(
                     evaluate([*rest, ra, rb], [ca, cb], [ka, kb])
     if include_partition or strat.partition_only:
         try:
-            pplan = partition(roots, resolver, explain=False)
+            pplan = partition(roots, resolver)
         except (PartitionError, ResolutionError) as exc:
             notes.append(f"partition candidate unavailable: {exc}")
         else:

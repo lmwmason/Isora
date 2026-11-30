@@ -102,9 +102,9 @@ def build_parser() -> argparse.ArgumentParser:
         "--strategy", help="minimal-change (default), minimal-movement, preserve-direct, ..."
     )
     p.add_argument("--limit", type=int, default=5)
-    p.add_argument(
-        "--dry-run", action="store_true", help="accepted for clarity; repair never edits files"
-    )
+    p.add_argument("--dry-run", action="store_true", help="show plans only (the default)")
+    p.add_argument("--apply", type=int, metavar="N", help="preview applying plan N to the manifest")
+    p.add_argument("--yes", action="store_true", help="with --apply: actually write the change")
 
     p = sub.add_parser("diff", help="compare dependency states (Git revisions)")
     _common(p)
