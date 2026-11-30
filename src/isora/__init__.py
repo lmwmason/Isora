@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from .partitioning import Plan, partition
     from .project import CheckReport, Project
     from .repair import RepairPlan
+    from .session import Session
 
     resolve = partition
 
@@ -32,6 +33,7 @@ _LAZY = {
     "Plan": "partitioning",
     "Project": "project",
     "RepairPlan": "repair",
+    "Session": "session",
     "partition": "partitioning",
 }
 
