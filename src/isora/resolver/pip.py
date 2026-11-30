@@ -6,6 +6,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 from collections.abc import Sequence
 
 from packaging.markers import default_environment
@@ -73,20 +74,52 @@ class PipResolver:
         index: IndexConfig | None = None,
         python: str | None = None,
         timeout: float = 600.0,
+        constraints: Sequence[str] = (),
     ) -> None:
         self.index = index or IndexConfig()
         self.python = python
         self.timeout = timeout
+        self.constraints = tuple(constraints)
 
     def _command(self, reqs: list[str]) -> list[str]:
         cmd = [sys.executable, "-m", "pip"]
         if self.python and os.path.realpath(self.python) != os.path.realpath(sys.executable):
             cmd += ["--python", self.python]
         cmd += [
-            "install", "--dry-run", "--ignore-installed", "--quiet", "--no-input",
-            "--disable-pip-version-check", "--report", "-", *self.index.pip_args(),
-        ]  # fmt: skip
+            "install",
+            "--dry-run",
+            "--ignore-installed",
+            "--quiet",
+            "--no-input",
+            "--disable-pip-version-check",
+            "--report",
+            "-",
+            *self.index.pip_args(),
+        ]
         return [*cmd, *reqs]
+
+    def versions(self, name: str) -> list[str]:
+        """List available versions of ``name`` (newest first) using ``pip index versions``."""
+        cmd = [
+            sys.executable,
+            "-m",
+            "pip",
+            "index",
+            "versions",
+            name,
+            "--disable-pip-version-check",
+        ]
+        cmd += self.index.pip_args()
+        try:
+            out = subprocess.run(cmd, capture_output=True, text=True, timeout=self.timeout)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise ResolutionError(f"could not run pip: {exc}") from exc
+        if out.returncode != 0:
+            raise NoMatchingDistribution(f"cannot list versions of {name}", (name,), out.stderr)
+        for line in out.stdout.splitlines():
+            if line.startswith("Available versions:"):
+                return [v.strip() for v in line.split(":", 1)[1].split(",") if v.strip()]
+        return []
 
     def resolve(self, requirements: Sequence[str]) -> Resolution:
         """Resolve ``requirements`` for the target interpreter.
@@ -101,9 +134,17 @@ class PipResolver:
         canon = tuple(sorted(canonical_requirement(r) for r in requirements))
         if not reqs:
             return Resolution(canon, (), env or {})
+        cfile: str | None = None
+        cmd = self._command(reqs)
+        if self.constraints:
+            fd, cname = tempfile.mkstemp(suffix=".txt")
+            with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                fh.write("\n".join(self.constraints) + "\n")
+            cfile = cname
+            cmd[cmd.index("--report") : cmd.index("--report")] = ["-c", cname]
         try:
             proc = subprocess.run(
-                self._command(reqs),
+                cmd,
                 capture_output=True,
                 text=True,
                 timeout=self.timeout,
@@ -111,6 +152,9 @@ class PipResolver:
             )
         except (OSError, subprocess.TimeoutExpired) as exc:
             raise ResolutionError(f"could not run pip: {exc}", requirements) from exc
+        finally:
+            if cfile is not None:
+                os.unlink(cfile)
         if proc.returncode != 0:
             raise _classify(proc.stderr, canon)
         try:

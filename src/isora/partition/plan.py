@@ -197,6 +197,14 @@ class Plan:
     def with_roots(self, roots: Sequence[str]) -> Plan:
         """Return a copy with a different recorded requirement list."""
         return Plan(
-            tuple(roots), self.environments, self.strategy, self.optimal, self.separations,
-            self.index, self.python, self.platform, self.python_executable, self.notes,
-        )  # fmt: skip
+            tuple(roots),
+            self.environments,
+            self.strategy,
+            self.optimal,
+            self.separations,
+            self.index,
+            self.python,
+            self.platform,
+            self.python_executable,
+            self.notes,
+        )

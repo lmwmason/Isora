@@ -101,6 +101,74 @@ class DependencyGraph:
                     queue.append(child)
         return sorted(seen)
 
+    def reverse_dependencies(self, name: str, *, transitive: bool = True) -> list[str]:
+        """Packages that depend on ``name`` (all of them by default), sorted, excluding roots."""
+        seen: set[str] = set()
+        queue = deque([normalize_name(name)])
+        while queue:
+            for parent in self.dependents_of(queue.popleft()):
+                if parent != ROOT and parent not in seen:
+                    seen.add(parent)
+                    if transitive:
+                        queue.append(parent)
+        return sorted(seen)
+
+    def cycles(self) -> list[list[str]]:
+        """Dependency cycles, each as a sorted list of package names (strongly connected sets)."""
+        index: dict[str, int] = {}
+        low: dict[str, int] = {}
+        stack: list[str] = []
+        on: set[str] = set()
+        out: list[list[str]] = []
+        counter = [0]
+
+        def visit(v: str) -> None:
+            index[v] = low[v] = counter[0]
+            counter[0] += 1
+            stack.append(v)
+            on.add(v)
+            for w in self.dependencies_of(v):
+                if w not in index:
+                    visit(w)
+                    low[v] = min(low[v], low[w])
+                elif w in on:
+                    low[v] = min(low[v], index[w])
+            if low[v] == index[v]:
+                comp = []
+                while True:
+                    w = stack.pop()
+                    on.discard(w)
+                    comp.append(w)
+                    if w == v:
+                        break
+                if len(comp) > 1 or v in self.dependencies_of(v):
+                    out.append(sorted(comp))
+
+        for n in sorted(self.nodes):
+            if n not in index:
+                visit(n)
+        return sorted(out)
+
+    def explain(self, name: str) -> str:
+        """Why ``name`` is present: version, provenance, requirers and dependencies."""
+        key = normalize_name(name)
+        node = self.nodes.get(key)
+        if node is None:
+            return f"{key} is not in the dependency graph"
+        lines = [f"{key}=={node.version}"]
+        chain = self.provenance(key)
+        lines.append(
+            "  reached via: " + (" -> ".join(chain) if chain else "(not reachable from a root)")
+        )
+        direct = [e for e in self.edges if e.child == key]
+        for e in direct:
+            who = "root requirement" if e.parent == ROOT else self._label(e.parent)
+            lines.append(f"  required by {who}{': ' + key + e.specifier if e.specifier else ''}")
+        deps = self.dependencies_of(key)
+        if deps:
+            lines.append("  depends on: " + ", ".join(deps))
+        return "\n".join(lines)
+
     def provenance(self, name: str) -> list[str]:
         """Shortest requirement chain from a root to ``name`` as readable steps."""
         target = normalize_name(name)

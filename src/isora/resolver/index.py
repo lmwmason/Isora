@@ -46,7 +46,17 @@ class IndexResolver:
         environment: Marker environment; defaults to the running interpreter.
     """
 
-    def __init__(self, index: SyntheticIndex, environment: Mapping[str, str] | None = None) -> None:
+    def __init__(
+        self,
+        index: SyntheticIndex,
+        environment: Mapping[str, str] | None = None,
+        constraints: Sequence[str] = (),
+    ) -> None:
+        self._constraints: dict[str, SpecifierSet] = {}
+        for text in constraints:
+            c = parse_requirement(text)
+            key = normalize_name(c.name)
+            self._constraints[key] = self._constraints.get(key, SpecifierSet()) & c.specifier
         self._index = {
             normalize_name(n): {v: tuple(r) for v, r in vs.items()} for n, vs in index.items()
         }
@@ -55,8 +65,14 @@ class IndexResolver:
         }
         self.calls = 0
 
+    def versions(self, name: str) -> list[str]:
+        """Available versions of ``name``, newest first."""
+        return sorted(self._index.get(normalize_name(name), {}), key=Version, reverse=True)
+
     def _candidates(self, name: str, state: _State) -> list[str]:
         specs = [s for s, _ in state.constraints.get(name, [])]
+        if name in self._constraints:
+            specs.append(self._constraints[name])
         versions = self._index.get(name, {})
         ok = [v for v in versions if all(s.contains(v, prereleases=None) for s in specs)]
         return sorted(ok, key=Version, reverse=True)
