@@ -1,8 +1,6 @@
 # Roadmap
 
-Status labels: **done**, **in progress**, **planned**. Nothing here is a promise of dates.
-
-- done: resolver backends, dependency graph, partitioning, lockfile
-- in progress: project manifest adapters, impact analysis, repair, diff
-- planned: CLI, verify, matrix, CI policies, environment manager, isolation runtime
-- planned: real-world conflict corpus, benchmarks, release preparation (owner publishes)
+- **done**: explain, repair (+apply), partition, impact, diff, check, tree, doctor, JSON schemas
+- **next**: real-world corpus and tool comparisons; environment manager
+- **planned**: `verify`, `matrix`, `isolate`/`run`, multi-version runtime (`Session`), CI policy examples
+- Release (PyPI, public visibility) is performed manually by the owner.

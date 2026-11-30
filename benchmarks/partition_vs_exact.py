@@ -33,6 +33,10 @@ def instance(rng: random.Random, n: int):
     return idx, roots
 
 
+def _avg(rows: list[dict], key: str) -> float:
+    return sum(r[key] for r in rows) / len(rows)
+
+
 def main(seed: int = 1234, per_size: int = 40) -> None:
     rows = []
     for n in (4, 6, 8, 10):
@@ -72,11 +76,11 @@ def main(seed: int = 1234, per_size: int = 40) -> None:
             for r in sub
         )
         gap = max(r["greedy_envs"] - r["exact_envs"] for r in sub)
-        avg = lambda key: sum(r[key] for r in sub) / len(sub)  # noqa: E731
         print(
-            f"{n:>3} {len(sub):>4} {same_env:>4}/{len(sub):<4} {same_obj:>4}/{len(sub):<4} {gap:>11} "
-            f"{avg('greedy_seconds'):>9.4f} {avg('exact_seconds'):>9.4f} "
-            f"{avg('greedy_resolver_calls'):>8.1f} {avg('exact_resolver_calls'):>8.1f}"
+            f"{n:>3} {len(sub):>4} {same_env:>4}/{len(sub):<4} "
+            f"{same_obj:>4}/{len(sub):<4} {gap:>11} "
+            f"{_avg(sub, 'greedy_seconds'):>9.4f} {_avg(sub, 'exact_seconds'):>9.4f} "
+            f"{_avg(sub, 'greedy_resolver_calls'):>8.1f} {_avg(sub, 'exact_resolver_calls'):>8.1f}"
         )
 
 

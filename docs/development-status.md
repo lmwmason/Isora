@@ -2,40 +2,42 @@
 
 Last updated: 2026-11-30. Resume here.
 
-## Baseline (verified locally)
+## Verified locally (Linux, Python 3.13 in the dev venv; Fedora system Python 3.14 used for one earlier check)
 
-- `pytest`: 21 passed (unit tests, offline, in-memory index).
-- `ruff check`, `ruff format --check`, `mypy --strict`: clean.
-- Commit `feat: add resolver, dependency graph, and deterministic partitioner foundation`.
+- `pytest`: 85 passed (unit, offline pip integration with local wheels, examples, fresh wheel install).
+- `ruff check`, `ruff format --check`, `mypy --strict` (src): clean.
+- `python -m build` + `twine check`: pass. `uvx --from <wheel> isora explain/repair --json`
+  works without pip in the tool environment.
+- Greedy partitioner vs exhaustive reference: see `docs/benchmarks.md`.
+- Not verified: macOS, Windows, Python 3.10-3.12/3.14 test runs (CI file exists, never executed).
 
-## Gap analysis against the Strategic Direction directive
+## Implemented
 
-| Area | State |
-|------|-------|
-| Resolver (pip report, in-memory, cache) | done |
-| Dependency graph, provenance, conflict evidence | done |
-| Partitioner (greedy/exact, together/apart, explanations), lockfile | done, tested incl. property test vs exact |
-| Research docs | research.md, competitive-analysis.md, use-cases.md written; **100-case corpus not built** |
-| Project + manifest adapters (pyproject, requirements incl. includes/constraints, installed env, uv.lock, poetry.lock) | not started |
-| Impact analysis | not started |
-| Multi-strategy repair | not started |
-| Diff (git revisions without checkout) | not started |
-| Verify, matrix, CI policies | not started |
-| Environment manager, runtime, transport, proxy, shared memory | not started (design only) |
-| CLI | not started |
-| Config via `[tool.isora]` | not started |
-| README rewrite, CHANGELOG, ROADMAP, community files, CI workflows | not started |
-| Benchmarks | not started |
+resolver (pip report, in-memory, cache, constraints, version listing, pip discovery), dependency
+graph/provenance/cycles, conflict cores + causal chains, partitioner (greedy/exact), lockfile
+schema 1, manifests (pyproject, requirements, uv.lock, poetry.lock, installed), impact, repair
+(+apply with backup), diff (Git), CLI (check, tree, explain, impact, repair, diff, partition,
+doctor), JSON schemas, `[tool.isora]` config, docs, agent-discovery eval harness (no results).
 
-## Next tasks (priority order)
+## Not implemented (do not advertise)
 
-1. `project`: manifest adapters and `Project.dependencies()` / `check()`.
-2. `impact`, `repair`, `diff` with synthetic-index tests.
-3. CLI: `check tree explain impact repair diff partition doctor`.
-4. Environment manager + `verify` + `matrix`.
-5. Runtime workers and transport.
-6. Docs, benchmarks, packaging, wheel install test.
+1. `verify`, `matrix` (need environment manager).
+2. Environment manager (venv/pip/uv, fingerprints, locking), `isolate`, `run`, `env`, `cache`.
+3. Runtime: workers, transport, proxies, shared memory, `Session` (designs in docs/architecture.md).
+4. 100-case real-world corpus and tool comparisons (pipdeptree/pip-tools/uv) with correctness,
+   success-rate, memory metrics. Competitive claims in docs are limited to verified PyPI metadata.
+5. Benchmarks beyond partitioning (CLI startup, real-index latency).
+6. Property tests for repair; Windows/macOS validation; `isora impact` for other Python versions.
+7. Dependency licence review of the (small) runtime dependency set, final audit.
 
-## Blockers
+## Next concrete tasks
 
-None. Copyright holder confirmed by owner: `just_grassy`.
+1. Corpus: collect public dependency-conflict reports (URL, versions, category, known fix), build
+   reproducible fixtures, evaluate explain/repair/partition against them.
+2. Environment manager, then `verify` and `matrix`, then the runtime.
+3. Run CI on all OS/Python combinations once the owner enables Actions.
+
+## Owner actions pending
+
+- Security/code-of-conduct reporting channel (left unset on purpose).
+- Public release, PyPI name registration (`isora` returned 404 on 2026-11-30), repository visibility.
