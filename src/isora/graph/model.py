@@ -1,0 +1,191 @@
+"""Explicit dependency graph built from a resolution."""
+
+from __future__ import annotations
+
+import json
+from collections import deque
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass
+from typing import Any
+
+from packaging.specifiers import SpecifierSet
+
+from ..metadata import normalize_name, parse_requirement
+from ..resolver.base import Resolution
+
+__all__ = ["ConflictRelation", "DependencyGraph", "Edge", "Node"]
+
+ROOT = "<root>"
+
+
+@dataclass(frozen=True, order=True)
+class Node:
+    """A pinned package."""
+
+    name: str
+    version: str
+
+
+@dataclass(frozen=True, order=True)
+class Edge:
+    """A requirement from ``parent`` (or ``<root>``) on ``child``."""
+
+    parent: str
+    child: str
+    specifier: str
+    marker: str | None = None
+    extras: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True, order=True)
+class ConflictRelation:
+    """An edge whose specifier excludes the version pinned for its child."""
+
+    child: str
+    pinned: str
+    edge: Edge
+
+
+class DependencyGraph:
+    """Pinned packages, requirement edges and root requirements.
+
+    Construction is deterministic: nodes and edges are always stored sorted.
+    """
+
+    def __init__(self, nodes: Iterable[Node], edges: Iterable[Edge], roots: Iterable[str]) -> None:
+        self.nodes: dict[str, Node] = {n.name: n for n in sorted(nodes)}
+        self.edges: tuple[Edge, ...] = tuple(sorted(set(edges)))
+        self.roots: tuple[str, ...] = tuple(sorted(set(roots)))
+
+    @classmethod
+    def from_resolution(cls, res: Resolution) -> DependencyGraph:
+        """Build the graph of ``res``, evaluating markers against its environment."""
+        nodes = [Node(p.name, p.version) for p in res.packages]
+        names = {n.name for n in nodes}
+        edges: list[Edge] = []
+        for text in res.requirements:
+            req = parse_requirement(text)
+            edges.append(_edge(ROOT, req))
+        for pkg in res.packages:
+            for extra in ("", *pkg.extras):
+                for text in pkg.requires:
+                    req = parse_requirement(text)
+                    if req.marker is not None and not req.marker.evaluate(
+                        {**res.marker_environment, "extra": extra}
+                    ):
+                        continue
+                    if extra and not (req.marker and "extra" in str(req.marker)):
+                        continue
+                    if normalize_name(req.name) in names:
+                        edges.append(_edge(pkg.name, req))
+        return cls(nodes, edges, res.requirements)
+
+    def dependencies_of(self, name: str) -> list[str]:
+        """Direct dependencies of ``name`` (sorted)."""
+        key = normalize_name(name)
+        return sorted({e.child for e in self.edges if e.parent == key})
+
+    def dependents_of(self, name: str) -> list[str]:
+        """Packages (or ``<root>``) that directly require ``name``."""
+        key = normalize_name(name)
+        return sorted({e.parent for e in self.edges if e.child == key})
+
+    def transitive(self, name: str) -> list[str]:
+        """All packages reachable from ``name`` (excluding itself), sorted."""
+        seen: set[str] = set()
+        queue = deque([normalize_name(name)])
+        while queue:
+            for child in self.dependencies_of(queue.popleft()):
+                if child not in seen:
+                    seen.add(child)
+                    queue.append(child)
+        return sorted(seen)
+
+    def provenance(self, name: str) -> list[str]:
+        """Shortest requirement chain from a root to ``name`` as readable steps."""
+        target = normalize_name(name)
+        prev: dict[str, Edge] = {}
+        queue = deque([ROOT])
+        seen = {ROOT}
+        while queue:
+            cur = queue.popleft()
+            for edge in self.edges:
+                if edge.parent == cur and edge.child not in seen:
+                    seen.add(edge.child)
+                    prev[edge.child] = edge
+                    queue.append(edge.child)
+        if target not in prev:
+            return []
+        chain: list[Edge] = []
+        node = target
+        while node != ROOT:
+            chain.append(prev[node])
+            node = prev[node].parent
+        steps = []
+        for e in reversed(chain):
+            who = "root requirement" if e.parent == ROOT else self._label(e.parent)
+            steps.append(f"{who} requires {e.child}{e.specifier or ''}")
+        return steps
+
+    def _label(self, name: str) -> str:
+        node = self.nodes.get(name)
+        return f"{name}=={node.version}" if node else name
+
+    def conflicts(self) -> list[ConflictRelation]:
+        """Edges whose specifier does not admit the pinned child version."""
+        out = []
+        for edge in self.edges:
+            node = self.nodes.get(edge.child)
+            if (
+                node
+                and edge.specifier
+                and not SpecifierSet(edge.specifier).contains(node.version, prereleases=True)
+            ):
+                out.append(ConflictRelation(edge.child, node.version, edge))
+        return sorted(out)
+
+    def to_dict(self) -> dict[str, object]:
+        """JSON-safe, deterministic representation."""
+        return {
+            "nodes": [{"name": n.name, "version": n.version} for n in self.nodes.values()],
+            "edges": [
+                {
+                    "parent": e.parent,
+                    "child": e.child,
+                    "specifier": e.specifier,
+                    "marker": e.marker,
+                    "extras": list(e.extras),
+                }
+                for e in self.edges
+            ],
+            "roots": list(self.roots),
+        }
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> DependencyGraph:
+        """Inverse of :meth:`to_dict`."""
+        return cls(
+            (Node(n["name"], n["version"]) for n in data["nodes"]),
+            (
+                Edge(e["parent"], e["child"], e["specifier"], e["marker"], tuple(e["extras"]))
+                for e in data["edges"]
+            ),
+            data["roots"],
+        )
+
+    def to_json(self) -> str:
+        """Deterministic JSON text."""
+        return json.dumps(self.to_dict(), sort_keys=True, indent=2)
+
+
+def _edge(parent: str, req: object) -> Edge:
+    from packaging.requirements import Requirement
+
+    assert isinstance(req, Requirement)
+    return Edge(
+        parent=parent,
+        child=normalize_name(req.name),
+        specifier=",".join(sorted(str(s) for s in req.specifier)),
+        marker=str(req.marker) if req.marker else None,
+        extras=tuple(sorted(normalize_name(e) for e in req.extras)),
+    )

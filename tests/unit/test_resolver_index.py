@@ -1,0 +1,55 @@
+import pytest
+
+from isora.exceptions import NoMatchingDistribution, ResolutionImpossible
+from isora.resolver import CachedResolver, IndexResolver, merge_requirements
+
+
+def test_resolves_transitive(resolver):
+    res = resolver.resolve(["lib"])
+    assert res.pins() == ["lib==2", "sub==1"]
+
+
+def test_conflict_is_impossible(resolver):
+    with pytest.raises(ResolutionImpossible):
+        resolver.resolve(["a", "b"])
+
+
+def test_missing_distribution(resolver):
+    with pytest.raises(NoMatchingDistribution):
+        resolver.resolve(["nope"])
+
+
+def test_extras_activate_dependencies():
+    idx = {"p": {"1": ['q ; extra == "fast"']}, "q": {"1": []}}
+    r = IndexResolver(idx)
+    assert r.resolve(["p"]).pins() == ["p==1"]
+    assert r.resolve(["p[fast]"]).pins() == ["p==1", "q==1"]
+
+
+def test_markers_filter():
+    idx = {"p": {"1": ['q ; python_version < "3"']}, "q": {"1": []}}
+    assert IndexResolver(idx).resolve(["p"]).pins() == ["p==1"]
+
+
+def test_cache_hits_and_conflicts(resolver):
+    cached = CachedResolver(resolver)
+    cached.resolve(["c"])
+    cached.resolve(["c"])
+    assert (cached.hits, cached.misses) == (1, 1)
+    for _ in range(2):
+        with pytest.raises(ResolutionImpossible):
+            cached.resolve(["a", "b"])
+    assert resolver.calls == 2
+
+
+def test_disk_cache_roundtrip(resolver, tmp_path):
+    CachedResolver(resolver, cache_dir=tmp_path).resolve(["lib"])
+    second = CachedResolver(IndexResolver({}), cache_dir=tmp_path)
+    assert second.resolve(["lib"]).pins() == ["lib==2", "sub==1"]
+
+
+def test_merge_requirements_combines_same_name():
+    env = {"python_version": "3.12"}
+    assert merge_requirements(["Numpy>=1", "numpy<3", 'x ; python_version<"3"'], env) == [
+        "numpy<3,>=1"
+    ]
