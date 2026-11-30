@@ -5,13 +5,13 @@ build-backend = "hatchling.build"
 [project]
 name = "isora"
 dynamic = ["version"]
-description = "A dependency virtualization runtime for Python. One program. Many environments."
+description = "Explain Python dependency conflicts, plan minimal-change repairs, and partition incompatible requirements into consistent environments."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "just_grassy" }]
-keywords = ["dependencies", "virtualenv", "isolation", "resolver", "partitioning"]
+keywords = ["dependency-conflict", "resolutionimpossible", "pip", "dependency-resolution", "dependency-repair", "requirements", "partitioning", "impact-analysis"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
