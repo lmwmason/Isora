@@ -1,0 +1,66 @@
+{
+ "id": "FlagOpen/RoboOS#46",
+ "split": "heldout",
+ "ecosystem": "fastapi",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "python_search": {
+  "3.10": "conflict"
+ },
+ "python_evaluated": "3.10",
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 0.655430166007136,
+  "message": "ERROR: Cannot install fastapi==0.115.12 and starlette==0.47.0 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 0.45126445799542125,
+  "message": "ERROR: Cannot install fastapi==0.115.12 and starlette==0.47.0 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 2.0916465830086963,
+  "error": null,
+  "core": [
+   "fastapi==0.115.12",
+   "starlette==0.47.0"
+  ],
+  "core_size": 2,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 4,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [
+   "starlette"
+  ],
+  "culprit_agrees_with_report": true
+ },
+ "repair": {
+  "seconds": 15.405699141992955,
+  "error": null,
+  "n_plans": 8,
+  "n_constraint_plans": 8,
+  "any_constraint_repair": true,
+  "partition_offered": false,
+  "top_kind": "constraint-change",
+  "top_changes": 1,
+  "min_changes_among_candidates": 1,
+  "top_relaxes_user_constraint": true,
+  "top_cost": 18.1,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": 0
+ },
+ "partition": {
+  "seconds": 0.0023355779994744807,
+  "error": null,
+  "environments": 2,
+  "exact_environments": 2,
+  "exact_seconds": 0.002263834001496434
+ },
+ "resolver_calls": 46,
+ "wall_seconds": 18.609289243002422,
+ "peak_rss_mib_self": 33.1796875,
+ "peak_rss_mib_children": 118.92578125
+}
