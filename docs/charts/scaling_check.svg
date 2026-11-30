@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="178" font-family="sans-serif" font-size="12">
+<rect width="720" height="178" fill="white"/>
+<text x="10" y="22" font-size="14" font-weight="bold">check_resolution time vs package count (10 layers)</text>
+<text x="182" y="52" text-anchor="end">10 packages</text>
+<rect x="190" y="39" width="33.1" height="18" fill="#3b6ea5"/>
+<text x="229.1" y="53">0.194 ms</text>
+<text x="182" y="80" text-anchor="end">100 packages</text>
+<rect x="190" y="67" width="189.5" height="18" fill="#3b6ea5"/>
+<text x="385.5" y="81">5.18 ms</text>
+<text x="182" y="108" text-anchor="end">1000 packages</text>
+<rect x="190" y="95" width="297.6" height="18" fill="#3b6ea5"/>
+<text x="493.6" y="109">49.9 ms</text>
+<text x="182" y="136" text-anchor="end">10000 packages</text>
+<rect x="190" y="123" width="410.0" height="18" fill="#3b6ea5"/>
+<text x="606.0" y="137">527 ms</text>
+<text x="10" y="170" fill="#555">log scale; source: scaling_check raw results</text></svg>

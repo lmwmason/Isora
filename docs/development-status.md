@@ -4,9 +4,9 @@ Last updated: 2026-11-30. Resume here.
 
 ## Verified locally (Linux x86_64, CPython 3.13 dev venv; NumPy demo on CPython 3.12)
 
-* `pytest` (default selection, network tests deselected), `ruff check`, `ruff format --check`,
-  `mypy --strict` on `src`: see the final run recorded in the last commit message of this file's
-  history. `pytest -m network` runs the real NumPy 1.26.4 vs 2.2.0 test.
+* Final run (2026-11-30): `pytest` 144 passed (network test deselected), `pytest -m network`
+  1 passed (real NumPy 1.26.4 vs 2.2.0 on CPython 3.12), `ruff check` and `ruff format --check`
+  clean, `mypy --strict` on `src` clean (57 files).
 * `python -m build` + `twine check` pass; a fresh-venv wheel install is tested
   (`tests/integration/test_examples.py::test_fresh_wheel_install`).
 * Benchmark campaign: [benchmarks.md](benchmarks.md) (methodology, caveats) and

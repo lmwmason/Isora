@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="430" font-family="sans-serif" font-size="12">
+<rect width="720" height="430" fill="white"/>
+<text x="10" y="22" font-size="14" font-weight="bold">CLI startup: median wall time (lower is better)</text>
+<text x="182" y="52" text-anchor="end">uv --version</text>
+<rect x="190" y="39" width="63.1" height="18" fill="#3b6ea5"/>
+<text x="259.1" y="53">5.54 ms</text>
+<text x="182" y="80" text-anchor="end">python -S -c pass (floor, no site)</text>
+<rect x="190" y="67" width="92.6" height="18" fill="#3b6ea5"/>
+<text x="288.6" y="81">7.66 ms</text>
+<text x="182" y="108" text-anchor="end">python -c pass (floor)</text>
+<rect x="190" y="95" width="138.8" height="18" fill="#3b6ea5"/>
+<text x="334.8" y="109">12.7 ms</text>
+<text x="182" y="136" text-anchor="end">isora --version</text>
+<rect x="190" y="123" width="203.2" height="18" fill="#3b6ea5"/>
+<text x="399.2" y="137">25.8 ms</text>
+<text x="182" y="164" text-anchor="end">isora --help</text>
+<rect x="190" y="151" width="209.1" height="18" fill="#3b6ea5"/>
+<text x="405.1" y="165">27.5 ms</text>
+<text x="182" y="192" text-anchor="end">pipdeptree --version</text>
+<rect x="190" y="179" width="229.5" height="18" fill="#3b6ea5"/>
+<text x="425.5" y="193">34.4 ms</text>
+<text x="182" y="220" text-anchor="end">pip --version</text>
+<rect x="190" y="207" width="302.5" height="18" fill="#3b6ea5"/>
+<text x="498.5" y="221">76.7 ms</text>
+<text x="182" y="248" text-anchor="end">nox --version</text>
+<rect x="190" y="235" width="316.8" height="18" fill="#3b6ea5"/>
+<text x="512.8" y="249">89.8 ms</text>
+<text x="182" y="276" text-anchor="end">isora check --source installed</text>
+<rect x="190" y="263" width="343.3" height="18" fill="#3b6ea5"/>
+<text x="539.3" y="277">120 ms</text>
+<text x="182" y="304" text-anchor="end">isora doctor --json</text>
+<rect x="190" y="291" width="367.4" height="18" fill="#3b6ea5"/>
+<text x="563.4" y="305">156 ms</text>
+<text x="182" y="332" text-anchor="end">tox --version</text>
+<rect x="190" y="319" width="378.7" height="18" fill="#3b6ea5"/>
+<text x="574.7" y="333">177 ms</text>
+<text x="182" y="360" text-anchor="end">pip-compile --version</text>
+<rect x="190" y="347" width="400.8" height="18" fill="#3b6ea5"/>
+<text x="596.8" y="361">226 ms</text>
+<text x="182" y="388" text-anchor="end">poetry --version</text>
+<rect x="190" y="375" width="410.0" height="18" fill="#3b6ea5"/>
+<text x="606.0" y="389">250 ms</text>
+<text x="10" y="422" fill="#555">log scale; source: cli_startup raw results</text></svg>

@@ -58,7 +58,7 @@ import isora
 with isora.Session(authorize_install=True, python="/path/to/python3.12") as session:
     old = session.load("numpy==1.26.4", module="numpy")
     new = session.load("numpy==2.2.0", module="numpy")
-    print(old.__version__, new.__version__)      # 1.26.4 2.2.0
+    print(old.__version__, new.__version__)  # 1.26.4 2.2.0
 ```
 
 Process isolation separates *dependencies*; it is not a security sandbox. Values of simple types

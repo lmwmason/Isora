@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="430" font-family="sans-serif" font-size="12">
+<rect width="720" height="430" fill="white"/>
+<text x="10" y="22" font-size="14" font-weight="bold">CLI startup: median peak RSS</text>
+<text x="182" y="52" text-anchor="end">python -c pass (floor)</text>
+<rect x="190" y="39" width="119.4" height="18" fill="#3b6ea5"/>
+<text x="315.4" y="53">15.7 MiB</text>
+<text x="182" y="80" text-anchor="end">python -S -c pass (floor, no site)</text>
+<rect x="190" y="67" width="119.4" height="18" fill="#3b6ea5"/>
+<text x="315.4" y="81">15.7 MiB</text>
+<text x="182" y="108" text-anchor="end">isora --version</text>
+<rect x="190" y="95" width="119.4" height="18" fill="#3b6ea5"/>
+<text x="315.4" y="109">15.7 MiB</text>
+<text x="182" y="136" text-anchor="end">isora --help</text>
+<rect x="190" y="123" width="119.4" height="18" fill="#3b6ea5"/>
+<text x="315.4" y="137">15.7 MiB</text>
+<text x="182" y="164" text-anchor="end">uv --version</text>
+<rect x="190" y="151" width="119.4" height="18" fill="#3b6ea5"/>
+<text x="315.4" y="165">15.7 MiB</text>
+<text x="182" y="192" text-anchor="end">pipdeptree --version</text>
+<rect x="190" y="179" width="141.0" height="18" fill="#3b6ea5"/>
+<text x="337.0" y="193">18.6 MiB</text>
+<text x="182" y="220" text-anchor="end">isora doctor --json</text>
+<rect x="190" y="207" width="188.6" height="18" fill="#3b6ea5"/>
+<text x="384.6" y="221">24.8 MiB</text>
+<text x="182" y="248" text-anchor="end">pip --version</text>
+<rect x="190" y="235" width="188.9" height="18" fill="#3b6ea5"/>
+<text x="384.9" y="249">24.9 MiB</text>
+<text x="182" y="276" text-anchor="end">isora check --source installed</text>
+<rect x="190" y="263" width="193.7" height="18" fill="#3b6ea5"/>
+<text x="389.7" y="277">25.5 MiB</text>
+<text x="182" y="304" text-anchor="end">nox --version</text>
+<rect x="190" y="291" width="205.3" height="18" fill="#3b6ea5"/>
+<text x="401.3" y="305">27 MiB</text>
+<text x="182" y="332" text-anchor="end">tox --version</text>
+<rect x="190" y="319" width="274.0" height="18" fill="#3b6ea5"/>
+<text x="470.0" y="333">36.1 MiB</text>
+<text x="182" y="360" text-anchor="end">pip-compile --version</text>
+<rect x="190" y="347" width="328.6" height="18" fill="#3b6ea5"/>
+<text x="524.6" y="361">43.3 MiB</text>
+<text x="182" y="388" text-anchor="end">poetry --version</text>
+<rect x="190" y="375" width="410.0" height="18" fill="#3b6ea5"/>
+<text x="606.0" y="389">54 MiB</text>
+<text x="10" y="422" fill="#555">source: cli_memory raw results</text></svg>
