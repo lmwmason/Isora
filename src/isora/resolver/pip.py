@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import os
 import subprocess
-import sys
 import tempfile
 from collections.abc import Sequence
 
@@ -13,11 +12,13 @@ from packaging.markers import default_environment
 
 from ..exceptions import (
     NoMatchingDistribution,
+    PythonIncompatible,
     ResolutionError,
     ResolutionImpossible,
 )
 from ..metadata import canonical_requirement, normalize_name, parse_requirement
 from .base import IndexConfig, Resolution, ResolvedPackage, sanitize_url
+from .pipcmd import pip_base_command
 
 __all__ = ["PipResolver", "merge_requirements"]
 
@@ -89,9 +90,7 @@ class PipResolver:
         self.constraints = tuple(constraints)
 
     def _command(self, reqs: list[str]) -> list[str]:
-        cmd = [sys.executable, "-m", "pip"]
-        if self.python and os.path.realpath(self.python) != os.path.realpath(sys.executable):
-            cmd += ["--python", self.python]
+        cmd = list(pip_base_command(self.python))
         cmd += [
             "install",
             "--dry-run",
@@ -107,15 +106,8 @@ class PipResolver:
 
     def versions(self, name: str) -> list[str]:
         """List available versions of ``name`` (newest first) using ``pip index versions``."""
-        cmd = [
-            sys.executable,
-            "-m",
-            "pip",
-            "index",
-            "versions",
-            name,
-            "--disable-pip-version-check",
-        ]
+        cmd = [*pip_base_command(self.python), "index", "versions", name]
+        cmd += ["--disable-pip-version-check"]
         cmd += self.index.pip_args()
         try:
             out = subprocess.run(cmd, capture_output=True, text=True, timeout=self.timeout)
@@ -180,6 +172,8 @@ def _classify(stderr: str, reqs: tuple[str, ...], multi: set[str]) -> Resolution
     )
     if "resolutionimpossible" in low or "conflicting dependencies" in low:
         return ResolutionImpossible(summary, reqs, text)
+    if "requires a different python" in low:
+        return PythonIncompatible(summary.removeprefix("ERROR: "), reqs, text)
     if any(f"requirement {name}" in low for name in multi) and "from versions:" in low:
         return ResolutionImpossible(summary, reqs, text)
     if "no matching distribution" in low or "could not find a version" in low:

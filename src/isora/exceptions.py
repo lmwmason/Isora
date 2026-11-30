@@ -35,6 +35,10 @@ class NoMatchingDistribution(ResolutionError):
     """A requirement cannot be satisfied by any available distribution."""
 
 
+class PythonIncompatible(ResolutionError):
+    """A requirement's Requires-Python excludes the target interpreter."""
+
+
 class PartitionError(IsoraError):
     """A plan is invalid or no valid partition could be produced."""
 

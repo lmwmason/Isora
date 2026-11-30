@@ -72,3 +72,12 @@ def test_cached_resolver_with_constraints(wheels):
         IndexConfig(find_links=(str(wheels),), no_index=True), constraints=["base-lib<2"]
     )
     assert r.resolve(["neutral"]).get("base-lib").version == "1.0"
+
+
+def test_python_incompatible_is_classified(wheels):
+    from isora.exceptions import PythonIncompatible
+
+    build_wheel(wheels, "future-only", "1.0", requires_python=">=99")
+    r = PipResolver(IndexConfig(find_links=(str(wheels),), no_index=True))
+    with pytest.raises(PythonIncompatible):
+        r.resolve(["future-only"])

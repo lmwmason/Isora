@@ -129,7 +129,12 @@ class ImpactReport:
             lines.append(f"  {c.status:<10} {c.name} {arrow}{'  (direct)' if c.direct else ''}")
         if self.changes and not self.new_conflicts:
             lines.append("No new metadata conflicts.")
-        lines.extend(f"  [{f.level}] {f.kind}: {f.message}" for f in self.findings)
+        for f in self.findings:
+            if f.kind == "conflict" and not self.resolvable:
+                continue
+            lines.append(
+                f"  {f.message}" if f.kind == "evidence" else f"  [{f.level}] {f.kind}: {f.message}"
+            )
         if self.affected_packages:
             lines.append("Affected packages: " + ", ".join(self.affected_packages))
         lines.append("Runtime compatibility: unknown (run `isora verify` to test)")
