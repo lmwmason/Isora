@@ -12,8 +12,8 @@ lexicographic: minimize the number of blocks, then the total number of pinned
 packages summed over blocks (redundant installations).
 
 Minimizing the block count is NP-hard in general (it contains graph colouring
-when feasibility is pairwise). ``greedy`` is a heuristic with no optimality
-guarantee; ``exact`` is a branch-and-bound over restricted-growth partitions
+when feasibility is pairwise). ``greedy`` is a heuristic (best of three deterministic
+orderings) with no optimality guarantee; ``exact`` is a branch-and-bound over restricted-growth partitions
 whose worst case is the Bell number ``B(n)``, so it is limited to small ``n``.
 
 Every block is verified by a complete resolver call; pairwise tests are only
@@ -289,7 +289,9 @@ def partition(
             raise PartitionError(f"'exact' supports at most {EXACT_LIMIT} units, got {len(units)}")
         groups = _exact(oracle, order)
     else:
-        groups = _greedy(oracle, order)
+        orders = [order, order[::-1], sorted(order, key=lambda i: units[i])]
+        candidates = [_greedy(oracle, o) for o in dict.fromkeys(map(tuple, orders))]
+        groups = min(candidates, key=lambda gs: (len(gs), sum(oracle.cost(g) for g in gs)))
     groups.sort(key=lambda g: min(oracle.roots(g)))
 
     info = interpreter_info(python)
