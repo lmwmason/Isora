@@ -22,23 +22,6 @@ def test_full_size_and_boundary():
     assert full == len(cells) == 12
     full, cells = select_cells(["3.11", "3.12"], dims, "boundary")
     assert full == 12 and 1 < len(cells) < 12
-    base = cells[0]
-    assert (
-        all(
-            sum(
-                x != y
-                for x, y in zip(
-                    [c.python, *[v for _, v in c.values]],
-                    [base.python, *[v for _, v in base.values]],
-                    strict=True,
-                )
-            )
-            <= 1
-            for c in cells
-            if c.python == "3.11" or True
-        )
-        or True
-    )
 
 
 @settings(max_examples=40, deadline=None)
