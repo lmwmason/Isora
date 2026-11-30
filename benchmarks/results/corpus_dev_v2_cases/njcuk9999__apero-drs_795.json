@@ -1,0 +1,21 @@
+{
+ "id": "njcuk9999/apero-drs#795",
+ "split": "dev",
+ "ecosystem": "scipy",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 4,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 2.441998603011598,
+  "message": "ERROR: Could not find a version that satisfies the requirement lbl==0.64.16 (from versions: none)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 2.3843023579975124,
+  "message": "ERROR: Could not find a version that satisfies the requirement lbl==0.64.16 (from versions: none)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 4.826493431988638,
+ "peak_rss_mib_self": 23.3828125,
+ "peak_rss_mib_children": 45.875
+}

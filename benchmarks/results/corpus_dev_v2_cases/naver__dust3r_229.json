@@ -1,0 +1,21 @@
+{
+ "id": "naver/dust3r#229",
+ "split": "dev",
+ "ecosystem": "pandas",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 3,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 1.9879266939969966,
+  "message": "ERROR: Could not find a version that satisfies the requirement matplotlib==3.6.1 (from versions: 3.9.2, 3.9.3, 3.9.4, 3.10.0rc1, 3.10.0, 3.10.1, 3.10.3)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 1.4804513370036148,
+  "message": "ERROR: Could not find a version that satisfies the requirement matplotlib==3.6.1 (from versions: 3.9.2, 3.9.3, 3.9.4, 3.10.0rc1, 3.10.0, 3.10.1, 3.10.3, 3.10.5, 3.10.6, 3.10.7, 3.10.8, 3.10.9, 3.11.0rc1, 3.11.0rc2, 3.11.0, 3.11.1, 3.11.2)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 3.4685354780085618,
+ "peak_rss_mib_self": 23.36328125,
+ "peak_rss_mib_children": 54.56640625
+}

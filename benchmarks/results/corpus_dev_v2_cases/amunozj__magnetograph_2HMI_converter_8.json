@@ -1,0 +1,21 @@
+{
+ "id": "amunozj/magnetograph_2HMI_converter#8",
+ "split": "dev",
+ "ecosystem": "tensorflow",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 4.5167362640058855,
+  "message": "ERROR: Could not find a version that satisfies the requirement gast==0.2.2 (from tensorflow) (from versions: 0.3.3, 0.4.0)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 4.3152413299976615,
+  "message": "ERROR: Ignored the following versions that require a different python version: 0.43.0 Requires-Python >=3.8; 0.44.0 Requires-Python >=3.8; 0.45.0 Requires-Python >=3.8; 0.45.1 Requires-Python >=3.8; 0.46.0 Requires-Python >=3.9; 0.46.1 Requires-Python >=3.9; 0.46.2 Requires-Python >=3.9; 0.46.3 Requ"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 8.832139250996988,
+ "peak_rss_mib_self": 23.2421875,
+ "peak_rss_mib_children": 91.25
+}

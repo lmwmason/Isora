@@ -86,14 +86,33 @@ def evaluate(case: dict) -> dict:
     roots = case["roots"]
     out: dict = {"id": case["id"], "split": case["split"], "ecosystem": case["ecosystem"],
                  "roots_source": case["roots_source"], "n_roots": len(roots)}  # fmt: skip
-    dated = make_resolver(case, True)
-    (v, msg), secs, err = timed(lambda: verdict(dated, roots))
-    out["dated"] = {
-        "verdict": v if err is None else "error",
-        "seconds": secs,
-        "message": msg or err,
-    }
-    now = make_resolver(case, False)
+    # Fixed protocol: the reported/contemporary Python first, then 3.12..3.9; the first Python
+    # on which the reported conflict reproduces wins, else the first non-"unsupported" verdict.
+    pythons = list(dict.fromkeys([case["python_used"], *PY_FALLBACKS]))
+    tried: dict[str, str] = {}
+    chosen = None
+    for py in pythons:
+        res = make_resolver(case, True, py)
+        (v, msg), secs, err = timed(lambda res=res: verdict(res, roots))
+        verdict_name = v if err is None else "error"
+        tried[py] = verdict_name
+        better = (
+            chosen is None
+            or (verdict_name == "conflict" and chosen[1] != "conflict")
+            or (chosen[1] in ("unsupported", "error") and verdict_name == "resolvable")
+        )
+        if better:
+            chosen = (py, verdict_name, msg or err, secs, res)
+        if verdict_name == "conflict":
+            break
+    assert chosen is not None
+    py, v, msg, secs, dated = chosen
+    out["python_search"] = tried
+    out["python_evaluated"] = py
+    out["dated"] = {"verdict": v, "seconds": secs, "message": msg}
+    if v == "unsupported":
+        out["dated"]["reason"] = reason(msg or "")
+    now = make_resolver(case, False, py)
     (v2, msg2), secs2, err2 = timed(lambda: verdict(now, roots))
     out["current"] = {
         "verdict": v2 if err2 is None else "error",

@@ -1,0 +1,21 @@
+{
+ "id": "OBPNPW2024/MoDL#3",
+ "split": "dev",
+ "ecosystem": "scipy",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 3,
+ "dated": {
+  "verdict": "resolvable",
+  "seconds": 5.462451845000032,
+  "message": null
+ },
+ "current": {
+  "verdict": "resolvable",
+  "seconds": 4.85875150100037,
+  "message": null
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 10.321471795992693,
+ "peak_rss_mib_self": 24.6875,
+ "peak_rss_mib_children": 66.8359375
+}

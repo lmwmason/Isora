@@ -1,0 +1,21 @@
+{
+ "id": "LykosAI/StabilityMatrix#789",
+ "split": "dev",
+ "ecosystem": "fastapi",
+ "roots_source": "cannot-install-line",
+ "n_roots": 3,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 2.8711028209945653,
+  "message": "ERROR: Could not find a version that satisfies the requirement ffmpy (from gradio) (from versions: none)"
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 5.186669411006733,
+  "message": "ERROR: Cannot install fastapi==0.104.1, gradio==4.39.0 and pydantic==1.10.15 because these package versions have conflicting dependencies."
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 8.05796055799874,
+ "peak_rss_mib_self": 22.98046875,
+ "peak_rss_mib_children": 74.921875
+}

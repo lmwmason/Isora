@@ -1,0 +1,21 @@
+{
+ "id": "yakavetsiv/ml-mf_chemo#1",
+ "split": "dev",
+ "ecosystem": "scipy",
+ "roots_source": "message-and-user-requested",
+ "n_roots": 3,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 3.086437798003317,
+  "message": "ERROR: Could not find a version that satisfies the requirement tensorflow==2.3.0 (from versions: none)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 2.0746317370067118,
+  "message": "ERROR: Could not find a version that satisfies the requirement tensorflow==2.3.0 (from versions: 2.22.0rc0, 2.22.0rc1)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 5.161289866999141,
+ "peak_rss_mib_self": 23.2109375,
+ "peak_rss_mib_children": 61.171875
+}

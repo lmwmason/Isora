@@ -1,0 +1,21 @@
+{
+ "id": "aws-samples/drug-discovery-workflows#85",
+ "split": "dev",
+ "ecosystem": "scipy",
+ "roots_source": "cannot-install-line",
+ "n_roots": 2,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 2.395157727005426,
+  "message": "ERROR: Ignored the following yanked versions: 2.4.0"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 1.8027969679969829,
+  "message": "ERROR: Ignored the following yanked versions: 2.4.0"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 4.1981323569925735,
+ "peak_rss_mib_self": 23.0,
+ "peak_rss_mib_children": 58.28515625
+}

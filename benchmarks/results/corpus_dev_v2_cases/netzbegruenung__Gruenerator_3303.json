@@ -1,0 +1,62 @@
+{
+ "id": "netzbegruenung/Gruenerator#3303",
+ "split": "dev",
+ "ecosystem": "pydantic",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 3.2481190809921827,
+  "message": "ERROR: Cannot install pydantic-core==2.49.0 and pydantic==2.13.5 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 3.1903391530067893,
+  "message": "ERROR: Cannot install pydantic-core==2.49.0 and pydantic==2.13.5 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 8.323303500001202,
+  "error": null,
+  "core": [
+   "pydantic-core==2.49.0",
+   "pydantic==2.13.5"
+  ],
+  "core_size": 2,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 4,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [
+   "pydantic-core"
+  ],
+  "culprit_agrees_with_report": true
+ },
+ "repair": {
+  "seconds": 77.228186894994,
+  "error": null,
+  "n_plans": 5,
+  "n_constraint_plans": 4,
+  "any_constraint_repair": true,
+  "partition_offered": true,
+  "top_kind": "constraint-change",
+  "top_changes": 1,
+  "min_changes_among_candidates": 1,
+  "top_relaxes_user_constraint": true,
+  "top_cost": 18.15,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": 0
+ },
+ "partition": {
+  "seconds": 0.004739379000966437,
+  "error": null,
+  "environments": 2,
+  "exact_environments": 2,
+  "exact_seconds": 0.00413303601089865
+ },
+ "resolver_calls": 46,
+ "wall_seconds": 92.00044848899415,
+ "peak_rss_mib_self": 70.94140625,
+ "peak_rss_mib_children": 99.02734375
+}

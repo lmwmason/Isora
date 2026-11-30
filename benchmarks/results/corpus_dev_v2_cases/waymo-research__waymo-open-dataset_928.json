@@ -1,0 +1,59 @@
+{
+ "id": "waymo-research/waymo-open-dataset#928",
+ "split": "dev",
+ "ecosystem": "pandas",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 3,
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 12.040886325994506,
+  "message": "ERROR: Cannot install matplotlib==3.6.1, pandas==1.5.3 and waymo-open-dataset-tf-2-12-0==1.6.4 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 4.901669275001041,
+  "message": "ERROR: Cannot install matplotlib==3.6.1, pandas==1.5.3 and waymo-open-dataset-tf-2-12-0==1.6.4 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 7.682720957993297,
+  "error": null,
+  "core": [
+   "waymo-open-dataset-tf-2-12-0==1.6.4"
+  ],
+  "core_size": 1,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 0,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [],
+  "culprit_agrees_with_report": null
+ },
+ "repair": {
+  "seconds": 38.06260499500786,
+  "error": null,
+  "n_plans": 0,
+  "n_constraint_plans": 0,
+  "any_constraint_repair": false,
+  "partition_offered": false,
+  "top_kind": null,
+  "top_changes": null,
+  "min_changes_among_candidates": null,
+  "top_relaxes_user_constraint": null,
+  "top_cost": null,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": null
+ },
+ "partition": {
+  "seconds": 2.175291481995373,
+  "error": "NoMatchingDistribution: ERROR: Could not find a version that satisfies the requirement numpy==1.23 (from waymo-open-dataset-tf-2-12-0) (from versions: 1.23.2, 1.23.3, 1.23.4, 1.23.5, 1.24.0, 1.24.1, 1.24.2, 1.24.3, 1.24.4, 1.25.0, 1.25.1, 1.25.2, 1.26.0, 1.26.1, 1.26.2, 1.26.3, 1.26.4, 2.0.0, 2.0.1, 2.0.2, 2.1.0, 2.1.1, 2.",
+  "environments": null,
+  "exact_environments": null,
+  "exact_seconds": 2.0277155799994944
+ },
+ "resolver_calls": 25,
+ "wall_seconds": 70.44786093200673,
+ "peak_rss_mib_self": 29.27734375,
+ "peak_rss_mib_children": 69.07421875
+}

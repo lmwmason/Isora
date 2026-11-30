@@ -1,0 +1,21 @@
+{
+ "id": "jumpstarter-dev/jumpstarter#1163",
+ "split": "dev",
+ "ecosystem": "pydantic",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 5,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 3.9084900229936466,
+  "message": "ERROR: Could not find a version that satisfies the requirement Brotli<=1.1.0,>=1.0 (from mitmproxy) (from versions: 1.2.0)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 2.39942440300365,
+  "message": "ERROR: Could not find a version that satisfies the requirement Brotli<=1.1.0,>=1.0 (from mitmproxy) (from versions: 1.2.0, 1.2.1)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 6.308117462991504,
+ "peak_rss_mib_self": 23.23046875,
+ "peak_rss_mib_children": 54.37890625
+}

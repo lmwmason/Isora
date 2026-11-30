@@ -1,0 +1,21 @@
+{
+ "id": "pypa/pip#13164",
+ "split": "dev",
+ "ecosystem": "scipy",
+ "roots_source": "cannot-install-line",
+ "n_roots": 2,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 3.728118180006277,
+  "message": "ERROR: Could not find a version that satisfies the requirement scipy==1.11.2 (from versions: 1.14.1, 1.15.0rc1, 1.15.0rc2, 1.15.0, 1.15.1)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 3.0013509359996533,
+  "message": "ERROR: Could not find a version that satisfies the requirement scipy==1.11.2 (from versions: 1.14.1, 1.15.0rc1, 1.15.0rc2, 1.15.0, 1.15.1, 1.15.2, 1.15.3, 1.16.0rc1, 1.16.0rc2, 1.16.0, 1.16.1, 1.16.2, 1.16.3, 1.17.0rc1, 1.17.0rc2, 1.17.0, 1.17.1, 1.18.0rc1, 1.18.0rc2, 1.18.0, 1.18.1)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 6.729672029003268,
+ "peak_rss_mib_self": 23.3515625,
+ "peak_rss_mib_children": 60.9765625
+}

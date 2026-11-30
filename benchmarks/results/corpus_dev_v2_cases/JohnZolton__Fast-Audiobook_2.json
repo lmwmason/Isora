@@ -1,0 +1,21 @@
+{
+ "id": "JohnZolton/Fast-Audiobook#2",
+ "split": "dev",
+ "ecosystem": "transformers",
+ "roots_source": "message-and-user-requested",
+ "n_roots": 2,
+ "dated": {
+  "verdict": "resolvable",
+  "seconds": 6.44768461601052,
+  "message": null
+ },
+ "current": {
+  "verdict": "resolvable",
+  "seconds": 6.925464959000237,
+  "message": null
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 13.373460959992371,
+ "peak_rss_mib_self": 24.58203125,
+ "peak_rss_mib_children": 82.69921875
+}

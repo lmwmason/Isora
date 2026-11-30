@@ -1,0 +1,21 @@
+{
+ "id": "g4m3r0/ImageUpscaler#22",
+ "split": "dev",
+ "ecosystem": "tensorflow",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 2.529244164004922,
+  "message": "ERROR: Could not find a version that satisfies the requirement tensorflow-intel==2.12.1 (from versions: 0.0.1)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 2.4231714920024388,
+  "message": "ERROR: Could not find a version that satisfies the requirement tensorflow-intel==2.12.1 (from versions: 0.0.1)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 4.9526300900033675,
+ "peak_rss_mib_self": 23.22265625,
+ "peak_rss_mib_children": 46.34765625
+}

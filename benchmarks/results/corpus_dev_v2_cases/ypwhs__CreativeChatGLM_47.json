@@ -1,0 +1,21 @@
+{
+ "id": "ypwhs/CreativeChatGLM#47",
+ "split": "dev",
+ "ecosystem": "fastapi",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 2.7037336729990784,
+  "message": "ERROR: Could not find a version that satisfies the requirement ffmpy (from gradio) (from versions: none)"
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 4.939921351004159,
+  "message": "ERROR: Cannot install fastapi==0.85.2 and gradio==4.8.0 because these package versions have conflicting dependencies."
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 7.643809344997862,
+ "peak_rss_mib_self": 23.4453125,
+ "peak_rss_mib_children": 76.56640625
+}

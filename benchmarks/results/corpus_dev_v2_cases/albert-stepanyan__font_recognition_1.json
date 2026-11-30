@@ -1,0 +1,21 @@
+{
+ "id": "albert-stepanyan/font_recognition#1",
+ "split": "dev",
+ "ecosystem": "tensorflow",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 3,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 2.453746551007498,
+  "message": "ERROR: Could not find a version that satisfies the requirement tensorflow-intel==2.16.1 (from versions: 0.0.1)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 1.6308487339993007,
+  "message": "ERROR: Could not find a version that satisfies the requirement tensorflow-intel==2.16.1 (from versions: 0.0.1)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 4.084752230002778,
+ "peak_rss_mib_self": 23.234375,
+ "peak_rss_mib_children": 56.28515625
+}

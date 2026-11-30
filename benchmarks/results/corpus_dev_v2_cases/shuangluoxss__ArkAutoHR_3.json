@@ -1,0 +1,21 @@
+{
+ "id": "shuangluoxss/ArkAutoHR#3",
+ "split": "dev",
+ "ecosystem": "numpy",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 5,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 2.6900835760025075,
+  "message": "ERROR: Could not find a version that satisfies the requirement matplotlib==3.3.4 (from versions: 3.6.0rc1, 3.6.0rc2, 3.6.0, 3.6.1, 3.6.2)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 2.0204746989911655,
+  "message": "ERROR: Ignored the following yanked versions: 3.9.1"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 4.710702793003293,
+ "peak_rss_mib_self": 23.25,
+ "peak_rss_mib_children": 60.22265625
+}

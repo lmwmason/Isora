@@ -1,0 +1,21 @@
+{
+ "id": "WASasquatch/was-node-suite-comfyui#489",
+ "split": "dev",
+ "ecosystem": "opencv",
+ "roots_source": "cannot-install-line",
+ "n_roots": 3,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 1.944798066993826,
+  "message": "ERROR: Could not find a version that satisfies the requirement fairscale>=0.4.4 (from versions: none)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 1.1090178809972713,
+  "message": "ERROR: Could not find a version that satisfies the requirement fairscale>=0.4.4 (from versions: none)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 3.0540079759957734,
+ "peak_rss_mib_self": 23.3984375,
+ "peak_rss_mib_children": 45.3359375
+}

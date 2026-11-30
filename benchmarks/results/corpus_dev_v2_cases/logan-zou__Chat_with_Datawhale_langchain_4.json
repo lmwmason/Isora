@@ -1,0 +1,62 @@
+{
+ "id": "logan-zou/Chat_with_Datawhale_langchain#4",
+ "split": "dev",
+ "ecosystem": "langchain",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 3,
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 6.202348774007987,
+  "message": "ERROR: Cannot install langchain-community==0.0.31, langchain==0.0.292 and langsmith==0.0.63 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 5.087311844006763,
+  "message": "ERROR: Cannot install langchain-community==0.0.31, langchain==0.0.292 and langsmith==0.0.63 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 58.52186631099903,
+  "error": null,
+  "core": [
+   "langchain-community==0.0.31",
+   "langsmith==0.0.63"
+  ],
+  "core_size": 2,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 4,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [
+   "langsmith"
+  ],
+  "culprit_agrees_with_report": true
+ },
+ "repair": {
+  "seconds": 130.76059933500073,
+  "error": null,
+  "n_plans": 2,
+  "n_constraint_plans": 1,
+  "any_constraint_repair": true,
+  "partition_offered": true,
+  "top_kind": "constraint-change",
+  "top_changes": 1,
+  "min_changes_among_candidates": 1,
+  "top_relaxes_user_constraint": true,
+  "top_cost": 26.06,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": 0
+ },
+ "partition": {
+  "seconds": 0.04766488599125296,
+  "error": null,
+  "environments": 2,
+  "exact_environments": 2,
+  "exact_seconds": 0.11842598600196652
+ },
+ "resolver_calls": 62,
+ "wall_seconds": 200.7398121639999,
+ "peak_rss_mib_self": 76.35546875,
+ "peak_rss_mib_children": 124.4296875
+}

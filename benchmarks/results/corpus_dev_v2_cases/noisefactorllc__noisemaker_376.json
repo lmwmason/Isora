@@ -1,0 +1,21 @@
+{
+ "id": "noisefactorllc/noisemaker#376",
+ "split": "dev",
+ "ecosystem": "tensorflow",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 2.933011031986098,
+  "message": "ERROR: Could not find a version that satisfies the requirement noisemaker==1.0 (from versions: 0.0.1)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 2.0582186299870955,
+  "message": "ERROR: Could not find a version that satisfies the requirement noisemaker==1.0 (from versions: 0.0.1)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 4.99141945799056,
+ "peak_rss_mib_self": 23.04296875,
+ "peak_rss_mib_children": 45.53125
+}

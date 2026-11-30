@@ -1,0 +1,21 @@
+{
+ "id": "google-parfait/federated-compute#13",
+ "split": "dev",
+ "ecosystem": "tensorflow",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 3,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 3.149524812994059,
+  "message": "ERROR: Could not find a version that satisfies the requirement tensorflow==2.14.0 (from versions: none)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 1.8316843079956016,
+  "message": "ERROR: Could not find a version that satisfies the requirement tensorflow==2.14.0 (from versions: 2.16.0rc0, 2.16.1, 2.16.2, 2.17.0rc0, 2.17.0rc1, 2.17.0, 2.17.1, 2.18.0rc0, 2.18.0rc1, 2.18.0rc2, 2.18.0, 2.18.1, 2.19.0rc0, 2.19.0, 2.19.1, 2.20.0rc0, 2.20.0, 2.21.0rc0, 2.21.0rc1, 2.21.0, 2.22.0rc0, 2"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 4.9814168629964115,
+ "peak_rss_mib_self": 23.21484375,
+ "peak_rss_mib_children": 50.8046875
+}
