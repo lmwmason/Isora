@@ -53,3 +53,17 @@ def test_merge_requirements_combines_same_name():
     assert merge_requirements(["Numpy>=1", "numpy<3", 'x ; python_version<"3"'], env) == [
         "numpy<3,>=1"
     ]
+
+
+def test_pip_resolver_passes_extra_args_and_date_cutoff():
+    from isora.resolver import PipResolver
+
+    r = PipResolver(
+        extra_args=["--python-version", "3.12", "--only-binary=:all:"],
+        uploaded_prior_to="2023-10-26T14:25:58Z",
+    )
+    cmd = r._command(["numpy==1.23.3"])
+    assert cmd[-1] == "numpy==1.23.3"
+    for flag in ("--python-version", "3.12", "--only-binary=:all:", "--uploaded-prior-to"):
+        assert flag in cmd
+    assert cmd[cmd.index("--uploaded-prior-to") + 1] == "2023-10-26T14:25:58Z"

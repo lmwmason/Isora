@@ -1,0 +1,21 @@
+{
+ "id": "CGCL-codes/AdvCLIP#1",
+ "split": "dev",
+ "ecosystem": "numpy",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 3,
+ "dated": {
+  "verdict": "error",
+  "seconds": 8.300386691000313,
+  "message": "ERROR: Failed to build 'numpy' when calling build backend hook get_requires_for_build_wheel"
+ },
+ "current": {
+  "verdict": "error",
+  "seconds": 3.230345756994211,
+  "message": "ERROR: Failed to build 'numpy' when calling build backend hook get_requires_for_build_wheel"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 11.530932685011066,
+ "peak_rss_mib_self": 23.15234375,
+ "peak_rss_mib_children": 67.4140625
+}

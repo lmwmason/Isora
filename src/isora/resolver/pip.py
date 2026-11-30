@@ -107,6 +107,7 @@ class PipResolver:
             "--report",
             "-",
             *self.index.pip_args(),
+            *self.extra_args,
         ]
         return [*cmd, *reqs]
 
