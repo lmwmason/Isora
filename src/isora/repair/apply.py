@@ -8,7 +8,7 @@ import re
 import shutil
 import tempfile
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from ..exceptions import IsoraError
 from ..metadata import normalize_name, parse_requirement
@@ -58,12 +58,21 @@ def _line_matches(text: str) -> list[re.Match[str]]:
     return list(re.finditer(r"^()([^\s#-][^#\n]*?)\s*(?:#.*)?$", text, re.MULTILINE))
 
 
-def apply_plan(project: Project, plan: RepairPlan, *, confirm: bool) -> list[str]:
+def apply_plan(
+    project: Project,
+    plan: RepairPlan,
+    *,
+    confirm: bool,
+    evidence: dict[str, Any] | None = None,
+    min_evidence: str | None = None,
+) -> list[str]:
     """See :meth:`isora.Project.apply_repair`."""
     if plan.kind != "constraint-change":
         raise IsoraError("only constraint-change plans can be applied; use `isora partition`")
     if project.file_digests() != dict(plan.digests):
         raise IsoraError("project files changed since this plan was made; re-run the analysis")
+    if min_evidence:
+        _check_evidence(plan, evidence, min_evidence)
     wanted = [(c.package, c.new) for c in plan.changes]
     root = project.root
     target = "pyproject.toml" if (root / "pyproject.toml").is_file() else "requirements.txt"
@@ -87,6 +96,24 @@ def apply_plan(project: Project, plan: RepairPlan, *, confirm: bool) -> list[str
         raise IsoraError(f"edited manifest failed validation and was restored: {exc}") from exc
     digest = hashlib.sha256(new_text.encode()).hexdigest()
     return [*preview, f"backup: {backup.name}", f"sha256: {digest[:12]}"]
+
+
+def _check_evidence(plan: RepairPlan, record: dict[str, Any] | None, minimum: str) -> None:
+    from ..verification.verify import EVIDENCE_ORDER
+
+    if minimum not in EVIDENCE_ORDER[1:]:
+        raise IsoraError(f"unknown evidence level {minimum!r}; choose from {EVIDENCE_ORDER[1:]}")
+    if not record or record.get("schema") != "isora.verify/1":
+        raise IsoraError("an isora.verify/1 evidence record is required for --min-evidence")
+    if sorted(record.get("target_requirements", [])) != sorted(plan.requirements):
+        raise IsoraError("the evidence record was made for a different set of requirements")
+    got = record.get("evidence", "unknown")
+    if (
+        got == "failed"
+        or got not in EVIDENCE_ORDER
+        or EVIDENCE_ORDER.index(got) < EVIDENCE_ORDER.index(minimum)
+    ):
+        raise IsoraError(f"evidence is {got!r}; at least {minimum!r} is required to apply")
 
 
 def _free_backup(path: Path) -> Path:

@@ -1,0 +1,89 @@
+{
+  "$id": "isora.verify/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "environments": {
+      "items": {
+        "properties": {
+          "consistency": {
+            "enum": [
+              "ok",
+              "failed",
+              "skipped"
+            ]
+          },
+          "imports": {
+            "enum": [
+              "ok",
+              "failed",
+              "skipped"
+            ]
+          },
+          "installation": {
+            "enum": [
+              "ok",
+              "failed",
+              "skipped",
+              "not-authorized",
+              "unsupported-platform"
+            ]
+          },
+          "resolution": {
+            "enum": [
+              "metadata-validated",
+              "failed",
+              "unsupported-platform"
+            ]
+          },
+          "tests": {
+            "enum": [
+              "passed",
+              "failed",
+              "timeout",
+              "skipped",
+              "not-authorized"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "evidence",
+          "resolution",
+          "installation",
+          "consistency",
+          "imports",
+          "tests"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "evidence": {
+      "enum": [
+        "unknown",
+        "metadata-validated",
+        "installed",
+        "import-verified",
+        "test-verified",
+        "failed"
+      ]
+    },
+    "schema": {
+      "const": "isora.verify/1"
+    },
+    "target_requirements": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema",
+    "evidence",
+    "environments",
+    "target_requirements"
+  ],
+  "title": "isora.verify/1",
+  "type": "object"
+}

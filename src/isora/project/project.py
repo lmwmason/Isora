@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from dataclasses import dataclass, field, replace
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ..analysis.check import check_resolution
 from ..analysis.conflict import ConflictExplanation, explain_conflict
@@ -24,6 +24,9 @@ from ..resolver.cache import CachedResolver
 from ..resolver.pip import PipResolver
 from .loader import fs_reader, git_reader, load_manifest
 from .manifests import Manifest, read_installed
+
+if TYPE_CHECKING:
+    from ..verification.verify import VerificationRecord
 
 __all__ = ["CheckReport", "Project"]
 
@@ -240,7 +243,61 @@ class Project:
                 out[name] = hashlib.sha256(text.encode()).hexdigest()
         return out
 
-    def apply_repair(self, plan: RepairPlan, *, confirm: bool = False) -> list[str]:
+    def verify(
+        self,
+        plan: RepairPlan | None = None,
+        *,
+        imports: Sequence[str] | None = None,
+        test: Sequence[str] | None = None,
+        authorize_install: bool = False,
+        authorize_tests: bool = False,
+        timeout: float | None = None,
+        extra_requirements: Sequence[str] = (),
+        backend: str = "auto",
+        memory_mb: int | None = None,
+    ) -> VerificationRecord:
+        """Verify the current declared set (or a repair plan) in isolated environments.
+
+        Never touches the project's own environment. Installing and running tests need
+        ``authorize_install`` / ``authorize_tests`` (see :mod:`isora.verification`).
+        """
+        from ..environment.manager import EnvironmentManager
+        from ..verification.verify import spec_from_resolution, verify_specs
+
+        c = self.config.verify
+        index = IndexConfig(
+            self.config.index_url, self.config.extra_index_urls, self.config.find_links,
+            no_index=self.offline,
+        )  # fmt: skip
+        manager = EnvironmentManager(index=index, backend=backend, python=self.python)
+        if plan is None:
+            res, _ = self.snapshot("resolve")
+            specs = [spec_from_resolution("current", self.declared(), res, self.python)]
+            kind = "current"
+        elif plan.partition is not None:
+            specs = list(plan.partition.environments)
+            kind = plan.kind
+        else:
+            assert plan.resolution is not None
+            specs = [spec_from_resolution("plan", plan.requirements, plan.resolution, self.python)]
+            kind = plan.kind
+        cmd = list(test) if test is not None else list(c.command)
+        return verify_specs(
+            specs, manager, plan_kind=kind, resolver=self.resolver,
+            imports=list(imports) if imports is not None else list(c.imports),
+            test_command=cmd or None, authorize_install=authorize_install,
+            authorize_tests=authorize_tests, timeout=timeout or c.timeout,
+            project_root=self.root, extra_requirements=extra_requirements, memory_mb=memory_mb,
+        )  # fmt: skip
+
+    def apply_repair(
+        self,
+        plan: RepairPlan,
+        *,
+        confirm: bool = False,
+        evidence: dict[str, Any] | None = None,
+        min_evidence: str | None = None,
+    ) -> list[str]:
         """Apply a ``constraint-change`` plan to the manifest files.
 
         Without ``confirm=True`` nothing is written and the preview lines are returned.
@@ -252,7 +309,7 @@ class Project:
         """
         from ..repair.apply import apply_plan
 
-        return apply_plan(self, plan, confirm=confirm)
+        return apply_plan(self, plan, confirm=confirm, evidence=evidence, min_evidence=min_evidence)
 
     def partition(
         self,

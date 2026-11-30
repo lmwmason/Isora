@@ -76,12 +76,14 @@ REQUESTED = re.compile(
 
 
 def parse_roots(body: str) -> tuple[list[str], str] | None:
-    """Reconstruct the conflicting pinned requirements from a pip conflict message.
+    """Reconstruct the conflicting requirements from a pip conflict message.
 
-    Sources, in order: pinned tokens in the "Cannot install ..." line; "name x.y depends on
-    ..." lines (pip reports the pinned version it was reasoning about); and
-    "The user requested name==v". Requirement-file placeholders such as
-    ``-r requirements.txt (line 3)`` are dropped (their content is unknown).
+    Primary roots (high confidence): pinned tokens of the "Cannot install ..." line and
+    "The user requested ..." lines. Requirement-file placeholders (``-r requirements.txt
+    (line 3)``) are dropped (their content is unknown). Only if fewer than two primary
+    roots exist, packages from "name x.y depends on ..." lines are added pinned to the
+    FIRST listed version (pip lists every version it backtracked through, so this is a
+    low-confidence guess and the case is labelled accordingly).
     """
     m = MSG.search(body)
     if not m:
@@ -95,16 +97,20 @@ def parse_roots(body: str) -> tuple[list[str], str] | None:
                 norm(t.group("name")), t.group("name") + t.group("spec").replace(" ", "")
             )
             from_message += 1
+    requested = 0
+    for name, spec in REQUESTED.findall(body):
+        if spec:
+            pins.setdefault(norm(name), name + spec.replace(" ", ""))
+            requested += 1
+    if len(pins) >= 2:
+        return sorted(pins.values()), (
+            "cannot-install-line" if from_message >= 2 else "message-and-user-requested"
+        )
     for name, ver, _dep in DEPENDS.findall(body):
         pins.setdefault(norm(name), f"{name}=={ver}")
-    for name, spec in REQUESTED.findall(body):
-        if spec and spec.replace(" ", "").startswith("=="):
-            pins.setdefault(norm(name), name + spec.replace(" ", ""))
     if len(pins) < 2:
         return None
-    return sorted(pins.values()), (
-        "cannot-install-line" if from_message >= 2 else "reconstructed-from-conflict-lines"
-    )
+    return sorted(pins.values()), "low-confidence-first-listed-version"
 
 
 def norm(name: str) -> str:

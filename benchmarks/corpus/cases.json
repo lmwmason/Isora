@@ -1,0 +1,4718 @@
+{
+ "harvested_at": "2026-11-30T01:19:55+00:00",
+ "protocol": {
+  "phrases": [
+   "\"conflicting dependencies\"",
+   "\"ResolutionImpossible\""
+  ],
+  "per_query": 100,
+  "cap_per_ecosystem": 16
+ },
+ "stats": {
+  "numpy": {
+   "results": 598,
+   "no parseable pip conflict message": 10,
+   "no root belongs to the ecosystem": 10,
+   "capped": 562,
+   "kept": 16
+  },
+  "scipy": {
+   "results": 496,
+   "no parseable pip conflict message": 61,
+   "duplicate": 4,
+   "no root belongs to the ecosystem": 20,
+   "capped": 395,
+   "kept": 16
+  },
+  "pandas": {
+   "results": 525,
+   "no parseable pip conflict message": 87,
+   "no root belongs to the ecosystem": 26,
+   "duplicate": 10,
+   "capped": 386,
+   "kept": 16
+  },
+  "pytorch": {
+   "results": 444,
+   "no parseable pip conflict message": 97,
+   "no root belongs to the ecosystem": 25,
+   "duplicate": 1,
+   "capped": 305,
+   "kept": 16
+  },
+  "tensorflow": {
+   "results": 477,
+   "no parseable pip conflict message": 54,
+   "no root belongs to the ecosystem": 21,
+   "duplicate": 7,
+   "capped": 379,
+   "kept": 16
+  },
+  "transformers": {
+   "results": 441,
+   "no parseable pip conflict message": 25,
+   "no root belongs to the ecosystem": 6,
+   "duplicate": 2,
+   "capped": 392,
+   "kept": 16
+  },
+  "fastapi": {
+   "results": 307,
+   "no parseable pip conflict message": 74,
+   "no root belongs to the ecosystem": 21,
+   "duplicate": 1,
+   "capped": 195,
+   "kept": 16
+  },
+  "pydantic": {
+   "results": 460,
+   "no parseable pip conflict message": 151,
+   "duplicate": 5,
+   "no root belongs to the ecosystem": 58,
+   "capped": 230,
+   "kept": 16
+  },
+  "langchain": {
+   "results": 216,
+   "no parseable pip conflict message": 30,
+   "no root belongs to the ecosystem": 3,
+   "capped": 167,
+   "kept": 16
+  },
+  "opencv": {
+   "results": 327,
+   "no parseable pip conflict message": 78,
+   "duplicate": 9,
+   "no root belongs to the ecosystem": 25,
+   "capped": 199,
+   "kept": 16
+  },
+  "jupyter": {
+   "results": 361,
+   "no parseable pip conflict message": 315,
+   "no root belongs to the ecosystem": 40,
+   "duplicate": 2,
+   "kept": 4
+  },
+  "comfyui": {
+   "results": 38,
+   "no parseable pip conflict message": 32,
+   "duplicate": 3,
+   "kept": 3
+  }
+ },
+ "cases": [
+  {
+   "id": "81NewArk/AntiCAP#2",
+   "url": "https://github.com/81NewArk/AntiCAP/issues/2",
+   "ecosystem": "opencv",
+   "created_at": "2025-06-03T02:05:30Z",
+   "title": "requirements \u4e2d\u7684\u4f9d\u8d56\u51b2\u7a81\u95ee\u9898",
+   "roots": [
+    "opencv-python==3.4.16.59",
+    "ultralytics==8.3.147"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "ultralytics 8.3.147 depends on opencv-python>=4.6.0",
+    "ultralytics 8.3.146 depends on opencv-python>=4.6.0",
+    "ultralytics 8.3.145 depends on opencv-python>=4.6.0",
+    "ultralytics 8.3.144 depends on opencv-python>=4.6.0",
+    "ultralytics 8.3.143 depends on opencv-python>=4.6.0",
+    "ultralytics 8.3.142 depends on opencv-python>=4.6.0",
+    "ultralytics 8.3.141 depends on opencv-python>=4.6.0",
+    "ultralytics 8.3.140 depends on opencv-python>=4.6.0"
+   ],
+   "python_reported": "3.9",
+   "python_used": "3.9",
+   "python_source": "reported",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "Aeonss/BubbleBlaster#36",
+   "url": "https://github.com/Aeonss/BubbleBlaster/issues/36",
+   "ecosystem": "opencv",
+   "created_at": "2024-08-17T16:27:09Z",
+   "title": "New version has broken dependencies? Numpy",
+   "roots": [
+    "contourpy==1.2.0",
+    "easyocr==1.7.1",
+    "matplotlib==3.9.1.post1",
+    "numpy==2.0.1",
+    "opencv-python-headless==4.10.0.84",
+    "opencv-python==4.10.0.84"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "easyocr 1.7.1 depends on numpy",
+    "matplotlib 3.9.1.post1 depends on numpy>=1.23",
+    "opencv-python 4.10.0.84 depends on numpy>=1.21.2; python_version >= \"3.10\"",
+    "opencv-python 4.10.0.84 depends on numpy>=1.23.5; python_version >= \"3.11\"",
+    "opencv-python 4.10.0.84 depends on numpy>=1.17.0; python_version >= \"3.7\"",
+    "opencv-python 4.10.0.84 depends on numpy>=1.17.3; python_version >= \"3.8\"",
+    "opencv-python 4.10.0.84 depends on numpy>=1.19.3; python_version >= \"3.9\"",
+    "opencv-python-headless 4.10.0.84 depends on numpy>=1.21.2; python_version >= \"3.10\""
+   ],
+   "python_reported": "3.11",
+   "python_used": "3.11",
+   "python_source": "reported",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "AlgRUC/JittorGeometric#15",
+   "url": "https://github.com/AlgRUC/JittorGeometric/issues/15",
+   "ecosystem": "scipy",
+   "created_at": "2026-04-16T07:44:16Z",
+   "title": "Installation command in README has dependency conflict and cannot be installed",
+   "roots": [
+    "autograd==1.7.0",
+    "cupy==13.3.0",
+    "numpy==1.24.0",
+    "pandas==2.2.3",
+    "rdkit==2025.3.5",
+    "scikit-learn==1.7.1",
+    "scipy==1.15.1",
+    "seaborn==0.13.2"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "autograd 1.7.0 depends on numpy",
+    "cupy 13.3.0 depends on numpy<2.3 and >=1.22",
+    "pandas 2.2.3 depends on numpy>=1.22.4; python_version < \"3.11\"",
+    "scipy 1.15.1 depends on numpy<2.5 and >=1.23.5",
+    "scikit-learn 1.7.1 depends on numpy>=1.22.0",
+    "rdkit 2025.3.5 depends on numpy",
+    "seaborn 0.13.2 depends on numpy!=1.24.0 and >=1.20"
+   ],
+   "python_reported": "3.10",
+   "python_used": "3.10",
+   "python_source": "reported",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "BinNong/meet-libai#11",
+   "url": "https://github.com/BinNong/meet-libai/issues/11",
+   "ecosystem": "langchain",
+   "created_at": "2025-02-16T13:25:34Z",
+   "title": "requirements\u51b2\u7a81",
+   "roots": [
+    "langchain-openai==0.0.8",
+    "langchain==0.2.14"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "langchain 0.2.14 depends on langchain-core<0.3.0 and >=0.2.32",
+    "langchain-openai 0.0.8 depends on langchain-core<0.2.0 and >=0.1.27",
+    "langchain 0.2.14 depends on langchain-core<0.3.0 and >=0.2.32",
+    "langchain-openai 0.0.7 depends on langchain-core<0.2.0 and >=0.1.26"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "CGCL-codes/AdvCLIP#1",
+   "url": "https://github.com/CGCL-codes/AdvCLIP/issues/1",
+   "ecosystem": "numpy",
+   "created_at": "2023-10-26T14:25:58Z",
+   "title": "Conflict in dependencies",
+   "roots": [
+    "numpy==1.23.3",
+    "pandas==0.25.2",
+    "scipy==1.7.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "pandas 0.25.2 depends on numpy>=1.13.3",
+    "scipy 1.7.1 depends on numpy<1.23.0 and >=1.16.5"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "Ch3nYe/AutoCompiler#2",
+   "url": "https://github.com/Ch3nYe/AutoCompiler/issues/2",
+   "ecosystem": "langchain",
+   "created_at": "2025-12-09T09:15:16Z",
+   "title": "Dependency Conflict: readmeai requires tiktoken<0.5.0 while other packages require tiktoken>=0.7",
+   "roots": [
+    "autogen==0.3.0",
+    "langchain-openai==0.2.5",
+    "readmeai==0.5.96",
+    "tiktoken==0.7.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "autogen 0.3.0 depends on tiktoken",
+    "langchain-openai 0.2.5 depends on tiktoken<1 and >=0.7",
+    "readmeai 0.5.96 depends on tiktoken<0.5.0 and >=0.4.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.14",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "CodeChefVIT/Stress-Detector#29",
+   "url": "https://github.com/CodeChefVIT/Stress-Detector/issues/29",
+   "ecosystem": "numpy",
+   "created_at": "2021-07-08T02:00:28Z",
+   "title": "requirements.txt has issues/conflicts",
+   "roots": [
+    "numpy==1.17.2",
+    "opencv-python-headless==4.3.0.38"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "opencv-python-headless 4.3.0.38 depends on numpy>=1.17.3"
+   ],
+   "python_reported": null,
+   "python_used": "3.9",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "Correr-Zhou/OmniShow#6",
+   "url": "https://github.com/Correr-Zhou/OmniShow/issues/6",
+   "ecosystem": "transformers",
+   "created_at": "2026-06-08T08:34:39Z",
+   "title": "\u4f9d\u8d56\u51b2\u7a81",
+   "roots": [
+    "accelerate==1.13.0",
+    "datasets==4.8.4",
+    "huggingface_hub==1.12.0",
+    "tokenizers==0.22.2"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "datasets 4.8.4 depends on huggingface-hub<2.0 and >=0.25.0",
+    "tokenizers 0.22.2 depends on huggingface-hub<2.0 and >=0.16.4",
+    "accelerate 1.13.0 depends on huggingface_hub>=0.21.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.14",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "DTU-PAS/sava-ml-toolbox#2",
+   "url": "https://github.com/DTU-PAS/sava-ml-toolbox/issues/2",
+   "ecosystem": "opencv",
+   "created_at": "2025-02-27T11:00:10Z",
+   "title": "Cannot install project because of dependency conflict",
+   "roots": [
+    "numpy==1.20.3",
+    "onnxruntime-gpu==1.16.3",
+    "opencv-python==4.10.0.84",
+    "sava-ml-toolbox==0.2.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "sava-ml-toolbox 0.2.0 depends on numpy==1.20.3",
+    "onnxruntime-gpu 1.16.3 depends on numpy>=1.24.2",
+    "sava-ml-toolbox 0.2.0 depends on numpy==1.20.3",
+    "onnxruntime-gpu 1.16.3 depends on numpy>=1.21.6",
+    "opencv-python 4.10.0.84 depends on numpy>=1.17.0; python_version >= \"3.7\"",
+    "opencv-python 4.10.0.84 depends on numpy>=1.17.3; python_version >= \"3.8\"",
+    "onnxruntime-gpu 1.16.3 depends on numpy>=1.21.6"
+   ],
+   "python_reported": "3.11",
+   "python_used": "3.11",
+   "python_source": "reported",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "Data-Centric-AI-Community/fg-data-profiling#1783",
+   "url": "https://github.com/Data-Centric-AI-Community/fg-data-profiling/issues/1783",
+   "ecosystem": "pandas",
+   "created_at": "2025-10-07T10:48:36Z",
+   "title": "Bug Report: Missing Support for Latest NumPy Versions (>=2.2 or 2.3.x)",
+   "roots": [
+    "numpy==2.3.3",
+    "pandas==2.3.3",
+    "ydata-profiling==4.17.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "pandas 2.3.3 depends on numpy>=1.26.0; python_version >= \"3.12\"",
+    "ydata-profiling 4.17.0 depends on numpy<2.2 and >=1.16.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.14",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "DavisPL/PCCC#26",
+   "url": "https://github.com/DavisPL/PCCC/issues/26",
+   "ecosystem": "pydantic",
+   "created_at": "2024-09-17T18:15:29Z",
+   "title": "python / venv issues",
+   "roots": [
+    "anthropic==0.34.2",
+    "langchain-core==0.2.39",
+    "langchain==0.2.7",
+    "pydantic==2.7.3"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "anthropic 0.34.2 depends on pydantic<3 and >=1.9.0",
+    "langchain 0.2.7 depends on pydantic<3 and >=1",
+    "langchain-core 0.2.39 depends on pydantic<3.0.0 and >=2.7.4; python_full_version >= \"3.12.4\""
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "Fanghua-Yu/SUPIR#32",
+   "url": "https://github.com/Fanghua-Yu/SUPIR/issues/32",
+   "ecosystem": "fastapi",
+   "created_at": "2024-02-27T11:31:07Z",
+   "title": "How to SOLVE Conflicting dependencies for Linux user",
+   "roots": [
+    "fastapi==0.95.1",
+    "gradio==4.16.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "fastapi 0.95.1 depends on pydantic!=1.7, !=1.7.1, !=1.7.2, !=1.7.3, !=1.8, !=1.8.1, <2.0.0 and >=1.6.2",
+    "gradio 4.16.0 depends on pydantic>=2.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "FlagOpen/RoboOS#46",
+   "url": "https://github.com/FlagOpen/RoboOS/issues/46",
+   "ecosystem": "fastapi",
+   "created_at": "2025-07-10T18:26:33Z",
+   "title": "Error when running pip install -r requirements.txt",
+   "roots": [
+    "fastapi==0.115.12",
+    "starlette==0.47.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "fastapi 0.115.12 depends on starlette<0.47.0 and >=0.40.0"
+   ],
+   "python_reported": "3.10",
+   "python_used": "3.10",
+   "python_source": "reported",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "FoundationAgents/OpenManus#492",
+   "url": "https://github.com/FoundationAgents/OpenManus/issues/492",
+   "ecosystem": "langchain",
+   "created_at": "2025-03-11T16:41:02Z",
+   "title": "Project build issue on requirements.txt with last recent commit adding package litellm 1.63.6",
+   "roots": [
+    "langchain-openai==0.3.1",
+    "libvisualwebarena==0.0.15",
+    "libwebarena==0.0.4",
+    "litellm==1.63.6"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "libvisualwebarena 0.0.15 depends on openai>=1",
+    "libwebarena 0.0.4 depends on openai>=1",
+    "langchain-openai 0.3.1 depends on openai<2.0.0 and >=1.58.1",
+    "litellm 1.63.6 depends on openai>=1.61.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "GEM-benchmark/NL-Augmenter#320",
+   "url": "https://github.com/GEM-benchmark/NL-Augmenter/issues/320",
+   "ecosystem": "opencv",
+   "created_at": "2021-10-09T01:57:49Z",
+   "title": "`ocr_perturbation` requirements issues",
+   "roots": [
+    "opencv-python==4.5.3.56",
+    "trdg==1.7.0"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "trdg 1.7.0 depends on numpy<1.17 and >=1.16.4",
+    "opencv-python 4.5.3.56 depends on numpy>=1.19.3",
+    "trdg 1.7.0 depends on numpy<1.17 and >=1.16.4",
+    "opencv-python 4.5.2.54 depends on numpy>=1.19.3",
+    "trdg 1.7.0 depends on numpy<1.17 and >=1.16.4",
+    "opencv-python 4.5.2.52 depends on numpy>=1.19.3",
+    "trdg 1.7.0 depends on numpy<1.17 and >=1.16.4",
+    "opencv-python 4.5.1.48 depends on numpy>=1.19.3"
+   ],
+   "python_reported": "3.9",
+   "python_used": "3.9",
+   "python_source": "reported",
+   "platform_reported": [
+    "macos"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "Gaius-Augustus/BRAKER4#42",
+   "url": "https://github.com/Gaius-Augustus/BRAKER4/issues/42",
+   "ecosystem": "pandas",
+   "created_at": "2026-05-27T05:37:26Z",
+   "title": "updated: Jobs were OOM killed",
+   "roots": [
+    "pandas==2.0.2",
+    "snakemake-executor-plugin-slurm==2.6.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "snakemake-executor-plugin-slurm 2.6.0 depends on pandas<3.0.0 and >=2.2.3"
+   ],
+   "python_reported": "3.11",
+   "python_used": "3.11",
+   "python_source": "reported",
+   "platform_reported": [
+    "windows"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "Hxyz-123/GoMatching#2",
+   "url": "https://github.com/Hxyz-123/GoMatching/issues/2",
+   "ecosystem": "scipy",
+   "created_at": "2024-05-08T02:22:28Z",
+   "title": "requirements.txt missmatch dependent version",
+   "roots": [
+    "levenshtein==0.23.0",
+    "lvis==0.5.3",
+    "matplotlib==3.3.3",
+    "numba==0.51.2",
+    "numpy==1.20.0",
+    "opencv-python==4.5.5.62",
+    "pandas==2.0.1",
+    "rapidfuzz==2.13.7",
+    "scikit-learn==0.23.2",
+    "scipy==1.5.2",
+    "shapely==2.0.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "matplotlib 3.3.3 depends on numpy>=1.15",
+    "numba 0.51.2 depends on numpy>=1.15",
+    "opencv-python 4.5.5.62 depends on numpy>=1.14.5; python_version >= \"3.7\"",
+    "opencv-python 4.5.5.62 depends on numpy>=1.17.3; python_version >= \"3.8\"",
+    "scipy 1.5.2 depends on numpy>=1.14.5",
+    "scikit-learn 0.23.2 depends on numpy>=1.13.3",
+    "shapely 2.0.0 depends on numpy>=1.14",
+    "lvis 0.5.3 depends on numpy>=1.18.2"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "Isi-dev/ComfyUI-UniAnimate-W#45",
+   "url": "https://github.com/Isi-dev/ComfyUI-UniAnimate-W/issues/45",
+   "ecosystem": "comfyui",
+   "created_at": "2025-05-06T04:06:02Z",
+   "title": "ERROR: Cannot install -r E:\\Ai\\ComfyUI\\custom_nodes\\ComfyUI-UniAnimate-W\\requirements.txt",
+   "roots": [
+    "lightning-fabric==2.3.0",
+    "numpy==1.26.0",
+    "onnxruntime==1.18.0",
+    "opencv-contrib-python-headless==4.9.0.80",
+    "pytorch-lightning==2.3.0",
+    "torchmetrics==1.3.0.post0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "opencv-contrib-python-headless 4.9.0.80 depends on numpy>=1.21.2; python_version >= \"3.10\"",
+    "opencv-contrib-python-headless 4.9.0.80 depends on numpy>=1.23.5; python_version >= \"3.11\"",
+    "opencv-contrib-python-headless 4.9.0.80 depends on numpy>=1.26.0; python_version >= \"3.12\"",
+    "opencv-contrib-python-headless 4.9.0.80 depends on numpy>=1.17.0; python_version >= \"3.7\"",
+    "opencv-contrib-python-headless 4.9.0.80 depends on numpy>=1.17.3; python_version >= \"3.8\"",
+    "opencv-contrib-python-headless 4.9.0.80 depends on numpy>=1.19.3; python_version >= \"3.9\"",
+    "pytorch-lightning 2.3.0 depends on numpy>=1.17.2",
+    "lightning-fabric 2.3.0 depends on numpy>=1.17.2"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "JohnZolton/Fast-Audiobook#2",
+   "url": "https://github.com/JohnZolton/Fast-Audiobook/issues/2",
+   "ecosystem": "transformers",
+   "created_at": "2024-12-07T06:36:57Z",
+   "title": "python module version conflicts",
+   "roots": [
+    "auralis==0.2.5",
+    "booknlp==1.0.7.1",
+    "cached-path==1.6.2",
+    "clean-fid==0.1.35",
+    "huggingface-hub==0.26.1",
+    "imageio==2.32.0",
+    "k-diffusion==0.0.16",
+    "matplotlib==3.7.3",
+    "mistral-common==1.5.1",
+    "transformers==4.46.3"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "auralis 0.2.5 depends on transformers",
+    "booknlp 1.0.7.1 depends on transformers<=4.30.0 and >=4.11.3",
+    "auralis 0.2.5 depends on huggingface_hub==0.26.1",
+    "cached-path 1.6.2 depends on huggingface-hub<0.22.0 and >=0.8.1",
+    "clean-fid 0.1.35 depends on pillow>=8.1",
+    "imageio 2.32.0 depends on pillow<10.1.0 and >=8.3.2",
+    "k-diffusion 0.0.16 depends on Pillow",
+    "matplotlib 3.7.3 depends on pillow>=6.2.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "JosephIsaacTurner/easyreg_standalone#2",
+   "url": "https://github.com/JosephIsaacTurner/easyreg_standalone/issues/2",
+   "ecosystem": "tensorflow",
+   "created_at": "2024-06-10T13:44:47Z",
+   "title": "Conflicting dependency",
+   "roots": [
+    "keras==2.12.0",
+    "tensorflow==2.16.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "tensorflow 2.16.1 depends on keras>=3.0.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "Karanmehra7107/Medical_Diagnosis#1",
+   "url": "https://github.com/Karanmehra7107/Medical_Diagnosis/issues/1",
+   "ecosystem": "scipy",
+   "created_at": "2023-03-22T17:03:44Z",
+   "title": "Error in version conflict between dependencies.",
+   "roots": [
+    "h5py==2.10.0",
+    "keras-applications==1.0.8",
+    "keras-preprocessing==1.1.2",
+    "numpy==1.19.0",
+    "opt-einsum==3.2.1",
+    "scikit-learn==0.23.1",
+    "scipy==1.5.1",
+    "tensorflow==2.3.1"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "h5py 2.10.0 depends on numpy>=1.7",
+    "keras-applications 1.0.8 depends on numpy>=1.9.1",
+    "keras-preprocessing 1.1.2 depends on numpy>=1.9.1",
+    "opt-einsum 3.2.1 depends on numpy>=1.7",
+    "scikit-learn 0.23.1 depends on numpy>=1.13.3",
+    "scipy 1.5.1 depends on numpy>=1.14.5",
+    "tensorflow 2.3.1 depends on numpy<1.19.0 and >=1.16.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.11",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "Kirogii/Manga-Translation-Suite#1",
+   "url": "https://github.com/Kirogii/Manga-Translation-Suite/issues/1",
+   "ecosystem": "opencv",
+   "created_at": "2025-07-13T20:28:41Z",
+   "title": "espeakng dependency incorrect? (Windows 10 multiple requirements failures)",
+   "roots": [
+    "opencv-python==4.9.0.80",
+    "paddleocr==2.7.0.3",
+    "ultralytics==8.3.78"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "ultralytics 8.3.78 depends on opencv-python>=4.6.0",
+    "paddleocr 2.7.0.3 depends on opencv-python<=4.6.0.66"
+   ],
+   "python_reported": "3.11",
+   "python_used": "3.11",
+   "python_source": "reported",
+   "platform_reported": [
+    "windows"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "KumoSiunaus/ArkReport#3",
+   "url": "https://github.com/KumoSiunaus/ArkReport/issues/3",
+   "ecosystem": "opencv",
+   "created_at": "2021-09-07T01:27:16Z",
+   "title": "pip install -r requirements.txt \u5e93\u7248\u672c\u62a5\u9519",
+   "roots": [
+    "cnocr==1.2.2",
+    "gluoncv==0.3.0",
+    "mxnet==1.6.0",
+    "opencv-contrib-python==4.5.1.48"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "cnocr 1.2.2 depends on numpy<1.20.0 and >=1.14.0",
+    "opencv-contrib-python 4.5.1.48 depends on numpy>=1.17.3",
+    "gluoncv 0.3.0 depends on numpy",
+    "mxnet 1.6.0 depends on numpy<1.17.0 and >=1.8.2",
+    "cnocr 1.2.2 depends on numpy<1.20.0 and >=1.14.0",
+    "opencv-contrib-python 4.5.1.48 depends on numpy>=1.17.3",
+    "gluoncv 0.3.0 depends on numpy",
+    "mxnet 1.5.0 depends on numpy<1.17.0 and >=1.8.2"
+   ],
+   "python_reported": null,
+   "python_used": "3.9",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "LEMAS-Project/LEMAS-Edit#1",
+   "url": "https://github.com/LEMAS-Project/LEMAS-Edit/issues/1",
+   "ecosystem": "transformers",
+   "created_at": "2026-06-18T09:39:36Z",
+   "title": "requirements conflict",
+   "roots": [
+    "audiocraft==1.2.0",
+    "transformers==4.28.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "audiocraft 1.2.0 depends on transformers>=4.31.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.14",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "LianjiaTech/BELLE#427",
+   "url": "https://github.com/LianjiaTech/BELLE/issues/427",
+   "ecosystem": "transformers",
+   "created_at": "2023-06-06T06:24:25Z",
+   "title": "colab\u4e2d\u8fd0\u884c\u62a5\u9519\uff1atransformers 4.30.0.dev0 depends on safetensors>=0.3.1",
+   "roots": [
+    "safetensors==0.3.0",
+    "transformers==4.30.0.dev0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "transformers 4.30.0.dev0 depends on safetensors>=0.3.1"
+   ],
+   "python_reported": "3.10",
+   "python_used": "3.10",
+   "python_source": "reported",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "LinkedInLearning/building-secure-and-trustworthy-LLMs-using-NVIDIA-guardrails-3898102#1",
+   "url": "https://github.com/LinkedInLearning/building-secure-and-trustworthy-LLMs-using-NVIDIA-guardrails-3898102/issues/1",
+   "ecosystem": "pydantic",
+   "created_at": "2025-09-10T18:49:33Z",
+   "title": "variables_and_flows.ipynb in branch 02_02_b doesn't load in colab without errors",
+   "roots": [
+    "huggingface-hub==0.4.0",
+    "nemoguardrails==0.4.0",
+    "pydantic==1.10.6",
+    "torch==2.8.0+cu126"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "nemoguardrails 0.4.0 depends on typing-extensions==4.5.0",
+    "pydantic 1.10.6 depends on typing-extensions>=4.2.0",
+    "huggingface-hub 0.4.0 depends on typing-extensions>=3.7.4.3",
+    "torch 2.8.0+cu126 depends on typing-extensions>=4.10.0",
+    "nemoguardrails 0.4.0 depends on typing-extensions==4.5.0",
+    "pydantic 1.10.6 depends on typing-extensions>=4.2.0",
+    "huggingface-hub 0.4.0 depends on typing-extensions>=3.7.4.3",
+    "torch 2.8.0 depends on typing-extensions>=4.10.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "LykosAI/StabilityMatrix#782",
+   "url": "https://github.com/LykosAI/StabilityMatrix/issues/782",
+   "ecosystem": "fastapi",
+   "created_at": "2024-07-27T06:59:15Z",
+   "title": "Conflict Dependicies Problem",
+   "roots": [
+    "fastapi==0.104.1",
+    "gradio==4.39.0",
+    "pydantic==1.10.15"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "fastapi 0.104.1 depends on pydantic!=1.8, !=1.8.1, !=2.0.0, !=2.0.1, !=2.1.0, <3.0.0 and >=1.7.4",
+    "gradio 4.39.0 depends on pydantic>=2.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "LykosAI/StabilityMatrix#787",
+   "url": "https://github.com/LykosAI/StabilityMatrix/issues/787",
+   "ecosystem": "pydantic",
+   "created_at": "2024-07-28T21:04:30Z",
+   "title": "Can't upgrade or install \"stable diffusion webui forge\" (last upgrade today)",
+   "roots": [
+    "fastapi==0.104.1",
+    "gradio==4.39.0",
+    "pydantic==1.10.15"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "fastapi 0.104.1 depends on pydantic!=1.8, !=1.8.1, !=2.0.0, !=2.0.1, !=2.1.0, <3.0.0 and >=1.7.4",
+    "gradio 4.39.0 depends on pydantic>=2.0"
+   ],
+   "python_reported": "3.1",
+   "python_used": "3.1",
+   "python_source": "reported",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "LykosAI/StabilityMatrix#789",
+   "url": "https://github.com/LykosAI/StabilityMatrix/issues/789",
+   "ecosystem": "fastapi",
+   "created_at": "2024-07-29T18:27:01Z",
+   "title": "Forge cannot be updated or installed",
+   "roots": [
+    "fastapi==0.104.1",
+    "gradio==4.39.0",
+    "pydantic==1.10.15"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "fastapi 0.104.1 depends on pydantic!=1.8, !=1.8.1, !=2.0.0, !=2.0.1, !=2.1.0, <3.0.0 and >=1.7.4",
+    "gradio 4.39.0 depends on pydantic>=2.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "LykosAI/StabilityMatrix#829",
+   "url": "https://github.com/LykosAI/StabilityMatrix/issues/829",
+   "ecosystem": "fastapi",
+   "created_at": "2024-08-15T02:20:17Z",
+   "title": "Problems installing SD Forge",
+   "roots": [
+    "fastapi==0.104.1",
+    "gradio==4.40.0",
+    "pydantic==1.10.15"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "fastapi 0.104.1 depends on pydantic!=1.8, !=1.8.1, !=2.0.0, !=2.0.1, !=2.1.0, <3.0.0 and >=1.7.4",
+    "gradio 4.40.0 depends on pydantic>=2.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "MadeAgents/ColorBench#3",
+   "url": "https://github.com/MadeAgents/ColorBench/issues/3",
+   "ecosystem": "pandas",
+   "created_at": "2025-12-20T08:37:25Z",
+   "title": "Dependency Conflict: opencv-python>=4.12.0 is incompatible with numpy==1.26.4 in requirements.txt",
+   "roots": [
+    "numpy==1.26.4",
+    "opencv-python==4.12.0.88",
+    "pandas==2.2.3",
+    "torchvision==0.21.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "torchvision 0.21.0 depends on numpy",
+    "pandas 2.2.3 depends on numpy>=1.23.2; python_version == \"3.11\"",
+    "opencv-python 4.12.0.88 depends on numpy<2.3.0 and >=2; python_version >= \"3.9\""
+   ],
+   "python_reported": "3.11",
+   "python_used": "3.11",
+   "python_source": "reported",
+   "platform_reported": [
+    "windows"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "MannLabs/alphamap#65",
+   "url": "https://github.com/MannLabs/alphamap/issues/65",
+   "ecosystem": "pandas",
+   "created_at": "2023-07-05T13:01:15Z",
+   "title": "Current installation approach does not work with either pip or ",
+   "roots": [
+    "alphamap==0.1.10",
+    "bokeh==2.2.2",
+    "h5py==3.6.0",
+    "pandas==1.4.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "alphamap 0.1.10 depends on numpy==1.19.2",
+    "bokeh 2.2.2 depends on numpy>=1.11.3",
+    "h5py 3.6.0 depends on numpy>=1.14.5",
+    "pandas 1.4.0 depends on numpy>=1.20.0; platform_machine == \"arm64\" and python_version < \"3.10\""
+   ],
+   "python_reported": "3.8",
+   "python_used": "3.8",
+   "python_source": "reported",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "MixLabPro/comfyui-mixlab-nodes#366",
+   "url": "https://github.com/MixLabPro/comfyui-mixlab-nodes/issues/366",
+   "ecosystem": "comfyui",
+   "created_at": "2024-11-08T18:28:07Z",
+   "title": "\u62c9\u53d6\u6700\u65b0\u7248\uff0c\u5305\u51b2\u7a81\uff0cinterence-gpu\u95ee\u9898\uff0c\u65e0\u8bed\uff01",
+   "roots": [
+    "inference-gpu==0.25.0",
+    "sensevoice-onnx==1.1.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "sensevoice-onnx 1.1.0 depends on setuptools<=65.0",
+    "inference-gpu 0.25.0 depends on setuptools<=72.1.0 and >=70.0.0",
+    "sensevoice-onnx 1.1.0 depends on setuptools<=65.0",
+    "inference-gpu 0.26.0 depends on setuptools<=72.1.0 and >=70.0.0",
+    "sensevoice-onnx 1.1.0 depends on setuptools<=65.0",
+    "inference-gpu 0.24.0 depends on setuptools<=72.1.0 and >=70.0.0",
+    "sensevoice-onnx 1.1.0 depends on setuptools<=65.0",
+    "inference-gpu 0.23.0 depends on setuptools<=72.1.0 and >=70.0.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "NICALab/REALS#2",
+   "url": "https://github.com/NICALab/REALS/issues/2",
+   "ecosystem": "numpy",
+   "created_at": "2022-12-17T21:41:19Z",
+   "title": "numpy version dependency conflict in requirements.txt",
+   "roots": [
+    "h5py==3.3.0",
+    "imageio==2.9.0",
+    "mat73==0.50",
+    "matplotlib==3.4.2",
+    "mkl-fft==1.3.0",
+    "mkl-random==1.2.2",
+    "numpy==1.20.2"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "h5py 3.3.0 depends on numpy>=1.17.5; python_version == \"3.8\"",
+    "imageio 2.9.0 depends on numpy",
+    "mat73 0.50 depends on numpy",
+    "matplotlib 3.4.2 depends on numpy>=1.16",
+    "mkl-fft 1.3.0 depends on numpy>=1.16",
+    "mkl-random 1.2.2 depends on numpy<1.23.0 and >=1.22.3"
+   ],
+   "python_reported": null,
+   "python_used": "3.11",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "NVIDIA/TensorRT-LLM#8715",
+   "url": "https://github.com/NVIDIA/TensorRT-LLM/issues/8715",
+   "ecosystem": "pytorch",
+   "created_at": "2025-10-28T07:52:36Z",
+   "title": "[Installation]: Full Build with C++ Compilation: Dependency Conflict (triton==3.3.1 incompatible with torch==2.8.0)",
+   "roots": [
+    "torch==2.8.0+cu128",
+    "triton==3.3.1",
+    "xgrammar==0.1.25"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "xgrammar 0.1.25 depends on triton; platform_system == \"Linux\" and platform_machine == \"x86_64\"",
+    "torch 2.8.0+cu128 depends on triton==3.4.0; platform_system == \"Linux\" and platform_machine == \"x86_64\"",
+    "xgrammar 0.1.25 depends on triton; platform_system == \"Linux\" and platform_machine == \"x86_64\"",
+    "torch 2.8.0 depends on triton==3.4.0; platform_system == \"Linux\" and platform_machine == \"x86_64\""
+   ],
+   "python_reported": null,
+   "python_used": "3.14",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "NVIDIA/tacotron2#453",
+   "url": "https://github.com/NVIDIA/tacotron2/issues/453",
+   "ecosystem": "numpy",
+   "created_at": "2021-02-24T18:39:03Z",
+   "title": "requirements txt installation error",
+   "roots": [
+    "librosa==0.6.0",
+    "matplotlib==2.1.0",
+    "numpy==1.13.3",
+    "scipy==1.0.0",
+    "tensorflow==1.15.2"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "librosa 0.6.0 depends on numpy>=1.8.0",
+    "matplotlib 2.1.0 depends on numpy>=1.7.1",
+    "scipy 1.0.0 depends on numpy>=1.8.2",
+    "tensorflow 1.15.2 depends on numpy<2.0 and >=1.16.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.9",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "NatLabRockies/ditto#412",
+   "url": "https://github.com/NatLabRockies/ditto/issues/412",
+   "ecosystem": "pandas",
+   "created_at": "2022-11-21T16:28:44Z",
+   "title": "pandas and numpy version conflicts on master branch",
+   "roots": [
+    "ditto-py==0.2.3",
+    "pandas==1.3.5"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "ditto-py 0.2.3 depends on numpy~=1.20.1",
+    "pandas 1.3.5 depends on numpy>=1.21.0; python_version >= \"3.10\""
+   ],
+   "python_reported": null,
+   "python_used": "3.11",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "NeuralCarver/Michelangelo#16",
+   "url": "https://github.com/NeuralCarver/Michelangelo/issues/16",
+   "ecosystem": "scipy",
+   "created_at": "2025-02-06T05:11:28Z",
+   "title": "Conflicting installations in requirement.txt",
+   "roots": [
+    "accelerate==0.20.3",
+    "altair==5.0.1",
+    "contourpy==1.0.7",
+    "controlnet-aux==0.0.5",
+    "deepspeed==0.8.1",
+    "diffusers==0.18.2",
+    "fast-simplification==0.2.dev0",
+    "fvcore==0.1.5.post20221221",
+    "gradio==3.39.0",
+    "imageio==2.25.1",
+    "ipydatawidgets==4.3.3",
+    "matplotlib==3.6.3",
+    "mesh2sdf==1.1.0",
+    "numpy==1.23.1",
+    "onnxruntime==1.15.1",
+    "opencv-contrib-python==4.8.0.74",
+    "opencv-python==4.7.0.72",
+    "pandas==1.4.4",
+    "pymeshlab==2022.2.post3",
+    "pyquaternion==0.9.9",
+    "pythreejs==2.4.2",
+    "pytorch-lightning==1.9.3",
+    "pywavelets==1.4.1",
+    "scikit-image==0.19.3",
+    "scikit-learn==1.2.1",
+    "scipy==1.10.1",
+    "shapely==2.0.1",
+    "tensorboard==2.10.1",
+    "tifffile==2023.2.3",
+    "torchmetrics==0.11.1",
+    "torchvision==0.14.1+cu116",
+    "transformers==4.30.2",
+    "trimesh==3.18.3",
+    "webdataset==0.2.33"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "accelerate 0.20.3 depends on numpy>=1.17",
+    "altair 5.0.1 depends on numpy",
+    "contourpy 1.0.7 depends on numpy>=1.16",
+    "controlnet-aux 0.0.5 depends on numpy",
+    "deepspeed 0.8.1 depends on numpy",
+    "diffusers 0.18.2 depends on numpy",
+    "fvcore 0.1.5.post20221221 depends on numpy",
+    "gradio 3.39.0 depends on numpy~=1.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "Nike-Inc/koheesio#211",
+   "url": "https://github.com/Nike-Inc/koheesio/issues/211",
+   "ecosystem": "pandas",
+   "created_at": "2025-07-14T12:00:03Z",
+   "title": "[BUG] Pandas dependency is breaking other dependencies",
+   "roots": [
+    "databricks-sql-connector==4.0.5",
+    "pandas==2.3.1"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "macos"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "Norfolk-Suffolk-ICS/PrimaryCareDemandAndCapacity#118",
+   "url": "https://github.com/Norfolk-Suffolk-ICS/PrimaryCareDemandAndCapacity/issues/118",
+   "ecosystem": "pydantic",
+   "created_at": "2024-09-26T14:48:10Z",
+   "title": "fix pydantic bug",
+   "roots": [
+    "pydantic==2.8.2",
+    "pydantic_core==2.10.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "pydantic 2.8.2 depends on pydantic-core==2.20.1```"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "Northwestern-CSSI/SciSciGPT#2",
+   "url": "https://github.com/Northwestern-CSSI/SciSciGPT/issues/2",
+   "ecosystem": "langchain",
+   "created_at": "2026-01-15T00:13:11Z",
+   "title": "Failed in installing required packages due to conflicting dependencies",
+   "roots": [
+    "langchain-pinecone==0.2.0",
+    "langchain_core==1.1.3"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "langchain-pinecone 0.2.0 depends on langchain-core<0.4 and >=0.3"
+   ],
+   "python_reported": null,
+   "python_used": "3.14",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "windows"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "OBPNPW2024/MoDL#3",
+   "url": "https://github.com/OBPNPW2024/MoDL/issues/3",
+   "ecosystem": "scipy",
+   "created_at": "2025-03-26T14:26:42Z",
+   "title": "Cannot install it on windows",
+   "roots": [
+    "lightgbm==3.2.1",
+    "scikit-image==0.20.0",
+    "scipy==1.10.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "lightgbm 3.2.1 depends on scipy",
+    "scikit-image 0.20.0 depends on scipy<1.9.2 and >=1.8; python_version <= \"3.9\""
+   ],
+   "python_reported": "3.8",
+   "python_used": "3.8",
+   "python_source": "reported",
+   "platform_reported": [
+    "windows",
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "PKU-YuanGroup/Open-Sora-Plan#14",
+   "url": "https://github.com/PKU-YuanGroup/Open-Sora-Plan/issues/14",
+   "ecosystem": "transformers",
+   "created_at": "2024-03-03T08:40:00Z",
+   "title": "Tokenizers library version issue",
+   "roots": [
+    "tokenizers==0.10.3",
+    "transformers==4.32.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "transformers 4.32.0 depends on tokenizers!=0.11.3, <0.14 and >=0.11.1"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "PKU-YuanGroup/Open-Sora-Plan#31",
+   "url": "https://github.com/PKU-YuanGroup/Open-Sora-Plan/issues/31",
+   "ecosystem": "transformers",
+   "created_at": "2024-03-04T03:34:44Z",
+   "title": "Failure in 'pip install -r requirements.txt'",
+   "roots": [
+    "tokenizers==0.10.3",
+    "transformers==4.32.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "transformers 4.32.0 depends on tokenizers!=0.11.3, <0.14 and >=0.11.1"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "PacktPublishing/Deep-Reinforcement-Learning-Hands-On-Second-Edition#46",
+   "url": "https://github.com/PacktPublishing/Deep-Reinforcement-Learning-Hands-On-Second-Edition/issues/46",
+   "ecosystem": "numpy",
+   "created_at": "2021-05-19T20:22:48Z",
+   "title": "Issues with installation instructions",
+   "roots": [
+    "atari-py==0.2.6",
+    "gym==0.17.3",
+    "numpy==1.19.2",
+    "opencv-python==4.4.0.46",
+    "ptan==0.7",
+    "tensorboard==2.4.0",
+    "tensorboardx==2.1",
+    "tensorflow==2.3.1"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "atari-py 0.2.6 depends on numpy",
+    "gym 0.17.3 depends on numpy>=1.10.4",
+    "opencv-python 4.4.0.46 depends on numpy>=1.14.5",
+    "ptan 0.7 depends on numpy",
+    "tensorboard 2.4.0 depends on numpy>=1.12.0",
+    "tensorboardx 2.1 depends on numpy",
+    "tensorflow 2.3.1 depends on numpy<1.19.0 and >=1.16.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.9",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "PhangsTeam/astro-HexMaps#1",
+   "url": "https://github.com/PhangsTeam/astro-HexMaps/issues/1",
+   "ecosystem": "pandas",
+   "created_at": "2025-03-20T16:21:45Z",
+   "title": "version conflicts in requirements.txt",
+   "roots": [
+    "astropy==5.2.2",
+    "matplotlib==3.4.3",
+    "numpy==1.22.4",
+    "pandas==2.0.3"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "astropy 5.2.2 depends on numpy>=1.20",
+    "matplotlib 3.4.3 depends on numpy>=1.16",
+    "pandas 2.0.3 depends on numpy>=1.21.0; python_version >= \"3.10\"",
+    "pandas 2.0.3 depends on numpy>=1.23.2; python_version >= \"3.11\""
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "RMSnow/WWW2021#15",
+   "url": "https://github.com/RMSnow/WWW2021/issues/15",
+   "ecosystem": "tensorflow",
+   "created_at": "2023-09-07T03:47:00Z",
+   "title": "\u8bf7\u95ee\uff1a\u5b89\u88c5\u73af\u5883\u65f6\uff0c\u4f9d\u8d56\u51fa\u73b0\u9519\u8bef\uff0c\u5982\u4f55\u89e3\u51b3\u5462",
+   "roots": [
+    "tensorflow-gpu==1.14.0",
+    "tensorflow==1.13.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "tensorflow 1.13.1 depends on tensorboard<1.14.0 and >=1.13.0",
+    "tensorflow-gpu 1.14.0 depends on tensorboard<1.15.0 and >=1.14.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.11",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "Rajshah05/aws-deepracer#1",
+   "url": "https://github.com/Rajshah05/aws-deepracer/issues/1",
+   "ecosystem": "tensorflow",
+   "created_at": "2022-12-04T20:52:52Z",
+   "title": "How is this repo supposed to be used?",
+   "roots": [
+    "intel-tensorflow==2.1.0",
+    "tensorflow==1.15.2"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "tensorflow 1.15.2 depends on tensorboard<1.16.0 and >=1.15.0",
+    "intel-tensorflow 2.1.0 depends on tensorboard<2.2.0 and >=2.1.0",
+    "tensorflow 1.15.2 depends on tensorflow-estimator==1.15.1",
+    "intel-tensorflow 2.0.1 depends on tensorflow-estimator<2.1.0 and >=2.0.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.11",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "Ranlot/single-parameter-fit#17",
+   "url": "https://github.com/Ranlot/single-parameter-fit/issues/17",
+   "ecosystem": "jupyter",
+   "created_at": "2021-09-30T17:27:20Z",
+   "title": "Binder will not launch due to `requirements.txt` error",
+   "roots": [
+    "ipykernel==5.1.0",
+    "jupyter-client==5.2.4",
+    "jupyter-console==6.0.0",
+    "notebook==6.4.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "ipykernel 5.1.0 depends on jupyter-client",
+    "jupyter-console 6.0.0 depends on jupyter-client",
+    "notebook 6.4.1 depends on jupyter-client>=5.3.4"
+   ],
+   "python_reported": "3.7",
+   "python_used": "3.7",
+   "python_source": "reported",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "ReneeYe/MaKTO-Werewolf#1",
+   "url": "https://github.com/ReneeYe/MaKTO-Werewolf/issues/1",
+   "ecosystem": "transformers",
+   "created_at": "2025-11-22T01:59:34Z",
+   "title": "There are dependency issues in this repository",
+   "roots": [
+    "gradio==5.9.1",
+    "gym==0.26.2",
+    "transformers==4.47.1",
+    "vllm==0.6.3.post1",
+    "werewolf==0.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "werewolf 0.1 depends on numpy==2.2.1",
+    "gradio 5.9.1 depends on numpy<3.0 and >=1.0",
+    "gym 0.26.2 depends on numpy>=1.18.0",
+    "transformers 4.47.1 depends on numpy>=1.17",
+    "vllm 0.6.3.post1 depends on numpy<2.0.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.14",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "Scthe/ai-iris-avatar#3",
+   "url": "https://github.com/Scthe/ai-iris-avatar/issues/3",
+   "ecosystem": "pandas",
+   "created_at": "2025-08-17T02:49:27Z",
+   "title": "requirements.txt dependencies conflict",
+   "roots": [
+    "blis==0.7.11",
+    "contourpy==1.2.1",
+    "encodec==0.1.1",
+    "gruut==2.2.3",
+    "librosa==0.10.0",
+    "matplotlib==3.8.4",
+    "numba==0.59.1",
+    "numpy==1.22.0",
+    "pandas==1.5.3"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "blis 0.7.11 depends on numpy>=1.19.0; python_version >= \"3.9\"",
+    "contourpy 1.2.1 depends on numpy>=1.20",
+    "encodec 0.1.1 depends on numpy",
+    "gruut 2.2.3 depends on numpy<2.0.0 and >=1.19.0",
+    "librosa 0.10.0 depends on numpy>=1.20.3",
+    "matplotlib 3.8.4 depends on numpy>=1.21",
+    "numba 0.59.1 depends on numpy<1.27 and >=1.22",
+    "pandas 1.5.3 depends on numpy>=1.21.0; python_version >= \"3.10\""
+   ],
+   "python_reported": "3.11",
+   "python_used": "3.11",
+   "python_source": "reported",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "SillyTavern/SillyTavern-Extras#180",
+   "url": "https://github.com/SillyTavern/SillyTavern-Extras/issues/180",
+   "ecosystem": "transformers",
+   "created_at": "2023-10-26T19:04:14Z",
+   "title": "Numpy dependency conflict",
+   "roots": [
+    "accelerate==0.20.3",
+    "chromadb==0.4.10",
+    "diffusers==0.17.1",
+    "openai-whisper==20230314",
+    "sentence-transformers==2.2.2",
+    "silero-api-server==0.2.9",
+    "torchvision==0.15.1",
+    "transformers==4.28.1",
+    "tts==0.15.6"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "torchvision 0.15.1 depends on numpy",
+    "accelerate 0.20.3 depends on numpy>=1.17",
+    "transformers 4.28.1 depends on numpy>=1.17",
+    "diffusers 0.17.1 depends on numpy",
+    "silero-api-server 0.2.9 depends on numpy",
+    "chromadb 0.4.10 depends on numpy>=1.22.5; python_version >= \"3.8\"",
+    "sentence-transformers 2.2.2 depends on numpy",
+    "openai-whisper 20230314 depends on numpy"
+   ],
+   "python_reported": "3.11",
+   "python_used": "3.11",
+   "python_source": "reported",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "Sumanth077/agentic-blogger#1",
+   "url": "https://github.com/Sumanth077/agentic-blogger/issues/1",
+   "ecosystem": "langchain",
+   "created_at": "2025-01-07T17:53:29Z",
+   "title": "Error when installing requirements ",
+   "roots": [
+    "langchain-community==0.3.0",
+    "langchain-openai==0.2.0"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "TUMFTM/CameraRadarFusionNet#28",
+   "url": "https://github.com/TUMFTM/CameraRadarFusionNet/issues/28",
+   "ecosystem": "numpy",
+   "created_at": "2021-11-05T03:47:08Z",
+   "title": "conflicting dependencies on numpy",
+   "roots": [
+    "h5py==2.7.1",
+    "keras==2.2.4",
+    "numpy==1.16.1",
+    "opencv-python==3.1.0.0"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "h5py 2.7.1 depends on numpy>=1.7",
+    "keras 2.2.4 depends on numpy>=1.9.1",
+    "opencv-python 3.1.0.0 depends on numpy==1.11.1"
+   ],
+   "python_reported": "3.1",
+   "python_used": "3.1",
+   "python_source": "reported",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "TorchStudio/torchstudio#68",
+   "url": "https://github.com/TorchStudio/torchstudio/issues/68",
+   "ecosystem": "pytorch",
+   "created_at": "2024-07-30T09:34:00Z",
+   "title": "Error in installation on Windows 10 & 11",
+   "roots": [
+    "torchaudio==2.4.0+cu124",
+    "torchtext==0.16.2+cpu"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "windows"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "TorchStudio/torchstudio#71",
+   "url": "https://github.com/TorchStudio/torchstudio/issues/71",
+   "ecosystem": "pytorch",
+   "created_at": "2025-03-24T12:28:32Z",
+   "title": "Windows 11, RTX 5090",
+   "roots": [
+    "torchaudio==2.6.0+cu126",
+    "torchtext==0.16.2+cpu"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "torchaudio 2.6.0+cu126 depends on torch==2.6.0+cu126",
+    "torchtext 0.16.2+cpu depends on torch==2.2.0",
+    "torchtext 0.6.0 depends on six",
+    "torchtext 0.5.0 depends on six"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "windows",
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "Vali-98/XTTS-RVC-UI#8",
+   "url": "https://github.com/Vali-98/XTTS-RVC-UI/issues/8",
+   "ecosystem": "numpy",
+   "created_at": "2024-05-09T18:19:29Z",
+   "title": "Requirements conflict",
+   "roots": [
+    "fairseq==0.12.2",
+    "gradio==4.7.1",
+    "librosa==0.10.0",
+    "numpy==1.22.0",
+    "pyworld==0.3.4",
+    "scipy==1.11.4",
+    "tts==0.21.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "fairseq 0.12.2 depends on numpy; python_version >= \"3.7\"",
+    "gradio 4.7.1 depends on numpy~=1.0",
+    "librosa 0.10.0 depends on numpy>=1.20.3",
+    "pyworld 0.3.4 depends on numpy",
+    "scipy 1.11.4 depends on numpy=1.21.6",
+    "tts 0.21.1 depends on numpy>=1.24.3; python_version > \"3.10\""
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "VankouF/MotionMillion-Codes#9",
+   "url": "https://github.com/VankouF/MotionMillion-Codes/issues/9",
+   "ecosystem": "scipy",
+   "created_at": "2025-07-31T08:49:50Z",
+   "title": "Some conflict in requirement.txt?",
+   "roots": [
+    "accelerate==1.0.1",
+    "blis==0.7.11",
+    "deepspeed==0.16.4",
+    "diffusers==0.31.0",
+    "h5py==3.11.0",
+    "imageio==2.9.0",
+    "matplotlib==3.4.3",
+    "mkl-fft==1.3.0",
+    "mkl-random==1.2.2",
+    "moviepy==1.0.3",
+    "numpy==1.22.4",
+    "opencv-python==4.11.0.86",
+    "pandas==1.3.2",
+    "pyquaternion==0.9.9",
+    "scikit-learn==0.24.2",
+    "scipy==1.7.1",
+    "seaborn==0.13.2",
+    "smplx==0.1.28",
+    "spacy==3.7.5",
+    "tensorboard==2.14.0",
+    "tensorboardx==2.6.2.2",
+    "thinc==8.2.5",
+    "torchmetrics==0.7.0",
+    "transformers==4.46.3",
+    "wordcloud==1.9.4"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "accelerate 1.0.1 depends on numpy<3.0.0 and >=1.17",
+    "blis 0.7.11 depends on numpy>=1.15.0; python_version < \"3.9\"",
+    "deepspeed 0.16.4 depends on numpy",
+    "diffusers 0.31.0 depends on numpy",
+    "h5py 3.11.0 depends on numpy>=1.17.3",
+    "imageio 2.9.0 depends on numpy",
+    "matplotlib 3.4.3 depends on numpy>=1.16",
+    "mkl-fft 1.3.0 depends on numpy>=1.16"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "WASasquatch/was-node-suite-comfyui#489",
+   "url": "https://github.com/WASasquatch/was-node-suite-comfyui/issues/489",
+   "ecosystem": "comfyui",
+   "created_at": "2024-10-13T22:32:18Z",
+   "title": "`requirements.txt` is too strict",
+   "roots": [
+    "albumentations==1.4.18",
+    "torchscale==0.1.0"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "torchscale 0.3.0 depends on fairscale==0.4.0",
+    "torchscale 0.2.0 depends on fairscale==0.4.0",
+    "torchscale 0.1.2 depends on fairscale==0.4.0",
+    "torchscale 0.1.1 depends on fairscale==0.4.0",
+    "torchscale 0.1.0 depends on fairscale==0.4.0",
+    "albumentations 1.4.18 depends on opencv-python-headless>=4.9.0.80",
+    "albumentations 1.4.17 depends on opencv-python-headless>=4.9.0.80",
+    "albumentations 1.4.16 depends on opencv-python-headless>=4.9.0.80"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "ZJUICSR/AIcert#3",
+   "url": "https://github.com/ZJUICSR/AIcert/issues/3",
+   "ecosystem": "tensorflow",
+   "created_at": "2024-12-03T10:31:01Z",
+   "title": "ERROR: Cannot install -r requirement.txt (line 35), -r requirement.txt (line 39) and protobuf==3.20.0 because these package versions have conflicting dependenci",
+   "roots": [
+    "protobuf==3.20.0",
+    "tensorboardx==2.6.2",
+    "tensorflow==2.7.4"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "tensorboardx 2.6.2 depends on protobuf",
+    "tensorflow 2.7.4 depends on protobuf<3.20 and >=3.9.2"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "ZhuJD-China/RainbowGPT#6",
+   "url": "https://github.com/ZhuJD-China/RainbowGPT/issues/6",
+   "ecosystem": "langchain",
+   "created_at": "2025-01-03T08:35:36Z",
+   "title": "Conflicting package dependencies",
+   "roots": [
+    "chromadb==0.4.12",
+    "gradio==5.9.1",
+    "langchain==0.3.13",
+    "openai==1.58.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "gradio 5.9.1 depends on pydantic>=2.0",
+    "langchain 0.3.13 depends on pydantic<3.0.0 and >=2.7.4",
+    "openai 1.58.1 depends on pydantic<3 and >=1.9.0",
+    "chromadb 0.4.12 depends on pydantic<2.0 and >=1.9",
+    "gradio 5.9.1 depends on pydantic>=2.0",
+    "langchain 0.3.13 depends on pydantic<3.0.0 and >=2.7.4",
+    "openai 1.58.1 depends on pydantic<3 and >=1.9.0",
+    "chromadb 0.4.11 depends on pydantic<2.0 and >=1.9"
+   ],
+   "python_reported": "3.10",
+   "python_used": "3.10",
+   "python_source": "reported",
+   "platform_reported": [
+    "macos"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "aalto-intelligent-robotics/pytorch_barrett_hand_forward_kinematics_layer#1",
+   "url": "https://github.com/aalto-intelligent-robotics/pytorch_barrett_hand_forward_kinematics_layer/issues/1",
+   "ecosystem": "numpy",
+   "created_at": "2021-03-31T05:46:51Z",
+   "title": "error - conflict between versions of cvxpy and numpy",
+   "roots": [
+    "cvxpy==1.1.3",
+    "numpy==1.13"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "cvxpy 1.1.3 depends on numpy>=1.15"
+   ],
+   "python_reported": null,
+   "python_used": "3.9",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "absadiki/subsai#164",
+   "url": "https://github.com/absadiki/subsai/issues/164",
+   "ecosystem": "pandas",
+   "created_at": "2025-03-25T09:21:31Z",
+   "title": "Version conflicts",
+   "roots": [
+    "ffsubsync==0.4.24",
+    "openai-whisper==20240930",
+    "pandas==1.5.3",
+    "pywhispercpp==1.3.0",
+    "stable-ts==2.18.2",
+    "streamlit==1.20.0",
+    "subsai==1.6.0",
+    "transformers==4.48.1",
+    "whisperx==3.3.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "subsai 1.6.0 depends on numpy<2",
+    "openai-whisper 20240930 depends on numpy",
+    "pandas 1.5.3 depends on numpy>=1.21.0; python_version >= \"3.10\"",
+    "pandas 1.5.3 depends on numpy>=1.23.2; python_version >= \"3.11\"",
+    "pywhispercpp 1.3.0 depends on numpy",
+    "stable-ts 2.18.2 depends on numpy",
+    "transformers 4.48.1 depends on numpy>=1.17",
+    "ffsubsync 0.4.24 depends on numpy>=1.12.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "albert-stepanyan/font_recognition#1",
+   "url": "https://github.com/albert-stepanyan/font_recognition/issues/1",
+   "ecosystem": "tensorflow",
+   "created_at": "2024-06-08T16:13:26Z",
+   "title": "\u041d\u0435 \u0440\u0430\u0431\u043e\u0442\u0430\u044e\u0442 requirements.py",
+   "roots": [
+    "protobuf==3.20.2",
+    "tensorboard==2.16.2",
+    "tensorflow-intel==2.16.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "tensorboard 2.16.2 depends on protobuf!=4.24.0 and >=3.19.6",
+    "tensorflow-intel 2.16.1 depends on protobuf!=4.21.0, !=4.21.1, !=4.21.2, !=4.21.3, !=4.21.4, !=4.21.5, <5.0.0dev and >=3.20.3"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "windows"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "amazon-science/mm-cot#15",
+   "url": "https://github.com/amazon-science/mm-cot/issues/15",
+   "ecosystem": "transformers",
+   "created_at": "2023-02-22T14:46:37Z",
+   "title": "Conflict in dependencies required",
+   "roots": [
+    "huggingface-hub==0.0.12",
+    "sentence-transformers==2.2.2"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "sentence-transformers 2.2.2 depends on huggingface-hub>=0.4.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.11",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "amunozj/magnetograph_2HMI_converter#8",
+   "url": "https://github.com/amunozj/magnetograph_2HMI_converter/issues/8",
+   "ecosystem": "tensorflow",
+   "created_at": "2021-05-03T17:34:36Z",
+   "title": "dependency issues",
+   "roots": [
+    "tensorboard==1.14.0",
+    "tensorflow==1.15.4"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "tensorflow 1.15.4 depends on tensorboard<1.16.0 and >=1.15.0"
+   ],
+   "python_reported": "3.7",
+   "python_used": "3.7",
+   "python_source": "reported",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "anud18/scholarship-system#1042",
+   "url": "https://github.com/anud18/scholarship-system/issues/1042",
+   "ecosystem": "fastapi",
+   "created_at": "2026-06-18T01:09:21Z",
+   "title": "[Daily Status] PR & Branch Report \u2014 2026-06-18",
+   "roots": [
+    "fastapi==0.129.0",
+    "starlette==1.3.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "fastapi 0.129.0 depends on starlette<1.0.0 and >=0.40.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.14",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "anud18/scholarship-system#1066",
+   "url": "https://github.com/anud18/scholarship-system/issues/1066",
+   "ecosystem": "fastapi",
+   "created_at": "2026-06-27T01:08:47Z",
+   "title": "[Daily Status] PR &amp; Branch Report \u2014 2026-06-27",
+   "roots": [
+    "fastapi==0.129.0",
+    "starlette==1.3.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "fastapi 0.129.0 depends on starlette<1.0.0 and >=0.40.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.14",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "arsfeld/nixos#377",
+   "url": "https://github.com/arsfeld/nixos/issues/377",
+   "ecosystem": "pytorch",
+   "created_at": "2026-03-01T03:18:17Z",
+   "title": "[raider] ai-model-server.service failed - ea862465",
+   "roots": [
+    "torch==2.9.1",
+    "torchvision==0.20.1"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [],
+   "python_reported": "3.12",
+   "python_used": "3.12",
+   "python_source": "reported",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "aws-samples/drug-discovery-workflows#85",
+   "url": "https://github.com/aws-samples/drug-discovery-workflows/issues/85",
+   "ecosystem": "scipy",
+   "created_at": "2026-02-04T17:51:27Z",
+   "title": "Alphafold build error running deploy.sh",
+   "roots": [
+    "numpy==1.21.6",
+    "scipy==1.7.0"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [],
+   "python_reported": null,
+   "python_used": "3.14",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "macos"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "boto/boto3#4877",
+   "url": "https://github.com/boto/boto3/issues/4877",
+   "ecosystem": "pandas",
+   "created_at": "2026-11-17T04:31:02Z",
+   "title": "Dependency conflict between botocore 1.44.4 and python-dateutil >=4.0.0",
+   "roots": [
+    "botocore==1.44.4",
+    "pandas==3.1.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "pandas 3.1.1 depends on python-dateutil>=2.9.0",
+    "botocore 1.44.4 depends on python-dateutil<3.0.0 and >=2.1"
+   ],
+   "python_reported": "3.14",
+   "python_used": "3.14",
+   "python_source": "reported",
+   "platform_reported": [
+    "windows"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "caiovicentino/polymarket-mcp-server#6",
+   "url": "https://github.com/caiovicentino/polymarket-mcp-server/issues/6",
+   "ecosystem": "fastapi",
+   "created_at": "2026-01-01T22:02:44Z",
+   "title": "\ud83d\udc1b CRITICAL: Package installation fails with dependency conflict (FastAPI vs MCP anyio versions)",
+   "roots": [
+    "fastapi==0.104.0",
+    "mcp==1.25.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "fastapi 0.104.0 depends on anyio<4.0.0 and >=3.7.1",
+    "mcp 1.25.0 depends on anyio>=4.5",
+    "mcp 1.24.0 depends on anyio>=4.5",
+    "mcp 1.23.3 depends on anyio>=4.5"
+   ],
+   "python_reported": null,
+   "python_used": "3.14",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "cristinalunaj/MMEmotionRecognition#11",
+   "url": "https://github.com/cristinalunaj/MMEmotionRecognition/issues/11",
+   "ecosystem": "numpy",
+   "created_at": "2024-03-13T15:41:30Z",
+   "title": "File requirements.txt has conflicts",
+   "roots": [
+    "datasets==1.17.0",
+    "ekphrasis==0.5.1",
+    "librosa==0.8.1",
+    "matplotlib==3.5.1",
+    "numba==0.54.1",
+    "numpy==1.22.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "datasets 1.17.0 depends on numpy>=1.17",
+    "ekphrasis 0.5.1 depends on numpy",
+    "librosa 0.8.1 depends on numpy>=1.15.0",
+    "matplotlib 3.5.1 depends on numpy>=1.17",
+    "numba 0.54.1 depends on numpy<1.21 and >=1.17"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "daswer123/xtts-webui#116",
+   "url": "https://github.com/daswer123/xtts-webui/issues/116",
+   "ecosystem": "transformers",
+   "created_at": "2024-12-14T11:12:34Z",
+   "title": "clone version fail",
+   "roots": [
+    "faster-whisper==1.0.1",
+    "transformers==4.36.2"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "faster-whisper 1.0.1 depends on tokenizers<0.16 and >=0.13",
+    "transformers 4.42.0 depends on tokenizers<0.20 and >=0.19"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "databricks-demos/dbdemos#216",
+   "url": "https://github.com/databricks-demos/dbdemos/issues/216",
+   "ecosystem": "langchain",
+   "created_at": "2025-05-02T17:51:36Z",
+   "title": "lakehouse-iot-platform --> 05.2 --> Inconsistent versions of langchain-community and langchain",
+   "roots": [
+    "langchain-community==0.2.16",
+    "langchain==0.3.19"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "davendw49/k2#18",
+   "url": "https://github.com/davendw49/k2/issues/18",
+   "ecosystem": "transformers",
+   "created_at": "2024-03-19T12:31:02Z",
+   "title": "Due to the dependencies conflict in the k2.yaml, running the k2 model is impossible. Please update the right file.",
+   "roots": [
+    "datasets==2.11.0",
+    "evaluate==0.4.0",
+    "gradio-client==0.1.3",
+    "gradio==3.27.0",
+    "huggingface-hub==0.13.3",
+    "transformers==4.32.0"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "datasets 2.11.0 depends on huggingface-hub<1.0.0 and >=0.11.0",
+    "evaluate 0.4.0 depends on huggingface-hub>=0.7.0",
+    "gradio 3.27.0 depends on huggingface-hub>=0.13.0",
+    "gradio-client 0.1.3 depends on huggingface-hub>=0.13.0",
+    "transformers 4.32.0 depends on huggingface-hub<1.0 and >=0.15.1"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "dmar-bonn/ipp-al#1",
+   "url": "https://github.com/dmar-bonn/ipp-al/issues/1",
+   "ecosystem": "pytorch",
+   "created_at": "2023-11-20T07:15:00Z",
+   "title": "How to solve this problem",
+   "roots": [
+    "pytorch-lightning==1.5.10",
+    "torch==1.10.2",
+    "torchvision==0.11.2"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "pytorch-lightning 1.5.10 depends on torch>=1.7.*",
+    "torchvision 0.11.2 depends on torch==1.10.1"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "eagle705/pytorch-bert-crf-ner#22",
+   "url": "https://github.com/eagle705/pytorch-bert-crf-ner/issues/22",
+   "ecosystem": "tensorflow",
+   "created_at": "2021-08-16T23:59:11Z",
+   "title": "pip install -r requirements.txt \uc2e4\ud589 \uc2dc \uc5d0\ub7ec ",
+   "roots": [
+    "tensorflow-estimator==2.4.0",
+    "tensorflow==2.5.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "tensorflow 2.5.0 depends on tensorflow-estimator<2.6.0 and >=2.5.0rc0"
+   ],
+   "python_reported": null,
+   "python_used": "3.9",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "earth-insights/SegEarth-R2#6",
+   "url": "https://github.com/earth-insights/SegEarth-R2/issues/6",
+   "ecosystem": "numpy",
+   "created_at": "2026-03-13T08:58:00Z",
+   "title": "When I was configuring the environment, an error occurred during the installation of the requirement.txt file.",
+   "roots": [
+    "accelerate==0.27.2",
+    "contourpy==1.3.2",
+    "deepspeed==0.10.0",
+    "fvcore==0.1.5.post20221221",
+    "imageio==2.37.0",
+    "matplotlib==3.10.5",
+    "numpy==1.26.4",
+    "opencv-python==4.12.0.88"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "accelerate 0.27.2 depends on numpy>=1.17",
+    "contourpy 1.3.2 depends on numpy>=1.23",
+    "deepspeed 0.10.0 depends on numpy",
+    "fvcore 0.1.5.post20221221 depends on numpy",
+    "imageio 2.37.0 depends on numpy",
+    "matplotlib 3.10.5 depends on numpy>=1.23",
+    "opencv-python 4.12.0.88 depends on numpy<2.3.0 and >=2; python_version >= \"3.9\""
+   ],
+   "python_reported": null,
+   "python_used": "3.14",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "enarjord/passivbot#524",
+   "url": "https://github.com/enarjord/passivbot/issues/524",
+   "ecosystem": "pandas",
+   "created_at": "2025-10-12T10:01:57Z",
+   "title": "Python3.11/3.13 is not supported[Windows]",
+   "roots": [
+    "numba==0.59.1",
+    "numpy==1.22.4",
+    "pandas==1.5.3"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "numba 0.59.1 depends on numpy<1.27 and >=1.22",
+    "pandas 1.5.3 depends on numpy>=1.21.0; python_version >= \"3.10\"",
+    "pandas 1.5.3 depends on numpy>=1.23.2; python_version >= \"3.11\""
+   ],
+   "python_reported": null,
+   "python_used": "3.14",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "enesagu/Object_detection_fastAPI_docker#23",
+   "url": "https://github.com/enesagu/Object_detection_fastAPI_docker/issues/23",
+   "ecosystem": "fastapi",
+   "created_at": "2025-10-17T02:39:14Z",
+   "title": "Docker Build Failed",
+   "roots": [
+    "fastapi==0.115.11",
+    "starlette==0.47.2"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "fastapi 0.115.11 depends on starlette<0.47.0 and >=0.40.0"
+   ],
+   "python_reported": "3.10",
+   "python_used": "3.10",
+   "python_source": "reported",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "facebookresearch/dinov2#451",
+   "url": "https://github.com/facebookresearch/dinov2/issues/451",
+   "ecosystem": "pytorch",
+   "created_at": "2024-08-01T18:42:45Z",
+   "title": "Docker multi-architecture build issues for DINOv2 API on AWS and Mac",
+   "roots": [
+    "torch==2.0.1",
+    "torchvision==0.15.1"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [],
+   "python_reported": "3.9",
+   "python_used": "3.9",
+   "python_source": "reported",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "facebookresearch/meshflow#10",
+   "url": "https://github.com/facebookresearch/meshflow/issues/10",
+   "ecosystem": "pytorch",
+   "created_at": "2026-06-23T17:07:02Z",
+   "title": "Installation fails on Windows 11 due to torch/torchvision version conflict",
+   "roots": [
+    "torch==2.8.0",
+    "torchvision==0.22.1+cu128"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "torchvision 0.22.1+cu128 depends on torch==2.7.1+cu128",
+    "torchvision 0.22.1 depends on torch==2.7.1"
+   ],
+   "python_reported": "3.10",
+   "python_used": "3.10",
+   "python_source": "reported",
+   "platform_reported": [
+    "windows"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "facebookresearch/vilbert-multi-task#101",
+   "url": "https://github.com/facebookresearch/vilbert-multi-task/issues/101",
+   "ecosystem": "numpy",
+   "created_at": "2021-06-24T09:16:21Z",
+   "title": "please check the requirements.txt, it can't be successfully used.",
+   "roots": [
+    "numpy==1.16.4",
+    "pytorch-transformers==1.0.0",
+    "tensorboardx==1.2",
+    "tensorflow==2.5.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "pytorch-transformers 1.0.0 depends on numpy",
+    "tensorboardx 1.2 depends on numpy",
+    "tensorflow 2.5.0 depends on numpy~=1.19.2"
+   ],
+   "python_reported": null,
+   "python_used": "3.9",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "feder-cr/Jobs_Applier_AI_Agent#1078",
+   "url": "https://github.com/feder-cr/Jobs_Applier_AI_Agent/issues/1078",
+   "ecosystem": "langchain",
+   "created_at": "2025-01-27T21:41:29Z",
+   "title": "[BUG]: Requirement dependency conflict, Resolution Impossible, requirements.txt pip install",
+   "roots": [
+    "langchain-anthropic==0.3.4",
+    "langchain-community==0.2.10",
+    "langchain-google-genai==1.0.10",
+    "langchain-ollama==0.1.3",
+    "langchain-openai==0.1.17",
+    "langchain-text-splitters==0.2.2",
+    "langchain==0.2.11",
+    "lib-resume-builder-aihawk==0.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "langchain 0.2.11 depends on langchain-core<0.3.0 and >=0.2.23",
+    "langchain-community 0.2.10 depends on langchain-core<0.3.0 and >=0.2.23",
+    "langchain-google-genai 1.0.10 depends on langchain-core<0.3 and >=0.2.33",
+    "langchain-ollama 0.1.3 depends on langchain-core<0.3.0 and >=0.2.36",
+    "langchain-openai 0.1.17 depends on langchain-core<0.3.0 and >=0.2.20",
+    "langchain-text-splitters 0.2.2 depends on langchain-core<0.3.0 and >=0.2.10",
+    "lib-resume-builder-aihawk 0.1 depends on langchain-core",
+    "langchain-anthropic 0.3.4 depends on langchain-core<0.4.0 and >=0.3.31"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "feram18/led-stock-ticker#46",
+   "url": "https://github.com/feram18/led-stock-ticker/issues/46",
+   "ecosystem": "pandas",
+   "created_at": "2025-06-08T20:03:20Z",
+   "title": "Install Error Pandas 2.2.0",
+   "roots": [
+    "pandas==2.1.3",
+    "yahooquery==2.4.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "yahooquery 2.4.1 depends on pandas>=2.2.0"
+   ],
+   "python_reported": "3.9",
+   "python_used": "3.9",
+   "python_source": "reported",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "flobz/psa_car_controller#716",
+   "url": "https://github.com/flobz/psa_car_controller/issues/716",
+   "ecosystem": "pydantic",
+   "created_at": "2023-12-27T08:36:44Z",
+   "title": "error when updating pip modules",
+   "roots": [
+    "psa-car-controller==3.2.0",
+    "pydantic==2.5.2"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "psa-car-controller 3.2.0 depends on pydantic<2.0.0 and >=1.9.0",
+    "psa-car-controller 3.2.0 depends on pydantic<2.0.0 and >=1.9.0"
+   ],
+   "python_reported": "3.10",
+   "python_used": "3.10",
+   "python_source": "reported",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "g4m3r0/ImageUpscaler#22",
+   "url": "https://github.com/g4m3r0/ImageUpscaler/issues/22",
+   "ecosystem": "tensorflow",
+   "created_at": "2025-09-29T20:22:07Z",
+   "title": "error with requirements.txt with keras 3.9.0",
+   "roots": [
+    "keras==3.9.0",
+    "tensorflow-intel==2.12.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "tensorflow-intel 2.12.1 depends on keras<2.13 and >=2.12.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "glhuilli/limbic#42",
+   "url": "https://github.com/glhuilli/limbic/issues/42",
+   "ecosystem": "scipy",
+   "created_at": "2022-02-17T10:39:15Z",
+   "title": "dependencies issues",
+   "roots": [
+    "blis==0.7.4",
+    "h5py==2.10.0",
+    "keras-applications==1.0.8",
+    "keras-preprocessing==1.1.2",
+    "matplotlib==3.0.3",
+    "msgpack-numpy==0.4.3.2",
+    "numpy==1.21.0",
+    "opt-einsum==3.3.0",
+    "pandas==0.24.2",
+    "patsy==0.5.1",
+    "scikit-learn==0.21.3",
+    "scipy==1.2.1",
+    "seaborn==0.9.0",
+    "spacy==2.3.5",
+    "tensorboard==2.4.0",
+    "tensorflow==2.4.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "blis 0.7.4 depends on numpy>=1.15.0",
+    "h5py 2.10.0 depends on numpy>=1.7",
+    "keras-applications 1.0.8 depends on numpy>=1.9.1",
+    "keras-preprocessing 1.1.2 depends on numpy>=1.9.1",
+    "matplotlib 3.0.3 depends on numpy>=1.10.0",
+    "msgpack-numpy 0.4.3.2 depends on numpy>=1.9.0",
+    "opt-einsum 3.3.0 depends on numpy>=1.7",
+    "pandas 0.24.2 depends on numpy>=1.12.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.10",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "google-parfait/federated-compute#13",
+   "url": "https://github.com/google-parfait/federated-compute/issues/13",
+   "ecosystem": "tensorflow",
+   "created_at": "2024-01-22T10:12:58Z",
+   "title": "Cannot install from pip due to conflicting absl-py dependency",
+   "roots": [
+    "absl-py==2.*",
+    "tensorflow-federated==0.68.0",
+    "tensorflow==2.14.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "tensorflow 2.14.0 depends on absl-py>=1.0.0",
+    "tensorflow-federated 0.68.0 depends on absl-py==1.* and >=1.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "macos",
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "google-research/sam#2",
+   "url": "https://github.com/google-research/sam/issues/2",
+   "ecosystem": "tensorflow",
+   "created_at": "2020-12-25T01:01:58Z",
+   "title": "requirements.txt problem",
+   "roots": [
+    "absl-py==0.11.0",
+    "jax==0.2.6",
+    "jaxlib==0.1.57",
+    "tensorboard==2.4.0",
+    "tensorflow-datasets==4.1.0",
+    "tensorflow-metadata==0.25.0",
+    "tensorflow==2.3.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "jax 0.2.6 depends on absl-py",
+    "jaxlib 0.1.57 depends on absl-py",
+    "tensorboard 2.4.0 depends on absl-py>=0.4",
+    "tensorflow 2.3.1 depends on absl-py>=0.7.0",
+    "tensorflow-datasets 4.1.0 depends on absl-py",
+    "tensorflow-metadata 0.25.0 depends on absl-py<0.11 and >=0.9"
+   ],
+   "python_reported": "3.6",
+   "python_used": "3.6",
+   "python_source": "reported",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "hacksider/Deep-Live-Cam#107",
+   "url": "https://github.com/hacksider/Deep-Live-Cam/issues/107",
+   "ecosystem": "opencv",
+   "created_at": "2024-08-10T02:52:00Z",
+   "title": "ERROR: Cannot install -r requirements.txt (line 13), -r requirements.txt (line 17), -r requirements.txt (line 4), -r requirements.txt (line 5), -r requirements.",
+   "roots": [
+    "insightface==0.7.3",
+    "numpy==1.23.5",
+    "onnx==1.16.0",
+    "onnxruntime-gpu==1.18.0",
+    "opencv-python==4.8.1.78",
+    "torchvision==0.15.2+cu118"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "opencv-python 4.8.1.78 depends on numpy>=1.21.2; python_version >= \"3.10\"",
+    "opencv-python 4.8.1.78 depends on numpy>=1.23.5; python_version >= \"3.11\"",
+    "opencv-python 4.8.1.78 depends on numpy>=1.17.0; python_version >= \"3.7\"",
+    "opencv-python 4.8.1.78 depends on numpy>=1.17.3; python_version >= \"3.8\"",
+    "opencv-python 4.8.1.78 depends on numpy>=1.19.3; python_version >= \"3.9\"",
+    "onnx 1.16.0 depends on numpy>=1.20",
+    "insightface 0.7.3 depends on numpy",
+    "torchvision 0.15.2+cu118 depends on numpy"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "hacksider/Deep-Live-Cam#1091",
+   "url": "https://github.com/hacksider/Deep-Live-Cam/issues/1091",
+   "ecosystem": "pytorch",
+   "created_at": "2025-04-19T08:26:24Z",
+   "title": "package version conflict",
+   "roots": [
+    "torch==2.6.0+cu118",
+    "torchvision==0.20.1+cu118"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "torchvision 0.20.1+cu118 depends on torch==2.5.1",
+    "torchvision 0.20.1 depends on torch==2.5.1"
+   ],
+   "python_reported": "3.10",
+   "python_used": "3.10",
+   "python_source": "reported",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "hacksider/Deep-Live-Cam#171",
+   "url": "https://github.com/hacksider/Deep-Live-Cam/issues/171",
+   "ecosystem": "opencv",
+   "created_at": "2024-08-11T06:38:18Z",
+   "title": "Conflicting dependencies ",
+   "roots": [
+    "insightface==0.7.3",
+    "numpy==1.23.5",
+    "onnx==1.16.0",
+    "onnxruntime-gpu==1.18.0",
+    "opencv-python==4.8.1.78",
+    "torchvision==0.15.2+cu118"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "opencv-python 4.8.1.78 depends on numpy>=1.21.2; python_version >= \"3.10\"",
+    "opencv-python 4.8.1.78 depends on numpy>=1.23.5; python_version >= \"3.11\"",
+    "opencv-python 4.8.1.78 depends on numpy>=1.17.0; python_version >= \"3.7\"",
+    "opencv-python 4.8.1.78 depends on numpy>=1.17.3; python_version >= \"3.8\"",
+    "opencv-python 4.8.1.78 depends on numpy>=1.19.3; python_version >= \"3.9\"",
+    "onnx 1.16.0 depends on numpy>=1.20",
+    "insightface 0.7.3 depends on numpy",
+    "torchvision 0.15.2+cu118 depends on numpy"
+   ],
+   "python_reported": "3.11",
+   "python_used": "3.11",
+   "python_source": "reported",
+   "platform_reported": [
+    "windows"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "hacksider/Deep-Live-Cam#318",
+   "url": "https://github.com/hacksider/Deep-Live-Cam/issues/318",
+   "ecosystem": "opencv",
+   "created_at": "2024-08-14T14:27:26Z",
+   "title": "pip install -r requirements.txt error",
+   "roots": [
+    "gfpgan==1.3.8",
+    "insightface==0.7.3",
+    "onnx==1.16.0",
+    "onnxruntime-gpu==1.18.0",
+    "opencv-python==4.8.1.78",
+    "opennsfw2==0.10.2",
+    "tensorflow-intel==2.12.1",
+    "torchvision==0.15.2+cu118"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "opencv-python 4.8.1.78 depends on numpy>=1.21.2; python_version >= \"3.10\"",
+    "opencv-python 4.8.1.78 depends on numpy>=1.23.5; python_version >= \"3.11\"",
+    "opencv-python 4.8.1.78 depends on numpy>=1.17.0; python_version >= \"3.7\"",
+    "opencv-python 4.8.1.78 depends on numpy>=1.17.3; python_version >= \"3.8\"",
+    "opencv-python 4.8.1.78 depends on numpy>=1.19.3; python_version >= \"3.9\"",
+    "onnx 1.16.0 depends on numpy>=1.20",
+    "insightface 0.7.3 depends on numpy",
+    "torchvision 0.15.2+cu118 depends on numpy"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "macos"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "hacksider/Deep-Live-Cam#471",
+   "url": "https://github.com/hacksider/Deep-Live-Cam/issues/471",
+   "ecosystem": "opencv",
+   "created_at": "2024-08-26T19:03:25Z",
+   "title": "I created a new environment using venv to run pip install -r requirements.txt but it still failed",
+   "roots": [
+    "insightface==0.7.3",
+    "numpy==1.23.5",
+    "onnx==1.16.0",
+    "onnxruntime-gpu==1.18.0",
+    "opencv-python==4.8.1.78",
+    "torchvision==0.15.2+cu118"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "opencv-python 4.8.1.78 depends on numpy>=1.21.2; python_version >= \"3.10\"",
+    "opencv-python 4.8.1.78 depends on numpy>=1.23.5; python_version >= \"3.11\"",
+    "opencv-python 4.8.1.78 depends on numpy>=1.17.0; python_version >= \"3.7\"",
+    "opencv-python 4.8.1.78 depends on numpy>=1.17.3; python_version >= \"3.8\"",
+    "opencv-python 4.8.1.78 depends on numpy>=1.19.3; python_version >= \"3.9\"",
+    "onnx 1.16.0 depends on numpy>=1.20",
+    "insightface 0.7.3 depends on numpy",
+    "torchvision 0.15.2+cu118 depends on numpy"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "hacksider/Deep-Live-Cam#603",
+   "url": "https://github.com/hacksider/Deep-Live-Cam/issues/603",
+   "ecosystem": "opencv",
+   "created_at": "2024-09-18T13:11:24Z",
+   "title": "BUG: The user requested numpy<2 and >=1.23.5",
+   "roots": [
+    "gfpgan==1.3.8",
+    "insightface==0.7.3",
+    "onnx==1.16.0",
+    "onnxruntime-gpu==1.18.0",
+    "opencv-python==4.8.1.78",
+    "opennsfw2==0.10.2",
+    "tensorflow-intel==2.12.1",
+    "torchvision==0.15.2+cu118"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "opencv-python 4.8.1.78 depends on numpy>=1.21.2; python_version >= \"3.10\"",
+    "opencv-python 4.8.1.78 depends on numpy>=1.23.5; python_version >= \"3.11\"",
+    "opencv-python 4.8.1.78 depends on numpy>=1.17.0; python_version >= \"3.7\"",
+    "opencv-python 4.8.1.78 depends on numpy>=1.17.3; python_version >= \"3.8\"",
+    "opencv-python 4.8.1.78 depends on numpy>=1.19.3; python_version >= \"3.9\"",
+    "onnx 1.16.0 depends on numpy>=1.20",
+    "insightface 0.7.3 depends on numpy",
+    "torchvision 0.15.2+cu118 depends on numpy"
+   ],
+   "python_reported": "3.11",
+   "python_used": "3.11",
+   "python_source": "reported",
+   "platform_reported": [
+    "windows"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "hacksider/Deep-Live-Cam#90",
+   "url": "https://github.com/hacksider/Deep-Live-Cam/issues/90",
+   "ecosystem": "opencv",
+   "created_at": "2024-08-09T18:10:19Z",
+   "title": "Support Python > 3.10",
+   "roots": [
+    "insightface==0.7.3",
+    "numpy==1.23.5",
+    "onnx==1.16.0",
+    "onnxruntime-gpu==1.18.0",
+    "opencv-python==4.8.1.78",
+    "torchvision==0.15.2+cu118"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "opencv-python 4.8.1.78 depends on numpy>=1.21.2; python_version >= \"3.10\"",
+    "opencv-python 4.8.1.78 depends on numpy>=1.23.5; python_version >= \"3.11\"",
+    "opencv-python 4.8.1.78 depends on numpy>=1.17.0; python_version >= \"3.7\"",
+    "opencv-python 4.8.1.78 depends on numpy>=1.17.3; python_version >= \"3.8\"",
+    "opencv-python 4.8.1.78 depends on numpy>=1.19.3; python_version >= \"3.9\"",
+    "onnx 1.16.0 depends on numpy>=1.20",
+    "insightface 0.7.3 depends on numpy",
+    "torchvision 0.15.2+cu118 depends on numpy"
+   ],
+   "python_reported": "3.11",
+   "python_used": "3.11",
+   "python_source": "reported",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "hwakabh/random-travelers#144",
+   "url": "https://github.com/hwakabh/random-travelers/issues/144",
+   "ecosystem": "pydantic",
+   "created_at": "2025-04-22T05:14:57Z",
+   "title": "chore(deps): fix deployment error on Heroku",
+   "roots": [
+    "pydantic==2.11.3",
+    "pydantic_core==2.34.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "pydantic 2.11.3 depends on pydantic-core==2.33.1"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "intel/intel-extension-for-pytorch#793",
+   "url": "https://github.com/intel/intel-extension-for-pytorch/issues/793",
+   "ecosystem": "pytorch",
+   "created_at": "2025-03-11T12:58:27Z",
+   "title": "Dependency conflict between IPEX 2.6 XPU and PyTorch 2.6 XPU",
+   "roots": [
+    "dpcpp-cpp-rt==2025.0.4",
+    "torch==2.6.0+xpu"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "torch 2.6.0+xpu depends on intel-sycl-rt==2025.0.2",
+    "dpcpp-cpp-rt 2025.0.4 depends on intel-sycl-rt==2025.0.4"
+   ],
+   "python_reported": "3.12",
+   "python_used": "3.12",
+   "python_source": "reported",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "itzreqle/project-sorush#1",
+   "url": "https://github.com/itzreqle/project-sorush/issues/1",
+   "ecosystem": "langchain",
+   "created_at": "2025-11-29T14:47:12Z",
+   "title": "dependency conflict",
+   "roots": [
+    "langchain-classic==1.0.0",
+    "langchain-core==1.1.0",
+    "langchain-elasticsearch==0.4.0",
+    "langchain-text-splitters==1.0.0",
+    "langchain==1.1.0",
+    "langgraph-checkpoint==3.0.1",
+    "langgraph-prebuilt==1.0.5",
+    "langgraph==1.0.4"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "langchain 1.1.0 depends on langchain-core<2.0.0 and >=1.1.0",
+    "langgraph 1.0.4 depends on langchain-core>=0.1",
+    "langgraph-checkpoint 3.0.1 depends on langchain-core>=0.2.38",
+    "langgraph-prebuilt 1.0.5 depends on langchain-core>=1.0.0",
+    "langchain-classic 1.0.0 depends on langchain-core<2.0.0 and >=1.0.0",
+    "langchain-text-splitters 1.0.0 depends on langchain-core<2.0.0 and >=1.0.0",
+    "langchain-elasticsearch 0.4.0 depends on langchain-core<0.4.0 and >=0.3.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.14",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "jetsonmom/Attendance#1",
+   "url": "https://github.com/jetsonmom/Attendance/issues/1",
+   "ecosystem": "opencv",
+   "created_at": "2023-08-13T10:33:15Z",
+   "title": "  Building wheel for dlib (PEP 517) ... -for me so difficult",
+   "roots": [
+    "numpy==1.17.4",
+    "opencv-python==4.5.2.54"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "opencv-python 4.5.2.54 depends on numpy>=1.19.3"
+   ],
+   "python_reported": "3.8",
+   "python_used": "3.8",
+   "python_source": "reported",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "jianchang512/vocal-separate#10",
+   "url": "https://github.com/jianchang512/vocal-separate/issues/10",
+   "ecosystem": "tensorflow",
+   "created_at": "2024-04-20T07:23:29Z",
+   "title": "tensorflow these package versions have conflicting dependencies",
+   "roots": [
+    "spleeter==2.1.0",
+    "tensorflow-intel==2.16.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "tensorflow-intel 2.16.1 depends on numpy<2.0.0 and >=1.26.0; python_version >= \"3.12\"",
+    "spleeter 2.1.0 depends on numpy<1.19.0 and >=1.16.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "jumpstarter-dev/jumpstarter#1163",
+   "url": "https://github.com/jumpstarter-dev/jumpstarter/issues/1163",
+   "ecosystem": "pydantic",
+   "created_at": "2026-10-01T05:29:34Z",
+   "title": "pip installation broken on python 3.12",
+   "roots": [
+    "anyio==4.10.0",
+    "mcp-types==2.0.0",
+    "mcp==2.0.0",
+    "mitmproxy==12.0.0",
+    "pydantic==2.13.5"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "anyio 4.10.0 depends on typing_extensions>=4.5; python_version < \"3.13\"",
+    "mcp 2.0.0 depends on typing-extensions>=4.13.0",
+    "mcp-types 2.0.0 depends on typing-extensions>=4.13.0",
+    "mitmproxy 12.0.0 depends on typing-extensions<=4.14 and >=4.13.2; python_version < \"3.13\"",
+    "pydantic 2.13.5 depends on typing-extensions>=4.14.1",
+    "pydantic 2.13.4 depends on typing-extensions>=4.14.1",
+    "pydantic 2.13.3 depends on typing-extensions>=4.14.1",
+    "pydantic 2.13.2 depends on typing-extensions>=4.14.1"
+   ],
+   "python_reported": null,
+   "python_used": "3.14",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "jupyter/nbgrader#1948",
+   "url": "https://github.com/jupyter/nbgrader/issues/1948",
+   "ecosystem": "jupyter",
+   "created_at": "2025-01-17T11:28:11Z",
+   "title": "NBgrader does not install under Jupyterlab 4.3.0+",
+   "roots": [
+    "jupyterlab==4.3.1",
+    "nbgrader==0.9.4"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "kaist-dmlab/TimePEFT#8",
+   "url": "https://github.com/kaist-dmlab/TimePEFT/issues/8",
+   "ecosystem": "transformers",
+   "created_at": "2026-11-10T09:31:03Z",
+   "title": "`pip install -r requirements.txt` fails: transformers==4.44.2 conflicts with momentfm==0.1.4",
+   "roots": [
+    "momentfm==0.1.4",
+    "transformers==4.44.2"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "momentfm 0.1.4 depends on transformers==4.33.3"
+   ],
+   "python_reported": "3.10",
+   "python_used": "3.10",
+   "python_source": "reported",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "ksharma6/Inbox0#51",
+   "url": "https://github.com/ksharma6/Inbox0/issues/51",
+   "ecosystem": "pydantic",
+   "created_at": "2026-04-10T01:45:16Z",
+   "title": "[BUG] Pydantic-core dependency conflict",
+   "roots": [
+    "pydantic==2.12.5",
+    "pydantic_core==2.45.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "pydantic 2.12.5 depends on pydantic-core==2.41.5",
+    "pydantic 2.11.10 depends on pydantic-core==2.33.2"
+   ],
+   "python_reported": null,
+   "python_used": "3.14",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "kuixu/alphafold#20",
+   "url": "https://github.com/kuixu/alphafold/issues/20",
+   "ecosystem": "scipy",
+   "created_at": "2023-12-07T03:05:54Z",
+   "title": "pip3 install requirement are not compatible",
+   "roots": [
+    "biopython==1.79",
+    "chex==0.0.7",
+    "dm-haiku==0.0.4",
+    "h5py==3.1.0",
+    "jax==0.2.14",
+    "jaxlib==0.4.13",
+    "numpy==1.19.5",
+    "scipy==1.7.0",
+    "tensorflow==2.5.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "biopython 1.79 depends on numpy",
+    "chex 0.0.7 depends on numpy>=1.18.0",
+    "dm-haiku 0.0.4 depends on numpy>=1.18.0",
+    "jax 0.2.14 depends on numpy>=1.12",
+    "scipy 1.7.0 depends on numpy<1.23.0 and >=1.16.5",
+    "tensorflow 2.5.1 depends on numpy~=1.19.2",
+    "h5py 3.1.0 depends on numpy>=1.17.5; python_version == \"3.8\"",
+    "jaxlib 0.4.13 depends on numpy>=1.21"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "kyegomez/swarms#308",
+   "url": "https://github.com/kyegomez/swarms/issues/308",
+   "ecosystem": "pydantic",
+   "created_at": "2023-12-15T00:10:06Z",
+   "title": "[BUG] Dependency conflicts",
+   "roots": [
+    "langchain==0.0.333",
+    "pydantic==1.10.12",
+    "simpleaichat==0.2.2"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "langchain 0.0.333 depends on pydantic<3 and >=1",
+    "simpleaichat 0.2.2 depends on pydantic>=2.0"
+   ],
+   "python_reported": "3.10",
+   "python_used": "3.10",
+   "python_source": "reported",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "leonarduk/allotmint#3099",
+   "url": "https://github.com/leonarduk/allotmint/issues/3099",
+   "ecosystem": "pydantic",
+   "created_at": "2026-05-23T08:26:36Z",
+   "title": "fix(deps): typing_extensions~=4.12.2 in backend/requirements.txt blocks Docker build \u2014 pydantic 2.13.4 requires >=4.14.1",
+   "roots": [
+    "pydantic==2.13.4",
+    "selenium==4.24.0",
+    "starlette==0.49.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "pydantic 2.13.4 depends on typing-extensions>=4.14.1",
+    "starlette 0.49.1 depends on typing-extensions>=4.10.0; python_version < \"3.13\"",
+    "selenium 4.24.0 depends on typing_extensions~=4.9"
+   ],
+   "python_reported": null,
+   "python_used": "3.14",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "lieyanqzu/SummaryPlugin#1",
+   "url": "https://github.com/lieyanqzu/SummaryPlugin/issues/1",
+   "ecosystem": "langchain",
+   "created_at": "2023-09-07T15:28:31Z",
+   "title": "\u5b89\u88c5\u65f6\u62a5\u9519\u5305\u53d1\u751f\u51b2\u7a81\uff0c\u964d\u7ea7\u5b89\u88c5\u4f9d\u7136\u6ca1\u6709\u6210\u529f",
+   "roots": [
+    "bilibili-api==9.1.0",
+    "langchain==0.0.138"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "langchain 0.0.138 depends on aiohttp<4.0.0 and >=3.8.3",
+    "bilibili-api 9.1.0 depends on aiohttp~=3.7.4.post0"
+   ],
+   "python_reported": null,
+   "python_used": "3.11",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "lllyasviel/Fooocus#1457",
+   "url": "https://github.com/lllyasviel/Fooocus/issues/1457",
+   "ecosystem": "opencv",
+   "created_at": "2023-12-17T00:40:54Z",
+   "title": "Requirement Conficts",
+   "roots": [
+    "accelerate==0.21.0",
+    "gradio==3.41.2",
+    "numpy==1.23.5",
+    "onnxruntime==1.16.3",
+    "opencv-contrib-python==4.8.0.74",
+    "pytorch-lightning==1.9.4",
+    "scipy==1.9.3",
+    "torchsde==0.2.5",
+    "transformers==4.30.2"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "torchsde 0.2.5 depends on numpy>=1.19.*; python_version >= \"3.7\"",
+    "transformers 4.30.2 depends on numpy>=1.17",
+    "accelerate 0.21.0 depends on numpy>=1.17",
+    "scipy 1.9.3 depends on numpy<1.26.0 and >=1.18.5",
+    "pytorch-lightning 1.9.4 depends on numpy>=1.17.2",
+    "gradio 3.41.2 depends on numpy~=1.0",
+    "opencv-contrib-python 4.8.0.74 depends on numpy>=1.21.2; python_version >= \"3.10\"",
+    "opencv-contrib-python 4.8.0.74 depends on numpy>=1.21.4; python_version >= \"3.10\" and platform_system == \"Darwin\""
+   ],
+   "python_reported": "3.11",
+   "python_used": "3.11",
+   "python_source": "reported",
+   "platform_reported": [
+    "macos"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "logan-zou/Chat_with_Datawhale_langchain#10",
+   "url": "https://github.com/logan-zou/Chat_with_Datawhale_langchain/issues/10",
+   "ecosystem": "langchain",
+   "created_at": "2024-11-11T02:10:40Z",
+   "title": "\u4f9d\u8d56\u6a21\u5757\u51b2\u7a81",
+   "roots": [
+    "altair==5.1.2",
+    "gradio-client==0.7.0",
+    "gradio==3.40.1",
+    "huggingface-hub==0.17.3",
+    "ipykernel==6.23.1",
+    "langchain-core==0.2.43",
+    "marshmallow==3.20.1",
+    "matplotlib==3.8.1",
+    "onnxruntime==1.16.2",
+    "packaging==23.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "altair 5.1.2 depends on packaging",
+    "gradio 3.40.1 depends on packaging",
+    "gradio-client 0.7.0 depends on packaging",
+    "huggingface-hub 0.17.3 depends on packaging>=20.9",
+    "ipykernel 6.23.1 depends on packaging",
+    "marshmallow 3.20.1 depends on packaging>=17.0",
+    "matplotlib 3.8.1 depends on packaging>=20.0",
+    "onnxruntime 1.16.2 depends on packaging"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "logan-zou/Chat_with_Datawhale_langchain#4",
+   "url": "https://github.com/logan-zou/Chat_with_Datawhale_langchain/issues/4",
+   "ecosystem": "langchain",
+   "created_at": "2024-05-27T12:17:03Z",
+   "title": "dependency package version conflict",
+   "roots": [
+    "langchain-community==0.0.31",
+    "langchain==0.0.292",
+    "langsmith==0.0.63"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "langchain 0.0.292 depends on langsmith<0.1.0 and >=0.0.21",
+    "langchain-community 0.0.31 depends on langsmith<0.2.0 and >=0.1.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "ltgoslo/NARC#1",
+   "url": "https://github.com/ltgoslo/NARC/issues/1",
+   "ecosystem": "transformers",
+   "created_at": "2023-06-29T12:32:16Z",
+   "title": "ERROR: No matching distribution found for tokenizers==0.13.2.dev0",
+   "roots": [
+    "tokenizers==0.13.2",
+    "transformers==3.2.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "transformers 3.2.0 depends on tokenizers==0.8.1.rc2"
+   ],
+   "python_reported": "3.9",
+   "python_used": "3.9",
+   "python_source": "reported",
+   "platform_reported": [
+    "windows"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "marcelo-earth/generative-manim#29",
+   "url": "https://github.com/marcelo-earth/generative-manim/issues/29",
+   "ecosystem": "langchain",
+   "created_at": "2024-09-19T09:19:35Z",
+   "title": "Installation requirements conflicted",
+   "roots": [
+    "langchain-openai==0.1.6",
+    "openai==1.16.2"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "langchain-openai 0.1.6 depends on openai<2.0.0 and >=1.24.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "mehdiborji/nanoranger#7",
+   "url": "https://github.com/mehdiborji/nanoranger/issues/7",
+   "ecosystem": "numpy",
+   "created_at": "2024-08-29T05:41:39Z",
+   "title": "Dependency Conflict",
+   "roots": [
+    "numpy==1.20.0",
+    "pandas==1.3.5"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "pandas 1.3.5 depends on numpy>=1.21.0; python_version >= \"3.10\""
+   ],
+   "python_reported": "3.11",
+   "python_used": "3.11",
+   "python_source": "reported",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "menyifang/MIMO#37",
+   "url": "https://github.com/menyifang/MIMO/issues/37",
+   "ecosystem": "transformers",
+   "created_at": "2025-12-12T04:25:59Z",
+   "title": "Package conflict errors",
+   "roots": [
+    "accelerate==0.33.0",
+    "controlnet-aux==0.0.7",
+    "gradio==5.33.0",
+    "huggingface-hub==0.25.0",
+    "transformers==4.42.4"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "accelerate 0.33.0 depends on huggingface-hub>=0.21.0",
+    "controlnet-aux 0.0.7 depends on huggingface_hub",
+    "transformers 4.42.4 depends on huggingface-hub<1.0 and >=0.23.2",
+    "gradio 5.33.0 depends on huggingface-hub>=0.28.1"
+   ],
+   "python_reported": "3.10",
+   "python_used": "3.10",
+   "python_source": "reported",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "mgflast/easymode#14",
+   "url": "https://github.com/mgflast/easymode/issues/14",
+   "ecosystem": "tensorflow",
+   "created_at": "2026-05-07T12:49:39Z",
+   "title": "Tensorflow and protobuf conflicting dependencies",
+   "roots": [
+    "protobuf==3.20.3",
+    "tensorflow==2.11.0"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [],
+   "python_reported": null,
+   "python_used": "3.14",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "microsoft/SoM#14",
+   "url": "https://github.com/microsoft/SoM/issues/14",
+   "ecosystem": "opencv",
+   "created_at": "2023-12-06T07:25:13Z",
+   "title": "Dependency Conflict Error When Installing SEEM from GitHub Repository",
+   "roots": [
+    "accelerate==0.23.0",
+    "cityscapesscripts==2.2.2",
+    "deepspeed==0.10.3",
+    "fvcore==0.1.5.post20221221",
+    "gradio==3.42.0",
+    "mup==1.0.0",
+    "opencv-python==4.8.1.78",
+    "seem==1.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "seem 1.0 depends on numpy==1.23.1",
+    "accelerate 0.23.0 depends on numpy>=1.17",
+    "cityscapesscripts 2.2.2 depends on numpy",
+    "deepspeed 0.10.3 depends on numpy",
+    "fvcore 0.1.5.post20221221 depends on numpy",
+    "gradio 3.42.0 depends on numpy~=1.0",
+    "mup 1.0.0 depends on numpy",
+    "opencv-python 4.8.1.78 depends on numpy>=1.21.2; python_version >= \"3.10\""
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "macos"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "microsoft/azuredatastudio#26075",
+   "url": "https://github.com/microsoft/azuredatastudio/issues/26075",
+   "ecosystem": "jupyter",
+   "created_at": "2024-11-23T15:09:48Z",
+   "title": "Trying to activate Python or PowerShell Kernel failure",
+   "roots": [
+    "ipykernel==5.5.5",
+    "jupyter==1.0.0",
+    "jupyterlab==4.2.6"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [],
+   "python_reported": "3.8",
+   "python_used": "3.8",
+   "python_source": "reported",
+   "platform_reported": [
+    "windows"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "microsoft/azuredatastudio#26130",
+   "url": "https://github.com/microsoft/azuredatastudio/issues/26130",
+   "ecosystem": "jupyter",
+   "created_at": "2025-01-04T02:13:20Z",
+   "title": "Failed to change Kernel to Python 3",
+   "roots": [
+    "ipykernel==5.5.5",
+    "jupyter==1.0.0"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "windows"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "mikecokina/puppet-warp#9",
+   "url": "https://github.com/mikecokina/puppet-warp/issues/9",
+   "ecosystem": "opencv",
+   "created_at": "2024-03-06T22:18:11Z",
+   "title": "opencv version",
+   "roots": [
+    "opencv-python==4.7.0.72",
+    "puppet-warp==0.2"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "puppet-warp 0.2 depends on opencv-python==4.5.4.60"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "mkocabas/VIBE#161",
+   "url": "https://github.com/mkocabas/VIBE/issues/161",
+   "ecosystem": "tensorflow",
+   "created_at": "2020-12-09T23:58:37Z",
+   "title": "[BUG] requirements.txt installment conflict ERROR: Cannot install -r requirements.txt (line 17) and tensorboard==2.1.0 because these package versions have confl",
+   "roots": [
+    "tensorboard==2.1.0",
+    "tensorflow==1.15.4"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "tensorflow 1.15.4 depends on tensorboard<1.16.0 and >=1.15.0"
+   ],
+   "python_reported": "3.7",
+   "python_used": "3.7",
+   "python_source": "reported",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "mmtigers/my_python_project#647",
+   "url": "https://github.com/mmtigers/my_python_project/issues/647",
+   "ecosystem": "pydantic",
+   "created_at": "2026-09-16T14:25:53Z",
+   "title": "[A] requirements.txt \u304c pip freeze \u5f62\u5f0f\u306e\u305f\u3081 Dependabot \u30b0\u30eb\u30fc\u30d7\u66f4\u65b0\u304c ResolutionImpossible \u306b\u306a\u308b(requirements.in + pip-compile \u3078\u79fb\u884c)",
+   "roots": [
+    "pydantic==2.13.5",
+    "pydantic_core==2.49.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "pydantic 2.13.5 depends on pydantic-core==2.46.5"
+   ],
+   "python_reported": null,
+   "python_used": "3.14",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "naver/dust3r#229",
+   "url": "https://github.com/naver/dust3r/issues/229",
+   "ecosystem": "pandas",
+   "created_at": "2025-06-24T03:00:51Z",
+   "title": "About Waymo Open Dataset preprocessing",
+   "roots": [
+    "matplotlib==3.6.1",
+    "pandas==1.5.3",
+    "waymo-open-dataset-tf-2-12-0==1.6.4"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "waymo-open-dataset-tf-2-12-0 1.6.4 depends on numpy==1.23",
+    "matplotlib 3.6.1 depends on numpy>=1.19",
+    "pandas 1.5.3 depends on numpy>=1.21.0; python_version >= \"3.10\"",
+    "pandas 1.5.3 depends on numpy>=1.23.2; python_version >= \"3.11\""
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "neonbjb/tortoise-tts#857",
+   "url": "https://github.com/neonbjb/tortoise-tts/issues/857",
+   "ecosystem": "transformers",
+   "created_at": "2025-05-08T13:13:06Z",
+   "title": "Installation error `ERROR: Cannot install tortoise-tts and tortoise-tts==3.0.0 because these package versions have conflicting dependencies.`",
+   "roots": [
+    "tortoise-tts==3.0.0",
+    "transformers==4.31.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "tortoise-tts 3.0.0 depends on tokenizers==0.14.0",
+    "transformers 4.31.0 depends on tokenizers!=0.11.3, <0.14 and >=0.11.1"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "windows",
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "netzbegruenung/Gruenerator#3303",
+   "url": "https://github.com/netzbegruenung/Gruenerator/issues/3303",
+   "ecosystem": "pydantic",
+   "created_at": "2026-09-15T17:54:08Z",
+   "title": "Dependabot's pip group edits the uv-compiled closure and proposes impossible versions",
+   "roots": [
+    "pydantic-core==2.49.0",
+    "pydantic==2.13.5"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "pydantic 2.13.5 depends on pydantic-core==2.46.5"
+   ],
+   "python_reported": null,
+   "python_used": "3.14",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "neulab/BARTScore#46",
+   "url": "https://github.com/neulab/BARTScore/issues/46",
+   "ecosystem": "scipy",
+   "created_at": "2024-05-01T02:53:25Z",
+   "title": "package versions have conflicting dependencies.",
+   "roots": [
+    "fsspec==0.8.7",
+    "scipy==1.4.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "neurobagel/federation-api#176",
+   "url": "https://github.com/neurobagel/federation-api/issues/176",
+   "ecosystem": "fastapi",
+   "created_at": "2025-04-22T21:27:47Z",
+   "title": "Fix dependency conflict with starlette",
+   "roots": [
+    "fastapi==0.110.1",
+    "starlette==0.40.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "fastapi 0.110.1 depends on starlette<0.38.0 and >=0.37.2"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "nod-ai/amd-shark-ai#459",
+   "url": "https://github.com/nod-ai/amd-shark-ai/issues/459",
+   "ecosystem": "transformers",
+   "created_at": "2024-11-08T20:25:52Z",
+   "title": "Overly strict sharktank version dependencies",
+   "roots": [
+    "diffusers==0.29.0.dev0",
+    "sharktank==2.9.0.dev0",
+    "transformers==4.37.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "diffusers 0.29.0.dev0 depends on huggingface-hub>=0.23.2",
+    "transformers 4.37.1 depends on huggingface-hub<1.0 and >=0.19.3",
+    "sharktank 2.9.0.dev0 depends on huggingface-hub==0.22.2"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "noisefactorllc/noisemaker#376",
+   "url": "https://github.com/noisefactorllc/noisemaker/issues/376",
+   "ecosystem": "tensorflow",
+   "created_at": "2026-10-18T10:09:07Z",
+   "title": "GAP-047: The Python version range admits versions where install fails, keeps an end-of-life floor, and CI skips the Docker version",
+   "roots": [
+    "noisemaker==1.0",
+    "tensorflow==2.22.0rc0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "noisemaker 1.0 depends on h5py<3.15.0 and >=3.11.0",
+    "tensorflow 2.22.0rc0 depends on h5py~=3.15.1"
+   ],
+   "python_reported": "3.13",
+   "python_used": "3.13",
+   "python_source": "reported",
+   "platform_reported": [
+    "windows",
+    "macos",
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "ntoskernel/deepsecrets#10",
+   "url": "https://github.com/ntoskernel/deepsecrets/issues/10",
+   "ecosystem": "fastapi",
+   "created_at": "2025-01-15T13:13:08Z",
+   "title": "Update pydantic dependency to >2.0.0",
+   "roots": [
+    "deepsecrets==1.2.0",
+    "fastapi==0.115.4",
+    "pydantic==2.9.2"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "fastapi 0.115.4 depends on pydantic!=1.8, !=1.8.1, !=2.0.0, !=2.0.1, !=2.1.0, <3.0.0 and >=1.7.4",
+    "deepsecrets 1.2.0 depends on pydantic<2.0.0 and >=1.10.14"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "oisee/odata_mcp#8",
+   "url": "https://github.com/oisee/odata_mcp/issues/8",
+   "ecosystem": "pydantic",
+   "created_at": "2025-08-19T17:18:46Z",
+   "title": "Dependency conflicts",
+   "roots": [
+    "fastmcp==2.11.1",
+    "mcp==1.12.3",
+    "pydantic==2.10.6"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "mcp 1.12.3 depends on pydantic<3.0.0 and >=2.8.0",
+    "fastmcp 2.11.1 depends on pydantic>=2.11.7"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "omar-mohamed/ultimate-image-classification#6",
+   "url": "https://github.com/omar-mohamed/ultimate-image-classification/issues/6",
+   "ecosystem": "scipy",
+   "created_at": "2021-07-30T05:37:35Z",
+   "title": "Dependencies Conflict",
+   "roots": [
+    "scipy==1.3.1",
+    "tensorflow-gpu==2.1.0"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [],
+   "python_reported": null,
+   "python_used": "3.9",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "ortelius/fastapi-vuln-demo#22",
+   "url": "https://github.com/ortelius/fastapi-vuln-demo/issues/22",
+   "ecosystem": "fastapi",
+   "created_at": "2026-10-23T15:15:05Z",
+   "title": "Dependency update failed \u2014 manual intervention needed",
+   "roots": [
+    "fastapi==0.109.1",
+    "starlette==1.0.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "fastapi 0.109.1 depends on starlette<0.36.0 and >=0.35.0"
+   ],
+   "python_reported": "3.12",
+   "python_used": "3.12",
+   "python_source": "reported",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "phoebsc/Naturalistic-Free-Recall-Dataset#1",
+   "url": "https://github.com/phoebsc/Naturalistic-Free-Recall-Dataset/issues/1",
+   "ecosystem": "scipy",
+   "created_at": "2025-09-21T20:51:28Z",
+   "title": "Installation issues on m3 mac to get B_HMM.py running",
+   "roots": [
+    "fastdtw==0.3.4",
+    "hypertools==0.8.0",
+    "matplotlib==3.5.3",
+    "numpy==2.1.1",
+    "pandas==1.4.3",
+    "scikit-learn==0.24.1",
+    "scipy==1.9.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "fastdtw 0.3.4 depends on numpy",
+    "hypertools 0.8.0 depends on numpy>=1.10.4",
+    "matplotlib 3.5.3 depends on numpy>=1.17",
+    "pandas 1.4.3 depends on numpy>=1.21.0; python_version >= \"3.10\"",
+    "scikit-learn 0.24.1 depends on numpy>=1.13.3",
+    "scipy 1.9.1 depends on numpy<1.25.0 and >=1.18.5"
+   ],
+   "python_reported": "3.9",
+   "python_used": "3.9",
+   "python_source": "reported",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "ptuls/tabnet-modified#4",
+   "url": "https://github.com/ptuls/tabnet-modified/issues/4",
+   "ecosystem": "numpy",
+   "created_at": "2021-06-09T09:44:16Z",
+   "title": "Unable to execute run.sh (package incompatibilities?)",
+   "roots": [
+    "numpy==1.15.1",
+    "tensorflow-gpu==1.15.4"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "tensorflow-gpu 1.15.4 depends on numpy<1.19.0 and >=1.16.0"
+   ],
+   "python_reported": "3.7",
+   "python_used": "3.7",
+   "python_source": "reported",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "pytorch/executorch#9307",
+   "url": "https://github.com/pytorch/executorch/issues/9307",
+   "ecosystem": "pytorch",
+   "created_at": "2025-03-16T22:13:43Z",
+   "title": "(release/0.5) ./install_requirements.sh fails due to conflicting dependencies. ",
+   "roots": [
+    "timm==1.0.7",
+    "torch==2.6.0",
+    "torchaudio==2.6.0",
+    "torchvision==0.21.0"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "torchvision 0.21.0 depends on torch==2.6.0",
+    "timm 1.0.7 depends on torch",
+    "torchaudio 2.6.0 depends on torch==2.7.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "macos"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "pytorch/functorch#1072",
+   "url": "https://github.com/pytorch/functorch/issues/1072",
+   "ecosystem": "pytorch",
+   "created_at": "2022-12-01T13:21:57Z",
+   "title": "Torch version constraints incompatible with NVIDIA NGC PyTorch image",
+   "roots": [
+    "functorch==0.1.0",
+    "torch==1.11.0a0+17540c5"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "functorch 1.13.0 depends on torch<1.13.1 and >=1.13.0",
+    "functorch 0.2.1 depends on torch<1.13 and >=1.12.1",
+    "functorch 0.2.0 depends on torch<1.13 and >=1.12",
+    "functorch 0.1.1 depends on torch<1.12 and >=1.11",
+    "functorch 0.1.0 depends on torch<1.12 and >=1.11"
+   ],
+   "python_reported": "3.8",
+   "python_used": "3.8",
+   "python_source": "reported",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "pytorch/pytorch#154687",
+   "url": "https://github.com/pytorch/pytorch/issues/154687",
+   "ecosystem": "pytorch",
+   "created_at": "2025-05-29T23:23:59Z",
+   "title": "xpu: can't install latest nighly torch along with latest torchvision (torchvision depends on N-1 torch)",
+   "roots": [
+    "torch==2.8.0.dev20250529+xpu",
+    "torchvision==0.22.0.dev20250529+xpu"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "torchvision 0.22.0.dev20250529+xpu depends on torch==2.8.0.dev20250528"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "pytorch/pytorch#157476",
+   "url": "https://github.com/pytorch/pytorch/issues/157476",
+   "ecosystem": "pytorch",
+   "created_at": "2025-07-02T17:52:00Z",
+   "title": "torch 2.6 and torchvision 0.21.0 incompatibility?",
+   "roots": [
+    "torch==2.6.0",
+    "torchvision==0.21.0"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "ramachandran-lab/ML-MAGES#1",
+   "url": "https://github.com/ramachandran-lab/ML-MAGES/issues/1",
+   "ecosystem": "scipy",
+   "created_at": "2026-02-12T11:49:00Z",
+   "title": "Dependency conflicts in installation",
+   "roots": [
+    "chiscore==0.2.3",
+    "matplotlib==3.10.6",
+    "numpy==1.24.0",
+    "pandas==2.3.2",
+    "scikit-learn==1.3.2",
+    "scipy==1.16.2"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "chiscore 0.2.3 depends on numpy>=1.17",
+    "matplotlib 3.10.6 depends on numpy>=1.23",
+    "pandas 2.3.2 depends on numpy>=1.23.2; python_version == \"3.11\"",
+    "scikit-learn 1.3.2 depends on numpy<2.0 and >=1.17.3",
+    "scipy 1.16.2 depends on numpy<2.6 and >=1.25.2"
+   ],
+   "python_reported": "3.9",
+   "python_used": "3.9",
+   "python_source": "reported",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "rapidsai/build-planning#255",
+   "url": "https://github.com/rapidsai/build-planning/issues/255",
+   "ecosystem": "pytorch",
+   "created_at": "2026-02-25T17:49:24Z",
+   "title": "'torch' wheels not compatible with 'cuda-toolkit' (CUDA 12 only)",
+   "roots": [
+    "cuda-toolkit==12.*",
+    "nvidia-cudnn-cu12==9.10.2.21",
+    "nvidia-cusolver-cu12==11.7.1.2",
+    "torch==2.10.0+cu126"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "torch 2.10.0+cu126 depends on nvidia-cublas-cu12==12.6.4.1; platform_system == \"Linux\"",
+    "nvidia-cudnn-cu12 9.10.2.21 depends on nvidia-cublas-cu12",
+    "nvidia-cusolver-cu12 11.7.1.2 depends on nvidia-cublas-cu12",
+    "torch 2.10.0+cu126 depends on nvidia-cuda-nvrtc-cu12==12.6.77; platform_system == \"Linux\"",
+    "torch 2.6.0+cu126 depends on nvidia-cublas-cu12==12.6.4.1; platform_system == \"Linux\" and platform_machine == \"x86_64\"",
+    "nvidia-cudnn-cu12 9.5.1.17 depends on nvidia-cublas-cu12",
+    "nvidia-cusolver-cu12 11.7.1.2 depends on nvidia-cublas-cu12",
+    "torch 2.6.0+cu126 depends on nvidia-cuda-nvrtc-cu12==12.6.77; platform_system == \"Linux\" and platform_machine == \"x86_64\""
+   ],
+   "python_reported": null,
+   "python_used": "3.14",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "windows",
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "righteousrenegade/mick.ai#3",
+   "url": "https://github.com/righteousrenegade/mick.ai/issues/3",
+   "ecosystem": "langchain",
+   "created_at": "2024-08-03T10:12:59Z",
+   "title": "reqs.txt",
+   "roots": [
+    "langchain==0.1.4",
+    "langsmith==0.1.40"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "langchain 0.1.4 depends on langsmith<0.1 and >=0.0.83"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "rohankishore/Spotifyte#5",
+   "url": "https://github.com/rohankishore/Spotifyte/issues/5",
+   "ecosystem": "fastapi",
+   "created_at": "2024-02-23T10:28:55Z",
+   "title": "Install problem on Windows Python 3.11",
+   "roots": [
+    "fastapi==0.109.2",
+    "starlette==0.37.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "fastapi 0.109.2 depends on starlette<0.37.0 and >=0.36.3"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "ruizewang/CBIR-CNN#2",
+   "url": "https://github.com/ruizewang/CBIR-CNN/issues/2",
+   "ecosystem": "scipy",
+   "created_at": "2022-04-01T09:09:48Z",
+   "title": "Installation issue - INFO: pip is looking at multiple versions of pyyaml to determine which version is compatible with other requirements. ",
+   "roots": [
+    "absl-py==0.6.0",
+    "bleach==1.5.0",
+    "cycler==0.10.0",
+    "gast==0.2.0",
+    "grpcio==1.17.0",
+    "h5py==2.8.0",
+    "html5lib==0.9999999",
+    "keras==2.0.5",
+    "matplotlib==3.0.2",
+    "numpy==1.15.4",
+    "protobuf==3.6.1",
+    "python-dateutil==2.7.5",
+    "scipy==1.1.0",
+    "six==1.12.0",
+    "tensorboard==1.8.0",
+    "tensorflow==2.6.2",
+    "theano==1.0.3"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "absl-py 0.6.0 depends on six",
+    "bleach 1.5.0 depends on six",
+    "cycler 0.10.0 depends on six",
+    "grpcio 1.17.0 depends on six>=1.5.2",
+    "h5py 2.8.0 depends on six",
+    "html5lib 0.9999999 depends on six",
+    "keras 2.0.5 depends on six",
+    "protobuf 3.6.1 depends on six>=1.9"
+   ],
+   "python_reported": null,
+   "python_used": "3.10",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "sa-and/CORE#4",
+   "url": "https://github.com/sa-and/CORE/issues/4",
+   "ecosystem": "scipy",
+   "created_at": "2025-06-17T09:13:08Z",
+   "title": "Bug Report: gym==0.21.0 is not installable with pip>=24.1 due to invalid extras_require syntax",
+   "roots": [
+    "causalnex==0.12.1",
+    "contourpy==1.0.7",
+    "gym==0.21.0",
+    "imageio==2.25.0",
+    "matplotlib==3.6.3",
+    "numpy==1.23.5",
+    "pandas==1.5.3",
+    "patsy==0.5.3",
+    "pgmpy==0.1.19",
+    "pydoe2==1.3.0",
+    "pywavelets==1.4.1",
+    "scikit-image==0.19.3",
+    "scikit-learn==0.24.2",
+    "scipy==1.9.3",
+    "setuptools==65.5.0",
+    "stable-baselines3==1.7.0",
+    "statsmodels==0.13.5",
+    "tensorboard==2.12.0",
+    "tifffile==2023.1.23.1",
+    "wandb==0.14.2"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "tensorboard 2.12.0 depends on setuptools>=41.0.0",
+    "wandb 0.14.2 depends on setuptools",
+    "causalnex 0.12.1 depends on setuptools>=65.5.1",
+    "tensorboard 2.12.0 depends on setuptools>=41.0.0",
+    "wandb 0.14.2 depends on setuptools",
+    "causalnex 0.12.0 depends on setuptools>=65.5.1",
+    "tensorboard 2.12.0 depends on setuptools>=41.0.0",
+    "wandb 0.14.2 depends on setuptools"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "windows"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "semanticClimate/llmrag#14",
+   "url": "https://github.com/semanticClimate/llmrag/issues/14",
+   "ecosystem": "langchain",
+   "created_at": "2025-07-07T08:12:55Z",
+   "title": "Streamlit error",
+   "roots": [
+    "langchain-core==0.1.33",
+    "langchain==0.0.348"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "langchain 0.0.348 depends on langchain-core<0.1 and >=0.0.12"
+   ],
+   "python_reported": "3.13",
+   "python_used": "3.13",
+   "python_source": "reported",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "sgl-project/sglang#25069",
+   "url": "https://github.com/sgl-project/sglang/issues/25069",
+   "ecosystem": "pytorch",
+   "created_at": "2026-05-12T10:24:50Z",
+   "title": "Installing sglang 0.5.11 with cuda12.8",
+   "roots": [
+    "cuda-python==13.2.0",
+    "torch==2.11.0+cu128"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "torch 2.11.0+cu128 depends on cuda-bindings<13 and >=12.9.4; platform_system == \"Linux\"",
+    "cuda-python 13.2.0 depends on cuda-bindings~=13.2.0",
+    "cuda-python 13.1.1 depends on cuda-bindings~=13.1.1",
+    "cuda-python 13.1.0 depends on cuda-bindings~=13.1.0",
+    "cuda-python 13.0.3 depends on cuda-bindings~=13.0.3",
+    "cuda-python 13.0.2 depends on cuda-bindings~=13.0.2",
+    "cuda-python 13.0.1 depends on cuda-bindings~=13.0.1",
+    "cuda-python 13.0.0 depends on cuda-bindings~=13.0.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.14",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "shuangluoxss/ArkAutoHR#3",
+   "url": "https://github.com/shuangluoxss/ArkAutoHR/issues/3",
+   "ecosystem": "numpy",
+   "created_at": "2022-11-13T14:42:48Z",
+   "title": "requirements conflict",
+   "roots": [
+    "cnocr==1.2.2",
+    "gluoncv==0.6.0",
+    "matplotlib==3.3.4",
+    "mxnet==1.6.0",
+    "numpy==1.19.5"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "cnocr 1.2.2 depends on numpy<1.20.0 and >=1.14.0",
+    "gluoncv 0.6.0 depends on numpy",
+    "matplotlib 3.3.4 depends on numpy>=1.15",
+    "mxnet 1.6.0 depends on numpy<1.17.0 and >=1.8.2"
+   ],
+   "python_reported": null,
+   "python_used": "3.11",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "sperfu/scFAN#4",
+   "url": "https://github.com/sperfu/scFAN/issues/4",
+   "ecosystem": "tensorflow",
+   "created_at": "2022-10-12T22:29:36Z",
+   "title": "Trouble installing and running `predict_bulk_TF.py`",
+   "roots": [
+    "h5py==2.10.0",
+    "keras-applications==1.0.8",
+    "tensorflow==2.6.2"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "keras-applications 1.0.8 depends on h5py",
+    "tensorflow 2.6.2 depends on h5py~=3.1.0"
+   ],
+   "python_reported": "3.6",
+   "python_used": "3.6",
+   "python_source": "reported",
+   "platform_reported": [
+    "windows",
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "srbhr/Resume-Matcher#142",
+   "url": "https://github.com/srbhr/Resume-Matcher/issues/142",
+   "ecosystem": "pydantic",
+   "created_at": "2023-09-11T04:01:47Z",
+   "title": "Conflict in Dependency Versions: urllib3 and typing_extensions",
+   "roots": [
+    "altair==5.0.1",
+    "cohere==4.19.2",
+    "pydantic==1.10.11",
+    "qdrant-client==1.5.0",
+    "requests==2.31.0",
+    "streamlit==1.24.1",
+    "typer==0.9.0",
+    "typing_extensions==4.7.1",
+    "urllib3==2.0.3"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "requests 2.31.0 depends on urllib3<3 and >=1.21.1",
+    "cohere 4.19.2 depends on urllib3<3 and >=1.26",
+    "qdrant-client 1.5.0 depends on urllib3<2.0.0 and >=1.26.14",
+    "requests 2.31.0 depends on urllib3<3 and >=1.21.1",
+    "cohere 4.19.2 depends on urllib3<3 and >=1.26",
+    "qdrant-client 1.4.0 depends on urllib3<2.0.0 and >=1.26.14",
+    "requests 2.31.0 depends on urllib3<3 and >=1.21.1",
+    "cohere 4.19.2 depends on urllib3<3 and >=1.26"
+   ],
+   "python_reported": null,
+   "python_used": "3.11",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "windows"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "srbhr/Resume-Matcher#144",
+   "url": "https://github.com/srbhr/Resume-Matcher/issues/144",
+   "ecosystem": "pydantic",
+   "created_at": "2023-09-11T14:48:56Z",
+   "title": "Issue with docker pull ",
+   "roots": [
+    "cohere==4.19.2",
+    "pydantic==1.10.11",
+    "qdrant-client==1.5.1",
+    "requests==2.31.0",
+    "streamlit==1.24.1",
+    "typer==0.9.0",
+    "typing_extensions==4.7.1",
+    "urllib3==2.0.3"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "requests 2.31.0 depends on urllib3<3 and >=1.21.1",
+    "cohere 4.19.2 depends on urllib3<3 and >=1.26",
+    "qdrant-client 1.5.1 depends on urllib3<2.0.0 and >=1.26.14",
+    "requests 2.31.0 depends on urllib3<3 and >=1.21.1",
+    "cohere 4.19.2 depends on urllib3<3 and >=1.26",
+    "qdrant-client 1.5.0 depends on urllib3<2.0.0 and >=1.26.14",
+    "requests 2.31.0 depends on urllib3<3 and >=1.21.1",
+    "cohere 4.19.2 depends on urllib3<3 and >=1.26"
+   ],
+   "python_reported": null,
+   "python_used": "3.11",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "srbhr/Resume-Matcher#246",
+   "url": "https://github.com/srbhr/Resume-Matcher/issues/246",
+   "ecosystem": "fastapi",
+   "created_at": "2024-03-23T16:45:54Z",
+   "title": "Error in requirements.txt file",
+   "roots": [
+    "fastapi==0.109.1",
+    "typing_extensions==4.7.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "fastapi 0.109.1 depends on typing-extensions>=4.8.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "tensorspace-team/tensorspace-converter#27",
+   "url": "https://github.com/tensorspace-team/tensorspace-converter/issues/27",
+   "ecosystem": "tensorflow",
+   "created_at": "2021-11-19T16:07:28Z",
+   "title": "Conflicting package versions",
+   "roots": [
+    "keras==2.2.2",
+    "tensorflow==1.12.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "keras 2.2.2 depends on keras-applications==1.0.4",
+    "tensorflow 1.12.0 depends on keras-applications>=1.0.6"
+   ],
+   "python_reported": null,
+   "python_used": "3.10",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "tianrun-chen/SAM-Adapter-PyTorch#69",
+   "url": "https://github.com/tianrun-chen/SAM-Adapter-PyTorch/issues/69",
+   "ecosystem": "scipy",
+   "created_at": "2024-03-26T22:51:41Z",
+   "title": "Dependency issue",
+   "roots": [
+    "imageio==2.9.0",
+    "onnxruntime==1.14.1",
+    "opencv-python==4.7.0.72",
+    "scikit-learn==1.2.2",
+    "scipy==1.10.1",
+    "tensorboardx==2.6"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "imageio 2.9.0 depends on numpy",
+    "opencv-python 4.7.0.72 depends on numpy>=1.17.3; python_version >= \"3.8\"",
+    "opencv-python 4.7.0.72 depends on numpy>=1.17.0; python_version >= \"3.7\"",
+    "scikit-learn 1.2.2 depends on numpy>=1.17.3",
+    "scipy 1.10.1 depends on numpy<1.27.0 and >=1.19.5",
+    "tensorboardx 2.6 depends on numpy",
+    "onnxruntime 1.14.1 depends on numpy>=1.21.6"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "tyxsspa/AnyText2#16",
+   "url": "https://github.com/tyxsspa/AnyText2/issues/16",
+   "ecosystem": "pytorch",
+   "created_at": "2025-04-14T11:35:11Z",
+   "title": "\u5b89\u88c5\u73af\u5883\u5931\u8d25\uff0c\u5e93\u7248\u672c\u51b2\u7a81",
+   "roots": [
+    "fastapi==0.115.12",
+    "gradio-client==1.5.4",
+    "gradio==5.12.0",
+    "pyre-extensions==0.0.29",
+    "pytorch-lightning==1.5.0",
+    "streamlit==1.20.0",
+    "tensorflow==2.13.0",
+    "torch==2.0.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "gradio 5.12.0 depends on typing-extensions~=4.0",
+    "pytorch-lightning 1.5.0 depends on typing-extensions",
+    "streamlit 1.20.0 depends on typing-extensions>=3.10.0.0",
+    "tensorflow 2.13.0 depends on typing-extensions<4.6.0 and >=3.6.6",
+    "gradio-client 1.5.4 depends on typing-extensions~=4.0",
+    "pyre-extensions 0.0.29 depends on typing-extensions",
+    "torch 2.0.1 depends on typing-extensions",
+    "fastapi 0.115.12 depends on typing-extensions>=4.8.0"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "vietnh1009/RAG-pipeline-visualizer#1",
+   "url": "https://github.com/vietnh1009/RAG-pipeline-visualizer/issues/1",
+   "ecosystem": "langchain",
+   "created_at": "2026-05-31T12:58:29Z",
+   "title": "Dependency conflict when installing requirements.txt",
+   "roots": [
+    "langchain-openai==0.3.10",
+    "openai==1.58.1"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "langchain-openai 0.3.10 depends on openai<2.0.0 and >=1.68.2"
+   ],
+   "python_reported": null,
+   "python_used": "3.14",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "wardbekker/llama_summerize#1",
+   "url": "https://github.com/wardbekker/llama_summerize/issues/1",
+   "ecosystem": "numpy",
+   "created_at": "2023-08-21T15:44:40Z",
+   "title": "Conflicting numpy version in the requirements.txt",
+   "roots": [
+    "llama-cpp-python==0.1.77",
+    "numba==0.57.1",
+    "numpy==1.25.2"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "llama-cpp-python 0.1.77 depends on numpy>=1.20.0",
+    "numba 0.57.1 depends on numpy<1.25 and >=1.21"
+   ],
+   "python_reported": null,
+   "python_used": "3.11",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "waymo-research/waymo-open-dataset#910",
+   "url": "https://github.com/waymo-research/waymo-open-dataset/issues/910",
+   "ecosystem": "pandas",
+   "created_at": "2025-04-01T19:39:18Z",
+   "title": "Bug in tutorial_vision_based_e2e_driving.ipynb",
+   "roots": [
+    "matplotlib==3.6.1",
+    "pandas==1.5.3",
+    "waymo-open-dataset-tf-2-12-0==1.6.4"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "waymo-open-dataset-tf-2-12-0 1.6.4 depends on numpy==1.23",
+    "matplotlib 3.6.1 depends on numpy>=1.19",
+    "pandas 1.5.3 depends on numpy>=1.21.0; python_version >= \"3.10\"",
+    "pandas 1.5.3 depends on numpy>=1.23.2; python_version >= \"3.11\""
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "waymo-research/waymo-open-dataset#928",
+   "url": "https://github.com/waymo-research/waymo-open-dataset/issues/928",
+   "ecosystem": "pandas",
+   "created_at": "2025-04-14T15:39:10Z",
+   "title": "ERROR: Cannot install dask[dataframe]==2023.3.1, waymo-open-dataset-tf-2-12-0 and waymo-open-dataset-tf-2-12-0==1.6.4 because these package versions have confli",
+   "roots": [
+    "matplotlib==3.6.1",
+    "pandas==1.5.3",
+    "waymo-open-dataset-tf-2-12-0==1.6.4"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "waymo-open-dataset-tf-2-12-0 1.6.4 depends on numpy==1.23",
+    "matplotlib 3.6.1 depends on numpy>=1.19",
+    "pandas 1.5.3 depends on numpy>=1.21.0; python_version >= \"3.10\"",
+    "pandas 1.5.3 depends on numpy>=1.23.2; python_version >= \"3.11\""
+   ],
+   "python_reported": "3.11",
+   "python_used": "3.11",
+   "python_source": "reported",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "websideproject/paddle-billing-client#775",
+   "url": "https://github.com/websideproject/paddle-billing-client/issues/775",
+   "ecosystem": "pydantic",
+   "created_at": "2026-06-10T17:29:37Z",
+   "title": "Allow Pydantic 2.13.x in paddle-billing-client",
+   "roots": [
+    "paddle-billing-client==0.3.0",
+    "pydantic==2.13.4"
+   ],
+   "roots_source": "cannot-install-line",
+   "conflict_lines": [
+    "paddle-billing-client 0.3.0 depends on pydantic<=2.12.5 and >=2.0"
+   ],
+   "python_reported": "3.12",
+   "python_used": "3.12",
+   "python_source": "reported",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "xucongs/ConfGAN#1",
+   "url": "https://github.com/xucongs/ConfGAN/issues/1",
+   "ecosystem": "pandas",
+   "created_at": "2025-02-12T10:14:51Z",
+   "title": "error in installing",
+   "roots": [
+    "h5py==3.1.0",
+    "keras-preprocessing==1.1.2",
+    "numpy==1.20.3",
+    "opt-einsum==3.3.0",
+    "pandas==2.0.1",
+    "protobuf==3.19.0",
+    "rdkit==2023.3.1",
+    "tensorboard==2.13.0",
+    "tensorflow-gpu==2.6.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "tensorboard 2.13.0 depends on protobuf>=3.19.6",
+    "h5py 3.1.0 depends on numpy>=1.17.5; python_version == \"3.8\"",
+    "keras-preprocessing 1.1.2 depends on numpy>=1.9.1",
+    "opt-einsum 3.3.0 depends on numpy>=1.7",
+    "pandas 2.0.1 depends on numpy>=1.20.3; python_version < \"3.10\"",
+    "rdkit 2023.3.1 depends on numpy",
+    "tensorboard 2.13.0 depends on numpy>=1.12.0",
+    "tensorflow-gpu 2.6.0 depends on numpy~=1.19.2"
+   ],
+   "python_reported": null,
+   "python_used": "3.13",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "xunhuang123/CC-BOS#3",
+   "url": "https://github.com/xunhuang123/CC-BOS/issues/3",
+   "ecosystem": "fastapi",
+   "created_at": "2026-03-31T12:42:38Z",
+   "title": "\u7b2c\u4e00\u6b65\u914dconda\u73af\u5883\u6709\u4e9b\u95ee\u9898",
+   "roots": [
+    "anthropic==0.34.2",
+    "fastapi==0.116.1",
+    "fschat==0.2.23",
+    "pydantic==2.10.6"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "anthropic 0.34.2 depends on pydantic<3 and >=1.9.0",
+    "fastapi 0.116.1 depends on pydantic!=1.8, !=1.8.1, !=2.0.0, !=2.0.1, !=2.1.0, <3.0.0 and >=1.7.4",
+    "fschat 0.2.23 depends on pydantic<2 and >=1"
+   ],
+   "python_reported": null,
+   "python_used": "3.14",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": null,
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  },
+  {
+   "id": "ypwhs/CreativeChatGLM#47",
+   "url": "https://github.com/ypwhs/CreativeChatGLM/issues/47",
+   "ecosystem": "fastapi",
+   "created_at": "2024-02-03T12:20:02Z",
+   "title": "\u5b89\u88c5\u865a\u62df\u73af\u5883venv\u62a5\u9519",
+   "roots": [
+    "fastapi==0.85.2",
+    "gradio==4.8.0"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "gradio 4.8.0 depends on pydantic>=2.0",
+    "fastapi 0.85.2 depends on pydantic!=1.7, !=1.7.1, !=1.7.2, !=1.7.3, !=1.8, !=1.8.1, <2.0.0 and >=1.6.2"
+   ],
+   "python_reported": null,
+   "python_used": "3.12",
+   "python_source": "contemporary-with-issue-date",
+   "platform_reported": [
+    "windows"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "dev"
+  },
+  {
+   "id": "zai-org/GLM-TTS#3",
+   "url": "https://github.com/zai-org/GLM-TTS/issues/3",
+   "ecosystem": "numpy",
+   "created_at": "2025-12-11T00:48:43Z",
+   "title": "requirements.txt conflicts",
+   "roots": [
+    "deepspeed==0.14.5",
+    "evaluation==0.0.2",
+    "gradio==6.0.2",
+    "librosa==0.9.2",
+    "matplotlib==3.8.2",
+    "numpy==2.2.6",
+    "onnxruntime-gpu==1.17.0",
+    "openai-whisper==20231117",
+    "scipy==1.15.3",
+    "train==0.0.5",
+    "transformers==4.57.3"
+   ],
+   "roots_source": "reconstructed-from-conflict-lines",
+   "conflict_lines": [
+    "scipy 1.15.3 depends on numpy<2.5 and >=1.23.5",
+    "train 0.0.5 depends on numpy",
+    "transformers 4.57.3 depends on numpy>=1.17",
+    "onnxruntime-gpu 1.17.0 depends on numpy>=1.21.6",
+    "openai-whisper 20231117 depends on numpy",
+    "deepspeed 0.14.5 depends on numpy",
+    "evaluation 0.0.2 depends on numpy",
+    "gradio 6.0.2 depends on numpy<3.0 and >=1.0"
+   ],
+   "python_reported": "3.10",
+   "python_used": "3.10",
+   "python_source": "reported",
+   "platform_reported": [
+    "linux"
+   ],
+   "original_constraints": null,
+   "known_resolution": null,
+   "split": "heldout"
+  }
+ ]
+}

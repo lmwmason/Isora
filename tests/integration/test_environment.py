@@ -46,9 +46,7 @@ def test_requires_authorization_then_creates_and_reuses(setup, mgr):
 def test_environments_differ_and_do_not_touch_host(setup, mgr):
     a, b = (mgr.ensure(e, authorize_install=True) for e in setup[1].environments)
     assert a.path != b.path
-    versions = {
-        mgr.inspect(e).get("base-lib").version for e in (a, b)
-    }
+    versions = {mgr.inspect(e).get("base-lib").version for e in (a, b)}
     assert versions == {"1.0", "2.0"}
     import importlib.util
 

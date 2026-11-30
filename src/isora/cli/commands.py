@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import argparse
 import importlib.util
+import json
+import shlex
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 from ..exceptions import IsoraError
@@ -18,7 +21,9 @@ if TYPE_CHECKING:
     from ..project import Project
     from .main import Out
 
-__all__ = ["check", "diff", "doctor", "explain", "impact", "partition", "repair", "tree"]
+__all__ = [
+    "check", "diff", "doctor", "explain", "impact", "partition", "repair", "tree", "verify",
+]  # fmt: skip
 
 
 def _project(args: argparse.Namespace) -> Project:
@@ -111,7 +116,17 @@ def repair(args: argparse.Namespace, out: Out) -> int:
     if args.apply is not None:
         if not 1 <= args.apply <= len(plans):
             raise IsoraError(f"--apply {args.apply}: choose a plan between 1 and {len(plans)}")
-        lines = proj.apply_repair(plans[args.apply - 1], confirm=args.yes)
+        evidence = None
+        if args.evidence:
+            import json as _json
+
+            evidence = _json.loads(Path(args.evidence).read_text(encoding="utf-8"))
+        lines = proj.apply_repair(
+            plans[args.apply - 1],
+            confirm=args.yes,
+            evidence=evidence,
+            min_evidence=args.min_evidence,
+        )
         head = "Applied:" if args.yes else "Preview (nothing written; add --yes to apply):"
         out.emit(
             {"applied": args.yes, "changes": lines}, "\n".join([head, *[f"  {x}" for x in lines]])
@@ -229,3 +244,45 @@ def doctor(args: argparse.Namespace, out: Out) -> int:
     ]
     out.emit({"ok": not bad, "checks": checks}, "\n".join(lines))
     return EXIT_ENVIRONMENT if bad else EXIT_OK
+
+
+def verify(args: argparse.Namespace, out: Out) -> int:
+    """``isora verify``."""
+    proj = _project(args)
+    plan = None
+    if args.plan is not None:
+        plans = proj.repair(args.strategy)
+        if not 1 <= args.plan <= len(plans):
+            raise IsoraError(f"--plan {args.plan}: choose a plan between 1 and {len(plans)}")
+        plan = plans[args.plan - 1]
+    rec = proj.verify(
+        plan,
+        imports=args.imports,
+        test=shlex.split(args.test) if args.test else None,
+        authorize_install=args.allow_install,
+        authorize_tests=args.allow_tests,
+        timeout=args.timeout,
+        extra_requirements=args.extra,
+        backend=args.backend,
+        memory_mb=args.memory_mb,
+    )
+    data = rec.to_dict()
+    if args.record:
+        Path(args.record).write_text(json.dumps(data, indent=2, sort_keys=True), encoding="utf-8")
+    lines = [f"evidence: {rec.evidence}"]
+    for e in rec.environments:
+        lines.append(
+            f"  {e.name}: {e.evidence} (resolution={e.resolution} install={e.installation} "
+            f"consistency={e.consistency} imports={e.imports} tests={e.tests})"
+        )
+        if e.infrastructure_failure:
+            lines.append(f"    infrastructure failure: {e.infrastructure_failure}")
+    lines.append("Virtual environments are not security sandboxes; tests run with your privileges.")
+    out.emit(data, "\n".join(lines))
+    if rec.evidence == "failed":
+        return EXIT_FINDINGS
+    needs = [
+        e for e in rec.environments
+        if "not-authorized" in (e.installation, e.tests) or e.infrastructure_failure
+    ]  # fmt: skip
+    return EXIT_ENVIRONMENT if needs else EXIT_OK

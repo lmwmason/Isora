@@ -105,6 +105,37 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--dry-run", action="store_true", help="show plans only (the default)")
     p.add_argument("--apply", type=int, metavar="N", help="preview applying plan N to the manifest")
     p.add_argument("--yes", action="store_true", help="with --apply: actually write the change")
+    p.add_argument(
+        "--evidence", metavar="FILE", help="verification record required by --min-evidence"
+    )
+    p.add_argument(
+        "--min-evidence",
+        choices=["installed", "import-verified", "test-verified"],
+        help="with --apply --yes: refuse unless the record shows at least this level",
+    )
+
+    p = sub.add_parser(
+        "verify", help="verify a plan or the declared set in an isolated environment"
+    )
+    _common(p)
+    p.add_argument(
+        "--plan", type=int, metavar="N", help="repair plan N (default: the declared set)"
+    )
+    p.add_argument("--strategy", help="repair strategy used to regenerate plans for --plan")
+    p.add_argument(
+        "--import", dest="imports", action="append", metavar="MODULE", help="import check"
+    )
+    p.add_argument("--test", metavar="CMD", help='test command, e.g. "pytest -q"')
+    p.add_argument(
+        "--with", dest="extra", action="append", default=[], metavar="REQ",
+        help="extra requirement installed only in the verification environment",
+    )  # fmt: skip
+    p.add_argument("--timeout", type=float)
+    p.add_argument("--memory-mb", type=int, help="address-space limit for tests (POSIX only)")
+    p.add_argument("--backend", default="auto", choices=["auto", "pip", "uv"])
+    p.add_argument("--allow-install", action="store_true", help="authorize creating environments")
+    p.add_argument("--allow-tests", action="store_true", help="authorize running the test command")
+    p.add_argument("--record", metavar="FILE", help="write the verification record (JSON)")
 
     p = sub.add_parser("diff", help="compare dependency states (Git revisions)")
     _common(p)
@@ -138,6 +169,7 @@ def _handlers() -> dict[str, Callable[[argparse.Namespace, Out], int]]:
         "impact": commands.impact,
         "repair": commands.repair,
         "diff": commands.diff,
+        "verify": commands.verify,
         "partition": commands.partition,
         "doctor": commands.doctor,
     }
