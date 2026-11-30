@@ -83,10 +83,11 @@ select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
 ignore = ["S101", "S603", "S607", "RUF012"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S", "B011", "TID252"]
+"tests/**" = ["S", "B011", "B017", "TID252", "E501", "PLW1509"]
 "src/isora/__init__.py" = ["F401"]
-"benchmarks/**" = ["S"]
-"examples/**" = ["S"]
+"evals/**" = ["S", "E501"]
+"benchmarks/**" = ["S", "E501"]
+"examples/**" = ["S", "E501"]
 
 [tool.mypy]
 python_version = "3.10"

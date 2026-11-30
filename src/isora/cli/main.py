@@ -178,6 +178,36 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--apart", action="append", default=[], metavar="A,B", help="keep apart")
     p.add_argument("--save", metavar="FILE", help="write an isora lockfile")
 
+    p = sub.add_parser("isolate", help="create or reuse the isolated environments for requirements")
+    _common(p)
+    p.add_argument("requirements", nargs="*", help="default: the project's declared requirements")
+    p.add_argument("--exact", action="store_true")
+    p.add_argument("--together", action="append", default=[], metavar="A,B")
+    p.add_argument("--apart", action="append", default=[], metavar="A,B")
+    p.add_argument("--backend", default="auto", choices=["auto", "pip", "uv"])
+    p.add_argument("--allow-install", action="store_true", help="authorize creating environments")
+
+    p = sub.add_parser("run", help="run a command inside an isolated environment")
+    _common(p)
+    p.add_argument("--env", metavar="FINGERPRINT", help="environment fingerprint (prefix ok)")
+    p.add_argument("--requirement", metavar="REQ", help="resolve REQ and use its environment")
+    p.add_argument(
+        "--allow-install", action="store_true", help="authorize creating the environment"
+    )
+    p.add_argument("cmd", nargs=argparse.REMAINDER, help="-- COMMAND [ARGS...]")
+
+    p = sub.add_parser("env", help="list or remove cached environments")
+    _common(p, offline=False)
+    p.add_argument("action", choices=["list", "remove"])
+    p.add_argument("fingerprint", nargs="?")
+
+    p = sub.add_parser("cache", help="inspect or clean the Isora cache")
+    _common(p, offline=False)
+    p.add_argument("action", choices=["info", "clean"])
+    p.add_argument(
+        "--yes", action="store_true", help="confirm deletion (required when not interactive)"
+    )
+
     p = sub.add_parser("doctor", help="diagnose project and environment problems")
     _common(p, offline=False)
     return parser
@@ -194,6 +224,10 @@ def _handlers() -> dict[str, Callable[[argparse.Namespace, Out], int]]:
         "repair": commands.repair,
         "diff": commands.diff,
         "verify": commands.verify,
+        "isolate": commands.isolate,
+        "run": commands.run,
+        "env": commands.env,
+        "cache": commands.cache,
         "matrix": commands.matrix,
         "partition": commands.partition,
         "doctor": commands.doctor,

@@ -10,19 +10,32 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from ..exceptions import IsoraError
 from ..metadata import normalize_name
 from .main import EXIT_ENVIRONMENT, EXIT_FINDINGS, EXIT_OK, EXIT_UNRESOLVABLE
 
 if TYPE_CHECKING:
+    from ..environment.manager import EnvironmentManager
     from ..graph.model import DependencyGraph
     from ..project import Project
     from .main import Out
 
 __all__ = [
-    "check", "diff", "doctor", "explain", "impact", "matrix", "partition", "repair", "tree",
+    "cache",
+    "check",
+    "diff",
+    "doctor",
+    "env",
+    "explain",
+    "impact",
+    "isolate",
+    "matrix",
+    "partition",
+    "repair",
+    "run",
+    "tree",
     "verify",
 ]  # fmt: skip
 
@@ -342,3 +355,139 @@ def matrix(args: argparse.Namespace, out: Out) -> int:
     bad = {"failed", "unresolvable", "unsupported"} & set(report["summary"])
     infra = {"infrastructure-failure", "not-authorized"} & set(report["summary"])
     return EXIT_FINDINGS if bad else (EXIT_ENVIRONMENT if infra else EXIT_OK)
+
+
+def _manager(args: argparse.Namespace, proj: Project | None = None) -> EnvironmentManager:
+    from ..environment.manager import EnvironmentManager
+
+    if proj is None:
+        return EnvironmentManager()
+    from ..resolver.base import IndexConfig
+
+    c = proj.config
+    index = IndexConfig(c.index_url, c.extra_index_urls, c.find_links, no_index=proj.offline)
+    return EnvironmentManager(
+        index=index, backend=getattr(args, "backend", "auto"), python=proj.python
+    )
+
+
+def isolate(args: argparse.Namespace, out: Out) -> int:
+    """``isora isolate``: partition, then create/reuse one environment per partition."""
+    from ..environment.manager import AuthorizationRequired
+    from ..partitioning import partition as run_partition
+
+    proj = _project(args)
+    reqs = args.requirements or proj.declared()
+    plan = run_partition(
+        reqs, proj.resolver, strategy="exact" if args.exact else "greedy",
+        together=[x.split(",") for x in args.together], apart=[x.split(",") for x in args.apart],
+    )  # fmt: skip
+    mgr = _manager(args, proj)
+    rows: list[dict[str, Any]] = []
+    missing = False
+    for spec in plan.environments:
+        row: dict[str, Any] = {"name": spec.name, "roots": list(spec.roots)}
+        try:
+            env = mgr.ensure(spec, authorize_install=args.allow_install)
+            row |= {"fingerprint": env.fingerprint, "python": str(env.python), "status": "ready"}
+        except AuthorizationRequired:
+            missing = True
+            row |= {
+                "fingerprint": spec.fingerprint,
+                "python": None,
+                "status": "not-created (installation not authorized)",
+            }
+        rows.append(row)
+    data = {"environments": rows, "plan": plan.summary()}
+    lines = [
+        f"{r['name']}: {r['status']}  {', '.join(r['roots'])}"
+        + (f"\n    {r['python']}" if r["python"] else "")
+        for r in rows
+    ]
+    if missing:
+        lines.append(
+            "Add --allow-install to create the missing environments "
+            "(downloads and installs packages)."
+        )
+    out.emit(data, "\n".join(lines))
+    return EXIT_ENVIRONMENT if missing else EXIT_OK
+
+
+def run(args: argparse.Namespace, out: Out) -> int:
+    """``isora run``: execute a command with the environment's interpreter first on PATH."""
+    import os
+    import subprocess
+
+    from ..partitioning import partition as run_partition
+
+    proj = _project(args)
+    mgr = _manager(args, proj)
+    cmd = list(args.cmd)
+    if cmd[:1] == ["--"]:
+        cmd = cmd[1:]
+    if not cmd:
+        raise IsoraError("no command given; use: isora run --env FP -- python script.py")
+    if args.env:
+        env = mgr.require(args.env)
+    elif args.requirement:
+        plan = run_partition([args.requirement], proj.resolver)
+        env = mgr.ensure(plan.environments[0], authorize_install=args.allow_install)
+    else:
+        raise IsoraError("choose an environment with --env FINGERPRINT or --requirement REQ")
+    environ = dict(os.environ)
+    environ["PATH"] = str(env.bin_dir) + os.pathsep + environ.get("PATH", "")
+    environ["VIRTUAL_ENV"] = str(env.path / "venv")
+    environ.pop("PYTHONHOME", None)
+    try:
+        return subprocess.run(cmd, env=environ, check=False).returncode
+    except OSError as exc:
+        raise IsoraError(f"cannot run {cmd[0]!r}: {exc}") from exc
+
+
+def env(args: argparse.Namespace, out: Out) -> int:
+    """``isora env list|remove``."""
+    mgr = _manager(args)
+    if args.action == "list":
+        envs = mgr.environments()
+        out.emit(
+            {"environments": [e.to_dict() for e in envs]},
+            "\n".join(
+                f"{e.fingerprint[:16]}  py{e.python_version}  "
+                f"{len(e.packages)} packages  {e.backend}"
+                for e in envs
+            )
+            or "no environments",
+        )
+        return EXIT_OK
+    if not args.fingerprint:
+        raise IsoraError("env remove needs a fingerprint")
+    removed = mgr.remove(args.fingerprint)
+    out.emit({"removed": removed}, "removed" if removed else "no such environment")
+    return EXIT_OK if removed else EXIT_FINDINGS
+
+
+def cache(args: argparse.Namespace, out: Out) -> int:
+    """``isora cache info|clean`` (deletion needs --yes unless interactive)."""
+    from ..paths import cache_dir
+
+    mgr = _manager(args)
+    if args.action == "info":
+        info = mgr.info()
+        info["cache_root"] = str(cache_dir())
+        out.emit(info, "\n".join(f"{k}: {v}" for k, v in info.items()))
+        return EXIT_OK
+    if not args.yes:
+        if not sys.stdin.isatty():
+            raise IsoraError("refusing to delete without --yes (stdin is not interactive)")
+        if (
+            input(f"delete all Isora environments under {cache_dir()}? [y/N] ").strip().lower()
+            != "y"
+        ):
+            return EXIT_FINDINGS
+    n = mgr.clean()
+    import shutil
+
+    for sub in ("resolutions", "matrix-results", "pip-bootstrap"):
+        shutil.rmtree(cache_dir() / sub, ignore_errors=True)
+    out.emit({"removed_environments": n}, f"removed {n} environment(s) and cached results")
+    return EXIT_OK
