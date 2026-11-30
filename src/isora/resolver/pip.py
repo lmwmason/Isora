@@ -83,11 +83,17 @@ class PipResolver:
         python: str | None = None,
         timeout: float = 600.0,
         constraints: Sequence[str] = (),
+        extra_args: Sequence[str] = (),
+        uploaded_prior_to: str | None = None,
     ) -> None:
         self.index = index or IndexConfig()
         self.python = python
         self.timeout = timeout
         self.constraints = tuple(constraints)
+        self.extra_args = tuple(extra_args)
+        self.uploaded_prior_to = uploaded_prior_to
+        if uploaded_prior_to:
+            self.extra_args += ("--uploaded-prior-to", uploaded_prior_to)
 
     def _command(self, reqs: list[str]) -> list[str]:
         cmd = list(pip_base_command(self.python))
@@ -104,8 +110,38 @@ class PipResolver:
         ]
         return [*cmd, *reqs]
 
+    def _versions_before(self, name: str) -> list[str]:
+        import json as _json
+        import urllib.request
+
+        from packaging.version import InvalidVersion, Version
+
+        cutoff = (self.uploaded_prior_to or "").replace("Z", "+00:00")
+        url = f"https://pypi.org/pypi/{name}/json"
+        try:
+            with urllib.request.urlopen(url, timeout=60) as resp:
+                data = _json.load(resp)
+        except (OSError, ValueError) as exc:
+            raise ResolutionError(f"cannot list versions of {name}: {exc}") from exc
+        out = []
+        for ver, files in data.get("releases", {}).items():
+            times = [
+                f["upload_time_iso_8601"].replace("Z", "+00:00")
+                for f in files
+                if not f.get("yanked")
+            ]
+            if times and min(times) < cutoff:
+                try:
+                    Version(ver)
+                except InvalidVersion:
+                    continue
+                out.append(ver)
+        return sorted(out, key=Version, reverse=True)
+
     def versions(self, name: str) -> list[str]:
         """List available versions of ``name`` (newest first) using ``pip index versions``."""
+        if self.uploaded_prior_to:
+            return self._versions_before(name)
         cmd = [*pip_base_command(self.python), "index", "versions", name]
         cmd += ["--disable-pip-version-check"]
         cmd += self.index.pip_args()

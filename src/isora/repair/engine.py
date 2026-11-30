@@ -129,6 +129,25 @@ class RepairPlan:
         }
 
 
+class _BudgetExhausted(Exception):
+    pass
+
+
+class _Budgeted:
+    """Counts resolver calls and aborts candidate generation when the budget is spent."""
+
+    def __init__(self, inner: Resolver, limit: int | None) -> None:
+        self.inner, self.limit, self.calls = inner, limit, 0
+        if callable(getattr(inner, "versions", None)):
+            self.versions = inner.versions  # type: ignore[attr-defined]
+
+    def resolve(self, requirements: Sequence[str]) -> Resolution:
+        if self.limit is not None and self.calls >= self.limit:
+            raise _BudgetExhausted
+        self.calls += 1
+        return self.inner.resolve(requirements)
+
+
 def _vdist(a: str, b: str) -> float:
     try:
         x, y = Version(a), Version(b)
@@ -189,6 +208,7 @@ def repair_roots(
     versions_per_root: int = 25,
     include_partition: bool = True,
     core: Sequence[str] | None = None,
+    max_resolves: int | None = None,
 ) -> list[RepairPlan]:
     """Generate up to ``limit`` validated repair candidates, best first.
 
@@ -207,6 +227,8 @@ def repair_roots(
         include_partition: Add a partition candidate when constraint edits do not suffice
             or when ranking prefers it.
         core: Pre-computed minimal conflicting core (computed when omitted).
+        max_resolves: Stop generating candidates after this many resolver calls; the
+            result then carries a note that the candidate set is incomplete.
 
     Raises:
         PartitionError: Unknown ``strategy``.
@@ -231,6 +253,7 @@ def repair_roots(
             raise
     core = list(core) if core is not None else minimal_core(resolver, roots)
     ref = _reference(resolver, roots, current)
+    resolver = _Budgeted(resolver, max_resolves)
     list_versions = getattr(resolver, "versions", None)
     notes: list[str] = []
     seen: set[tuple[str, ...]] = set()
@@ -307,20 +330,25 @@ def repair_roots(
         return out
 
     if not strat.partition_only:
-        singles = {r: candidates(r) for r in core}
-        for r, cands in singles.items():
-            for new_req, change, _rank in cands:
-                evaluate([x for x in roots if x != r] + [new_req], [change])
-        if not plans:
-            for a, b in itertools.combinations(core, 2):
-                for (ra, ca, _ka), (rb, cb, _kb) in itertools.product(
-                    singles[a][:8], singles[b][:8]
-                ):
-                    rest = [x for x in roots if x not in (a, b)]
-                    evaluate([*rest, ra, rb], [ca, cb])
+        try:
+            singles = {r: candidates(r) for r in core}
+            for r, cands in singles.items():
+                for new_req, change, _rank in cands:
+                    evaluate([x for x in roots if x != r] + [new_req], [change])
+            if not plans:
+                for a, b in itertools.combinations(core, 2):
+                    for (ra, ca, _ka), (rb, cb, _kb) in itertools.product(
+                        singles[a][:8], singles[b][:8]
+                    ):
+                        rest = [x for x in roots if x not in (a, b)]
+                        evaluate([*rest, ra, rb], [ca, cb])
+        except _BudgetExhausted:
+            notes.append(
+                f"resolver-call budget ({max_resolves}) exhausted: candidate set is incomplete"
+            )
     if include_partition or strat.partition_only:
         try:
-            pplan = partition(roots, resolver)
+            pplan = partition(roots, resolver.inner)
         except (PartitionError, ResolutionError) as exc:
             notes.append(f"partition candidate unavailable: {exc}")
         else:

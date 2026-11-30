@@ -213,6 +213,7 @@ def partition(
     together: Sequence[Sequence[str]] = (),
     apart: Sequence[Sequence[str]] = (),
     explain: bool = True,
+    restarts: int = 3,
     index: IndexConfig | None = None,
     python: str | None = None,
 ) -> Plan:
@@ -227,6 +228,7 @@ def partition(
         together: Groups of requirements (or names) that must share an environment.
         apart: Groups whose members must never share an environment.
         explain: Compute minimal conflicting cores and evidence for every separation.
+        restarts: Greedy only: number of deterministic orderings tried (1-3); best result wins.
         index: Package index configuration (used when ``resolver`` is not given).
         python: Target interpreter executable (default: the running one).
 
@@ -294,7 +296,7 @@ def partition(
             raise PartitionError(f"'exact' supports at most {EXACT_LIMIT} units, got {len(units)}")
         groups = _exact(oracle, order)
     else:
-        orders = [order, order[::-1], sorted(order, key=lambda i: units[i])]
+        orders = [order, order[::-1], sorted(order, key=lambda i: units[i])][: max(1, restarts)]
         candidates = [_greedy(oracle, list(o)) for o in dict.fromkeys(map(tuple, orders))]
         groups = min(candidates, key=lambda gs: (len(gs), sum(oracle.cost(g) for g in gs)))
     groups.sort(key=lambda g: min(oracle.roots(g)))

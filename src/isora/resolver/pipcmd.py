@@ -68,6 +68,8 @@ def pip_base_command(python: str | None = None) -> tuple[str, ...]:
     if _works([target, "-I", "-m", "pip"]):
         return (target, "-m", "pip")
     candidates: list[tuple[str, ...]] = []
+    if os.path.realpath(sys.executable) != os.path.realpath(target):
+        candidates.append((sys.executable, "-m", "pip"))
     for name in ("pip3", "pip"):
         exe = shutil.which(name)
         if exe:
