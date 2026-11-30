@@ -1,0 +1,31 @@
+{
+ "id": "CodeChefVIT/Stress-Detector#29",
+ "split": "heldout",
+ "ecosystem": "numpy",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "python_unavailable": false,
+ "python_search": {
+  "3.9": "error",
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported"
+ },
+ "python_evaluated": "3.9",
+ "dated": {
+  "verdict": "error",
+  "seconds": 1.7575577539973892,
+  "message": "pip failed"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 2.300259798998013,
+  "message": "ERROR: Could not find a version that satisfies the requirement numpy==1.17.2 (from versions: 1.19.3, 1.19.4, 1.19.5, 1.20.0, 1.20.1, 1.20.2, 1.20.3, 1.21.0, 1.21.1, 1.21.2, 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.22.0, 1.22.1, 1.22.2, 1.22.3, 1.22.4, 1.23.0, 1.23.1, 1.23.2, 1.23.3, 1.23.4, 1.23.5, 1.24.0,"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 18.48402544799319,
+ "peak_rss_mib_self": 24.09375,
+ "peak_rss_mib_children": 63.46875
+}

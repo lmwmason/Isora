@@ -1,0 +1,32 @@
+{
+ "id": "ZhuJD-China/RainbowGPT#6",
+ "split": "heldout",
+ "ecosystem": "langchain",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 4,
+ "python_unavailable": false,
+ "python_search": {
+  "3.10": "unsupported",
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "unsupported",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.10",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 3.0262313919956796,
+  "message": "ERROR: Could not find a version that satisfies the requirement pypika>=0.48.9 (from chromadb) (from versions: none)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 2.9119163480063435,
+  "message": "ERROR: Cannot install chromadb==0.4.12 and gradio==5.9.1 because these package versions have conflicting dependencies."
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 15.556812470997102,
+ "peak_rss_mib_self": 23.828125,
+ "peak_rss_mib_children": 75.9140625
+}

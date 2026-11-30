@@ -1,0 +1,31 @@
+{
+ "id": "omar-mohamed/ultimate-image-classification#6",
+ "split": "heldout",
+ "ecosystem": "scipy",
+ "roots_source": "cannot-install-line",
+ "n_roots": 2,
+ "python_unavailable": false,
+ "python_search": {
+  "3.9": "error",
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported"
+ },
+ "python_evaluated": "3.9",
+ "dated": {
+  "verdict": "error",
+  "seconds": 0.6039315969974268,
+  "message": "pip failed"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 1.1073517199984053,
+  "message": "ERROR: Ignored the following yanked versions: 1.11.0"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 7.904953631004901,
+ "peak_rss_mib_self": 24.140625,
+ "peak_rss_mib_children": 56.46875
+}

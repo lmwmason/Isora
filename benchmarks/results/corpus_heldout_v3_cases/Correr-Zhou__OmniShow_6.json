@@ -1,0 +1,31 @@
+{
+ "id": "Correr-Zhou/OmniShow#6",
+ "split": "heldout",
+ "ecosystem": "transformers",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 4,
+ "python_unavailable": false,
+ "python_search": {
+  "3.14": "resolvable",
+  "3.12": "resolvable",
+  "3.13": "resolvable",
+  "3.11": "resolvable",
+  "3.10": "resolvable",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.14",
+ "dated": {
+  "verdict": "resolvable",
+  "seconds": 17.731391948007513,
+  "message": null
+ },
+ "current": {
+  "verdict": "resolvable",
+  "seconds": 13.970226944991737,
+  "message": null
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 79.16851560000214,
+ "peak_rss_mib_self": 29.75,
+ "peak_rss_mib_children": 223.8046875
+}

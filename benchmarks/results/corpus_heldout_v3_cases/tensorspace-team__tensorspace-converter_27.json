@@ -1,0 +1,32 @@
+{
+ "id": "tensorspace-team/tensorspace-converter#27",
+ "split": "heldout",
+ "ecosystem": "tensorflow",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "python_unavailable": false,
+ "python_search": {
+  "3.10": "unsupported",
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "unsupported",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.10",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 1.2895319730014307,
+  "message": "ERROR: Could not find a version that satisfies the requirement tensorflow==1.12.0 (from versions: none)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 0.7223633709945716,
+  "message": "ERROR: Ignored the following versions that require a different python version: 3.13.0 Requires-Python >=3.11; 3.13.1 Requires-Python >=3.11; 3.13.2 Requires-Python >=3.11; 3.14.0 Requires-Python >=3.11; 3.14.1 Requires-Python >=3.11; 3.15.0 Requires-Python >=3.11; 3.15.1 Requires-Python >=3.11"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 8.816449762001866,
+ "peak_rss_mib_self": 24.140625,
+ "peak_rss_mib_children": 55.625
+}

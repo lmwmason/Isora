@@ -1,0 +1,66 @@
+{
+ "id": "microsoft/azuredatastudio#26130",
+ "split": "heldout",
+ "ecosystem": "jupyter",
+ "roots_source": "cannot-install-line",
+ "n_roots": 2,
+ "python_unavailable": false,
+ "python_search": {
+  "3.13": "resolvable",
+  "3.12": "resolvable",
+  "3.14": "conflict"
+ },
+ "python_evaluated": "3.14",
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 13.667380867002066,
+  "message": "ERROR: Cannot install ipykernel because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "resolvable",
+  "seconds": 11.371151617990108,
+  "message": null
+ },
+ "explain": {
+  "seconds": 27.990338969990262,
+  "error": null,
+  "core": [
+   "jupyter==1.0.0"
+  ],
+  "core_size": 1,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 0,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [],
+  "culprit_agrees_with_report": null
+ },
+ "repair": {
+  "seconds": 96.50348626999767,
+  "error": null,
+  "n_plans": 0,
+  "n_constraint_plans": 0,
+  "any_constraint_repair": false,
+  "partition_offered": false,
+  "top_kind": null,
+  "top_changes": null,
+  "min_changes_among_candidates": null,
+  "top_relaxes_user_constraint": null,
+  "top_cost": null,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": null
+ },
+ "partition": {
+  "seconds": 9.417399996891618e-05,
+  "error": "ResolutionImpossible: ipykernel==5.5.5 cannot be satisfied on its own; partitioning cannot help",
+  "environments": null,
+  "exact_environments": null,
+  "exact_seconds": 9.051599772647023e-05
+ },
+ "resolver_calls": 21,
+ "wall_seconds": 160.81028567100293,
+ "peak_rss_mib_self": 30.85546875,
+ "peak_rss_mib_children": 135.2890625
+}

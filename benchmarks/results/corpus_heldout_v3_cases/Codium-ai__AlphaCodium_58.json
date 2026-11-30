@@ -1,0 +1,67 @@
+{
+ "id": "Codium-ai/AlphaCodium#58",
+ "split": "heldout",
+ "ecosystem": "fastapi",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "python_unavailable": false,
+ "python_search": {
+  "3.12": "conflict"
+ },
+ "python_evaluated": "3.12",
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 2.3988987220072886,
+  "message": "ERROR: Cannot install fastapi==0.99.0 and pydantic>=2.8.2 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 1.5923547279962804,
+  "message": "ERROR: Cannot install fastapi==0.99.0 and pydantic>=2.8.2 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 5.308001779994811,
+  "error": null,
+  "core": [
+   "fastapi==0.99.0",
+   "pydantic>=2.8.2"
+  ],
+  "core_size": 2,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 4,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [
+   "pydantic"
+  ],
+  "culprit_agrees_with_report": true
+ },
+ "repair": {
+  "seconds": 46.1858108019951,
+  "error": null,
+  "n_plans": 8,
+  "n_constraint_plans": 8,
+  "any_constraint_repair": true,
+  "partition_offered": false,
+  "top_kind": "constraint-change",
+  "top_changes": 1,
+  "min_changes_among_candidates": 1,
+  "top_relaxes_user_constraint": true,
+  "top_cost": 19.26,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": 0
+ },
+ "partition": {
+  "seconds": 0.006947703004698269,
+  "error": null,
+  "environments": 2,
+  "exact_environments": 2,
+  "exact_seconds": 0.005301188997691497
+ },
+ "resolver_calls": 48,
+ "wall_seconds": 55.73965424900234,
+ "peak_rss_mib_self": 37.36328125,
+ "peak_rss_mib_children": 98.69921875
+}

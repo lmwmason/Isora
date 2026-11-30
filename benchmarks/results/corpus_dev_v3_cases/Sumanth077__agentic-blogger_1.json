@@ -1,0 +1,31 @@
+{
+ "id": "Sumanth077/agentic-blogger#1",
+ "split": "dev",
+ "ecosystem": "langchain",
+ "roots_source": "cannot-install-line",
+ "n_roots": 2,
+ "python_unavailable": false,
+ "python_search": {
+  "3.13": "unsupported",
+  "3.12": "resolvable",
+  "3.14": "unsupported",
+  "3.11": "resolvable",
+  "3.10": "resolvable",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.12",
+ "dated": {
+  "verdict": "resolvable",
+  "seconds": 24.33306267899752,
+  "message": null
+ },
+ "current": {
+  "verdict": "resolvable",
+  "seconds": 23.487945328000933,
+  "message": null
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 120.76146064700151,
+ "peak_rss_mib_self": 29.46484375,
+ "peak_rss_mib_children": 138.5859375
+}

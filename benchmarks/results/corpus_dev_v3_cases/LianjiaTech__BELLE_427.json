@@ -1,0 +1,32 @@
+{
+ "id": "LianjiaTech/BELLE#427",
+ "split": "dev",
+ "ecosystem": "transformers",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "python_unavailable": false,
+ "python_search": {
+  "3.10": "unsupported",
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "unsupported",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.10",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 3.4258904839953175,
+  "message": "ERROR: Ignored the following yanked versions: 4.14.0, 4.25.0",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 2.6997211200068705,
+  "message": "ERROR: Ignored the following yanked versions: 4.14.0, 4.25.0, 4.46.0, 4.52.0, 4.57.0, 5.10.0"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 23.127088009001454,
+ "peak_rss_mib_self": 24.14453125,
+ "peak_rss_mib_children": 55.76171875
+}

@@ -1,0 +1,31 @@
+{
+ "id": "Isi-dev/ComfyUI-UniAnimate-W#45",
+ "split": "heldout",
+ "ecosystem": "comfyui",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 6,
+ "python_unavailable": false,
+ "python_search": {
+  "3.13": "unsupported",
+  "3.12": "resolvable",
+  "3.14": "unsupported",
+  "3.11": "resolvable",
+  "3.10": "resolvable",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.12",
+ "dated": {
+  "verdict": "resolvable",
+  "seconds": 5.104681454002275,
+  "message": null
+ },
+ "current": {
+  "verdict": "resolvable",
+  "seconds": 4.438196697999956,
+  "message": null
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 25.57539182799519,
+ "peak_rss_mib_self": 28.16015625,
+ "peak_rss_mib_children": 96.1640625
+}

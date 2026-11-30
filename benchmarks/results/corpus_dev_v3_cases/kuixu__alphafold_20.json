@@ -1,0 +1,32 @@
+{
+ "id": "kuixu/alphafold#20",
+ "split": "dev",
+ "ecosystem": "scipy",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 9,
+ "python_unavailable": false,
+ "python_search": {
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.12",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 3.161061853999854,
+  "message": "ERROR: Could not find a version that satisfies the requirement biopython==1.79 (from versions: 1.81)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 2.219260589001351,
+  "message": "ERROR: Could not find a version that satisfies the requirement biopython==1.79 (from versions: 1.81, 1.82, 1.83, 1.84, 1.85, 1.86, 1.87, 1.88)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 21.28788910100411,
+ "peak_rss_mib_self": 23.98046875,
+ "peak_rss_mib_children": 49.9453125
+}

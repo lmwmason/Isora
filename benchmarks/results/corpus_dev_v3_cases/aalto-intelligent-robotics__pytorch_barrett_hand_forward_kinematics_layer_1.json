@@ -1,0 +1,31 @@
+{
+ "id": "aalto-intelligent-robotics/pytorch_barrett_hand_forward_kinematics_layer#1",
+ "split": "dev",
+ "ecosystem": "numpy",
+ "roots_source": "cannot-install-line",
+ "n_roots": 2,
+ "python_unavailable": false,
+ "python_search": {
+  "3.9": "error",
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported"
+ },
+ "python_evaluated": "3.9",
+ "dated": {
+  "verdict": "error",
+  "seconds": 2.7810561980004422,
+  "message": "pip failed"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 1.8102891579910647,
+  "message": "ERROR: Ignored the following yanked versions: 1.7.0"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 19.193246697002905,
+ "peak_rss_mib_self": 23.86328125,
+ "peak_rss_mib_children": 53.1328125
+}

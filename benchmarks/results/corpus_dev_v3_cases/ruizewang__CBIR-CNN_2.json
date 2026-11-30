@@ -1,0 +1,32 @@
+{
+ "id": "ruizewang/CBIR-CNN#2",
+ "split": "dev",
+ "ecosystem": "scipy",
+ "roots_source": "cannot-install-line",
+ "n_roots": 5,
+ "python_unavailable": false,
+ "python_search": {
+  "3.10": "unsupported",
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "unsupported",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.10",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 3.397864907004987,
+  "message": "ERROR: Could not find a version that satisfies the requirement gast==0.2.0 (from versions: 0.3.3, 0.4.0, 0.5.0, 0.5.1, 0.5.2, 0.5.3)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 1.707351175005897,
+  "message": "ERROR: Could not find a version that satisfies the requirement gast==0.2.0 (from versions: 0.3.3, 0.4.0, 0.5.0, 0.5.1, 0.5.2, 0.5.3, 0.5.4, 0.5.5, 0.6.0, 0.7.0)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 17.180294931997196,
+ "peak_rss_mib_self": 24.16796875,
+ "peak_rss_mib_children": 47.84375
+}

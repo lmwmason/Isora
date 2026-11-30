@@ -1,0 +1,32 @@
+{
+ "id": "mehdiborji/nanoranger#7",
+ "split": "dev",
+ "ecosystem": "numpy",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "python_unavailable": false,
+ "python_search": {
+  "3.11": "unsupported",
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.14": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.11",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 4.039349785991362,
+  "message": "ERROR: Could not find a version that satisfies the requirement numpy==1.20.0 (from versions: 1.23.2, 1.23.3, 1.23.4, 1.23.5, 1.24.0, 1.24.1, 1.24.2, 1.24.3, 1.24.4, 1.25.0, 1.25.1, 1.25.2, 1.26.0, 1.26.1, 1.26.2, 1.26.3, 1.26.4, 2.0.0, 2.0.1, 2.0.2, 2.1.0)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 2.313422792009078,
+  "message": "ERROR: Ignored the following yanked versions: 2.4.0"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 24.75325428400538,
+ "peak_rss_mib_self": 24.0625,
+ "peak_rss_mib_children": 63.671875
+}

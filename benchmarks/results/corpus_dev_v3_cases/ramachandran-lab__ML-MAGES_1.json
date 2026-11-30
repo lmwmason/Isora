@@ -1,0 +1,31 @@
+{
+ "id": "ramachandran-lab/ML-MAGES#1",
+ "split": "dev",
+ "ecosystem": "scipy",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 6,
+ "python_unavailable": false,
+ "python_search": {
+  "3.9": "error",
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported"
+ },
+ "python_evaluated": "3.9",
+ "dated": {
+  "verdict": "error",
+  "seconds": 2.46553216301254,
+  "message": "pip failed"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 1.5863165619957726,
+  "message": "ERROR: Could not find a version that satisfies the requirement chiscore==0.2.3 (from versions: none)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 18.32155131699983,
+ "peak_rss_mib_self": 24.29296875,
+ "peak_rss_mib_children": 48.16015625
+}

@@ -1,0 +1,65 @@
+{
+ "id": "Ch3nYe/AutoCompiler#2",
+ "split": "dev",
+ "ecosystem": "langchain",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 4,
+ "python_unavailable": false,
+ "python_search": {
+  "3.14": "unsupported",
+  "3.12": "conflict"
+ },
+ "python_evaluated": "3.12",
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 6.774346654012334,
+  "message": "ERROR: Cannot install autogen==0.3.0, langchain-openai==0.2.5, readmeai==0.5.96 and tiktoken==0.7.0 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 8.846429677010747,
+  "message": "ERROR: Cannot install autogen==0.3.0, langchain-openai==0.2.5, readmeai==0.5.96 and tiktoken==0.7.0 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 24.23367987399979,
+  "error": null,
+  "core": [
+   "readmeai==0.5.96"
+  ],
+  "core_size": 1,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 0,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [],
+  "culprit_agrees_with_report": null
+ },
+ "repair": {
+  "seconds": 677.3958846909954,
+  "error": null,
+  "n_plans": 0,
+  "n_constraint_plans": 0,
+  "any_constraint_repair": false,
+  "partition_offered": false,
+  "top_kind": null,
+  "top_changes": null,
+  "min_changes_among_candidates": null,
+  "top_relaxes_user_constraint": null,
+  "top_cost": null,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": null
+ },
+ "partition": {
+  "seconds": 3.44907234000857,
+  "error": "NoMatchingDistribution: ERROR: Could not find a version that satisfies the requirement tiktoken<0.5.0,>=0.4.0 (from readmeai) (from versions: 0.5.2, 0.6.0, 0.7.0, 0.8.0, 0.9.0, 0.10.0, 0.11.0, 0.12.0)",
+  "environments": null,
+  "exact_environments": null,
+  "exact_seconds": 4.478682069995557
+ },
+ "resolver_calls": 66,
+ "wall_seconds": 733.0899008859997,
+ "peak_rss_mib_self": 34.4765625,
+ "peak_rss_mib_children": 140.4140625
+}

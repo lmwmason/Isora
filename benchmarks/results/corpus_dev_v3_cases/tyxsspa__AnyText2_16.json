@@ -1,0 +1,68 @@
+{
+ "id": "tyxsspa/AnyText2#16",
+ "split": "dev",
+ "ecosystem": "pytorch",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 8,
+ "python_unavailable": false,
+ "python_search": {
+  "3.13": "unsupported",
+  "3.12": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "conflict"
+ },
+ "python_evaluated": "3.11",
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 20.866892248988734,
+  "message": "ERROR: Cannot install fastapi==0.115.12, gradio-client==1.5.4, gradio==5.12.0, pyre-extensions==0.0.29, pytorch-lightning==1.5.0, streamlit==1.20.0 and tensorflow==2.13.0 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 15.630365518998588,
+  "message": "ERROR: Cannot install fastapi==0.115.12, gradio-client==1.5.4, gradio==5.12.0, pyre-extensions==0.0.29, pytorch-lightning==1.5.0, streamlit==1.20.0 and tensorflow==2.13.0 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 187.4055920200044,
+  "error": null,
+  "core": [
+   "gradio==5.12.0",
+   "tensorflow==2.13.0"
+  ],
+  "core_size": 2,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 10,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [
+   "typing-extensions"
+  ],
+  "culprit_agrees_with_report": true
+ },
+ "repair": {
+  "seconds": 519.4139064319897,
+  "error": null,
+  "n_plans": 8,
+  "n_constraint_plans": 8,
+  "any_constraint_repair": true,
+  "partition_offered": false,
+  "top_kind": "constraint-change",
+  "top_changes": 1,
+  "min_changes_among_candidates": 1,
+  "top_relaxes_user_constraint": true,
+  "top_cost": 38.57,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": 0
+ },
+ "partition": {
+  "seconds": 0.05692693899618462,
+  "error": null,
+  "environments": 2
+ },
+ "resolver_calls": 137,
+ "wall_seconds": 754.9196759670012,
+ "peak_rss_mib_self": 53.73046875,
+ "peak_rss_mib_children": 163.62890625
+}

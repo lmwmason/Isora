@@ -1,0 +1,67 @@
+{
+ "id": "FoundationAgents/OpenManus#684",
+ "split": "heldout",
+ "ecosystem": "pydantic",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "python_unavailable": false,
+ "python_search": {
+  "3.13": "conflict"
+ },
+ "python_evaluated": "3.13",
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 2.898513677995652,
+  "message": "ERROR: Cannot install pydantic-core~=2.32.0 and pydantic==2.10.6 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 1.6067844609933672,
+  "message": "ERROR: Cannot install pydantic-core~=2.32.0 and pydantic==2.10.6 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 5.013138905997039,
+  "error": null,
+  "core": [
+   "pydantic==2.10.6",
+   "pydantic_core~=2.32.0"
+  ],
+  "core_size": 2,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 4,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [
+   "pydantic-core"
+  ],
+  "culprit_agrees_with_report": true
+ },
+ "repair": {
+  "seconds": 39.54822795900691,
+  "error": null,
+  "n_plans": 4,
+  "n_constraint_plans": 3,
+  "any_constraint_repair": true,
+  "partition_offered": true,
+  "top_kind": "constraint-change",
+  "top_changes": 1,
+  "min_changes_among_candidates": 1,
+  "top_relaxes_user_constraint": true,
+  "top_cost": 18.52,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": 0
+ },
+ "partition": {
+  "seconds": 0.0011511399934533983,
+  "error": null,
+  "environments": 2,
+  "exact_environments": 2,
+  "exact_seconds": 0.0008450130117125809
+ },
+ "resolver_calls": 47,
+ "wall_seconds": 49.17358585099282,
+ "peak_rss_mib_self": 71.7265625,
+ "peak_rss_mib_children": 100.125
+}

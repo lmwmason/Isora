@@ -1,0 +1,3998 @@
+{
+ "meta": {
+  "split": "heldout",
+  "cases": 90,
+  "jobs": 4,
+  "timeout_s": 900,
+  "git_commit": "6b76abafcc849848a0ec076a835bf02a305fff38",
+  "git_dirty": true,
+  "python": "3.13.15",
+  "pip": "pip 26.3 from /home/just_grassy/Desktop/01.Home/01.Projects/git/Isora/.venv/lib/python3.13/site-packages/pip (python 3.13)",
+  "platform": "Linux-7.3.3-200.fc44.x86_64-x86_64-with-glibc2.43",
+  "cpus": 12,
+  "started": "2026-11-30T05:41:26Z",
+  "wall_seconds": 925.4,
+  "conditions": "cold Isora resolution cache; shared warm pip HTTP cache; live PyPI; Linux x86_64 tags"
+ },
+ "results": [
+  {
+   "id": "81NewArk/AntiCAP#2",
+   "split": "heldout",
+   "ecosystem": "opencv",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.9": "error",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "conflict"
+   },
+   "python_evaluated": "3.10",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 4.787881361000473,
+    "message": "ERROR: Cannot install opencv-python==3.4.16.59 and ultralytics==8.3.147 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 2.79465770200477,
+    "message": "ERROR: Cannot install opencv-python==3.4.16.59 and ultralytics==8.3.147 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 14.460623506995034,
+    "error": null,
+    "core": [
+     "opencv-python==3.4.16.59",
+     "ultralytics==8.3.147"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 4,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "opencv-python"
+    ],
+    "culprit_agrees_with_report": true
+   },
+   "repair": {
+    "seconds": 99.54370248199848,
+    "error": null,
+    "n_plans": 8,
+    "n_constraint_plans": 8,
+    "any_constraint_repair": true,
+    "partition_offered": false,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 15.0,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.019312696007546037,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 0.017595142999198288
+   },
+   "resolver_calls": 47,
+   "wall_seconds": 132.49080773199967,
+   "peak_rss_mib_self": 49.62890625,
+   "peak_rss_mib_children": 275.1640625
+  },
+  {
+   "id": "AlgRUC/JittorGeometric#15",
+   "split": "heldout",
+   "ecosystem": "scipy",
+   "roots_source": "cannot-install-line",
+   "n_roots": 8,
+   "python_unavailable": false,
+   "python_search": {
+    "3.10": "unsupported",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.10",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 2.7526922739925794,
+    "message": "ERROR: Could not find a version that satisfies the requirement cupy==13.3.0 (from versions: none)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 1.477156142005697,
+    "message": "ERROR: Could not find a version that satisfies the requirement cupy==13.3.0 (from versions: none)"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 14.72872698098945,
+   "peak_rss_mib_self": 24.04296875,
+   "peak_rss_mib_children": 48.40234375
+  },
+  {
+   "id": "BinNong/meet-libai#11",
+   "split": "heldout",
+   "ecosystem": "langchain",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.13": "unsupported",
+    "3.12": "conflict"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 5.972916094004177,
+    "message": "ERROR: Cannot install langchain-openai==0.0.8 and langchain==0.2.14 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 5.548166242006118,
+    "message": "ERROR: Cannot install langchain-openai==0.0.8 and langchain==0.2.14 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 23.71023325700662,
+    "error": null,
+    "core": [
+     "langchain-openai==0.0.8",
+     "langchain==0.2.14"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 5,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "langchain-core"
+    ],
+    "culprit_agrees_with_report": true
+   },
+   "repair": {
+    "seconds": 79.47684801400464,
+    "error": null,
+    "n_plans": 3,
+    "n_constraint_plans": 2,
+    "any_constraint_repair": true,
+    "partition_offered": true,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 18.27,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.02055259599001147,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 0.021538058994337916
+   },
+   "resolver_calls": 48,
+   "wall_seconds": 121.27836343100353,
+   "peak_rss_mib_self": 94.96484375,
+   "peak_rss_mib_children": 125.5859375
+  },
+  {
+   "id": "CodeChefVIT/Stress-Detector#29",
+   "split": "heldout",
+   "ecosystem": "numpy",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.9": "error",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported"
+   },
+   "python_evaluated": "3.9",
+   "dated": {
+    "verdict": "error",
+    "seconds": 1.7575577539973892,
+    "message": "pip failed"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 2.300259798998013,
+    "message": "ERROR: Could not find a version that satisfies the requirement numpy==1.17.2 (from versions: 1.19.3, 1.19.4, 1.19.5, 1.20.0, 1.20.1, 1.20.2, 1.20.3, 1.21.0, 1.21.1, 1.21.2, 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.22.0, 1.22.1, 1.22.2, 1.22.3, 1.22.4, 1.23.0, 1.23.1, 1.23.2, 1.23.3, 1.23.4, 1.23.5, 1.24.0,"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 18.48402544799319,
+   "peak_rss_mib_self": 24.09375,
+   "peak_rss_mib_children": 63.46875
+  },
+  {
+   "id": "Codium-ai/AlphaCodium#58",
+   "split": "heldout",
+   "ecosystem": "fastapi",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.12": "conflict"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 2.3988987220072886,
+    "message": "ERROR: Cannot install fastapi==0.99.0 and pydantic>=2.8.2 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 1.5923547279962804,
+    "message": "ERROR: Cannot install fastapi==0.99.0 and pydantic>=2.8.2 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 5.308001779994811,
+    "error": null,
+    "core": [
+     "fastapi==0.99.0",
+     "pydantic>=2.8.2"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 4,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "pydantic"
+    ],
+    "culprit_agrees_with_report": true
+   },
+   "repair": {
+    "seconds": 46.1858108019951,
+    "error": null,
+    "n_plans": 8,
+    "n_constraint_plans": 8,
+    "any_constraint_repair": true,
+    "partition_offered": false,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 19.26,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.006947703004698269,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 0.005301188997691497
+   },
+   "resolver_calls": 48,
+   "wall_seconds": 55.73965424900234,
+   "peak_rss_mib_self": 37.36328125,
+   "peak_rss_mib_children": 98.69921875
+  },
+  {
+   "id": "Correr-Zhou/OmniShow#6",
+   "split": "heldout",
+   "ecosystem": "transformers",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 4,
+   "python_unavailable": false,
+   "python_search": {
+    "3.14": "resolvable",
+    "3.12": "resolvable",
+    "3.13": "resolvable",
+    "3.11": "resolvable",
+    "3.10": "resolvable",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.14",
+   "dated": {
+    "verdict": "resolvable",
+    "seconds": 17.731391948007513,
+    "message": null
+   },
+   "current": {
+    "verdict": "resolvable",
+    "seconds": 13.970226944991737,
+    "message": null
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 79.16851560000214,
+   "peak_rss_mib_self": 29.75,
+   "peak_rss_mib_children": 223.8046875
+  },
+  {
+   "id": "FlagOpen/RoboOS#46",
+   "split": "heldout",
+   "ecosystem": "fastapi",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.10": "conflict"
+   },
+   "python_evaluated": "3.10",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 1.518197394994786,
+    "message": "ERROR: Cannot install fastapi==0.115.12 and starlette==0.47.0 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 1.1856353809998836,
+    "message": "ERROR: Cannot install fastapi==0.115.12 and starlette==0.47.0 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 6.099388130998705,
+    "error": null,
+    "core": [
+     "fastapi==0.115.12",
+     "starlette==0.47.0"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 4,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "starlette"
+    ],
+    "culprit_agrees_with_report": true
+   },
+   "repair": {
+    "seconds": 35.49637004399847,
+    "error": null,
+    "n_plans": 8,
+    "n_constraint_plans": 8,
+    "any_constraint_repair": true,
+    "partition_offered": false,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 18.1,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.0048259969917126,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 0.004891073011094704
+   },
+   "resolver_calls": 46,
+   "wall_seconds": 44.52231646400469,
+   "peak_rss_mib_self": 34.43359375,
+   "peak_rss_mib_children": 155.40234375
+  },
+  {
+   "id": "FoundationAgents/OpenManus#684",
+   "split": "heldout",
+   "ecosystem": "pydantic",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.13": "conflict"
+   },
+   "python_evaluated": "3.13",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 2.898513677995652,
+    "message": "ERROR: Cannot install pydantic-core~=2.32.0 and pydantic==2.10.6 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 1.6067844609933672,
+    "message": "ERROR: Cannot install pydantic-core~=2.32.0 and pydantic==2.10.6 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 5.013138905997039,
+    "error": null,
+    "core": [
+     "pydantic==2.10.6",
+     "pydantic_core~=2.32.0"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 4,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "pydantic-core"
+    ],
+    "culprit_agrees_with_report": true
+   },
+   "repair": {
+    "seconds": 39.54822795900691,
+    "error": null,
+    "n_plans": 4,
+    "n_constraint_plans": 3,
+    "any_constraint_repair": true,
+    "partition_offered": true,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 18.52,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.0011511399934533983,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 0.0008450130117125809
+   },
+   "resolver_calls": 47,
+   "wall_seconds": 49.17358585099282,
+   "peak_rss_mib_self": 71.7265625,
+   "peak_rss_mib_children": 100.125
+  },
+  {
+   "id": "Gaius-Augustus/BRAKER4#42",
+   "split": "heldout",
+   "ecosystem": "pandas",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.11": "conflict"
+   },
+   "python_evaluated": "3.11",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 2.1055466489924584,
+    "message": "ERROR: Cannot install pandas==2.0.2 and snakemake-executor-plugin-slurm==2.6.0 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 1.7247680040018167,
+    "message": "ERROR: Cannot install pandas==2.0.2 and snakemake-executor-plugin-slurm==2.6.0 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 5.490092173989979,
+    "error": null,
+    "core": [
+     "pandas==2.0.2",
+     "snakemake-executor-plugin-slurm==2.6.0"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 4,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "pandas"
+    ],
+    "culprit_agrees_with_report": true
+   },
+   "repair": {
+    "seconds": 28.171004903997527,
+    "error": null,
+    "n_plans": 4,
+    "n_constraint_plans": 3,
+    "any_constraint_repair": true,
+    "partition_offered": true,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 15.0,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.00575268198736012,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 0.00504068800364621
+   },
+   "resolver_calls": 47,
+   "wall_seconds": 37.68350212399673,
+   "peak_rss_mib_self": 46.6875,
+   "peak_rss_mib_children": 64.26171875
+  },
+  {
+   "id": "Isi-dev/ComfyUI-UniAnimate-W#45",
+   "split": "heldout",
+   "ecosystem": "comfyui",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 6,
+   "python_unavailable": false,
+   "python_search": {
+    "3.13": "unsupported",
+    "3.12": "resolvable",
+    "3.14": "unsupported",
+    "3.11": "resolvable",
+    "3.10": "resolvable",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "resolvable",
+    "seconds": 5.104681454002275,
+    "message": null
+   },
+   "current": {
+    "verdict": "resolvable",
+    "seconds": 4.438196697999956,
+    "message": null
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 25.57539182799519,
+   "peak_rss_mib_self": 28.16015625,
+   "peak_rss_mib_children": 96.1640625
+  },
+  {
+   "id": "JosephIsaacTurner/easyreg_standalone#2",
+   "split": "heldout",
+   "ecosystem": "tensorflow",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.12": "conflict"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 3.3886150979960803,
+    "message": "ERROR: Cannot install keras==2.12.0 and tensorflow==2.16.1 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 2.700398180997581,
+    "message": "ERROR: Cannot install keras==2.12.0 and tensorflow==2.16.1 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 6.13859961500566,
+    "error": null,
+    "core": [
+     "keras==2.12.0",
+     "tensorflow==2.16.1"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 4,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "keras"
+    ],
+    "culprit_agrees_with_report": true
+   },
+   "repair": {
+    "seconds": 49.38195456199173,
+    "error": null,
+    "n_plans": 8,
+    "n_constraint_plans": 8,
+    "any_constraint_repair": true,
+    "partition_offered": false,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 15.0,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.009503289998974651,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 0.010383954999269918
+   },
+   "resolver_calls": 47,
+   "wall_seconds": 61.798874239990255,
+   "peak_rss_mib_self": 36.3203125,
+   "peak_rss_mib_children": 97.2890625
+  },
+  {
+   "id": "Karanmehra7107/Medical_Diagnosis#1",
+   "split": "heldout",
+   "ecosystem": "tensorflow",
+   "roots_source": "cannot-install-line",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.11": "unsupported",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.11",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.1315812780085253,
+    "message": "ERROR: Could not find a version that satisfies the requirement numpy==1.19.0 (from versions: 1.23.2, 1.23.3, 1.23.4, 1.23.5, 1.24.0, 1.24.1, 1.24.2)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 1.4627045129891485,
+    "message": "ERROR: Ignored the following yanked versions: 2.4.0"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 9.835289200986153,
+   "peak_rss_mib_self": 23.88671875,
+   "peak_rss_mib_children": 63.421875
+  },
+  {
+   "id": "Kirogii/Manga-Translation-Suite#1",
+   "split": "heldout",
+   "ecosystem": "opencv",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 3,
+   "python_unavailable": false,
+   "python_search": {
+    "3.11": "conflict"
+   },
+   "python_evaluated": "3.11",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 3.8981670750072226,
+    "message": "ERROR: Cannot install opencv-python==4.9.0.80 and paddleocr==2.7.0.3 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 3.332261515999562,
+    "message": "ERROR: Cannot install opencv-python==4.9.0.80 and paddleocr==2.7.0.3 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 14.05401892599184,
+    "error": null,
+    "core": [
+     "paddleocr==2.7.0.3"
+    ],
+    "core_size": 1,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 0,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [],
+    "culprit_agrees_with_report": null
+   },
+   "repair": {
+    "seconds": 70.9934424989915,
+    "error": null,
+    "n_plans": 1,
+    "n_constraint_plans": 1,
+    "any_constraint_repair": true,
+    "partition_offered": false,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 19.5,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 4.200757250000606,
+    "error": "NoMatchingDistribution: ERROR: Could not find a version that satisfies the requirement PyMuPDF<1.21.0 (from paddleocr) (from versions: 1.21.0, 1.21.1, 1.22.0, 1.22.1, 1.22.2, 1.22.3, 1.22.5, 1.23.0rc1, 1.23.0rc2, 1.23.0, 1.23.1, 1.23.2rc1, 1.23.2, 1.23.3, 1.23.4, 1.23.5, 1.23.6, 1.23.7, 1.23.8, 1.23.9rc1, 1.23.9rc2, 1.23.9",
+    "environments": null,
+    "exact_environments": null,
+    "exact_seconds": 3.858992533001583
+   },
+   "resolver_calls": 29,
+   "wall_seconds": 104.31268964700575,
+   "peak_rss_mib_self": 36.42578125,
+   "peak_rss_mib_children": 131.59765625
+  },
+  {
+   "id": "KumoSiunaus/ArkReport#3",
+   "split": "heldout",
+   "ecosystem": "opencv",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 4,
+   "python_unavailable": false,
+   "python_search": {
+    "3.9": "error",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported"
+   },
+   "python_evaluated": "3.9",
+   "dated": {
+    "verdict": "error",
+    "seconds": 1.26599782500125,
+    "message": "pip failed"
+   },
+   "current": {
+    "verdict": "resolvable",
+    "seconds": 6.66434828301135,
+    "message": null
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 16.678466516008484,
+   "peak_rss_mib_self": 26.25390625,
+   "peak_rss_mib_children": 114.39453125
+  },
+  {
+   "id": "Ligo-Biosciences/AlphaFold3#51",
+   "split": "heldout",
+   "ecosystem": "pandas",
+   "roots_source": "message-and-user-requested",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.13": "unsupported",
+    "3.12": "resolvable",
+    "3.14": "unsupported",
+    "3.11": "resolvable",
+    "3.10": "resolvable",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "resolvable",
+    "seconds": 1.7119055509974714,
+    "message": null
+   },
+   "current": {
+    "verdict": "resolvable",
+    "seconds": 1.3503447489929385,
+    "message": null
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 10.86406856199028,
+   "peak_rss_mib_self": 24.5078125,
+   "peak_rss_mib_children": 62.234375
+  },
+  {
+   "id": "LykosAI/StabilityMatrix#782",
+   "split": "heldout",
+   "ecosystem": "fastapi",
+   "roots_source": "cannot-install-line",
+   "n_roots": 3,
+   "python_unavailable": false,
+   "python_search": {
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.6180190600134665,
+    "message": "ERROR: Could not find a version that satisfies the requirement ffmpy (from gradio) (from versions: none)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 3.0248413719964446,
+    "message": "ERROR: Cannot install fastapi==0.104.1, gradio==4.39.0 and pydantic==1.10.15 because these package versions have conflicting dependencies."
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 12.306340825991356,
+   "peak_rss_mib_self": 23.953125,
+   "peak_rss_mib_children": 74.5390625
+  },
+  {
+   "id": "LykosAI/StabilityMatrix#787",
+   "split": "heldout",
+   "ecosystem": "pydantic",
+   "roots_source": "cannot-install-line",
+   "n_roots": 3,
+   "python_unavailable": true,
+   "python_search": {
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 2.08632252800453,
+    "message": "ERROR: Could not find a version that satisfies the requirement ffmpy (from gradio) (from versions: none)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 2.6105597830028273,
+    "message": "ERROR: Cannot install fastapi==0.104.1, gradio==4.39.0 and pydantic==1.10.15 because these package versions have conflicting dependencies."
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 13.472265347998473,
+   "peak_rss_mib_self": 24.03515625,
+   "peak_rss_mib_children": 72.46875
+  },
+  {
+   "id": "MannLabs/alphamap#65",
+   "split": "heldout",
+   "ecosystem": "pandas",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 4,
+   "python_unavailable": false,
+   "python_search": {
+    "3.8": "error",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.8",
+   "dated": {
+    "verdict": "error",
+    "seconds": 1.7456690330000129,
+    "message": "pip failed"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 1.059818859997904,
+    "message": "ERROR: Ignored the following versions that require a different python version: 3.10.0 Requires-Python >=3.12; 3.10.0.dev1 Requires-Python >=3.10; 3.10.0.dev10 Requires-Python >=3.12; 3.10.0.dev2 Requires-Python >=3.11; 3.10.0.dev3 Requires-Python >=3.11; 3.10.0.dev4 Requires-Python >=3.11; 3.10.0.de"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 9.900320811997517,
+   "peak_rss_mib_self": 23.9140625,
+   "peak_rss_mib_children": 49.62109375
+  },
+  {
+   "id": "MixLabPro/comfyui-mixlab-nodes#366",
+   "split": "heldout",
+   "ecosystem": "comfyui",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.13": "unsupported",
+    "3.12": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.13",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.2342516299977433,
+    "message": "ERROR: Ignored the following yanked versions: 0.7.2, 0.7.6, 0.8.0, 0.8.1, 0.8.2, 0.8.4, 0.8.5, 0.8.8, 0.8.9, 0.9.0, 0.9.1, 0.9.2, 0.9.3, 0.9.4, 0.9.5, 0.9.6, 0.9.7rc2, 0.9.7, 0.9.8, 0.9.9rc23, 0.9.9, 0.9.10rc3, 0.9.10, 0.9.11rc1, 0.9.11rc2, 0.9.11, 0.9.12rc1, 0.9.12rc3, 0.9.12, 0.9.13, 0.9.14, 0.9.1",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.8413338210084476,
+    "message": "ERROR: Ignored the following yanked versions: 0.7.2, 0.7.6, 0.8.0, 0.8.1, 0.8.2, 0.8.4, 0.8.5, 0.8.8, 0.8.9, 0.9.0, 0.9.1, 0.9.2, 0.9.3, 0.9.4, 0.9.5, 0.9.6, 0.9.7rc2, 0.9.7, 0.9.8, 0.9.9rc23, 0.9.9, 0.9.10rc3, 0.9.10, 0.9.11rc1, 0.9.11rc2, 0.9.11, 0.9.12rc1, 0.9.12rc3, 0.9.12, 0.9.13, 0.9.14, 0.9.1"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 16.623041715996806,
+   "peak_rss_mib_self": 24.046875,
+   "peak_rss_mib_children": 77.8125
+  },
+  {
+   "id": "NICALab/REALS#2",
+   "split": "heldout",
+   "ecosystem": "numpy",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 7,
+   "python_unavailable": false,
+   "python_search": {
+    "3.11": "unsupported",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.11",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.1209776410105405,
+    "message": "ERROR: Could not find a version that satisfies the requirement h5py==3.3.0 (from versions: none)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 1.03053296401049,
+    "message": "ERROR: Ignored the following yanked versions: 3.12.0"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 8.492255987002864,
+   "peak_rss_mib_self": 24.0546875,
+   "peak_rss_mib_children": 50.0859375
+  },
+  {
+   "id": "NatLabRockies/ditto#412",
+   "split": "heldout",
+   "ecosystem": "pandas",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.11": "unsupported",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.11",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.3141651180048939,
+    "message": "ERROR: Could not find a version that satisfies the requirement pandas==1.3.5 (from versions: 1.5.0, 1.5.1)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 1.1537100810091943,
+    "message": "ERROR: Ignored the following yanked versions: 3.0.4"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 9.287085509000462,
+   "peak_rss_mib_self": 24.02734375,
+   "peak_rss_mib_children": 57.578125
+  },
+  {
+   "id": "NeuralCarver/Michelangelo#16",
+   "split": "heldout",
+   "ecosystem": "scipy",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 34,
+   "python_unavailable": false,
+   "python_search": {
+    "3.13": "unsupported",
+    "3.12": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.13",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.2037854999944102,
+    "message": "ERROR: Could not find a version that satisfies the requirement contourpy==1.0.7 (from versions: 1.3.0, 1.3.1)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 1.2669015839928761,
+    "message": "ERROR: Could not find a version that satisfies the requirement contourpy==1.0.7 (from versions: 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.4.0)"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 9.878210502996808,
+   "peak_rss_mib_self": 24.16015625,
+   "peak_rss_mib_children": 53.66796875
+  },
+  {
+   "id": "Nike-Inc/koheesio#211",
+   "split": "heldout",
+   "ecosystem": "pandas",
+   "roots_source": "cannot-install-line",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.13": "conflict"
+   },
+   "python_evaluated": "3.13",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 2.0882610980042955,
+    "message": "ERROR: Cannot install databricks-sql-connector==4.0.5 and pandas==2.3.1 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 1.1527920990047278,
+    "message": "ERROR: Cannot install databricks-sql-connector==4.0.5 and pandas==2.3.1 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 2.9381320270040305,
+    "error": null,
+    "core": [
+     "databricks-sql-connector==4.0.5"
+    ],
+    "core_size": 1,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 0,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [],
+    "culprit_agrees_with_report": null
+   },
+   "repair": {
+    "seconds": 27.137394320001476,
+    "error": null,
+    "n_plans": 0,
+    "n_constraint_plans": 0,
+    "any_constraint_repair": false,
+    "partition_offered": false,
+    "top_kind": null,
+    "top_changes": null,
+    "min_changes_among_candidates": null,
+    "top_relaxes_user_constraint": null,
+    "top_cost": null,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": null
+   },
+   "partition": {
+    "seconds": 0.8498625860083848,
+    "error": "NoMatchingDistribution: ERROR: Could not find a version that satisfies the requirement thrift<0.21.0,>=0.16.0 (from databricks-sql-connector) (from versions: none)",
+    "environments": null,
+    "exact_environments": null,
+    "exact_seconds": 1.0111503489897586
+   },
+   "resolver_calls": 38,
+   "wall_seconds": 36.599537082001916,
+   "peak_rss_mib_self": 30.3984375,
+   "peak_rss_mib_children": 78.67578125
+  },
+  {
+   "id": "Norfolk-Suffolk-ICS/PrimaryCareDemandAndCapacity#118",
+   "split": "heldout",
+   "ecosystem": "pydantic",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.12": "conflict"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 1.9776403849973576,
+    "message": "ERROR: Cannot install pydantic-core==2.10.1 and pydantic==2.8.2 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 1.6037693529942771,
+    "message": "ERROR: Cannot install pydantic-core==2.10.1 and pydantic==2.8.2 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 5.703465412996593,
+    "error": null,
+    "core": [
+     "pydantic==2.8.2",
+     "pydantic_core==2.10.1"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 4,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "pydantic-core"
+    ],
+    "culprit_agrees_with_report": true
+   },
+   "repair": {
+    "seconds": 35.75891088800563,
+    "error": null,
+    "n_plans": 3,
+    "n_constraint_plans": 2,
+    "any_constraint_repair": true,
+    "partition_offered": true,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 15.0,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.0022481120104203,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 0.0022190529998624697
+   },
+   "resolver_calls": 47,
+   "wall_seconds": 45.21625610999763,
+   "peak_rss_mib_self": 71.79296875,
+   "peak_rss_mib_children": 98.0625
+  },
+  {
+   "id": "Northwestern-CSSI/SciSciGPT#2",
+   "split": "heldout",
+   "ecosystem": "langchain",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.14": "unsupported",
+    "3.12": "conflict"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 2.7743284269963624,
+    "message": "ERROR: Cannot install langchain-core==1.1.3 and langchain-pinecone==0.2.0 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 2.6896931759984,
+    "message": "ERROR: Cannot install langchain-core==1.1.3 and langchain-pinecone==0.2.0 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 15.330699750003987,
+    "error": null,
+    "core": [
+     "langchain-pinecone==0.2.0",
+     "langchain_core==1.1.3"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 4,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "langchain-core"
+    ],
+    "culprit_agrees_with_report": true
+   },
+   "repair": {
+    "seconds": 60.45005493500503,
+    "error": null,
+    "n_plans": 5,
+    "n_constraint_plans": 4,
+    "any_constraint_repair": true,
+    "partition_offered": true,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 20.0,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.02034922999155242,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 0.0225858649937436
+   },
+   "resolver_calls": 48,
+   "wall_seconds": 83.12112648900074,
+   "peak_rss_mib_self": 94.75,
+   "peak_rss_mib_children": 123.90625
+  },
+  {
+   "id": "NumbersStationAI/DuckDB-NSQL#8",
+   "split": "heldout",
+   "ecosystem": "transformers",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.12": "resolvable",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "resolvable",
+    "3.10": "resolvable",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "resolvable",
+    "seconds": 5.2239354089979315,
+    "message": null
+   },
+   "current": {
+    "verdict": "resolvable",
+    "seconds": 6.278347713989206,
+    "message": null
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 27.112542146001942,
+   "peak_rss_mib_self": 28.5078125,
+   "peak_rss_mib_children": 124.4453125
+  },
+  {
+   "id": "PKU-YuanGroup/Open-Sora-Plan#14",
+   "split": "heldout",
+   "ecosystem": "transformers",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 0.9622133679949911,
+    "message": "ERROR: Could not find a version that satisfies the requirement tokenizers==0.10.3 (from versions: 0.14.0, 0.14.1, 0.15.0, 0.15.1, 0.15.2)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 1.1774909509986173,
+    "message": "ERROR: Ignored the following yanked versions: 0.20.4"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 8.980096292987582,
+   "peak_rss_mib_self": 23.921875,
+   "peak_rss_mib_children": 57.609375
+  },
+  {
+   "id": "PKU-YuanGroup/Open-Sora-Plan#31",
+   "split": "heldout",
+   "ecosystem": "transformers",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.2177613730018493,
+    "message": "ERROR: Could not find a version that satisfies the requirement tokenizers==0.10.3 (from versions: 0.14.0, 0.14.1, 0.15.0, 0.15.1, 0.15.2)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.8530683940043673,
+    "message": "ERROR: Ignored the following yanked versions: 0.20.4"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 8.823252870992292,
+   "peak_rss_mib_self": 24.1484375,
+   "peak_rss_mib_children": 57.69921875
+  },
+  {
+   "id": "RMSnow/WWW2021#15",
+   "split": "heldout",
+   "ecosystem": "tensorflow",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.11": "unsupported",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.11",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.5558963459916413,
+    "message": "ERROR: Could not find a version that satisfies the requirement tensorflow==1.13.1 (from versions: 2.12.0rc0, 2.12.0rc1, 2.12.0, 2.12.1, 2.13.0rc0, 2.13.0rc1, 2.13.0rc2, 2.13.0, 2.14.0rc0, 2.14.0rc1)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.9562600079952972,
+    "message": "ERROR: Could not find a version that satisfies the requirement tensorflow==1.13.1 (from versions: 2.12.0rc0, 2.12.0rc1, 2.12.0, 2.12.1, 2.13.0rc0, 2.13.0rc1, 2.13.0rc2, 2.13.0, 2.13.1, 2.14.0rc0, 2.14.0rc1, 2.14.0, 2.14.1, 2.15.0rc0, 2.15.0rc1, 2.15.0, 2.15.0.post1, 2.15.1, 2.16.0rc0, 2.16.1, 2.16.2"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 8.921094670004095,
+   "peak_rss_mib_self": 24.02734375,
+   "peak_rss_mib_children": 53.62890625
+  },
+  {
+   "id": "Ranlot/single-parameter-fit#17",
+   "split": "heldout",
+   "ecosystem": "jupyter",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 4,
+   "python_unavailable": true,
+   "python_search": {
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.419390947005013,
+    "message": "ERROR: Could not find a version that satisfies the requirement tornado>=4.2 (from ipykernel) (from versions: none)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 1.5725737509928877,
+    "message": "ERROR: Cannot install ipykernel==5.1.0, jupyter-client==5.2.4, jupyter-console==6.0.0 and notebook==6.4.1 because these package versions have conflicting dependencies."
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 11.566349972999888,
+   "peak_rss_mib_self": 23.8671875,
+   "peak_rss_mib_children": 62.35546875
+  },
+  {
+   "id": "ReneeYe/MaKTO-Werewolf#1",
+   "split": "heldout",
+   "ecosystem": "transformers",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 5,
+   "python_unavailable": false,
+   "python_search": {
+    "3.14": "unsupported",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.14",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.6978740019985707,
+    "message": "ERROR: Could not find a version that satisfies the requirement gym==0.26.2 (from versions: none)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 1.06872133599245,
+    "message": "ERROR: Could not find a version that satisfies the requirement gym==0.26.2 (from versions: none)"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 9.059126795007614,
+   "peak_rss_mib_self": 24.0703125,
+   "peak_rss_mib_children": 51.37890625
+  },
+  {
+   "id": "Scthe/ai-iris-avatar#3",
+   "split": "heldout",
+   "ecosystem": "pandas",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 9,
+   "python_unavailable": false,
+   "python_search": {
+    "3.11": "unsupported",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.11",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.5811255040025571,
+    "message": "ERROR: Could not find a version that satisfies the requirement encodec==0.1.1 (from versions: none)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 1.4606008720002137,
+    "message": "ERROR: Could not find a version that satisfies the requirement encodec==0.1.1 (from versions: none)"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 11.257087670994224,
+   "peak_rss_mib_self": 24.09375,
+   "peak_rss_mib_children": 51.1875
+  },
+  {
+   "id": "Sharly-Chess/sharly-chess#53",
+   "split": "heldout",
+   "ecosystem": "pydantic",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.12": "conflict"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 2.2309914720099187,
+    "message": "ERROR: Cannot install pydantic-core~=2.27.0 and pydantic==2.9.2 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 1.4467546920059249,
+    "message": "ERROR: Cannot install pydantic-core~=2.27.0 and pydantic==2.9.2 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 5.661395764996996,
+    "error": null,
+    "core": [
+     "pydantic-core~=2.27.0",
+     "pydantic==2.9.2"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 4,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "pydantic-core"
+    ],
+    "culprit_agrees_with_report": true
+   },
+   "repair": {
+    "seconds": 34.44085515700863,
+    "error": null,
+    "n_plans": 6,
+    "n_constraint_plans": 5,
+    "any_constraint_repair": true,
+    "partition_offered": true,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 18.11,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.0021752159955212846,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 0.0020206810004310682
+   },
+   "resolver_calls": 47,
+   "wall_seconds": 43.90352369299217,
+   "peak_rss_mib_self": 71.62890625,
+   "peak_rss_mib_children": 98.1640625
+  },
+  {
+   "id": "SillyTavern/SillyTavern-Extras#180",
+   "split": "heldout",
+   "ecosystem": "transformers",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 9,
+   "python_unavailable": false,
+   "python_search": {
+    "3.11": "unsupported",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.11",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.5036763349926332,
+    "message": "ERROR: Could not find a version that satisfies the requirement openai-whisper==20230314 (from versions: none)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.6539197249949211,
+    "message": "ERROR: Could not find a version that satisfies the requirement openai-whisper==20230314 (from versions: none)"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 10.613062678996357,
+   "peak_rss_mib_self": 24.15625,
+   "peak_rss_mib_children": 50.45703125
+  },
+  {
+   "id": "TUMFTM/CameraRadarFusionNet#28",
+   "split": "heldout",
+   "ecosystem": "numpy",
+   "roots_source": "cannot-install-line",
+   "n_roots": 4,
+   "python_unavailable": true,
+   "python_search": {
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.3319027370016556,
+    "message": "ERROR: Could not find a version that satisfies the requirement h5py==2.7.1 (from versions: none)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.5837538549967576,
+    "message": "ERROR: Ignored the following yanked versions: 3.12.0"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 8.068217231004382,
+   "peak_rss_mib_self": 24.015625,
+   "peak_rss_mib_children": 49.72265625
+  },
+  {
+   "id": "TorchStudio/torchstudio#68",
+   "split": "heldout",
+   "ecosystem": "pytorch",
+   "fatal": "Traceback (most recent call last):\n  File \"/home/just_grassy/Desktop/01.Home/01.Projects/git/Isora/benchmarks/corpus/run_case.py\", line 207, in main\n    result = evaluate(case)\n  File \"/home/just_grassy/Desktop/01.Home/01.Projects/git/Isora/benchmarks/corpus/run_case.py\", line 107, in evaluate\n    (v, msg), secs, err = timed(lambda res=res: verdict(res, roots))\n    ^^^^^^^^\nTypeError: cannot unpack non-iterable NoneType object\n",
+   "wall_seconds": 0.10062352499517146,
+   "peak_rss_mib_self": 23.99609375,
+   "peak_rss_mib_children": 23.796875
+  },
+  {
+   "id": "TorchStudio/torchstudio#71",
+   "split": "heldout",
+   "ecosystem": "pytorch",
+   "roots_source": "cannot-install-line",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.13": "unsupported",
+    "3.12": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.13",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.1858217260014499,
+    "message": "ERROR: Could not find a version that satisfies the requirement torchaudio==2.6.0+cu126 (from versions: 2.6.0)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.9956835440098075,
+    "message": "ERROR: Could not find a version that satisfies the requirement torchaudio==2.6.0+cu126 (from versions: 2.6.0, 2.7.0, 2.7.1, 2.8.0, 2.9.0, 2.9.1, 2.10.0, 2.11.0, 2.11.1)"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 9.65199887099152,
+   "peak_rss_mib_self": 23.76953125,
+   "peak_rss_mib_children": 49.86328125
+  },
+  {
+   "id": "Vali-98/XTTS-RVC-UI#8",
+   "split": "heldout",
+   "ecosystem": "numpy",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 7,
+   "python_unavailable": false,
+   "python_search": {
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.1859575340058655,
+    "message": "ERROR: Could not find a version that satisfies the requirement fairseq==0.12.2 (from versions: none)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.6689108559949091,
+    "message": "ERROR: Could not find a version that satisfies the requirement fairseq==0.12.2 (from versions: none)"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 9.068599552003434,
+   "peak_rss_mib_self": 23.91796875,
+   "peak_rss_mib_children": 48.3046875
+  },
+  {
+   "id": "ZJUICSR/AIcert#3",
+   "split": "heldout",
+   "ecosystem": "tensorflow",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 3,
+   "python_unavailable": false,
+   "python_search": {
+    "3.13": "unsupported",
+    "3.12": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.13",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.6995429069938837,
+    "message": "ERROR: Could not find a version that satisfies the requirement tensorflow==2.7.4 (from versions: none)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 1.0304804050101666,
+    "message": "ERROR: Could not find a version that satisfies the requirement tensorflow==2.7.4 (from versions: 2.20.0rc0, 2.20.0, 2.21.0rc0, 2.21.0rc1, 2.21.0, 2.22.0rc0, 2.22.0rc1)"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 11.249592091000522,
+   "peak_rss_mib_self": 24.125,
+   "peak_rss_mib_children": 61.171875
+  },
+  {
+   "id": "ZhuJD-China/RainbowGPT#6",
+   "split": "heldout",
+   "ecosystem": "langchain",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 4,
+   "python_unavailable": false,
+   "python_search": {
+    "3.10": "unsupported",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.10",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 3.0262313919956796,
+    "message": "ERROR: Could not find a version that satisfies the requirement pypika>=0.48.9 (from chromadb) (from versions: none)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 2.9119163480063435,
+    "message": "ERROR: Cannot install chromadb==0.4.12 and gradio==5.9.1 because these package versions have conflicting dependencies."
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 15.556812470997102,
+   "peak_rss_mib_self": 23.828125,
+   "peak_rss_mib_children": 75.9140625
+  },
+  {
+   "id": "absadiki/subsai#164",
+   "split": "heldout",
+   "ecosystem": "pandas",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 9,
+   "python_unavailable": false,
+   "python_search": {
+    "3.13": "unsupported",
+    "3.12": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.13",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.51891603700642,
+    "message": "ERROR: Could not find a version that satisfies the requirement openai-whisper==20240930 (from versions: none)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.8241951980016893,
+    "message": "ERROR: Could not find a version that satisfies the requirement openai-whisper==20240930 (from versions: none)"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 8.394273107987829,
+   "peak_rss_mib_self": 24.02734375,
+   "peak_rss_mib_children": 48.36328125
+  },
+  {
+   "id": "amazon-science/mm-cot#15",
+   "split": "heldout",
+   "ecosystem": "transformers",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.11": "unsupported",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.11",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.5030492709920509,
+    "message": "ERROR: Could not find a version that satisfies the requirement sentence-transformers==2.2.2 (from versions: none)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.9864768479892518,
+    "message": "ERROR: Could not find a version that satisfies the requirement sentence-transformers==2.2.2 (from versions: 2.3.0, 2.3.1, 2.4.0, 2.5.0, 2.5.1, 2.6.0, 2.6.1, 2.7.0, 3.0.0, 3.0.1, 3.1.0, 3.1.1, 3.2.0, 3.2.1, 3.3.0, 3.3.1, 3.4.0, 3.4.1, 4.0.0, 4.0.1, 4.0.2, 4.1.0, 5.0.0, 5.1.0, 5.1.1, 5.1.2, 5.2.0, 5.2"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 8.772842963997391,
+   "peak_rss_mib_self": 23.75390625,
+   "peak_rss_mib_children": 49.921875
+  },
+  {
+   "id": "anud18/scholarship-system#1042",
+   "split": "heldout",
+   "ecosystem": "fastapi",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.14": "conflict"
+   },
+   "python_evaluated": "3.14",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 1.913959376004641,
+    "message": "ERROR: Cannot install fastapi==0.129.0 and starlette==1.3.1 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 1.574404670012882,
+    "message": "ERROR: Cannot install fastapi==0.129.0 and starlette==1.3.1 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 4.125143622994074,
+    "error": null,
+    "core": [
+     "fastapi==0.129.0",
+     "starlette==1.3.1"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 4,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "starlette"
+    ],
+    "culprit_agrees_with_report": true
+   },
+   "repair": {
+    "seconds": 42.03715652799292,
+    "error": null,
+    "n_plans": 8,
+    "n_constraint_plans": 8,
+    "any_constraint_repair": true,
+    "partition_offered": false,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 18.62,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.004652668998460285,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 0.005306391991325654
+   },
+   "resolver_calls": 47,
+   "wall_seconds": 49.758778235991485,
+   "peak_rss_mib_self": 34.5,
+   "peak_rss_mib_children": 109.546875
+  },
+  {
+   "id": "anud18/scholarship-system#1066",
+   "split": "heldout",
+   "ecosystem": "fastapi",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.14": "conflict"
+   },
+   "python_evaluated": "3.14",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 1.6014853400120046,
+    "message": "ERROR: Cannot install fastapi==0.129.0 and starlette==1.3.1 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 0.8270441950007807,
+    "message": "ERROR: Cannot install fastapi==0.129.0 and starlette==1.3.1 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 4.512974104000023,
+    "error": null,
+    "core": [
+     "fastapi==0.129.0",
+     "starlette==1.3.1"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 4,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "starlette"
+    ],
+    "culprit_agrees_with_report": true
+   },
+   "repair": {
+    "seconds": 39.432625479996204,
+    "error": null,
+    "n_plans": 8,
+    "n_constraint_plans": 8,
+    "any_constraint_repair": true,
+    "partition_offered": false,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 18.7,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.0041392429993720725,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 0.0032642809965182096
+   },
+   "resolver_calls": 47,
+   "wall_seconds": 46.4877099860023,
+   "peak_rss_mib_self": 34.4609375,
+   "peak_rss_mib_children": 109.66015625
+  },
+  {
+   "id": "caiovicentino/polymarket-mcp-server#6",
+   "split": "heldout",
+   "ecosystem": "fastapi",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.14": "conflict"
+   },
+   "python_evaluated": "3.14",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 1.7746477339969715,
+    "message": "ERROR: Cannot install fastapi==0.104.0 and mcp==1.25.0 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 1.3537625040044077,
+    "message": "ERROR: Cannot install fastapi==0.104.0 and mcp==1.25.0 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 10.140494336999836,
+    "error": null,
+    "core": [
+     "fastapi==0.104.0",
+     "mcp==1.25.0"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 12,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "anyio",
+     "starlette"
+    ],
+    "culprit_agrees_with_report": true
+   },
+   "repair": {
+    "seconds": 68.90888858900871,
+    "error": null,
+    "n_plans": 8,
+    "n_constraint_plans": 8,
+    "any_constraint_repair": true,
+    "partition_offered": false,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 20.02,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.015677116010920145,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 0.015243208996253088
+   },
+   "resolver_calls": 47,
+   "wall_seconds": 82.33278912999958,
+   "peak_rss_mib_self": 73.515625,
+   "peak_rss_mib_children": 122.73828125
+  },
+  {
+   "id": "cristinalunaj/MMEmotionRecognition#11",
+   "split": "heldout",
+   "ecosystem": "numpy",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 6,
+   "python_unavailable": false,
+   "python_search": {
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.4741007300035562,
+    "message": "ERROR: Could not find a version that satisfies the requirement ekphrasis==0.5.1 (from versions: 0.1, 0.1.1, 0.1.2, 0.1.2.1, 0.1.2.2, 0.1.2.3, 0.1.3, 0.1.4, 0.1.5, 0.5.2, 0.5.3, 0.5.4)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.7028531260002637,
+    "message": "ERROR: Could not find a version that satisfies the requirement ekphrasis==0.5.1 (from versions: 0.1, 0.1.1, 0.1.2, 0.1.2.1, 0.1.2.2, 0.1.2.3, 0.1.3, 0.1.4, 0.1.5, 0.5.2, 0.5.3, 0.5.4)"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 7.885122567997314,
+   "peak_rss_mib_self": 24.328125,
+   "peak_rss_mib_children": 48.80859375
+  },
+  {
+   "id": "databricks-demos/dbdemos#216",
+   "split": "heldout",
+   "ecosystem": "langchain",
+   "roots_source": "cannot-install-line",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.13": "conflict"
+   },
+   "python_evaluated": "3.13",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 2.533403060006094,
+    "message": "ERROR: Cannot install langchain-community==0.2.16 and langchain==0.3.19 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 2.3666000090015586,
+    "message": "ERROR: Cannot install langchain-community==0.2.16 and langchain==0.3.19 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 10.407560631007073,
+    "error": null,
+    "core": [
+     "langchain-community==0.2.16"
+    ],
+    "core_size": 1,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 0,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [],
+    "culprit_agrees_with_report": null
+   },
+   "repair": {
+    "seconds": 54.50162635499146,
+    "error": null,
+    "n_plans": 4,
+    "n_constraint_plans": 4,
+    "any_constraint_repair": true,
+    "partition_offered": false,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 15.0,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 2.512528587001725,
+    "error": "NoMatchingDistribution: ERROR: Ignored the following versions that require a different python version: 0.5.12 Requires-Python >=3.7,<3.12; 0.5.13 Requires-Python >=3.7,<3.12; 0.5.14 Requires-Python >=3.7,<3.13",
+    "environments": null,
+    "exact_environments": null,
+    "exact_seconds": 2.651062710006954
+   },
+   "resolver_calls": 23,
+   "wall_seconds": 77.79608709400054,
+   "peak_rss_mib_self": 34.40234375,
+   "peak_rss_mib_children": 128.1875
+  },
+  {
+   "id": "davendw49/k2#18",
+   "split": "heldout",
+   "ecosystem": "transformers",
+   "roots_source": "cannot-install-line",
+   "n_roots": 6,
+   "python_unavailable": false,
+   "python_search": {
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 2.765862857006141,
+    "message": "ERROR: Could not find a version that satisfies the requirement ffmpy (from gradio) (from versions: none)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 4.48956280699349,
+    "message": "ERROR: Cannot install datasets==2.11.0, evaluate==0.4.0, gradio-client==0.1.3, gradio==3.27.0, huggingface-hub==0.13.3 and transformers==4.32.0 because these package versions have conflicting dependencies."
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 21.89341811700433,
+   "peak_rss_mib_self": 24.17578125,
+   "peak_rss_mib_children": 97.6875
+  },
+  {
+   "id": "dmar-bonn/ipp-al#1",
+   "split": "heldout",
+   "ecosystem": "pytorch",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 3,
+   "python_unavailable": false,
+   "python_search": {
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.3480207050015451,
+    "message": "ERROR: Could not find a version that satisfies the requirement pytorch-lightning==1.5.10 (from versions: 0.7.3, 0.7.5, 0.7.6, 0.8.1, 0.8.3, 0.8.4, 0.8.5, 0.9.0, 0.10.0, 1.0.0, 1.0.1, 1.0.2, 1.0.3, 1.0.4, 1.0.5, 1.0.6, 1.0.7, 1.0.8, 1.1.0, 1.1.1, 1.1.2, 1.1.3, 1.1.4, 1.1.5, 1.1.6, 1.1.7, 1.1.8, 1.2.0",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.6109705200069584,
+    "message": "ERROR: Could not find a version that satisfies the requirement pytorch-lightning==1.5.10 (from versions: 0.7.3, 0.7.5, 0.7.6, 0.8.1, 0.8.3, 0.8.4, 0.8.5, 0.9.0, 0.10.0, 1.0.0, 1.0.1, 1.0.2, 1.0.3, 1.0.4, 1.0.5, 1.0.6, 1.0.7, 1.0.8, 1.1.0, 1.1.1, 1.1.2, 1.1.3, 1.1.4, 1.1.5, 1.1.6, 1.1.7, 1.1.8, 1.2.0"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 7.814079008006956,
+   "peak_rss_mib_self": 24.03125,
+   "peak_rss_mib_children": 49.24609375
+  },
+  {
+   "id": "enarjord/passivbot#524",
+   "split": "heldout",
+   "ecosystem": "pandas",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 3,
+   "python_unavailable": false,
+   "python_search": {
+    "3.14": "unsupported",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "resolvable",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.10",
+   "dated": {
+    "verdict": "resolvable",
+    "seconds": 2.10153503199399,
+    "message": null
+   },
+   "current": {
+    "verdict": "resolvable",
+    "seconds": 1.839514450999559,
+    "message": null
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 10.816460830988945,
+   "peak_rss_mib_self": 24.0546875,
+   "peak_rss_mib_children": 61.703125
+  },
+  {
+   "id": "enesagu/Object_detection_fastAPI_docker#23",
+   "split": "heldout",
+   "ecosystem": "fastapi",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.10": "conflict"
+   },
+   "python_evaluated": "3.10",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 0.9464105439983541,
+    "message": "ERROR: Cannot install fastapi==0.115.11 and starlette==0.47.2 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 0.8778661220130743,
+    "message": "ERROR: Cannot install fastapi==0.115.11 and starlette==0.47.2 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 4.78997641299793,
+    "error": null,
+    "core": [
+     "fastapi==0.115.11",
+     "starlette==0.47.2"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 4,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "starlette"
+    ],
+    "culprit_agrees_with_report": true
+   },
+   "repair": {
+    "seconds": 41.51653111798805,
+    "error": null,
+    "n_plans": 8,
+    "n_constraint_plans": 8,
+    "any_constraint_repair": true,
+    "partition_offered": false,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 18.1,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.004843958988203667,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 0.005071619001682848
+   },
+   "resolver_calls": 47,
+   "wall_seconds": 48.29550744500011,
+   "peak_rss_mib_self": 34.296875,
+   "peak_rss_mib_children": 106.15234375
+  },
+  {
+   "id": "facebookresearch/meshflow#10",
+   "split": "heldout",
+   "ecosystem": "pytorch",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.10": "unsupported",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.10",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.3358560670021689,
+    "message": "ERROR: Ignored the following yanked versions: 0.1.6, 0.1.7, 0.1.8, 0.1.9, 0.2.0, 0.2.1, 0.2.2, 0.2.2.post2, 0.2.2.post3, 0.15.0",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.8664492380048614,
+    "message": "ERROR: Ignored the following yanked versions: 0.1.6, 0.1.7, 0.1.8, 0.1.9, 0.2.0, 0.2.1, 0.2.2, 0.2.2.post2, 0.2.2.post3, 0.15.0"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 9.544149656998343,
+   "peak_rss_mib_self": 24.0390625,
+   "peak_rss_mib_children": 51.34375
+  },
+  {
+   "id": "facebookresearch/vilbert-multi-task#101",
+   "split": "heldout",
+   "ecosystem": "numpy",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 4,
+   "python_unavailable": false,
+   "python_search": {
+    "3.9": "error",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported"
+   },
+   "python_evaluated": "3.9",
+   "dated": {
+    "verdict": "error",
+    "seconds": 0.7359641199873295,
+    "message": "pip failed"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 1.629587341012666,
+    "message": "ERROR: Could not find a version that satisfies the requirement numpy==1.16.4 (from versions: 1.19.3, 1.19.4, 1.19.5, 1.20.0, 1.20.1, 1.20.2, 1.20.3, 1.21.0, 1.21.1, 1.21.2, 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.22.0, 1.22.1, 1.22.2, 1.22.3, 1.22.4, 1.23.0, 1.23.1, 1.23.2, 1.23.3, 1.23.4, 1.23.5, 1.24.0,"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 9.644517855005688,
+   "peak_rss_mib_self": 24.2890625,
+   "peak_rss_mib_children": 62.828125
+  },
+  {
+   "id": "feder-cr/Jobs_Applier_AI_Agent#1078",
+   "split": "heldout",
+   "ecosystem": "langchain",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 8,
+   "python_unavailable": false,
+   "python_search": {
+    "3.13": "unsupported",
+    "3.12": "conflict"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 2.882769104995532,
+    "message": "ERROR: Cannot install langchain-anthropic==0.3.4, langchain-text-splitters==0.2.2 and langchain==0.2.11 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 3.7421478680043947,
+    "message": "ERROR: Cannot install langchain-anthropic==0.3.4, langchain-text-splitters==0.2.2 and langchain==0.2.11 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 84.90730751299998,
+    "error": null,
+    "core": [
+     "langchain-anthropic==0.3.4",
+     "langchain==0.2.11"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 5,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "langchain-core"
+    ],
+    "culprit_agrees_with_report": true
+   },
+   "repair": {
+    "seconds": 195.62613760599925,
+    "error": null,
+    "n_plans": 2,
+    "n_constraint_plans": 1,
+    "any_constraint_repair": true,
+    "partition_offered": true,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 43.53,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.028137149012763985,
+    "error": null,
+    "environments": 2
+   },
+   "resolver_calls": 124,
+   "wall_seconds": 290.90936670900555,
+   "peak_rss_mib_self": 91.12109375,
+   "peak_rss_mib_children": 143.1796875
+  },
+  {
+   "id": "feram18/led-stock-ticker#46",
+   "split": "heldout",
+   "ecosystem": "pandas",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.9": "error",
+    "3.12": "conflict"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 3.223488282004837,
+    "message": "ERROR: Cannot install pandas==2.1.3 and yahooquery==2.4.1 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 2.0727015610027593,
+    "message": "ERROR: Cannot install pandas==2.1.3 and yahooquery==2.4.1 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 5.7296075979975285,
+    "error": null,
+    "core": [
+     "pandas==2.1.3",
+     "yahooquery==2.4.1"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 4,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "pandas"
+    ],
+    "culprit_agrees_with_report": true
+   },
+   "repair": {
+    "seconds": 37.60678155600908,
+    "error": null,
+    "n_plans": 8,
+    "n_constraint_plans": 8,
+    "any_constraint_repair": true,
+    "partition_offered": false,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 15.0,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.006708989996695891,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 0.006395795993739739
+   },
+   "resolver_calls": 46,
+   "wall_seconds": 49.53749591400265,
+   "peak_rss_mib_self": 47.32421875,
+   "peak_rss_mib_children": 70.1171875
+  },
+  {
+   "id": "glhuilli/limbic#42",
+   "split": "heldout",
+   "ecosystem": "scipy",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 16,
+   "python_unavailable": false,
+   "python_search": {
+    "3.10": "unsupported",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.10",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.0682779059861787,
+    "message": "ERROR: Could not find a version that satisfies the requirement blis==0.7.4 (from versions: 0.7.5, 0.7.6)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.6181168819894083,
+    "message": "ERROR: Could not find a version that satisfies the requirement blis==0.7.4 (from versions: 0.7.5, 0.7.6, 0.7.7, 0.7.8, 0.7.9, 0.7.10, 0.7.11, 0.8.0, 0.9.0, 0.9.1.dev0, 0.9.1.dev1, 0.9.1, 1.0.0a1, 1.0.0, 1.0.1, 1.0.2, 1.1.0a0, 1.1.0, 1.2.0, 1.2.1, 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.3.4)"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 6.847211247993982,
+   "peak_rss_mib_self": 24.1796875,
+   "peak_rss_mib_children": 50.84765625
+  },
+  {
+   "id": "google-research/sam#2",
+   "split": "heldout",
+   "ecosystem": "tensorflow",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 7,
+   "python_unavailable": true,
+   "python_search": {
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.208476760002668,
+    "message": "ERROR: Could not find a version that satisfies the requirement jax==0.2.6 (from versions: 0.1.19, 0.1.20, 0.1.21, 0.1.22, 0.1.23)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.5750892399955774,
+    "message": "ERROR: Ignored the following yanked versions: 0.4.32"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 7.732398746011313,
+   "peak_rss_mib_self": 23.87890625,
+   "peak_rss_mib_children": 49.109375
+  },
+  {
+   "id": "hacksider/Deep-Live-Cam#318",
+   "split": "heldout",
+   "ecosystem": "opencv",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 9,
+   "python_unavailable": false,
+   "python_search": {
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.1890936389972921,
+    "message": "ERROR: Could not find a version that satisfies the requirement insightface==0.7.3 (from versions: 0.2.1)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.8804906459990889,
+    "message": "ERROR: Could not find a version that satisfies the requirement insightface==0.7.3 (from versions: 0.2.1, 1.0, 1.0.1, 2.0, 2.1)"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 8.540214676002506,
+   "peak_rss_mib_self": 23.9765625,
+   "peak_rss_mib_children": 48.2421875
+  },
+  {
+   "id": "hacksider/Deep-Live-Cam#603",
+   "split": "heldout",
+   "ecosystem": "opencv",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 9,
+   "python_unavailable": false,
+   "python_search": {
+    "3.11": "unsupported",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.11",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 0.8931296239898074,
+    "message": "ERROR: Could not find a version that satisfies the requirement insightface==0.7.3 (from versions: 0.2.1)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.8322876500023995,
+    "message": "ERROR: Could not find a version that satisfies the requirement insightface==0.7.3 (from versions: 0.2.1, 1.0, 1.0.1, 2.0, 2.1)"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 8.562234406999778,
+   "peak_rss_mib_self": 23.86328125,
+   "peak_rss_mib_children": 48.40625
+  },
+  {
+   "id": "hacksider/Deep-Live-Cam#90",
+   "split": "heldout",
+   "ecosystem": "opencv",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 6,
+   "python_unavailable": false,
+   "python_search": {
+    "3.11": "unsupported",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.11",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 0.980052760001854,
+    "message": "ERROR: Could not find a version that satisfies the requirement insightface==0.7.3 (from versions: 0.2.1)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.8448949550074758,
+    "message": "ERROR: Could not find a version that satisfies the requirement insightface==0.7.3 (from versions: 0.2.1, 1.0, 1.0.1, 2.0, 2.1)"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 9.435073061002186,
+   "peak_rss_mib_self": 24.1640625,
+   "peak_rss_mib_children": 47.8515625
+  },
+  {
+   "id": "intel/intel-extension-for-pytorch#793",
+   "split": "heldout",
+   "ecosystem": "pytorch",
+   "roots_source": "cannot-install-line",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.3478590129961958,
+    "message": "ERROR: Could not find a version that satisfies the requirement torch==2.6.0+xpu (from versions: 2.2.0, 2.2.1, 2.2.2, 2.3.0, 2.3.1, 2.4.0, 2.4.1, 2.5.0, 2.5.1, 2.6.0)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.6509505569993053,
+    "message": "ERROR: Could not find a version that satisfies the requirement torch==2.6.0+xpu (from versions: 2.2.0, 2.2.1, 2.2.2, 2.3.0, 2.3.1, 2.4.0, 2.4.1, 2.5.0, 2.5.1, 2.6.0, 2.7.0, 2.7.1, 2.8.0, 2.9.0, 2.9.1, 2.10.0, 2.11.0, 2.12.0, 2.12.1, 2.13.0, 2.14.0, 2.14.1, 2.15.0)"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 8.692312387996935,
+   "peak_rss_mib_self": 23.984375,
+   "peak_rss_mib_children": 52.09375
+  },
+  {
+   "id": "jetsonmom/Attendance#1",
+   "split": "heldout",
+   "ecosystem": "opencv",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.8": "error",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.8",
+   "dated": {
+    "verdict": "error",
+    "seconds": 0.8756794549990445,
+    "message": "pip failed"
+   },
+   "current": {
+    "verdict": "resolvable",
+    "seconds": 4.898999694996746,
+    "message": null
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 16.05941186400014,
+   "peak_rss_mib_self": 24.12890625,
+   "peak_rss_mib_children": 106.37890625
+  },
+  {
+   "id": "jianchang512/clone-voice#14",
+   "split": "heldout",
+   "ecosystem": "opencv",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 20,
+   "python_unavailable": false,
+   "python_search": {
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.2946175610122737,
+    "message": "ERROR: Could not find a version that satisfies the requirement encodec==0.1.1 (from versions: none)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 1.3377526389958803,
+    "message": "ERROR: Could not find a version that satisfies the requirement encodec==0.1.1 (from versions: none)"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 9.34686344799411,
+   "peak_rss_mib_self": 24.0390625,
+   "peak_rss_mib_children": 51.140625
+  },
+  {
+   "id": "jupyter/nbgrader#1948",
+   "split": "heldout",
+   "ecosystem": "jupyter",
+   "roots_source": "cannot-install-line",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.13": "conflict"
+   },
+   "python_evaluated": "3.13",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 5.481299713006592,
+    "message": "ERROR: Cannot install jupyterlab==4.3.1, nbgrader and nbgrader==0.9.4 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 5.0475366419996135,
+    "message": "ERROR: Cannot install jupyterlab==4.3.1, nbgrader and nbgrader==0.9.4 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 28.598948420010856,
+    "error": null,
+    "core": [
+     "jupyterlab==4.3.1",
+     "nbgrader==0.9.4"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 5,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "jupyterlab"
+    ],
+    "culprit_agrees_with_report": null
+   },
+   "repair": {
+    "seconds": 88.16072213700681,
+    "error": null,
+    "n_plans": 8,
+    "n_constraint_plans": 8,
+    "any_constraint_repair": true,
+    "partition_offered": false,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 15.0,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.10918985899479594,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 0.1113364199991338
+   },
+   "resolver_calls": 46,
+   "wall_seconds": 127.61826212999586,
+   "peak_rss_mib_self": 55.30078125,
+   "peak_rss_mib_children": 104.109375
+  },
+  {
+   "id": "jupyter/nbviewer#1018",
+   "split": "heldout",
+   "ecosystem": "pandas",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": true,
+   "python_search": {
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.8169404420041246,
+    "message": "ERROR: Could not find a version that satisfies the requirement pandas>=1.3.5 (from versions: none)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "resolvable",
+    "seconds": 12.15685848899011,
+    "message": null
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 26.76093825699354,
+   "peak_rss_mib_self": 32.7421875,
+   "peak_rss_mib_children": 136.12890625
+  },
+  {
+   "id": "kaist-dmlab/TimePEFT#8",
+   "split": "heldout",
+   "ecosystem": "transformers",
+   "roots_source": "cannot-install-line",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.10": "conflict"
+   },
+   "python_evaluated": "3.10",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 2.1989951980067417,
+    "message": "ERROR: Cannot install momentfm==0.1.4 and transformers==4.44.2 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 1.4744488790020114,
+    "message": "ERROR: Cannot install momentfm==0.1.4 and transformers==4.44.2 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 13.031358068998088,
+    "error": null,
+    "core": [
+     "momentfm==0.1.4",
+     "transformers==4.44.2"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 8,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "tokenizers",
+     "transformers"
+    ],
+    "culprit_agrees_with_report": true
+   },
+   "repair": {
+    "seconds": 22.77167446099338,
+    "error": null,
+    "n_plans": 2,
+    "n_constraint_plans": 1,
+    "any_constraint_repair": true,
+    "partition_offered": true,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 27.29,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.04270517600525636,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 0.04028559199650772
+   },
+   "resolver_calls": 43,
+   "wall_seconds": 39.72690208100539,
+   "peak_rss_mib_self": 66.0390625,
+   "peak_rss_mib_children": 92.89453125
+  },
+  {
+   "id": "leonarduk/allotmint#3099",
+   "split": "heldout",
+   "ecosystem": "pydantic",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 4,
+   "python_unavailable": false,
+   "python_search": {
+    "3.14": "conflict"
+   },
+   "python_evaluated": "3.14",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 3.046551865991205,
+    "message": "ERROR: Cannot install pydantic==2.13.4 and typing-extensions~=4.12.2 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 2.4944327990087913,
+    "message": "ERROR: Cannot install pydantic==2.13.4 and typing-extensions~=4.12.2 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 12.993400911000208,
+    "error": null,
+    "core": [
+     "pydantic==2.13.4",
+     "typing_extensions~=4.12.2"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 5,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "typing-extensions"
+    ],
+    "culprit_agrees_with_report": true
+   },
+   "repair": {
+    "seconds": 61.78367966700171,
+    "error": null,
+    "n_plans": 6,
+    "n_constraint_plans": 5,
+    "any_constraint_repair": true,
+    "partition_offered": true,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 15.0,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.006257474000449292,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 8.59682436499861
+   },
+   "resolver_calls": 81,
+   "wall_seconds": 89.01488424600393,
+   "peak_rss_mib_self": 36.05859375,
+   "peak_rss_mib_children": 122.15625
+  },
+  {
+   "id": "lllyasviel/Fooocus#1457",
+   "split": "heldout",
+   "ecosystem": "opencv",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 9,
+   "python_unavailable": false,
+   "python_search": {
+    "3.11": "unsupported",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.11",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.8367012119997526,
+    "message": "ERROR: Could not find a version that satisfies the requirement torchsde==0.2.5 (from versions: 0.2.5, 0.2.6)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 1.5353570979932556,
+    "message": "ERROR: Could not find a version that satisfies the requirement torchsde==0.2.5 (from versions: 0.2.5, 0.2.6)"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 10.524853049995727,
+   "peak_rss_mib_self": 24.1015625,
+   "peak_rss_mib_children": 66.78515625
+  },
+  {
+   "id": "logan-zou/Chat_with_Datawhale_langchain#10",
+   "split": "heldout",
+   "ecosystem": "langchain",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 10,
+   "python_unavailable": false,
+   "python_search": {
+    "3.13": "unsupported",
+    "3.12": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "conflict"
+   },
+   "python_evaluated": "3.11",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 7.569746003006003,
+    "message": "ERROR: Cannot install altair==5.1.2, gradio-client==0.7.0, gradio==3.40.1, huggingface-hub==0.17.3, ipykernel==6.23.1, langchain-core==0.2.43, matplotlib==3.8.1 and packaging==23.1 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 6.516849093008204,
+    "message": "ERROR: Cannot install altair==5.1.2, gradio-client==0.7.0, gradio==3.40.1, huggingface-hub==0.17.3, ipykernel==6.23.1, langchain-core==0.2.43, matplotlib==3.8.1 and packaging==23.1 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 51.45148062100634,
+    "error": null,
+    "core": [
+     "langchain-core==0.2.43",
+     "packaging==23.1"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 4,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "packaging"
+    ],
+    "culprit_agrees_with_report": true
+   },
+   "repair": {
+    "seconds": 347.9230141529988,
+    "error": null,
+    "n_plans": 7,
+    "n_constraint_plans": 6,
+    "any_constraint_repair": true,
+    "partition_offered": true,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 38.69,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.004644125001505017,
+    "error": null,
+    "environments": 2
+   },
+   "resolver_calls": 177,
+   "wall_seconds": 419.42951736800023,
+   "peak_rss_mib_self": 48.0625,
+   "peak_rss_mib_children": 147.8828125
+  },
+  {
+   "id": "menyifang/MIMO#37",
+   "split": "heldout",
+   "ecosystem": "transformers",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 5,
+   "python_unavailable": false,
+   "python_search": {
+    "3.10": "unsupported",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.10",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 0.9302076180028962,
+    "message": "ERROR: Could not find a version that satisfies the requirement controlnet-aux==0.0.7 (from versions: 0.0.1, 0.0.2, 0.0.3, 0.0.4, 0.0.5, 0.0.6, 0.0.8, 0.0.9, 0.0.10)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 1.0745974830060732,
+    "message": "ERROR: Ignored the following versions that require a different python version: 1.16.0 Requires-Python >=3.11.0"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 8.859904133001692,
+   "peak_rss_mib_self": 23.95703125,
+   "peak_rss_mib_children": 48.87890625
+  },
+  {
+   "id": "mgflast/easymode#14",
+   "split": "heldout",
+   "ecosystem": "tensorflow",
+   "roots_source": "cannot-install-line",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.14": "unsupported",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "conflict"
+   },
+   "python_evaluated": "3.10",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 2.5252174630004447,
+    "message": "ERROR: Cannot install protobuf==3.20.3 and tensorflow==2.11.0 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 4.2240863789920695,
+    "message": "ERROR: Cannot install protobuf==3.20.3 and tensorflow==2.11.0 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 7.8796428269997705,
+    "error": null,
+    "core": [
+     "protobuf==3.20.3",
+     "tensorflow==2.11.0"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 5,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "protobuf"
+    ],
+    "culprit_agrees_with_report": null
+   },
+   "repair": {
+    "seconds": 59.214219703004346,
+    "error": null,
+    "n_plans": 6,
+    "n_constraint_plans": 5,
+    "any_constraint_repair": true,
+    "partition_offered": true,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 18.13,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.017391077999491245,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 0.01609179499791935
+   },
+   "resolver_calls": 48,
+   "wall_seconds": 79.39179777399113,
+   "peak_rss_mib_self": 39.5703125,
+   "peak_rss_mib_children": 99.796875
+  },
+  {
+   "id": "microsoft/SoM#14",
+   "split": "heldout",
+   "ecosystem": "opencv",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 8,
+   "python_unavailable": false,
+   "python_search": {
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.9477948710118653,
+    "message": "ERROR: Could not find a version that satisfies the requirement deepspeed==0.10.3 (from versions: 0.3.1.dev1, 0.3.1.dev2, 0.3.1.dev3, 0.3.1.dev4, 0.3.1.dev5)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 1.0072111220069928,
+    "message": "ERROR: Could not find a version that satisfies the requirement deepspeed==0.10.3 (from versions: 0.3.1.dev1, 0.3.1.dev2, 0.3.1.dev3, 0.3.1.dev4, 0.3.1.dev5)"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 9.563821226998698,
+   "peak_rss_mib_self": 23.94921875,
+   "peak_rss_mib_children": 49.49609375
+  },
+  {
+   "id": "microsoft/azuredatastudio#26075",
+   "split": "heldout",
+   "ecosystem": "jupyter",
+   "roots_source": "cannot-install-line",
+   "n_roots": 3,
+   "python_unavailable": false,
+   "python_search": {
+    "3.8": "error",
+    "3.12": "conflict"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 1.4615969829901587,
+    "message": "ERROR: Cannot install ipykernel==5.5.5, jupyter==1.0.0 and jupyterlab==4.2.6 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 1.5418900189979468,
+    "message": "ERROR: Cannot install ipykernel==5.5.5, jupyter==1.0.0 and jupyterlab==4.2.6 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 19.89133300499816,
+    "error": null,
+    "core": [
+     "ipykernel==5.5.5",
+     "jupyterlab==4.2.6"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 4,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "ipykernel"
+    ],
+    "culprit_agrees_with_report": null
+   },
+   "repair": {
+    "seconds": 65.51444147000439,
+    "error": null,
+    "n_plans": 8,
+    "n_constraint_plans": 8,
+    "any_constraint_repair": true,
+    "partition_offered": false,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 15.0,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.04452620699885301,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 0.045546209992608055
+   },
+   "resolver_calls": 65,
+   "wall_seconds": 89.9674352400034,
+   "peak_rss_mib_self": 51.20703125,
+   "peak_rss_mib_children": 93.296875
+  },
+  {
+   "id": "microsoft/azuredatastudio#26130",
+   "split": "heldout",
+   "ecosystem": "jupyter",
+   "roots_source": "cannot-install-line",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.13": "resolvable",
+    "3.12": "resolvable",
+    "3.14": "conflict"
+   },
+   "python_evaluated": "3.14",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 13.667380867002066,
+    "message": "ERROR: Cannot install ipykernel because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "resolvable",
+    "seconds": 11.371151617990108,
+    "message": null
+   },
+   "explain": {
+    "seconds": 27.990338969990262,
+    "error": null,
+    "core": [
+     "jupyter==1.0.0"
+    ],
+    "core_size": 1,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 0,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [],
+    "culprit_agrees_with_report": null
+   },
+   "repair": {
+    "seconds": 96.50348626999767,
+    "error": null,
+    "n_plans": 0,
+    "n_constraint_plans": 0,
+    "any_constraint_repair": false,
+    "partition_offered": false,
+    "top_kind": null,
+    "top_changes": null,
+    "min_changes_among_candidates": null,
+    "top_relaxes_user_constraint": null,
+    "top_cost": null,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": null
+   },
+   "partition": {
+    "seconds": 9.417399996891618e-05,
+    "error": "ResolutionImpossible: ipykernel==5.5.5 cannot be satisfied on its own; partitioning cannot help",
+    "environments": null,
+    "exact_environments": null,
+    "exact_seconds": 9.051599772647023e-05
+   },
+   "resolver_calls": 21,
+   "wall_seconds": 160.81028567100293,
+   "peak_rss_mib_self": 30.85546875,
+   "peak_rss_mib_children": 135.2890625
+  },
+  {
+   "id": "mikecokina/puppet-warp#9",
+   "split": "heldout",
+   "ecosystem": "opencv",
+   "roots_source": "cannot-install-line",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "conflict"
+   },
+   "python_evaluated": "3.10",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 1.4144293070130516,
+    "message": "ERROR: Cannot install opencv-python==4.7.0.72 and puppet-warp==0.2 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 0.9927727850008523,
+    "message": "ERROR: Cannot install opencv-python==4.7.0.72 and puppet-warp==0.2 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 5.034459550995962,
+    "error": null,
+    "core": [
+     "opencv-python==4.7.0.72",
+     "puppet-warp==0.2"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 4,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "opencv-python"
+    ],
+    "culprit_agrees_with_report": true
+   },
+   "repair": {
+    "seconds": 15.661373570997966,
+    "error": null,
+    "n_plans": 3,
+    "n_constraint_plans": 2,
+    "any_constraint_repair": true,
+    "partition_offered": true,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 18.24,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.005721484994865023,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 0.005357806003303267
+   },
+   "resolver_calls": 40,
+   "wall_seconds": 30.77197689100285,
+   "peak_rss_mib_self": 45.40234375,
+   "peak_rss_mib_children": 66.2421875
+  },
+  {
+   "id": "mkocabas/VIBE#161",
+   "split": "heldout",
+   "ecosystem": "tensorflow",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": true,
+   "python_search": {
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.0799420709954575,
+    "message": "ERROR: Could not find a version that satisfies the requirement tensorflow==1.15.4 (from versions: none)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.6550381370034302,
+    "message": "ERROR: Could not find a version that satisfies the requirement tensorflow==1.15.4 (from versions: 2.16.0rc0, 2.16.1, 2.16.2, 2.17.0rc0, 2.17.0rc1, 2.17.0, 2.17.1, 2.18.0rc0, 2.18.0rc1, 2.18.0rc2, 2.18.0, 2.18.1, 2.19.0rc0, 2.19.0, 2.19.1, 2.20.0rc0, 2.20.0, 2.21.0rc0, 2.21.0rc1, 2.21.0, 2.22.0rc0, 2"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 7.770547513995552,
+   "peak_rss_mib_self": 24.1640625,
+   "peak_rss_mib_children": 56.01171875
+  },
+  {
+   "id": "nod-ai/amd-shark-ai#459",
+   "split": "heldout",
+   "ecosystem": "transformers",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 3,
+   "python_unavailable": false,
+   "python_search": {
+    "3.13": "unsupported",
+    "3.12": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.13",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 0.9064957609953126,
+    "message": "ERROR: Could not find a version that satisfies the requirement diffusers==0.29.0.dev0 (from versions: 0.0.1, 0.0.2, 0.0.3, 0.0.4, 0.1.0, 0.1.1, 0.1.2, 0.1.3, 0.2.0, 0.2.1, 0.2.2, 0.2.3, 0.2.4, 0.3.0, 0.4.0, 0.4.1, 0.4.2, 0.5.0, 0.5.1, 0.6.0, 0.7.0, 0.7.1, 0.7.2, 0.8.0, 0.8.1, 0.9.0, 0.10.0, 0.10.1, ",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.5641315829998348,
+    "message": "ERROR: Could not find a version that satisfies the requirement diffusers==0.29.0.dev0 (from versions: 0.0.1, 0.0.2, 0.0.3, 0.0.4, 0.1.0, 0.1.1, 0.1.2, 0.1.3, 0.2.0, 0.2.1, 0.2.2, 0.2.3, 0.2.4, 0.3.0, 0.4.0, 0.4.1, 0.4.2, 0.5.0, 0.5.1, 0.6.0, 0.7.0, 0.7.1, 0.7.2, 0.8.0, 0.8.1, 0.9.0, 0.10.0, 0.10.1, "
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 7.161959226010367,
+   "peak_rss_mib_self": 23.79296875,
+   "peak_rss_mib_children": 48.4375
+  },
+  {
+   "id": "ntoskernel/deepsecrets#10",
+   "split": "heldout",
+   "ecosystem": "pydantic",
+   "roots_source": "cannot-install-line",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.13": "unsupported",
+    "3.12": "conflict"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 2.369288162997691,
+    "message": "ERROR: Cannot install deepsecrets==1.2.0 and pydantic==2.9.2 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 0.9008472370042,
+    "message": "ERROR: Cannot install deepsecrets==1.2.0 and pydantic==2.9.2 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 4.968674818999716,
+    "error": null,
+    "core": [
+     "deepsecrets==1.2.0",
+     "pydantic==2.9.2"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 4,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "pydantic"
+    ],
+    "culprit_agrees_with_report": true
+   },
+   "repair": {
+    "seconds": 18.04389319299662,
+    "error": null,
+    "n_plans": 2,
+    "n_constraint_plans": 1,
+    "any_constraint_repair": true,
+    "partition_offered": true,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 19.29,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.008282961003715172,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 0.007912121000117622
+   },
+   "resolver_calls": 47,
+   "wall_seconds": 27.234775000993977,
+   "peak_rss_mib_self": 37.16796875,
+   "peak_rss_mib_children": 98.16796875
+  },
+  {
+   "id": "omar-mohamed/ultimate-image-classification#6",
+   "split": "heldout",
+   "ecosystem": "scipy",
+   "roots_source": "cannot-install-line",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.9": "error",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported"
+   },
+   "python_evaluated": "3.9",
+   "dated": {
+    "verdict": "error",
+    "seconds": 0.6039315969974268,
+    "message": "pip failed"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 1.1073517199984053,
+    "message": "ERROR: Ignored the following yanked versions: 1.11.0"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 7.904953631004901,
+   "peak_rss_mib_self": 24.140625,
+   "peak_rss_mib_children": 56.46875
+  },
+  {
+   "id": "phoebsc/Naturalistic-Free-Recall-Dataset#1",
+   "split": "heldout",
+   "ecosystem": "scipy",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 7,
+   "python_unavailable": false,
+   "python_search": {
+    "3.9": "error",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported"
+   },
+   "python_evaluated": "3.9",
+   "dated": {
+    "verdict": "error",
+    "seconds": 0.7828940659965156,
+    "message": "pip failed"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.7852379400137579,
+    "message": "ERROR: Could not find a version that satisfies the requirement fastdtw==0.3.4 (from versions: none)"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 8.059341822998249,
+   "peak_rss_mib_self": 23.81640625,
+   "peak_rss_mib_children": 47.96484375
+  },
+  {
+   "id": "pytorch/functorch#1072",
+   "split": "heldout",
+   "ecosystem": "pytorch",
+   "roots_source": "cannot-install-line",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.8": "error",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.8",
+   "dated": {
+    "verdict": "error",
+    "seconds": 0.95586159999948,
+    "message": "pip failed"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 1.2434908099967288,
+    "message": "ERROR: Could not find a version that satisfies the requirement torch==1.11.0a0+17540c5 (from versions: 1.4.0, 1.5.0, 1.5.1, 1.6.0, 1.7.0, 1.7.1, 1.8.0, 1.8.1, 1.9.0, 1.9.1, 1.10.0, 1.10.1, 1.10.2, 1.11.0, 1.12.0, 1.12.1, 1.13.0, 1.13.1, 2.0.0, 2.0.1, 2.1.0, 2.1.1, 2.1.2, 2.2.0, 2.2.1, 2.2.2, 2.3.0, "
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 9.758358944993233,
+   "peak_rss_mib_self": 24.15625,
+   "peak_rss_mib_children": 47.8046875
+  },
+  {
+   "id": "pytorch/pytorch#154687",
+   "split": "heldout",
+   "ecosystem": "pytorch",
+   "roots_source": "cannot-install-line",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.13": "unsupported",
+    "3.12": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.13",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.2526634399982868,
+    "message": "ERROR: Could not find a version that satisfies the requirement torch==2.8.0.dev20250529+xpu (from versions: 2.5.0, 2.5.1, 2.6.0, 2.7.0)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.8750544000067748,
+    "message": "ERROR: Could not find a version that satisfies the requirement torch==2.8.0.dev20250529+xpu (from versions: 2.5.0, 2.5.1, 2.6.0, 2.7.0, 2.7.1, 2.8.0, 2.9.0, 2.9.1, 2.10.0, 2.11.0, 2.12.0, 2.12.1, 2.13.0, 2.14.0, 2.14.1, 2.15.0)"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 8.691344411010505,
+   "peak_rss_mib_self": 24.140625,
+   "peak_rss_mib_children": 51.14453125
+  },
+  {
+   "id": "rapidsai/build-planning#255",
+   "split": "heldout",
+   "ecosystem": "pytorch",
+   "roots_source": "message-and-user-requested",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.14": "unsupported",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.11": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.14",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.314791619006428,
+    "message": "ERROR: Could not find a version that satisfies the requirement torch==2.10.0+cu126 (from versions: 2.9.0, 2.9.1, 2.10.0)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 1.1053541000001132,
+    "message": "ERROR: Could not find a version that satisfies the requirement torch==2.10.0+cu126 (from versions: 2.9.0, 2.9.1, 2.10.0, 2.11.0, 2.12.0, 2.12.1, 2.13.0, 2.14.0, 2.14.1, 2.15.0)"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 8.120578800007934,
+   "peak_rss_mib_self": 24.140625,
+   "peak_rss_mib_children": 52.55859375
+  },
+  {
+   "id": "srbhr/Resume-Matcher#246",
+   "split": "heldout",
+   "ecosystem": "fastapi",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.12": "conflict"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 1.5830278689973056,
+    "message": "ERROR: Cannot install fastapi==0.109.1 and typing-extensions==4.7.1 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 0.9815123190055601,
+    "message": "ERROR: Cannot install fastapi==0.109.1 and typing-extensions==4.7.1 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 3.7644181859941455,
+    "error": null,
+    "core": [
+     "fastapi==0.109.1",
+     "typing_extensions==4.7.1"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 6,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "typing-extensions"
+    ],
+    "culprit_agrees_with_report": true
+   },
+   "repair": {
+    "seconds": 26.64202385301178,
+    "error": null,
+    "n_plans": 8,
+    "n_constraint_plans": 7,
+    "any_constraint_repair": true,
+    "partition_offered": true,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 15.0,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.0031730469927424565,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 0.0030250760028138757
+   },
+   "resolver_calls": 46,
+   "wall_seconds": 33.129215291992296,
+   "peak_rss_mib_self": 33.98828125,
+   "peak_rss_mib_children": 99.45703125
+  },
+  {
+   "id": "tensorspace-team/tensorspace-converter#27",
+   "split": "heldout",
+   "ecosystem": "tensorflow",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.10": "unsupported",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.10",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.2895319730014307,
+    "message": "ERROR: Could not find a version that satisfies the requirement tensorflow==1.12.0 (from versions: none)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.7223633709945716,
+    "message": "ERROR: Ignored the following versions that require a different python version: 3.13.0 Requires-Python >=3.11; 3.13.1 Requires-Python >=3.11; 3.13.2 Requires-Python >=3.11; 3.14.0 Requires-Python >=3.11; 3.14.1 Requires-Python >=3.11; 3.15.0 Requires-Python >=3.11; 3.15.1 Requires-Python >=3.11"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 8.816449762001866,
+   "peak_rss_mib_self": 24.140625,
+   "peak_rss_mib_children": 55.625
+  },
+  {
+   "id": "wardbekker/llama_summerize#1",
+   "split": "heldout",
+   "ecosystem": "numpy",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 3,
+   "python_unavailable": false,
+   "python_search": {
+    "3.11": "unsupported",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.10": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.11",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.3832253930013394,
+    "message": "ERROR: Could not find a version that satisfies the requirement llama-cpp-python==0.1.77 (from versions: none)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.6080224199977238,
+    "message": "ERROR: Could not find a version that satisfies the requirement llama-cpp-python==0.1.77 (from versions: none)"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 8.605759440994007,
+   "peak_rss_mib_self": 23.796875,
+   "peak_rss_mib_children": 48.4140625
+  },
+  {
+   "id": "waymo-research/waymo-open-dataset#910",
+   "split": "heldout",
+   "ecosystem": "pandas",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 3,
+   "python_unavailable": false,
+   "python_search": {
+    "3.13": "unsupported",
+    "3.12": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "conflict"
+   },
+   "python_evaluated": "3.11",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 3.842796625001938,
+    "message": "ERROR: Cannot install matplotlib==3.6.1, pandas==1.5.3 and waymo-open-dataset-tf-2-12-0==1.6.4 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 2.094551465997938,
+    "message": "ERROR: Cannot install matplotlib==3.6.1, pandas==1.5.3 and waymo-open-dataset-tf-2-12-0==1.6.4 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 3.3706793849996757,
+    "error": null,
+    "core": [
+     "waymo-open-dataset-tf-2-12-0==1.6.4"
+    ],
+    "core_size": 1,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 0,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [],
+    "culprit_agrees_with_report": null
+   },
+   "repair": {
+    "seconds": 25.680534535989864,
+    "error": null,
+    "n_plans": 0,
+    "n_constraint_plans": 0,
+    "any_constraint_repair": false,
+    "partition_offered": false,
+    "top_kind": null,
+    "top_changes": null,
+    "min_changes_among_candidates": null,
+    "top_relaxes_user_constraint": null,
+    "top_cost": null,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": null
+   },
+   "partition": {
+    "seconds": 1.0783678610023344,
+    "error": "NoMatchingDistribution: ERROR: Could not find a version that satisfies the requirement numpy==1.23 (from waymo-open-dataset-tf-2-12-0) (from versions: 1.23.2, 1.23.3, 1.23.4, 1.23.5, 1.24.0, 1.24.1, 1.24.2, 1.24.3, 1.24.4, 1.25.0, 1.25.1, 1.25.2, 1.26.0, 1.26.1, 1.26.2, 1.26.3, 1.26.4, 2.0.0, 2.0.1, 2.0.2, 2.1.0, 2.1.1, 2.",
+    "environments": null,
+    "exact_environments": null,
+    "exact_seconds": 1.5077764690067852
+   },
+   "resolver_calls": 33,
+   "wall_seconds": 43.08014115701371,
+   "peak_rss_mib_self": 30.109375,
+   "peak_rss_mib_children": 68.60546875
+  },
+  {
+   "id": "websideproject/paddle-billing-client#775",
+   "split": "heldout",
+   "ecosystem": "pydantic",
+   "roots_source": "cannot-install-line",
+   "n_roots": 2,
+   "python_unavailable": false,
+   "python_search": {
+    "3.12": "conflict"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 2.174360237986548,
+    "message": "ERROR: Cannot install paddle-billing-client==0.3.0 and pydantic==2.13.4 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 1.154541847994551,
+    "message": "ERROR: Cannot install paddle-billing-client==0.3.0 and pydantic==2.13.4 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 6.2811823439988075,
+    "error": null,
+    "core": [
+     "paddle-billing-client==0.3.0",
+     "pydantic==2.13.4"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 9,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "pydantic",
+     "pydantic-core"
+    ],
+    "culprit_agrees_with_report": true
+   },
+   "repair": {
+    "seconds": 22.316676438989816,
+    "error": null,
+    "n_plans": 5,
+    "n_constraint_plans": 4,
+    "any_constraint_repair": true,
+    "partition_offered": true,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 18.22,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.010959648003336042,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 0.007758157007629052
+   },
+   "resolver_calls": 46,
+   "wall_seconds": 32.127027853013715,
+   "peak_rss_mib_self": 73.8671875,
+   "peak_rss_mib_children": 99.44140625
+  },
+  {
+   "id": "xunhuang123/CC-BOS#3",
+   "split": "heldout",
+   "ecosystem": "fastapi",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 4,
+   "python_unavailable": false,
+   "python_search": {
+    "3.14": "unsupported",
+    "3.12": "conflict"
+   },
+   "python_evaluated": "3.12",
+   "dated": {
+    "verdict": "conflict",
+    "seconds": 2.9581885619991226,
+    "message": "ERROR: Cannot install anthropic==0.34.2, fastapi==0.116.1, fschat==0.2.23 and pydantic==2.10.6 because these package versions have conflicting dependencies."
+   },
+   "current": {
+    "verdict": "conflict",
+    "seconds": 2.4423895239888225,
+    "message": "ERROR: Cannot install anthropic==0.34.2, fastapi==0.116.1, fschat==0.2.23 and pydantic==2.10.6 because these package versions have conflicting dependencies."
+   },
+   "explain": {
+    "seconds": 15.379793739994057,
+    "error": null,
+    "core": [
+     "fschat==0.2.23",
+     "pydantic==2.10.6"
+    ],
+    "core_size": 2,
+    "minimum_cardinality": true,
+    "higher_order": false,
+    "evidence_lines": 7,
+    "core_is_unsat": true,
+    "core_inclusion_minimal": true,
+    "culprit_packages": [
+     "pydantic"
+    ],
+    "culprit_agrees_with_report": true
+   },
+   "repair": {
+    "seconds": 60.665850583987776,
+    "error": null,
+    "n_plans": 4,
+    "n_constraint_plans": 3,
+    "any_constraint_repair": true,
+    "partition_offered": true,
+    "top_kind": "constraint-change",
+    "top_changes": 1,
+    "min_changes_among_candidates": 1,
+    "top_relaxes_user_constraint": true,
+    "top_cost": 24.65,
+    "budget_exhausted": false,
+    "validated_all": true,
+    "unnecessary_changes_top": 0
+   },
+   "partition": {
+    "seconds": 0.06409660400822759,
+    "error": null,
+    "environments": 2,
+    "exact_environments": 2,
+    "exact_seconds": 7.729607948000194
+   },
+   "resolver_calls": 88,
+   "wall_seconds": 93.66090483800508,
+   "peak_rss_mib_self": 46.30859375,
+   "peak_rss_mib_children": 146.78125
+  },
+  {
+   "id": "zai-org/GLM-TTS#3",
+   "split": "heldout",
+   "ecosystem": "scipy",
+   "roots_source": "low-confidence-first-listed-version",
+   "n_roots": 11,
+   "python_unavailable": false,
+   "python_search": {
+    "3.10": "unsupported",
+    "3.12": "unsupported",
+    "3.13": "unsupported",
+    "3.14": "unsupported",
+    "3.11": "unsupported",
+    "3.9": "error"
+   },
+   "python_evaluated": "3.10",
+   "dated": {
+    "verdict": "unsupported",
+    "seconds": 1.0505077609996079,
+    "message": "ERROR: Could not find a version that satisfies the requirement deepspeed==0.14.5 (from versions: 0.3.1.dev1, 0.3.1.dev2, 0.3.1.dev3, 0.3.1.dev4, 0.3.1.dev5)",
+    "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+   },
+   "current": {
+    "verdict": "unsupported",
+    "seconds": 0.7491750049957773,
+    "message": "ERROR: Could not find a version that satisfies the requirement deepspeed==0.14.5 (from versions: 0.3.1.dev1, 0.3.1.dev2, 0.3.1.dev3, 0.3.1.dev4, 0.3.1.dev5)"
+   },
+   "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+   "wall_seconds": 6.552828257001238,
+   "peak_rss_mib_self": 24.20703125,
+   "peak_rss_mib_children": 48.55859375
+  }
+ ]
+}

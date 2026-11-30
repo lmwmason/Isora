@@ -1,0 +1,31 @@
+{
+ "id": "Fannovel16/comfyui_controlnet_aux#516",
+ "split": "dev",
+ "ecosystem": "comfyui",
+ "roots_source": "message-and-user-requested",
+ "n_roots": 2,
+ "python_unavailable": false,
+ "python_search": {
+  "3.13": "resolvable",
+  "3.12": "resolvable",
+  "3.14": "unsupported",
+  "3.11": "resolvable",
+  "3.10": "resolvable",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.13",
+ "dated": {
+  "verdict": "resolvable",
+  "seconds": 9.758114686002955,
+  "message": null
+ },
+ "current": {
+  "verdict": "resolvable",
+  "seconds": 9.393160972991609,
+  "message": null
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 53.5057149159984,
+ "peak_rss_mib_self": 26.375,
+ "peak_rss_mib_children": 108.984375
+}

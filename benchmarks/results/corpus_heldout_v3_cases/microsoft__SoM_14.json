@@ -1,0 +1,32 @@
+{
+ "id": "microsoft/SoM#14",
+ "split": "heldout",
+ "ecosystem": "opencv",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 8,
+ "python_unavailable": false,
+ "python_search": {
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.12",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 1.9477948710118653,
+  "message": "ERROR: Could not find a version that satisfies the requirement deepspeed==0.10.3 (from versions: 0.3.1.dev1, 0.3.1.dev2, 0.3.1.dev3, 0.3.1.dev4, 0.3.1.dev5)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 1.0072111220069928,
+  "message": "ERROR: Could not find a version that satisfies the requirement deepspeed==0.10.3 (from versions: 0.3.1.dev1, 0.3.1.dev2, 0.3.1.dev3, 0.3.1.dev4, 0.3.1.dev5)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 9.563821226998698,
+ "peak_rss_mib_self": 23.94921875,
+ "peak_rss_mib_children": 49.49609375
+}

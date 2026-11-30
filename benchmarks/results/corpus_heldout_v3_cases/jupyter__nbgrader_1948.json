@@ -1,0 +1,67 @@
+{
+ "id": "jupyter/nbgrader#1948",
+ "split": "heldout",
+ "ecosystem": "jupyter",
+ "roots_source": "cannot-install-line",
+ "n_roots": 2,
+ "python_unavailable": false,
+ "python_search": {
+  "3.13": "conflict"
+ },
+ "python_evaluated": "3.13",
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 5.481299713006592,
+  "message": "ERROR: Cannot install jupyterlab==4.3.1, nbgrader and nbgrader==0.9.4 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 5.0475366419996135,
+  "message": "ERROR: Cannot install jupyterlab==4.3.1, nbgrader and nbgrader==0.9.4 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 28.598948420010856,
+  "error": null,
+  "core": [
+   "jupyterlab==4.3.1",
+   "nbgrader==0.9.4"
+  ],
+  "core_size": 2,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 5,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [
+   "jupyterlab"
+  ],
+  "culprit_agrees_with_report": null
+ },
+ "repair": {
+  "seconds": 88.16072213700681,
+  "error": null,
+  "n_plans": 8,
+  "n_constraint_plans": 8,
+  "any_constraint_repair": true,
+  "partition_offered": false,
+  "top_kind": "constraint-change",
+  "top_changes": 1,
+  "min_changes_among_candidates": 1,
+  "top_relaxes_user_constraint": true,
+  "top_cost": 15.0,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": 0
+ },
+ "partition": {
+  "seconds": 0.10918985899479594,
+  "error": null,
+  "environments": 2,
+  "exact_environments": 2,
+  "exact_seconds": 0.1113364199991338
+ },
+ "resolver_calls": 46,
+ "wall_seconds": 127.61826212999586,
+ "peak_rss_mib_self": 55.30078125,
+ "peak_rss_mib_children": 104.109375
+}

@@ -1,0 +1,64 @@
+{
+ "id": "itzreqle/project-sorush#1",
+ "split": "dev",
+ "ecosystem": "langchain",
+ "roots_source": "cannot-install-line",
+ "n_roots": 2,
+ "python_unavailable": false,
+ "python_search": {
+  "3.14": "conflict"
+ },
+ "python_evaluated": "3.14",
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 6.105816916999174,
+  "message": "ERROR: Cannot install langchain-core==1.1.0 and langchain-elasticsearch==0.4.0 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 4.377356935990974,
+  "message": "ERROR: Cannot install langchain-core==1.1.0 and langchain-elasticsearch==0.4.0 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 6.1985296579950955,
+  "error": null,
+  "core": [
+   "langchain-elasticsearch==0.4.0"
+  ],
+  "core_size": 1,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 0,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [],
+  "culprit_agrees_with_report": null
+ },
+ "repair": {
+  "seconds": 107.57447213499108,
+  "error": null,
+  "n_plans": 0,
+  "n_constraint_plans": 0,
+  "any_constraint_repair": false,
+  "partition_offered": false,
+  "top_kind": null,
+  "top_changes": null,
+  "min_changes_among_candidates": null,
+  "top_relaxes_user_constraint": null,
+  "top_cost": null,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": null
+ },
+ "partition": {
+  "seconds": 0.00027809500170405954,
+  "error": "ResolutionImpossible: langchain-elasticsearch==0.4.0 cannot be satisfied on its own; partitioning cannot help",
+  "environments": null,
+  "exact_environments": null,
+  "exact_seconds": 0.00014970499614719301
+ },
+ "resolver_calls": 39,
+ "wall_seconds": 124.56971512400196,
+ "peak_rss_mib_self": 29.9609375,
+ "peak_rss_mib_children": 127.796875
+}

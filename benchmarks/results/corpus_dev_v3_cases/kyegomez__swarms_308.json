@@ -1,0 +1,32 @@
+{
+ "id": "kyegomez/swarms#308",
+ "split": "dev",
+ "ecosystem": "pydantic",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 3,
+ "python_unavailable": false,
+ "python_search": {
+  "3.10": "unsupported",
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "unsupported",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.10",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 3.4282943529979093,
+  "message": "ERROR: Could not find a version that satisfies the requirement simpleaichat==0.2.2 (from versions: none)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 2.778611328001716,
+  "message": "ERROR: Ignored the following versions that require a different python version: 1.5.0 Requires-Python <4.0.0,>=3.11.0; 1.5.1 Requires-Python <4.0.0,>=3.11.0; 1.5.2 Requires-Python <4.0.0,>=3.11.0"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 22.659712928012596,
+ "peak_rss_mib_self": 24.12890625,
+ "peak_rss_mib_children": 58.84375
+}

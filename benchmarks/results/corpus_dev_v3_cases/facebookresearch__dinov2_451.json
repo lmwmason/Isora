@@ -1,0 +1,71 @@
+{
+ "id": "facebookresearch/dinov2#451",
+ "split": "dev",
+ "ecosystem": "pytorch",
+ "roots_source": "cannot-install-line",
+ "n_roots": 2,
+ "python_unavailable": false,
+ "python_search": {
+  "3.9": "error",
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "conflict"
+ },
+ "python_evaluated": "3.11",
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 5.558460433996515,
+  "message": "ERROR: Cannot install torch==2.0.1 and torchvision==0.15.1 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 3.3392193089966895,
+  "message": "ERROR: Cannot install torch==2.0.1 and torchvision==0.15.1 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 13.123406179001904,
+  "error": null,
+  "core": [
+   "torch==2.0.1",
+   "torchvision==0.15.1"
+  ],
+  "core_size": 2,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 4,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [
+   "torch"
+  ],
+  "culprit_agrees_with_report": null
+ },
+ "repair": {
+  "seconds": 81.07929238100769,
+  "error": null,
+  "n_plans": 3,
+  "n_constraint_plans": 2,
+  "any_constraint_repair": true,
+  "partition_offered": true,
+  "top_kind": "constraint-change",
+  "top_changes": 1,
+  "min_changes_among_candidates": 1,
+  "top_relaxes_user_constraint": true,
+  "top_cost": 18.01,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": 0
+ },
+ "partition": {
+  "seconds": 0.07111867600178812,
+  "error": null,
+  "environments": 2,
+  "exact_environments": 2,
+  "exact_seconds": 0.05688651899981778
+ },
+ "resolver_calls": 48,
+ "wall_seconds": 115.34239834200707,
+ "peak_rss_mib_self": 34.76953125,
+ "peak_rss_mib_children": 68.875
+}

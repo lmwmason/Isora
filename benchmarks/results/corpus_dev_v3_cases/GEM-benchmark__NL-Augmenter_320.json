@@ -1,0 +1,31 @@
+{
+ "id": "GEM-benchmark/NL-Augmenter#320",
+ "split": "dev",
+ "ecosystem": "opencv",
+ "roots_source": "cannot-install-line",
+ "n_roots": 2,
+ "python_unavailable": false,
+ "python_search": {
+  "3.9": "error",
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported"
+ },
+ "python_evaluated": "3.9",
+ "dated": {
+  "verdict": "error",
+  "seconds": 2.3370021099981386,
+  "message": "pip failed"
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 6.248775961998035,
+  "message": "ERROR: Cannot install opencv-python==4.5.3.56 and trdg==1.7.0 because these package versions have conflicting dependencies."
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 25.127346856010263,
+ "peak_rss_mib_self": 24.0546875,
+ "peak_rss_mib_children": 72.61328125
+}

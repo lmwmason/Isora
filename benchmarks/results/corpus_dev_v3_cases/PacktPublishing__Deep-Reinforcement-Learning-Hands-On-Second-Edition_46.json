@@ -1,0 +1,31 @@
+{
+ "id": "PacktPublishing/Deep-Reinforcement-Learning-Hands-On-Second-Edition#46",
+ "split": "dev",
+ "ecosystem": "numpy",
+ "roots_source": "cannot-install-line",
+ "n_roots": 3,
+ "python_unavailable": false,
+ "python_search": {
+  "3.9": "error",
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported"
+ },
+ "python_evaluated": "3.9",
+ "dated": {
+  "verdict": "error",
+  "seconds": 2.365352606997476,
+  "message": "pip failed"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 2.476793980007642,
+  "message": "ERROR: Could not find a version that satisfies the requirement atari-py==0.2.6 (from versions: 0.1.4, 0.1.6, 0.2.9)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 22.17260273800639,
+ "peak_rss_mib_self": 24.015625,
+ "peak_rss_mib_children": 48.26171875
+}

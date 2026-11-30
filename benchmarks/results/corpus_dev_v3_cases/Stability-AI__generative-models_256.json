@@ -1,0 +1,32 @@
+{
+ "id": "Stability-AI/generative-models#256",
+ "split": "dev",
+ "ecosystem": "pytorch",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 6,
+ "python_unavailable": false,
+ "python_search": {
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.12",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 3.2787296749884263,
+  "message": "ERROR: Could not find a version that satisfies the requirement clip==1.0 (from versions: none)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 2.1676566929963883,
+  "message": "ERROR: Could not find a version that satisfies the requirement clip==1.0 (from versions: none)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 21.016948820994003,
+ "peak_rss_mib_self": 24.08984375,
+ "peak_rss_mib_children": 47.9921875
+}

@@ -1,0 +1,32 @@
+{
+ "id": "LEMAS-Project/LEMAS-Edit#1",
+ "split": "dev",
+ "ecosystem": "transformers",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "python_unavailable": false,
+ "python_search": {
+  "3.14": "unsupported",
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.14",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 3.083212543002446,
+  "message": "ERROR: Could not find a version that satisfies the requirement audiocraft==1.2.0 (from versions: none)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 2.3863723590038717,
+  "message": "ERROR: Could not find a version that satisfies the requirement audiocraft==1.2.0 (from versions: none)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 16.366916817001766,
+ "peak_rss_mib_self": 24.1875,
+ "peak_rss_mib_children": 47.9140625
+}

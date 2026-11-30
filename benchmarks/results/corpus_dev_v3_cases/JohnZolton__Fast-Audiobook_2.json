@@ -1,0 +1,31 @@
+{
+ "id": "JohnZolton/Fast-Audiobook#2",
+ "split": "dev",
+ "ecosystem": "transformers",
+ "roots_source": "message-and-user-requested",
+ "n_roots": 2,
+ "python_unavailable": false,
+ "python_search": {
+  "3.13": "resolvable",
+  "3.12": "resolvable",
+  "3.14": "unsupported",
+  "3.11": "resolvable",
+  "3.10": "resolvable",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.13",
+ "dated": {
+  "verdict": "resolvable",
+  "seconds": 5.862495560999378,
+  "message": null
+ },
+ "current": {
+  "verdict": "resolvable",
+  "seconds": 6.373765718002687,
+  "message": null
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 47.5466329260089,
+ "peak_rss_mib_self": 25.828125,
+ "peak_rss_mib_children": 89.14453125
+}

@@ -1,0 +1,9 @@
+{
+ "id": "TorchStudio/torchstudio#68",
+ "split": "heldout",
+ "ecosystem": "pytorch",
+ "fatal": "Traceback (most recent call last):\n  File \"/home/just_grassy/Desktop/01.Home/01.Projects/git/Isora/benchmarks/corpus/run_case.py\", line 207, in main\n    result = evaluate(case)\n  File \"/home/just_grassy/Desktop/01.Home/01.Projects/git/Isora/benchmarks/corpus/run_case.py\", line 107, in evaluate\n    (v, msg), secs, err = timed(lambda res=res: verdict(res, roots))\n    ^^^^^^^^\nTypeError: cannot unpack non-iterable NoneType object\n",
+ "wall_seconds": 0.10062352499517146,
+ "peak_rss_mib_self": 23.99609375,
+ "peak_rss_mib_children": 23.796875
+}

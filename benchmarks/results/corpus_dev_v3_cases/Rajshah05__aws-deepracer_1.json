@@ -1,0 +1,32 @@
+{
+ "id": "Rajshah05/aws-deepracer#1",
+ "split": "dev",
+ "ecosystem": "tensorflow",
+ "roots_source": "cannot-install-line",
+ "n_roots": 2,
+ "python_unavailable": false,
+ "python_search": {
+  "3.11": "unsupported",
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.14": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.11",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 3.552312981002615,
+  "message": "ERROR: Could not find a version that satisfies the requirement intel-tensorflow==2.1.0 (from versions: 0.0.1)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 2.8436907489958685,
+  "message": "ERROR: Could not find a version that satisfies the requirement intel-tensorflow==2.1.0 (from versions: 0.0.1, 2.12.0, 2.13.0, 2.14.0)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 20.93659348800429,
+ "peak_rss_mib_self": 24.0078125,
+ "peak_rss_mib_children": 48.4453125
+}

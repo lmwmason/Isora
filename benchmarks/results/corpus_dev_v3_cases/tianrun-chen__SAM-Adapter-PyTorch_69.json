@@ -1,0 +1,32 @@
+{
+ "id": "tianrun-chen/SAM-Adapter-PyTorch#69",
+ "split": "dev",
+ "ecosystem": "numpy",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 7,
+ "python_unavailable": false,
+ "python_search": {
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.12",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 3.04935009899782,
+  "message": "ERROR: Could not find a version that satisfies the requirement numpy~=1.20.3 (from versions: 1.26.0, 1.26.1, 1.26.2, 1.26.3, 1.26.4)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 2.3945770999998786,
+  "message": "ERROR: Ignored the following yanked versions: 2.4.0"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 23.224060300010024,
+ "peak_rss_mib_self": 23.98046875,
+ "peak_rss_mib_children": 64.71875
+}

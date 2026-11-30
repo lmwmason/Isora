@@ -1,0 +1,31 @@
+{
+ "id": "eagle705/pytorch-bert-crf-ner#22",
+ "split": "dev",
+ "ecosystem": "tensorflow",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "python_unavailable": false,
+ "python_search": {
+  "3.9": "error",
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported"
+ },
+ "python_evaluated": "3.9",
+ "dated": {
+  "verdict": "error",
+  "seconds": 1.4608257560030324,
+  "message": "pip failed"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 7.5811476329981815,
+  "message": "ERROR: Ignored the following versions that require a different python version: 2.4.0 Requires-Python >=3.10; 2.5.0 Requires-Python >=3.10; 2.5.1 Requires-Python >=3.10; 3.2.0 Requires-Python >=3.10; 3.3.0 Requires-Python >=3.10; 7.34.0 Requires-Python >=3.10; 7.34.0rc1 Requires-Python >=3.10; 7.34.0"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 27.151927890998195,
+ "peak_rss_mib_self": 23.859375,
+ "peak_rss_mib_children": 71.2734375
+}

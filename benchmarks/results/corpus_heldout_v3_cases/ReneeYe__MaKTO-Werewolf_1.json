@@ -1,0 +1,32 @@
+{
+ "id": "ReneeYe/MaKTO-Werewolf#1",
+ "split": "heldout",
+ "ecosystem": "transformers",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 5,
+ "python_unavailable": false,
+ "python_search": {
+  "3.14": "unsupported",
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.14",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 1.6978740019985707,
+  "message": "ERROR: Could not find a version that satisfies the requirement gym==0.26.2 (from versions: none)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 1.06872133599245,
+  "message": "ERROR: Could not find a version that satisfies the requirement gym==0.26.2 (from versions: none)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 9.059126795007614,
+ "peak_rss_mib_self": 24.0703125,
+ "peak_rss_mib_children": 51.37890625
+}

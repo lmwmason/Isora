@@ -1,0 +1,32 @@
+{
+ "id": "OBPNPW2024/MoDL#3",
+ "split": "dev",
+ "ecosystem": "scipy",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 3,
+ "python_unavailable": false,
+ "python_search": {
+  "3.8": "error",
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "resolvable",
+  "3.10": "resolvable",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.11",
+ "dated": {
+  "verdict": "resolvable",
+  "seconds": 7.325600782001857,
+  "message": null
+ },
+ "current": {
+  "verdict": "resolvable",
+  "seconds": 8.0818034959957,
+  "message": null
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 47.03646404101164,
+ "peak_rss_mib_self": 25.1953125,
+ "peak_rss_mib_children": 66.78125
+}

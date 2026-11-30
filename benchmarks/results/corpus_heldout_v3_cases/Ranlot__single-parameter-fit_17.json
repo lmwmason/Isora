@@ -1,0 +1,32 @@
+{
+ "id": "Ranlot/single-parameter-fit#17",
+ "split": "heldout",
+ "ecosystem": "jupyter",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 4,
+ "python_unavailable": true,
+ "python_search": {
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.12",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 1.419390947005013,
+  "message": "ERROR: Could not find a version that satisfies the requirement tornado>=4.2 (from ipykernel) (from versions: none)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 1.5725737509928877,
+  "message": "ERROR: Cannot install ipykernel==5.1.0, jupyter-client==5.2.4, jupyter-console==6.0.0 and notebook==6.4.1 because these package versions have conflicting dependencies."
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 11.566349972999888,
+ "peak_rss_mib_self": 23.8671875,
+ "peak_rss_mib_children": 62.35546875
+}

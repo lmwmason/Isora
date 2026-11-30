@@ -1,0 +1,32 @@
+{
+ "id": "ZJUICSR/AIcert#3",
+ "split": "heldout",
+ "ecosystem": "tensorflow",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 3,
+ "python_unavailable": false,
+ "python_search": {
+  "3.13": "unsupported",
+  "3.12": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.13",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 1.6995429069938837,
+  "message": "ERROR: Could not find a version that satisfies the requirement tensorflow==2.7.4 (from versions: none)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 1.0304804050101666,
+  "message": "ERROR: Could not find a version that satisfies the requirement tensorflow==2.7.4 (from versions: 2.20.0rc0, 2.20.0, 2.21.0rc0, 2.21.0rc1, 2.21.0, 2.22.0rc0, 2.22.0rc1)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 11.249592091000522,
+ "peak_rss_mib_self": 24.125,
+ "peak_rss_mib_children": 61.171875
+}

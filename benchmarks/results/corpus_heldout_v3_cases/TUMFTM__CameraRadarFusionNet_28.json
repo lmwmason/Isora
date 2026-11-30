@@ -1,0 +1,32 @@
+{
+ "id": "TUMFTM/CameraRadarFusionNet#28",
+ "split": "heldout",
+ "ecosystem": "numpy",
+ "roots_source": "cannot-install-line",
+ "n_roots": 4,
+ "python_unavailable": true,
+ "python_search": {
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.12",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 1.3319027370016556,
+  "message": "ERROR: Could not find a version that satisfies the requirement h5py==2.7.1 (from versions: none)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 0.5837538549967576,
+  "message": "ERROR: Ignored the following yanked versions: 3.12.0"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 8.068217231004382,
+ "peak_rss_mib_self": 24.015625,
+ "peak_rss_mib_children": 49.72265625
+}

@@ -1,0 +1,64 @@
+{
+ "id": "Nike-Inc/koheesio#211",
+ "split": "heldout",
+ "ecosystem": "pandas",
+ "roots_source": "cannot-install-line",
+ "n_roots": 2,
+ "python_unavailable": false,
+ "python_search": {
+  "3.13": "conflict"
+ },
+ "python_evaluated": "3.13",
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 2.0882610980042955,
+  "message": "ERROR: Cannot install databricks-sql-connector==4.0.5 and pandas==2.3.1 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 1.1527920990047278,
+  "message": "ERROR: Cannot install databricks-sql-connector==4.0.5 and pandas==2.3.1 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 2.9381320270040305,
+  "error": null,
+  "core": [
+   "databricks-sql-connector==4.0.5"
+  ],
+  "core_size": 1,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 0,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [],
+  "culprit_agrees_with_report": null
+ },
+ "repair": {
+  "seconds": 27.137394320001476,
+  "error": null,
+  "n_plans": 0,
+  "n_constraint_plans": 0,
+  "any_constraint_repair": false,
+  "partition_offered": false,
+  "top_kind": null,
+  "top_changes": null,
+  "min_changes_among_candidates": null,
+  "top_relaxes_user_constraint": null,
+  "top_cost": null,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": null
+ },
+ "partition": {
+  "seconds": 0.8498625860083848,
+  "error": "NoMatchingDistribution: ERROR: Could not find a version that satisfies the requirement thrift<0.21.0,>=0.16.0 (from databricks-sql-connector) (from versions: none)",
+  "environments": null,
+  "exact_environments": null,
+  "exact_seconds": 1.0111503489897586
+ },
+ "resolver_calls": 38,
+ "wall_seconds": 36.599537082001916,
+ "peak_rss_mib_self": 30.3984375,
+ "peak_rss_mib_children": 78.67578125
+}

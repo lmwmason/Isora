@@ -1,0 +1,32 @@
+{
+ "id": "Vali-98/XTTS-RVC-UI#8",
+ "split": "heldout",
+ "ecosystem": "numpy",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 7,
+ "python_unavailable": false,
+ "python_search": {
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.12",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 1.1859575340058655,
+  "message": "ERROR: Could not find a version that satisfies the requirement fairseq==0.12.2 (from versions: none)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 0.6689108559949091,
+  "message": "ERROR: Could not find a version that satisfies the requirement fairseq==0.12.2 (from versions: none)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 9.068599552003434,
+ "peak_rss_mib_self": 23.91796875,
+ "peak_rss_mib_children": 48.3046875
+}

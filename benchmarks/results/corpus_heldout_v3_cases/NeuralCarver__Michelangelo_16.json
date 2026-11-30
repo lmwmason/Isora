@@ -1,0 +1,32 @@
+{
+ "id": "NeuralCarver/Michelangelo#16",
+ "split": "heldout",
+ "ecosystem": "scipy",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 34,
+ "python_unavailable": false,
+ "python_search": {
+  "3.13": "unsupported",
+  "3.12": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.13",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 1.2037854999944102,
+  "message": "ERROR: Could not find a version that satisfies the requirement contourpy==1.0.7 (from versions: 1.3.0, 1.3.1)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 1.2669015839928761,
+  "message": "ERROR: Could not find a version that satisfies the requirement contourpy==1.0.7 (from versions: 1.3.0, 1.3.1, 1.3.2, 1.3.3, 1.4.0)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 9.878210502996808,
+ "peak_rss_mib_self": 24.16015625,
+ "peak_rss_mib_children": 53.66796875
+}
