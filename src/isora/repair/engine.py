@@ -154,6 +154,18 @@ def _reference(
     return ref
 
 
+def _behind(
+    res: Resolution, changes: Sequence[ConstraintChange], avail: Mapping[str, list[str]]
+) -> list[int]:
+    """Position (0 = newest) of each rewritten root's resolved version among known versions."""
+    out = []
+    for c in changes:
+        pkg = res.get(c.package)
+        known = avail.get(c.package, [])
+        out.append(known.index(pkg.version) if pkg and pkg.version in known else 0)
+    return out
+
+
 def _spec(req: str) -> str:
     return ",".join(sorted(str(s) for s in parse_requirement(req).specifier))
 
@@ -224,7 +236,9 @@ def repair_roots(
     seen: set[tuple[str, ...]] = set()
     plans: list[RepairPlan] = []
 
-    def evaluate(new_roots: list[str], changes: list[ConstraintChange], ranks: list[int]) -> None:
+    avail_cache: dict[str, list[str]] = {}
+
+    def evaluate(new_roots: list[str], changes: list[ConstraintChange]) -> None:
         key = tuple(sorted(new_roots))
         if key in seen:
             return
@@ -251,7 +265,7 @@ def repair_roots(
             "direct": float(sum(1 for n in changed if n in root_names)),
             "transitive": float(sum(1 for n in changed if n not in root_names)),
             "movement": sum(_vdist(a, b) for a, b in changed.values()),
-            "behind": float(sum(ranks)),
+            "behind": float(sum(_behind(res, changes, avail_cache))),
             "environments": 0.0,
         }
         cost = sum(getattr(w, k) * v for k, v in comp.items())
@@ -270,7 +284,7 @@ def repair_roots(
             out.append((new_req, ConstraintChange(name, old, "", True), 99))
         if callable(list_versions):
             try:
-                avail = list(list_versions(name))
+                avail = avail_cache.setdefault(name, list(list_versions(name)))
             except AttributeError:
                 avail = []
                 notes.append("resolver cannot list versions; only constraint removal was tried")
@@ -295,13 +309,15 @@ def repair_roots(
     if not strat.partition_only:
         singles = {r: candidates(r) for r in core}
         for r, cands in singles.items():
-            for new_req, change, rank in cands:
-                evaluate([x for x in roots if x != r] + [new_req], [change], [rank])
+            for new_req, change, _rank in cands:
+                evaluate([x for x in roots if x != r] + [new_req], [change])
         if not plans:
             for a, b in itertools.combinations(core, 2):
-                for (ra, ca, ka), (rb, cb, kb) in itertools.product(singles[a][:8], singles[b][:8]):
+                for (ra, ca, _ka), (rb, cb, _kb) in itertools.product(
+                    singles[a][:8], singles[b][:8]
+                ):
                     rest = [x for x in roots if x not in (a, b)]
-                    evaluate([*rest, ra, rb], [ca, cb], [ka, kb])
+                    evaluate([*rest, ra, rb], [ca, cb])
     if include_partition or strat.partition_only:
         try:
             pplan = partition(roots, resolver)

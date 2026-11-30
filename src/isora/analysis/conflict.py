@@ -2,10 +2,16 @@
 
 from __future__ import annotations
 
+import itertools
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from ..exceptions import ResolutionError, ResolutionImpossible
+from ..exceptions import (
+    NoMatchingDistribution,
+    PythonIncompatible,
+    ResolutionError,
+    ResolutionImpossible,
+)
 from ..resolver.base import Resolver
 
 __all__ = ["ConflictExplanation", "explain_conflict", "minimal_core"]
@@ -16,10 +22,14 @@ class ConflictExplanation:
     """Why ``roots`` cannot be resolved together.
 
     Attributes:
-        core: A minimal set of roots that is still unresolvable (removing any
-            one of them makes the rest resolvable). One of possibly several.
+        core: An unresolvable set of roots that is *inclusion-minimal*: removing any
+            one member makes the rest resolvable.
+        minimum: ``True`` only if a bounded exhaustive search proved no smaller
+            (fewer roots) unresolvable subset exists, i.e. ``core`` also has minimum
+            cardinality. ``False`` means the search budget ran out; a smaller core
+            may exist.
         higher_order: ``True`` if every proper pair of ``core`` resolves.
-        evidence: Chains showing which pinned versions the other roots reject.
+        evidence: Chains showing which requirements clash.
         message: Short summary.
     """
 
@@ -27,41 +37,91 @@ class ConflictExplanation:
     higher_order: bool
     evidence: tuple[str, ...]
     message: str
+    minimum: bool = False
+
+
+class _Probe:
+    """Counts resolver calls; definitive failures count as 'unsatisfiable'."""
+
+    def __init__(self, resolver: Resolver) -> None:
+        self.resolver = resolver
+        self.calls = 0
+        self.memo: dict[tuple[str, ...], bool] = {}
+
+    def unsat(self, roots: Sequence[str]) -> bool:
+        key = tuple(sorted(roots))
+        if key not in self.memo:
+            self.calls += 1
+            try:
+                self.resolver.resolve(list(key))
+                self.memo[key] = False
+            except _DEFINITIVE:
+                self.memo[key] = True
+        return self.memo[key]
+
+
+_DEFINITIVE = (ResolutionImpossible, NoMatchingDistribution, PythonIncompatible)
 
 
 def _conflicts(resolver: Resolver, roots: Sequence[str]) -> bool:
-    try:
-        resolver.resolve(list(roots))
-    except ResolutionImpossible:
-        return True
-    return False
+    return _Probe(resolver).unsat(roots)
 
 
-def minimal_core(resolver: Resolver, roots: Sequence[str]) -> list[str]:
-    """Deletion-based minimal unresolvable subset of ``roots`` (deterministic).
-
-    Raises:
-        ResolutionError: Environmental failures other than conflicts propagate.
-    """
+def _deletion_core(probe: _Probe, roots: Sequence[str]) -> list[str]:
     core = sorted(roots)
     for r in sorted(roots):
         rest = [x for x in core if x != r]
-        if rest and _conflicts(resolver, rest):
+        if rest and probe.unsat(rest):
             core = rest
     return core
 
 
-def explain_conflict(resolver: Resolver, roots: Sequence[str]) -> ConflictExplanation | None:
-    """Explain a conflict among ``roots``; ``None`` when they resolve."""
-    if not _conflicts(resolver, roots):
+def minimal_core(resolver: Resolver, roots: Sequence[str]) -> list[str]:
+    """Inclusion-minimal unresolvable subset of ``roots`` (deterministic deletion filter).
+
+    Inclusion-minimal is weaker than minimum-cardinality: a smaller disjoint core
+    may exist. See :func:`explain_conflict` for the bounded search that checks.
+
+    Raises:
+        ResolutionError: Environmental failures (network, pip) propagate.
+    """
+    return _deletion_core(_Probe(resolver), roots)
+
+
+def explain_conflict(
+    resolver: Resolver, roots: Sequence[str], *, max_calls: int = 60
+) -> ConflictExplanation | None:
+    """Explain a conflict among ``roots``; ``None`` when they resolve.
+
+    Computes an inclusion-minimal core, then searches subsets of increasing size
+    (up to ``max_calls`` resolver calls) for a core with fewer roots.
+    """
+    probe = _Probe(resolver)
+    if not probe.unsat(roots):
         return None
-    core = minimal_core(resolver, roots)
+    core = _deletion_core(probe, roots)
+    minimum = True
+    if len(core) > 1:
+        found: list[str] | None = None
+        pool = sorted(roots)
+        for k in range(1, len(core)):
+            for sub in itertools.combinations(pool, k):
+                if tuple(sorted(sub)) not in probe.memo and probe.calls >= max_calls:
+                    minimum = False
+                    break
+                if probe.unsat(sub):
+                    found = sorted(sub)
+                    break
+            if found or not minimum:
+                break
+        if found:
+            core = found
     higher = len(core) > 2 and all(
-        not _conflicts(resolver, [a, b]) for i, a in enumerate(core) for b in core[i + 1 :]
+        not probe.unsat([a, b]) for i, a in enumerate(core) for b in core[i + 1 :]
     )
     evidence = clash_lines(resolver, core) if len(core) > 1 else []
     if len(core) == 1:
-        msg = f"{core[0]} conflicts with itself (its own dependencies are unsatisfiable)"
+        msg = f"{core[0]} cannot be satisfied on its own (no consistent set of versions exists)"
     elif higher:
         msg = (
             f"higher-order conflict: {', '.join(core)} cannot be installed together "
@@ -69,7 +129,7 @@ def explain_conflict(resolver: Resolver, roots: Sequence[str]) -> ConflictExplan
         )
     else:
         msg = f"{', '.join(core)} cannot be installed together"
-    return ConflictExplanation(tuple(core), higher, tuple(evidence), msg)
+    return ConflictExplanation(tuple(core), higher, tuple(evidence), msg, minimum)
 
 
 def clash_lines(resolver: Resolver, core: Sequence[str]) -> list[str]:

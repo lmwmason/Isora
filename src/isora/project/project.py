@@ -71,6 +71,7 @@ class CheckReport:
             else {
                 "core": list(self.explanation.core),
                 "higher_order": self.explanation.higher_order,
+                "minimum_cardinality": self.explanation.minimum,
                 "evidence": list(self.explanation.evidence),
                 "message": self.explanation.message,
             },

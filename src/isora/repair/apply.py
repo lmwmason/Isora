@@ -7,6 +7,7 @@ import os
 import re
 import shutil
 import tempfile
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 from ..exceptions import IsoraError
@@ -69,22 +70,45 @@ def apply_plan(project: Project, plan: RepairPlan, *, confirm: bool) -> list[str
     if target == "pyproject.toml" and not project.manifest.requirements:
         target = "requirements.txt"
     path = root / target
-    original = path.read_text(encoding="utf-8")
+    raw = path.read_bytes()
+    original = raw.decode("utf-8")
     new_text, preview = _edit(target, original, wanted)
     if not confirm:
         return preview
-    backup = path.with_name(path.name + ".isora-bak")
+    backup = _free_backup(path)
     shutil.copy2(path, backup)
-    fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
-    with os.fdopen(fd, "w", encoding="utf-8", newline="") as fh:
-        fh.write(new_text)
-    os.replace(tmp, path)
+    _atomic_write(path, new_text.encode("utf-8"))
     project._manifest = None
     try:
         project.resolver.resolve(project.declared())
     except Exception as exc:
-        shutil.copy2(backup, path)
+        _atomic_write(path, raw)
         project._manifest = None
         raise IsoraError(f"edited manifest failed validation and was restored: {exc}") from exc
     digest = hashlib.sha256(new_text.encode()).hexdigest()
     return [*preview, f"backup: {backup.name}", f"sha256: {digest[:12]}"]
+
+
+def _free_backup(path: Path) -> Path:
+    """First unused ``<file>.isora-bak[.N]`` so earlier backups are never overwritten."""
+    cand = path.with_name(path.name + ".isora-bak")
+    n = 0
+    while cand.exists():
+        n += 1
+        cand = path.with_name(f"{path.name}.isora-bak.{n}")
+    return cand
+
+
+def _atomic_write(path: Path, data: bytes) -> None:
+    fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(data)
+            fh.flush()
+            os.fsync(fh.fileno())
+        shutil.copymode(path, tmp)
+        os.replace(tmp, path)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise

@@ -278,6 +278,10 @@ def partition(
     for i, unit in enumerate(units):
         res = oracle.resolution(frozenset({i}))
         if res is None:
+            if len(unit) == 1:
+                raise ResolutionImpossible(
+                    f"{unit[0]} cannot be satisfied on its own; partitioning cannot help", unit
+                )
             raise PartitionError(
                 f"requirements {list(unit)} cannot be installed together although they were "
                 "marked 'together'"
