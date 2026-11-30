@@ -1,0 +1,102 @@
+{
+ "meta": {
+  "isora": "0.1.0.dev0",
+  "python": "3.13.15",
+  "platform": "Linux-7.3.3-200.fc44.x86_64-x86_64-with-glibc2.43",
+  "cpus": 12
+ },
+ "env": [
+  {
+   "packages": 5,
+   "pip": {
+    "cold_create_s": 0.7904111549869413,
+    "reuse_median_s": 6.45005056867376e-05,
+    "reuse_p99_s": 0.00010107499838341027
+   },
+   "uv": {
+    "cold_create_s": 0.23510625500057358,
+    "reuse_median_s": 3.2562493288423866e-05,
+    "reuse_p99_s": 5.519299884326756e-05
+   },
+   "manual_venv_pip_s": 0.577344109013211
+  },
+  {
+   "packages": 25,
+   "pip": {
+    "cold_create_s": 1.0308443699905183,
+    "reuse_median_s": 3.459500294411555e-05,
+    "reuse_p99_s": 0.00025488399842288345
+   },
+   "uv": {
+    "cold_create_s": 0.2124649299948942,
+    "reuse_median_s": 3.298949741292745e-05,
+    "reuse_p99_s": 5.795300239697099e-05
+   },
+   "manual_venv_pip_s": 0.6951562659960473
+  }
+ ],
+ "calls": {
+  "calls": 1500,
+  "worker_startup_s": 0.053354372998001054,
+  "isora_small_int": {
+   "median_us": 80.39650128921494,
+   "p99_us": 194.22800687607378
+  },
+  "isora_100_int_dict": {
+   "median_us": 197.45600002352148,
+   "p99_us": 445.34000335261226
+  },
+  "baseline_subprocess_jsonlines_small_int": {
+   "median_us": 21.508007193915546,
+   "p99_us": 89.94000381790102
+  },
+  "in_process": {
+   "median_us": 0.11200609151273966,
+   "p99_us": 0.4180037649348378
+  }
+ },
+ "arrays": {
+  "1MiB": {
+   "pipe": {
+    "round_trip_median_s": 0.004629453003872186,
+    "MiB_per_s_each_way": 216.00824096574172
+   },
+   "shm": {
+    "round_trip_median_s": 0.00493356300285086,
+    "MiB_per_s_each_way": 202.6932663922909
+   },
+   "baseline_multiprocessing_pipe_pickle": {
+    "round_trip_median_s": 0.0030964670004323125,
+    "MiB_per_s_each_way": 322.94870246005695
+   }
+  },
+  "16MiB": {
+   "pipe": {
+    "round_trip_median_s": 0.04670914499729406,
+    "MiB_per_s_each_way": 342.5453409803778
+   },
+   "shm": {
+    "round_trip_median_s": 0.07831138800247572,
+    "MiB_per_s_each_way": 204.31255795765207
+   },
+   "baseline_multiprocessing_pipe_pickle": {
+    "round_trip_median_s": 0.06497834699985106,
+    "MiB_per_s_each_way": 246.23587300607502
+   }
+  },
+  "128MiB": {
+   "pipe": {
+    "round_trip_median_s": 0.8704669270082377,
+    "MiB_per_s_each_way": 147.04751671603563
+   },
+   "shm": {
+    "round_trip_median_s": 0.7418618709925795,
+    "MiB_per_s_each_way": 172.53885798004617
+   },
+   "baseline_multiprocessing_pipe_pickle": {
+    "round_trip_median_s": 0.4149741129949689,
+    "MiB_per_s_each_way": 308.45297571984173
+   }
+  }
+ }
+}

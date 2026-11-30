@@ -140,6 +140,9 @@ def main() -> None:
     ap.add_argument("--sizes", type=int, nargs="+", default=[10, 100, 1000, 10000])
     ap.add_argument("--label", default="scaling")
     ap.add_argument("--skip-analysis", action="store_true", help="only the resolver section")
+    ap.add_argument(
+        "--skip-analysis-resolver", action="store_true", help="skip the resolver section"
+    )
     args = ap.parse_args()
     rows = []
     for n in [] if args.skip_analysis else args.sizes:
@@ -152,7 +155,12 @@ def main() -> None:
                 {k2: (round(v, 4) if isinstance(v, float) else v) for k2, v in row.items()},
                 flush=True,
             )
-    resolver_rows = [run_resolver(n, d) for n in args.sizes if n <= 1000 for d in (0.0, 0.1, 0.3)]
+    resolver_rows = [
+        run_resolver(n, d)
+        for n in ([] if args.skip_analysis_resolver else args.sizes)
+        if n <= 1000
+        for d in (0.0, 0.1, 0.3)
+    ]
     for r in resolver_rows:
         print(r, flush=True)
     meta = {"isora": __version__, "python": sys.version.split()[0], "platform": platform.platform(),

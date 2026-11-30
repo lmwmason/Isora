@@ -1,30 +1,185 @@
-# Benchmarks
+# Benchmarks: methodology, interpretation and status
 
-Only measured results are listed. Raw per-instance data: `benchmarks/results/`.
+Numbers live in [benchmark-results.md](benchmark-results.md), generated from the raw files in
+`benchmarks/results/` by `python benchmarks/summarize.py`. This page explains what was measured,
+how to reproduce it, and what can and cannot be concluded. Raw data, scripts and the corpus are
+in `benchmarks/`; nothing here was published outside this private repository.
 
-## Partitioning: greedy vs exhaustive reference
+## Environment of all runs
 
-`python benchmarks/partition_vs_exact.py` (seed 1234, 40 random synthetic instances per size,
-in-memory resolver, no network; Python 3.13, Linux x86_64). Each root depends on 1-2 of three
-shared packages with random version constraints. "opt" = equal to the exhaustive solver.
+Linux 7.3 (Fedora), x86_64, 12 logical CPUs, 15 GiB RAM, CPython 3.13.15 for Isora, pip 26.3,
+uv 0.12.19, pip-tools 7.7.0, Poetry 2.5.2, tox 4.67.x, live PyPI. Interpreters 3.9 to 3.14 are
+installed through uv, except that pip 26.3 itself needs Python >= 3.10 (so 3.9 cannot be used for
+pip-based resolution). **The machine was shared with unrelated CPU-heavy jobs** (load average
+7-20 on 12 cores for much of the campaign). Absolute timings are therefore inflated and noisy;
+the load average was recorded around the timing suites (see the generated results). Ratios
+between a "before" and "after" run of the same suite are more trustworthy than absolute times.
+No cold/warm distinction was possible for pip's HTTP cache in the corpus runs (shared, warm);
+Isora's own resolution cache was cold for every case.
 
-| N roots | environment count = opt | (envs, packages) = opt | max env gap | greedy resolver calls (avg) | exact calls (avg) |
-|---|---|---|---|---|---|
-| 4 | 40/40 | 40/40 | 0 | 11.1 | 10.1 |
-| 6 | 40/40 | 39/40 | 0 | 24.4 | 30.4 |
-| 8 | 40/40 | 38/40 | 0 | 41.0 | 72.6 |
-| 10 | 40/40 | 40/40 | 0 | 59.4 | 173.2 |
+## Status of the ten required suites
 
-Before adding best-of-three orderings the same benchmark showed 158/160 optimal environment
-counts (two instances one environment above the optimum), so the restart is a measured improvement.
+| # | Suite | Status |
+|---|---|---|
+| 1 | Conflict detection and explanation | **Run** on 168 real cases (dev 78 + held-out 90) plus property tests against a brute-force reference |
+| 2 | Impact analysis | **Partly**: correctness tests and the synthetic scaling suite; **no latency benchmark on real projects**, no comparison tool exists for it |
+| 3 | Minimal-disruption repair | **Run**: real corpus (self-referential yardstick, see below) and exhaustive-reference comparison on 1,500 synthetic instances |
+| 4 | Partitioning | **Run**: greedy vs exhaustive on 800 synthetic instances; real corpus |
+| 5 | Environment creation and caching | **Run** (local wheels; pip and uv backends vs a manual venv+pip loop). Not run with large real packages |
+| 6 | Verification and matrix | **Run** matrix vs tox on a 2-cell workload with local wheels. Verification timing is inside the same runs; no separate suite |
+| 7 | Isolation runtime | **Run**: call latency and array throughput vs hand-rolled baselines. **pyisolate was not benchmarked** (see below) |
+| 8 | Coding-agent effectiveness | **Pending, not run**: harness only (`evals/agent_discovery`). Needs an owner-approved model budget; condition C is blocked until Isora is public |
+| 9 | CLI startup and resources | **Run** (interleaved sampling, vs pip, uv, pipdeptree, pip-compile, Poetry, tox, nox) |
+| 10 | Scalability | **Run** for Isora's analysis (10 to 10,000 packages, with an optimization loop) and for the in-memory resolver (which does **not** scale) |
 
-What this does **not** show: behaviour on real package indexes, larger N, or other conflict
-structures. The synthetic generator has far fewer packages than real dependency graphs.
-Wall-clock times are not comparable to pip-backed runs, where each resolver call costs seconds;
-resolver-call count is the relevant cost there.
+Not done and therefore not claimed: held-out agent experiments, Windows/macOS measurements,
+multi-platform corpus cases, pyisolate and nox comparisons, impact-analysis latency on real
+projects, repetition-based confidence intervals for timing suites.
 
-## Not yet measured
+## Suite 1, 3, 4 on real cases: the corpus
 
-CLI startup, impact/repair latency on real projects, comparison against pip/uv/pipdeptree,
-the 100-case real-world corpus, memory on real graphs. These are open tasks in
-`docs/development-status.md`.
+See `benchmarks/corpus/README.md` for the protocol and its weaknesses. Key points for reading the
+results:
+
+* **Reproduction is the bottleneck.** Only about 36% of reported conflicts reproduce under a
+  build-free, wheels-only reconstruction; most of the rest are "unsupported" because a dependency
+  has no installable wheel (sdist-only, yanked or absent). Evaluating those would require running
+  build code, which Isora deliberately does not do. Detection accuracy is therefore **not**
+  measured against ground truth for the other 64%; for them we only know the protocol could not
+  evaluate them.
+* **Detection is pip's verdict.** Isora drives pip, so "Isora detects the conflict whenever pip
+  does" is true by construction and is not evidence of independent accuracy. The comparison with
+  uv and Poetry (generated results) is the only independent check, and it is limited by differing
+  semantics (see below).
+* **"Core re-verified" is a consistency check**, not external truth: the minimal conflicting set
+  is checked again with fresh resolver calls (unsatisfiable, and every proper subset resolvable).
+  The only external signal is "culprit package named in the report": the package at the centre of
+  Isora's causal chain also appears as a dependency target in the user's pasted pip message, in
+  every case where that comparison was possible (24 of 24 held-out, 18 of 18 dev), but that
+  comparison is possible only for a subset.
+* **1-element cores** (8 dev, 5 held-out): a single requirement is unsatisfiable by itself in the
+  reproduction environment, often because of missing wheels. These are not pairwise version
+  conflicts and a partition cannot help (partition success is lower than repair success for this
+  reason).
+* **No higher-order conflict occurred** in the real corpus (all cores have 1 or 2 members). The
+  higher-order machinery is validated only on synthetic cases (property tests and benchmark).
+* **Repair "validity"** means the resolver accepts the rewritten requirements. It does not mean the
+  program works. Roots are exact pins from the report, so every repair changes a pin and the
+  "rewrites a user constraint" column is 100% by construction; "unnecessary changes" is measured
+  against the smallest repair Isora itself found, which is a weak yardstick. We did not extract
+  maintainers' actual fixes, so there is no ground-truth repair.
+* Wall-clock per case is dominated by pip subprocesses (each 2 to 8 s) and by contention on the
+  shared machine; the v3 dev run took 2,183 s and the held-out run 925 s for similar case counts.
+
+### What changed during the campaign (and why the held-out split was run more than once)
+
+* The first corpus evaluation (v1/v2) used pip's `--python-version` flag, which does not change
+  environment markers. uv and Poetry disagreed on a few cases; investigating showed false conflicts
+  (e.g. `numpy==1.22.4` + `pandas==2.0.3` on Python 3.10). The protocol was changed to run pip
+  under real interpreters (v3). The v2 files are kept, labelled superseded, and must not be cited.
+  The held-out split had been evaluated under v2 before this bug was found, so it is **not**
+  an untouched one-shot evaluation; the v3 held-out run used frozen code but the protocol
+  decision itself was informed by looking at v2 results from both splits. The bug fix was a
+  correctness fix, not a tuning step, but readers should weigh this.
+* A guided multi-change repair search was added after the exhaustive-reference benchmark exposed
+  a completeness gap (3 of 35 solvable synthetic instances missed). It was validated on two fresh
+  seeds. The v3 corpus runs were restarted after that change so that all cases used one code
+  version.
+
+## Suite 4: partitioning, final algorithm and reconciliation of earlier figures
+
+**Final algorithm.** Units = roots merged by `together` constraints. A memoized, monotone
+feasibility oracle verifies every candidate group with a full resolver call (pairwise results are
+used only to prune). `greedy`: for each of three deterministic unit orderings (largest solo
+resolution first; its reverse; lexicographic), place each unit in the feasible group with the
+smallest package-count increase or open a new group, then repeatedly merge whole groups and
+dissolve small groups into the others; return the best (fewest environments, then fewest total
+packages) of the three. `exact`: branch-and-bound over restricted-growth assignments, at most 12
+units. Benchmark: seed `1234`, per-instance RNG `Random(f"{seed}/{generator}/{n}")`, generators
+`shallow` and `deep`, N in {4, 6, 8, 10}, 100 instances each (800; 713 solvable), configurations
+`greedy1` (one ordering, the original algorithm), `greedy3` (current) and `exact`.
+
+**Reconciliation.** An earlier note reported "157/160 full-objective matches" and "158/160 optimal
+environment counts before restarts". Those came from a smaller, different run (shallow generator
+only, 40 instances per size, seeds `1234+N`): with three orderings 157/160 matched the exact
+(environments, packages) objective, and 160/160 matched the environment count; with one ordering
+158/160 matched the environment count and 152/160 the full objective. The final campaign above
+re-measured on new instances (800, two generators): **greedy3 matches the optimal environment
+count on 713/713 and the full objective on 672/713 (94%); greedy1 on 695/713 and 611/713 (86%)**.
+The two sets of numbers use different instances and are consistent in direction; the larger run
+supersedes the smaller. Note that greedy3 was introduced after looking at greedy1 failures on the
+shallow generator, so the shallow numbers for greedy3 are partly in-sample; the `deep` generator
+was added later and was not used to design it.
+
+No universal optimality is claimed: the synthetic generators are small (<= 10 roots, 3 to 4
+shared packages) and unlike real dependency graphs. The exact solver is limited to 12 units.
+
+## Suite 3: repair vs exhaustive reference
+
+`benchmarks/bench_repair_vs_exhaustive.py`. The reference enumerates every way of keeping or
+pinning each root and reports the minimum number of changed roots. Isora's search is complete only
+up to `max_changes` (default 2) within the tried version set. Results (generated file): complete
+and optimal in every solvable case needing at most two changes on three seeds; two instances
+needed three or more changes and were (by design) not found. The generators produce many instances
+where a root is unsatisfiable alone or already satisfiable (counted and excluded), so the
+effective sample is 227 conflicting instances over three seeds.
+
+## Suite 10: scalability
+
+Isora's own analysis (graph, check, cycles, provenance, diff) is exercised on synthetic layered
+graphs of 10 to 10,000 packages with 0% and 5% conflicting edges. The first measurement exposed
+O(edges) adjacency scans (10,000-package `check`: 12.5 s; `diff`: 26 s). Adjacency indexes fixed
+that (0.6 s and 1.3 s) with identical findings. **Limitation:** the in-memory backtracking resolver
+used for tests and synthetic work solves a satisfiable 1,000-package index in about 10 s and times
+out on conflicting instances of 100+ packages. Production resolution goes through pip, which does
+not have this problem, but nobody should use `IndexResolver` for large synthetic experiments.
+Graph depths other than 3 and 10 layers, and higher conflict densities in the analysis suite, were
+not measured.
+
+## Suite 7 and 5: runtime and environments
+
+* Isora's remote call costs several times more than a hand-rolled JSON-lines subprocess RPC
+  (generated results), because of the reader thread, futures and frame codec. It is a design for
+  coarse-grained calls, not millions of tiny ones.
+* The shared-memory hand-off showed **no throughput advantage** over the pipe, so it is opt-in
+  (`Session(shm=True)`). It is a single extra copy, never zero-copy.
+* Environment creation: the first measurement showed pip-backend creation up to 3.9x slower than
+  a manual venv+pip loop; discovering pip once per creating interpreter reduced that. The uv
+  backend is faster than the manual loop. Cache reuse is sub-millisecond.
+* **pyisolate** requires uv, per-extension configuration and an async extension API; an
+  equivalent benchmark harness was not written, so there is no measured comparison. The
+  qualitative difference (Isora assigns requirements to environments automatically) is from
+  documentation, not measurement.
+
+## Suite 9 and 6: CLI and matrix
+
+CLI startup compares process launch cost only (the tools do different work). Isora's import cost
+is visible in `isora doctor`/`check`, which load the resolver stack. The matrix comparison with
+tox covers only the overlap (create environment per cell, install pins, run a command); tox is a
+far more general tool. nox was not benchmarked.
+
+## Competitive verdict comparison
+
+See the generated results. Protocol: same pinned roots, same Python, wheels-only and date cutoff
+where the tool supports it; pip-compile can only run for its own Python and could not be
+configured for date cutoffs the same way; Poetry has neither date cutoff nor wheels-only mode and
+is compared on today's index. Disagreements are not automatically Isora errors: different tools
+treat yanked releases, pre-releases, sdist metadata and markers differently. **No competing tool
+offers explanation cores, ranked repairs or partitioning**, so those capabilities have no
+baseline; pip's and uv's messages were compared only by size.
+
+## Reproduce
+
+```bash
+python benchmarks/partition_vs_exact.py --per-size 100 --seed 1234
+python benchmarks/bench_repair_vs_exhaustive.py --seed 101 --instances 600
+python benchmarks/corpus/run_corpus.py --split dev --jobs 4          # needs network; ~35 min
+python benchmarks/corpus/run_corpus.py --split heldout --jobs 4
+python benchmarks/competitive/verdicts.py --results benchmarks/results/corpus_dev_v3.json \
+    --out benchmarks/results/competitive_verdicts_dev_v3.json         # needs /tmp/competitors venv
+benchmarks/run_timing_suite.sh 4 1500                                 # waits for a quiet machine
+python benchmarks/bench_scaling.py --label scaling --skip-analysis-resolver
+python benchmarks/summarize.py && python benchmarks/make_charts.py
+```
+The competitor venv: `uv venv /tmp/competitors && uv pip install --python /tmp/competitors/bin/python
+pip pip-tools pipdeptree poetry tox nox pyisolate`.
