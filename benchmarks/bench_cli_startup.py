@@ -21,18 +21,20 @@ import time
 from pathlib import Path
 
 
-def measure(cmd: list[str], runs: int) -> dict:
-    times, rss = [], []
-    for _ in range(runs):
-        t0 = time.perf_counter()
-        p = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        _, status, ru = os.wait4(p.pid, 0)
-        times.append(time.perf_counter() - t0)
-        rss.append(ru.ru_maxrss / 1024)
+def one(cmd: list[str]) -> tuple[float, float, int]:
+    t0 = time.perf_counter()
+    p = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    _, status, ru = os.wait4(p.pid, 0)
+    return time.perf_counter() - t0, ru.ru_maxrss / 1024, os.waitstatus_to_exitcode(status)
+
+
+def summarize(cmd: list[str], samples: list[tuple[float, float, int]]) -> dict:
+    times = [t for t, _, _ in samples]
     s = sorted(times)
     return {"cmd": " ".join(cmd[-3:]), "first_s": times[0], "median_s": statistics.median(times),
             "p90_s": s[min(len(s) - 1, int(0.9 * len(s)))], "min_s": s[0],
-            "peak_rss_mib_median": statistics.median(rss), "runs": runs, "exit": os.waitstatus_to_exitcode(status)}  # fmt: skip
+            "peak_rss_mib_median": statistics.median(r for _, r, _ in samples), "runs": len(samples),
+            "exit": samples[-1][2]}  # fmt: skip
 
 
 def main() -> None:
@@ -58,13 +60,17 @@ def main() -> None:
         "tox --version": [str(t / "tox"), "--version"],
         "nox --version": [str(t / "nox"), "--version"],
     }
-    out = {name: measure(cmd, args.runs) for name, cmd in cases.items()}
+    raw: dict[str, list[tuple[float, float, int]]] = {n: [] for n in cases}
+    for _ in range(args.runs):  # round-robin so machine drift affects every tool equally
+        for name, cmd in cases.items():
+            raw[name].append(one(cmd))
+    out = {name: summarize(cases[name], samples) for name, samples in raw.items()}
     for name, r in out.items():
         print(
             f"{name:<36} median {r['median_s'] * 1000:7.1f} ms  p90 {r['p90_s'] * 1000:7.1f} ms  rss {r['peak_rss_mib_median']:6.1f} MiB  exit {r['exit']}"
         )
     meta = {"python": sys.version.split()[0], "platform": platform.platform(), "runs": args.runs,
-            "cpus": os.cpu_count(), "note": "OS file cache not dropped; warm after first run"}  # fmt: skip
+            "cpus": os.cpu_count(), "note": "OS file cache not dropped; round-robin interleaved sampling", "loadavg": os.getloadavg()}  # fmt: skip
     path = Path(__file__).parent / "results" / f"{args.label}.json"
     path.write_text(json.dumps({"meta": meta, "results": out}, indent=1))
 

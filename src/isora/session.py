@@ -41,7 +41,8 @@ class Session:
         resolver: Custom resolver (default: pip).
         cache_dir: Environment cache root.
         call_timeout: Default per-call timeout in seconds (``None`` = wait forever).
-        shm: Use shared memory for large NumPy arrays where supported.
+        shm: Use the shared-memory hand-off for large NumPy arrays (POSIX). Off by default:
+            measurements showed no throughput advantage over the pipe (see docs/benchmarks.md).
     """
 
     def __init__(
@@ -54,7 +55,7 @@ class Session:
         resolver: Resolver | None = None,
         cache_dir: str | Path | None = None,
         call_timeout: float | None = None,
-        shm: bool = True,
+        shm: bool = False,
         allow_sdist: bool = False,
     ) -> None:
         if authorize_install is None:

@@ -279,7 +279,7 @@ class EnvironmentManager:
                 cmd += _uv_index_args(self.index)
             else:
                 cmd = [
-                    *pip_base_command(str(py)),
+                    *self._pip_for(py),
                     "install",
                     "--no-input",
                     "--disable-pip-version-check",
@@ -306,6 +306,20 @@ class EnvironmentManager:
         tmp = d / (MARKER + ".tmp")
         tmp.write_text(json.dumps(meta, indent=1), encoding="utf-8")
         os.replace(tmp, d / MARKER)
+
+    def _pip_for(self, venv_python: Path) -> list[str]:
+        """pip command installing into ``venv_python`` via a pip found once for ``self.python``.
+
+        A fresh ``--without-pip`` venv never has pip, so asking for pip *of the venv* would
+        re-run discovery for every environment; discovery is done once for the creating
+        interpreter instead and the venv is targeted with ``--python``.
+        """
+        base = list(pip_base_command(self.python))
+        if "--python" in base:
+            base[base.index("--python") + 1] = str(venv_python)
+        else:
+            base += ["--python", str(venv_python)]
+        return base
 
     @staticmethod
     def installed(python: str | Path) -> list[dict[str, Any]]:

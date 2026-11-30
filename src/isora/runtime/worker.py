@@ -51,7 +51,8 @@ class Worker:
         name: Label used in error messages.
         start_timeout: Seconds allowed for the handshake.
         forward_output: Copy the worker's stdout/stderr to the host's stderr.
-        shm_threshold: Arrays at least this large use shared memory (``None`` = never).
+        shm_threshold: Arrays at least this large use shared memory (``None`` = never, the
+            default: no measured advantage over the pipe).
     """
 
     def __init__(
@@ -61,7 +62,7 @@ class Worker:
         *,
         start_timeout: float = 60.0,
         forward_output: bool = True,
-        shm_threshold: int | None = 1 << 20,
+        shm_threshold: int | None = None,
     ) -> None:
         self.python = str(python)
         self.name = name
