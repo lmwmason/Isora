@@ -1,0 +1,29 @@
+{
+ "id": "AlgRUC/JittorGeometric#15",
+ "split": "heldout",
+ "ecosystem": "scipy",
+ "roots_source": "cannot-install-line",
+ "n_roots": 8,
+ "python_search": {
+  "3.10": "unsupported",
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.9": "unsupported"
+ },
+ "python_evaluated": "3.10",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 0.7991226989979623,
+  "message": "ERROR: Could not find a version that satisfies the requirement cupy==13.3.0 (from versions: none)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 0.26667633999022655,
+  "message": "ERROR: Could not find a version that satisfies the requirement cupy==13.3.0 (from versions: none)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 2.02036445599515,
+ "peak_rss_mib_self": 23.19140625,
+ "peak_rss_mib_children": 45.6171875
+}

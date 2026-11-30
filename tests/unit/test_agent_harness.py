@@ -42,3 +42,9 @@ def test_score_resolved_and_unnecessary_changes(tmp_path):
     assert after.selected and after.discovered
     py.write_text(py.read_text().replace('"neutral"', '"neutral", "extra"'))
     assert harness.score("", tmp_path, original, 1, "unbiased").unnecessary_changes == 1
+
+
+def test_usage_parsing_and_unknown_fields():
+    u = harness.parse_usage('{"usage":{"input_tokens":12,"output_tokens":5},"total_cost_usd":0.01,"num_turns":3}')
+    assert (u.input_tokens, u.output_tokens, u.cost_usd, u.turns) == (12, 5, 0.01, 3)
+    assert harness.parse_usage("not json").input_tokens is None

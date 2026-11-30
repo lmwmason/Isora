@@ -26,3 +26,16 @@ Per run it saves raw `*.json` metrics and the full transcript. Metrics:
 
 Transcript matching is a heuristic over free text; inspect the saved transcripts before
 drawing conclusions.
+
+## Status of the three experiments (be explicit)
+
+| Condition | Meaning | Status |
+|---|---|---|
+| A `conventional` | agent without Isora, same prompt | **pending**: not run (needs an agent command and an owner-approved model budget; billed model sessions are not started autonomously) |
+| B `preinstalled` / `hinted` | agent has Isora available or named | **pending**, same reason |
+| C `unbiased` | agent searches freely | **blocked** until Isora is public; discovery cannot be measured before then |
+
+Each run records tokens, cost, turns and tool calls when the agent prints them as JSON
+(`claude -p --output-format json` does), wall time, correct-resolution (independent `pip`
+grader), unnecessary requirement edits and whether the harness interpreter's installed
+packages changed. Use `--reps` (default 3) and report medians/intervals from the raw files.
