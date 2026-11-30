@@ -40,7 +40,25 @@ Per-case wall s: median 11.9, p90 90.0, max 419. Peak RSS MiB: Isora process med
 
 ## Competitive verdict comparison (overlapping capability only)
 
-not run on the v3 protocol (v2 results are superseded; see benchmarks/results/superseded_v2_invalid_markers)
+### dev: 35 cases where Isora's verdict at the issue date was conflict or resolvable
+
+| tool | compared against | agree | disagree | skipped | error/timeout | median s/case |
+|---|---|---|---|---|---|---|
+| pip 26.3 with --python-version flags (target-Python markers NOT evaluated) | Isora at issue date | 33 | 2 | 0 | 0 | 1.1 |
+| uv (uv 0.12.19 (x86_64-unknown-linux-gnu)) | Isora at issue date | 34 | 1 | 0 | 0 | 0.1 |
+| pip-compile (pip-compile, version 7.7.0) | Isora at issue date | 0 | 0 | 26 | 9 | 1.7 |
+| poetry (Poetry (version 2.5.2)) | Isora today | 35 | 0 | 0 | 0 | 2.8 |
+
+### heldout: 37 cases where Isora's verdict at the issue date was conflict or resolvable
+
+| tool | compared against | agree | disagree | skipped | error/timeout | median s/case |
+|---|---|---|---|---|---|---|
+| pip 26.3 with --python-version flags (target-Python markers NOT evaluated) | Isora at issue date | 36 | 1 | 0 | 0 | 1.3 |
+| uv (uv 0.12.19 (x86_64-unknown-linux-gnu)) | Isora at issue date | 36 | 1 | 0 | 0 | 0.1 |
+| pip-compile (pip-compile, version 7.7.0) | Isora at issue date | 0 | 0 | 33 | 4 | 1.3 |
+| poetry (Poetry (version 2.5.2)) | Isora today | 36 | 1 | 0 | 0 | 2.7 |
+
+Isora (which drives pip under a real interpreter) is the reference, so this table measures how often other tool configurations reach the same verdict, not accuracy against ground truth. The `pip` row differs from Isora only through its `--python-version` flag limitation (markers evaluated for the host Python); it is not Isora's own backend configuration. Disagreements between Isora and uv/Poetry that remain after that (dev: `DavisPL/PCCC#26`; held-out: `jupyter/nbgrader#1948`) were **not resolved**: for nbgrader pip reports a conflict and notes that `jupyterlab` has no matching distribution available while uv and Poetry resolve the same roots; the cause (date-cutoff semantics, yanked files, or a tool difference) was not determined, so these may be Isora/pip false positives. pip-compile was skipped when the case's Python differs from its own and errored when run with the date cutoff.
 
 ## Partitioning: greedy vs exhaustive (synthetic)
 
@@ -200,6 +218,6 @@ NumPy array round trip (copy to worker and back), MiB/s each way:
 
 | tool | cold | warm (envs reused) | warm (envs + results cached) |
 |---|---|---|---|
-| isora matrix | 2.74 s | 1.12 s | 1.12 s |
-| tox | 2.92 s | 0.47 s | nan s |
-| manual venv+pip loop | 1.13 s | nan s | nan s |
+| isora matrix | 2.28 s | 1.12 s | 0.14 s |
+| tox | 2.20 s | 0.35 s | nan s |
+| manual venv+pip loop | 0.97 s | nan s | nan s |

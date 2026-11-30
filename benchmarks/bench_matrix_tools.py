@@ -87,9 +87,13 @@ def main() -> None:
             c, rc = timed(cmd, proj, env)
             w, _ = timed(cmd, proj, env)
             cmd_cached = [c for c in cmd if c != "--no-cache"]
-            timed(cmd_cached, proj, env)  # first run WITH caches populates resolution + result caches
+            timed(
+                cmd_cached, proj, env
+            )  # first run WITH caches populates resolution + result caches
             cached, _ = timed(cmd_cached, proj, env)  # second run is a true cache hit
-            results.setdefault("isora matrix", {"cold": [], "warm_envs": [], "warm_envs_and_results": []})
+            results.setdefault(
+                "isora matrix", {"cold": [], "warm_envs": [], "warm_envs_and_results": []}
+            )
             results["isora matrix"]["cold"].append(c)
             results["isora matrix"]["warm_envs"].append(w)
             results["isora matrix"]["warm_envs_and_results"].append(cached)

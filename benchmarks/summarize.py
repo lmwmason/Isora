@@ -321,11 +321,15 @@ def competitive_section(out: list[str]) -> None:
                 ] += 1
             secs = [r[tool]["seconds"] for r in rows if "seconds" in r[tool]]
             out.append(
-                f"| {tool} ({d['tools'].get(tool, 'pip 26.3')}) | Isora {'today' if tool == 'poetry' else 'at issue date'} | {c['agree']} | {c['dis']} | {c['skip']} | {c['err']} | {statistics.median(secs):.1f} |"
+                f"| {'pip 26.3 with --python-version flags (target-Python markers NOT evaluated)' if tool == 'pip' else tool + ' (' + d['tools'].get(tool, '') + ')'} | Isora {'today' if tool == 'poetry' else 'at issue date'} | {c['agree']} | {c['dis']} | {c['skip']} | {c['err']} | {statistics.median(secs):.1f} |"
                 if secs
                 else f"| {tool} | | {c['agree']} | {c['dis']} | {c['skip']} | {c['err']} | n/a |"
             )
         out.append("")
+    if found:
+        out.append(
+            "Isora (which drives pip under a real interpreter) is the reference, so this table measures how often other tool configurations reach the same verdict, not accuracy against ground truth. The `pip` row differs from Isora only through its `--python-version` flag limitation (markers evaluated for the host Python); it is not Isora's own backend configuration. Disagreements between Isora and uv/Poetry that remain after that (dev: `DavisPL/PCCC#26`; held-out: `jupyter/nbgrader#1948`) were **not resolved**: for nbgrader pip reports a conflict and notes that `jupyterlab` has no matching distribution available while uv and Poetry resolve the same roots; the cause (date-cutoff semantics, yanked files, or a tool difference) was not determined, so these may be Isora/pip false positives. pip-compile was skipped when the case's Python differs from its own and errored when run with the date cutoff.\n"
+        )
     if not found:
         out.append(
             "not run on the v3 protocol (v2 results are superseded; see benchmarks/results/superseded_v2_invalid_markers)\n"
