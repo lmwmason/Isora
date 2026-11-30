@@ -306,3 +306,23 @@ def test_behind_rank_reflects_resolved_version(rich):
     )
     by_new = {tuple(p.requirements): p.breakdown["behind"] for p in plans}
     assert by_new[("app-lib==1", "other")] == 1.0  # app-lib versions: 2 (rank 0), 1 (rank 1)
+
+
+def test_repair_finds_two_change_fix_needing_a_second_core():
+    """Regression: fixing the first core exposed a different conflict (found by the benchmark)."""
+    idx = {
+        "s0": {"1": [], "2": [], "3": [], "4": []},
+        "s1": {"1": [], "2": [], "3": [], "4": []},
+        "r0": {"1": ["s0", "s1<2"], "2": ["s1<2"], "3": ["s0"]},
+        "r1": {"1": ["s1==1", "s0!=2"], "2": ["s0"]},
+        "r2": {"1": ["s0>=2", "s1==1"], "2": ["s0>=2", "s1>=3"], "3": ["s1==1", "s0"]},
+        "r3": {"1": ["s1>=2", "s0"], "2": ["s0==1", "s1>=2"], "3": ["s0==1", "s1>=2"]},
+    }
+    from isora.repair import repair_roots
+
+    roots = ["r0==1", "r1<3", "r2==1", "r3==1"]
+    assert not satisfiable(idx, roots)
+    plans = [p for p in repair_roots(IndexResolver(idx), roots, include_partition=False, limit=50)
+             if p.kind == "constraint-change"]  # fmt: skip
+    assert plans and len(plans[0].changes) == 2
+    assert all(satisfiable(idx, list(p.requirements)) for p in plans)

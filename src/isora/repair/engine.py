@@ -25,7 +25,6 @@ the versions each root resolves to on its own.
 
 from __future__ import annotations
 
-import itertools
 from collections.abc import Mapping, Sequence
 from dataclasses import asdict, dataclass, field
 from typing import Any
@@ -33,7 +32,7 @@ from typing import Any
 from packaging.specifiers import SpecifierSet
 from packaging.version import InvalidVersion, Version
 
-from ..exceptions import PartitionError, ResolutionError
+from ..exceptions import PartitionError, ResolutionError, ResolutionImpossible
 from ..metadata import canonical_requirement, normalize_name, parse_requirement
 from ..partitioning.partitioner import partition
 from ..partitioning.plan import Plan
@@ -148,6 +147,55 @@ class _Budgeted:
         return self.inner.resolve(requirements)
 
 
+def _descend(
+    resolver: Any,
+    roots: list[str],
+    changes: list[ConstraintChange],
+    core: Sequence[str],
+    candidates: Any,
+    evaluate: Any,
+    max_changes: int,
+    protected: set[str],
+) -> None:
+    """Depth-limited guided search for repairs that rewrite several roots."""
+    from ..analysis.conflict import minimal_core
+
+    if len(changes) + 1 >= max_changes:
+        return
+    changed_names = {c.package for c in changes}
+    for r in core:
+        name = normalize_name(parse_requirement(r).name)
+        if name in changed_names or name in protected:
+            continue
+        for new_req, change, _rank in candidates(r):
+            nxt = [x for x in roots if x != r] + [new_req]
+            try:
+                resolver.resolve(nxt)
+                continue  # a single further rewrite already fixed it: handled as depth 1
+            except _BudgetExhausted:
+                raise
+            except ResolutionError as exc:
+                if not isinstance(exc, ResolutionImpossible):
+                    continue
+            core2 = minimal_core(resolver, nxt)
+            for r2 in core2:
+                name2 = normalize_name(parse_requirement(r2).name)
+                if name2 in changed_names | {name} or name2 in protected:
+                    continue
+                for new2, change2, _rank2 in candidates(r2):
+                    evaluate([x for x in nxt if x != r2] + [new2], [*changes, change, change2])
+            _descend(
+                resolver,
+                nxt,
+                [*changes, change],
+                core2,
+                candidates,
+                evaluate,
+                max_changes,
+                protected,
+            )
+
+
 def _vdist(a: str, b: str) -> float:
     try:
         x, y = Version(a), Version(b)
@@ -209,6 +257,7 @@ def repair_roots(
     include_partition: bool = True,
     core: Sequence[str] | None = None,
     max_resolves: int | None = None,
+    max_changes: int = 2,
 ) -> list[RepairPlan]:
     """Generate up to ``limit`` validated repair candidates, best first.
 
@@ -227,6 +276,10 @@ def repair_roots(
         include_partition: Add a partition candidate when constraint edits do not suffice
             or when ranking prefers it.
         core: Pre-computed minimal conflicting core (computed when omitted).
+        max_changes: Largest number of root constraints a candidate may rewrite (default 2).
+            Search is guided: after one rewrite, the new minimal conflict is recomputed and only
+            its members are rewritten next, which is complete up to ``max_changes`` within the
+            tried version sets. Larger values cost many more resolver calls.
         max_resolves: Stop generating candidates after this many resolver calls; the
             result then carries a note that the candidate set is incomplete.
 
@@ -335,13 +388,8 @@ def repair_roots(
             for r, cands in singles.items():
                 for new_req, change, _rank in cands:
                     evaluate([x for x in roots if x != r] + [new_req], [change])
-            if not plans:
-                for a, b in itertools.combinations(core, 2):
-                    for (ra, ca, _ka), (rb, cb, _kb) in itertools.product(
-                        singles[a][:8], singles[b][:8]
-                    ):
-                        rest = [x for x in roots if x not in (a, b)]
-                        evaluate([*rest, ra, rb], [ca, cb])
+            if not plans and max_changes >= 2:
+                _descend(resolver, roots, [], core, candidates, evaluate, max_changes, prot)
         except _BudgetExhausted:
             notes.append(
                 f"resolver-call budget ({max_resolves}) exhausted: candidate set is incomplete"

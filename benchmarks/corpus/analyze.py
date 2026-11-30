@@ -7,6 +7,7 @@ import json
 import math
 import statistics
 import sys
+from pathlib import Path
 
 
 def wilson(k: int, n: int) -> str:
@@ -25,7 +26,7 @@ def pct(xs: list[float], q: float) -> float:
 
 
 def main(path: str) -> None:
-    d = json.load(open(path))
+    d = json.loads(Path(path).read_text())
     rs = d["results"]
     m = d["meta"]
     print(f"{path}: {len(rs)} cases, commit {m['git_commit'][:10]}, {m['platform']}, {m['pip']}")

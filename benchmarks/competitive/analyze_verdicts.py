@@ -6,10 +6,11 @@ import collections
 import json
 import statistics
 import sys
+from pathlib import Path
 
 
 def main(path: str) -> None:
-    d = json.load(open(path))
+    d = json.loads(Path(path).read_text())
     rows = d["rows"]
     print(
         f"{path}: {len(rows)} evaluable cases (Isora verdict conflict/resolvable at issue date); tools: {d['tools']}"
