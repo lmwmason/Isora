@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .. import __version__
 from ..exceptions import LockfileError
-from ..partition.plan import EnvironmentSpec, Plan, Separation
+from ..partitioning.plan import EnvironmentSpec, Plan, Separation
 from ..resolver.base import IndexConfig, resolution_from_dict, resolution_to_dict
 
 __all__ = ["SCHEMA_VERSION", "read_lockfile", "write_lockfile"]

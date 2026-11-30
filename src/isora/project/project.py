@@ -14,8 +14,8 @@ from ..diff.diff import DependencyDiff, diff_manifests
 from ..exceptions import IsoraError, ResolutionError, ResolutionImpossible
 from ..graph.model import DependencyGraph
 from ..impact.impact import Change, ImpactReport, analyze_impact, parse_change
-from ..partition.partitioner import partition
-from ..partition.plan import Plan
+from ..partitioning.partitioner import partition
+from ..partitioning.plan import Plan
 from ..paths import cache_dir
 from ..repair.engine import STRATEGIES, RepairPlan, repair_roots
 from ..reporting import Finding, schema_id

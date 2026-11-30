@@ -35,8 +35,8 @@ from packaging.version import InvalidVersion, Version
 
 from ..exceptions import PartitionError, ResolutionError
 from ..metadata import canonical_requirement, normalize_name, parse_requirement
-from ..partition.partitioner import partition
-from ..partition.plan import Plan
+from ..partitioning.partitioner import partition
+from ..partitioning.plan import Plan
 from ..reporting import schema_id
 from ..resolver.base import Resolution, Resolver
 
