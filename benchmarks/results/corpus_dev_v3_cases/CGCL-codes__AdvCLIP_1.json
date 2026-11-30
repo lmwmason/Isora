@@ -1,0 +1,32 @@
+{
+ "id": "CGCL-codes/AdvCLIP#1",
+ "split": "dev",
+ "ecosystem": "numpy",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 3,
+ "python_unavailable": false,
+ "python_search": {
+  "3.12": "unsupported",
+  "3.13": "unsupported",
+  "3.14": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "error"
+ },
+ "python_evaluated": "3.12",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 2.8166089209989877,
+  "message": "ERROR: Could not find a version that satisfies the requirement numpy==1.23.3 (from versions: 1.26.0, 1.26.1)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 1.8794692869996652,
+  "message": "ERROR: Ignored the following yanked versions: 2.4.0"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 20.0416231709969,
+ "peak_rss_mib_self": 23.83203125,
+ "peak_rss_mib_children": 63.4609375
+}
