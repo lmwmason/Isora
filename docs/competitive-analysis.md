@@ -34,3 +34,20 @@ official documentation before it is relied on in public material.
 - Search published research on dependency conflict repair (not yet done).
 - Measure overlapping tools against Isora on the same workloads (see
   `docs/development-status.md`, benchmark tasks).
+
+## Measured comparisons (this repository, 2026-11-30)
+
+Details, protocol and caveats: [benchmarks.md](benchmarks.md); numbers:
+[benchmark-results.md](benchmark-results.md).
+
+* **Conflict verdicts**: Isora's verdict is pip's by construction. uv and Poetry were run on the
+  same corpus subset as independent checks; disagreements are listed in the generated results.
+  uv is much faster per case than pip-based resolution; this is a candidate future backend.
+* **Startup**: `isora --version` is cheap; `isora doctor`/`check` pay for importing the resolver
+  stack (about 120-160 ms in the measured run), more than pip or pipdeptree `--version` and less
+  than pip-compile, Poetry or tox `--version`. Not a capability comparison.
+* **Matrix vs tox**: cold parity on one two-cell workload; tox is faster when environments are
+  reused and tests re-run; Isora's result cache is a different feature.
+* **Runtime vs a hand-rolled subprocess RPC**: Isora is several times slower per call.
+* **Not compared**: pyisolate (needs a different harness), nox, depfix, comfy-env, Dependabot,
+  Renovate; these remain documentation-level statements only.

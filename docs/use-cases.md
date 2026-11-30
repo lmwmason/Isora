@@ -1,8 +1,9 @@
 # Use cases and realistic scope
 
 Classification of dependency problems and what Isora can do about each. The
-evidence corpus (target: at least 100 public reports) is **not yet built**; see
-`docs/development-status.md`. Until then these are categories, not statistics.
+real-world corpus (`benchmarks/corpus`, 168 reports) contains only reports of pip resolution
+conflicts (version-constraint and transitive conflicts), so the other categories below are not
+represented in measured data; see `docs/benchmarks.md`.
 
 | Category | What Isora can do | Limit |
 |----------|-------------------|-------|
