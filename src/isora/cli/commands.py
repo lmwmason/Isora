@@ -22,7 +22,8 @@ if TYPE_CHECKING:
     from .main import Out
 
 __all__ = [
-    "check", "diff", "doctor", "explain", "impact", "partition", "repair", "tree", "verify",
+    "check", "diff", "doctor", "explain", "impact", "matrix", "partition", "repair", "tree",
+    "verify",
 ]  # fmt: skip
 
 
@@ -286,3 +287,58 @@ def verify(args: argparse.Namespace, out: Out) -> int:
         if "not-authorized" in (e.installation, e.tests) or e.infrastructure_failure
     ]  # fmt: skip
     return EXIT_ENVIRONMENT if needs else EXIT_OK
+
+
+def matrix(args: argparse.Namespace, out: Out) -> int:
+    """``isora matrix``: plan only unless installation is authorized."""
+    from ..matrix import parse_vary, plan_matrix, run_matrix
+    from ..resolver.base import IndexConfig
+
+    proj = _project(args)
+    pythons = [p.strip() for p in args.python.split(",") if p.strip()] or [
+        f"{sys.version_info.major}.{sys.version_info.minor}"
+    ]
+    dims: dict[str, list[str]] = {}
+    for text in args.vary:
+        name, reqs = parse_vary(text)
+        if name in dims:
+            raise IsoraError(f"--vary names {name} twice")
+        dims[name] = reqs
+    plan = plan_matrix(pythons, dims, args.strategy)
+    if not args.allow_install:
+        data = {"mode": "plan", **plan.to_dict()}
+        lines = [
+            f"strategy {plan.strategy}: {plan.full_size} full combinations -> "
+            f"{len(plan.cells) + len(plan.skipped)} selected, {len(plan.cells)} runnable"
+        ]
+        lines += [f"  {c.label}" for c in plan.cells]
+        lines += [f"  skipped {c.label}: {why}" for c, why in plan.skipped]
+        lines.append(
+            "Planning only. Add --allow-install (and --allow-tests for --test) to execute."
+        )
+        out.emit(data, "\n".join(lines))
+        return EXIT_OK
+    c = proj.config
+    report = run_matrix(
+        plan, proj.declared(), project_root=proj.root, config=c,
+        index=IndexConfig(c.index_url, c.extra_index_urls, c.find_links, no_index=proj.offline),
+        imports=args.imports or list(c.verify.imports),
+        test_command=shlex.split(args.test) if args.test else (list(c.verify.command) or None),
+        authorize_install=True, authorize_tests=args.allow_tests, jobs=args.jobs,
+        max_envs=args.max_envs, timeout=args.timeout, memory_mb=args.memory_mb,
+        use_cache=not args.no_cache, backend=args.backend, extra_requirements=args.extra,
+    )  # fmt: skip
+    if args.report:
+        Path(args.report).write_text(json.dumps(report, indent=2, sort_keys=True), encoding="utf-8")
+    lines = [
+        f"{r['python']:>5} {r['values']} -> {r['status']}{' (cached)' if r['cached'] else ''}"
+        for r in report["cells"]
+    ]
+    lines += [
+        f"summary: {report['summary']}",
+        *[f"  skipped: {s['cell']}: {s['reason']}" for s in report["skipped"]],
+    ]
+    out.emit(report, "\n".join(lines))
+    bad = {"failed", "unresolvable", "unsupported"} & set(report["summary"])
+    infra = {"infrastructure-failure", "not-authorized"} & set(report["summary"])
+    return EXIT_FINDINGS if bad else (EXIT_ENVIRONMENT if infra else EXIT_OK)

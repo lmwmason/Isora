@@ -137,6 +137,30 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--allow-tests", action="store_true", help="authorize running the test command")
     p.add_argument("--record", metavar="FILE", help="write the verification record (JSON)")
 
+    p = sub.add_parser("matrix", help="test Python x dependency-version combinations")
+    _common(p)
+    p.add_argument("--python", default="", help="comma-separated versions, e.g. 3.11,3.12")
+    p.add_argument(
+        "--vary",
+        action="append",
+        default=[],
+        metavar="SPEC",
+        help='e.g. "numpy==1.26.4,2.2.0" or "numpy>=1,<2|numpy==2.2.0" (repeatable)',
+    )
+    p.add_argument("--strategy", default="full", choices=["full", "pairwise", "boundary"])
+    p.add_argument("--import", dest="imports", action="append", metavar="MODULE")
+    p.add_argument("--test", metavar="CMD", help='test command, e.g. "pytest -q"')
+    p.add_argument("--with", dest="extra", action="append", default=[], metavar="REQ")
+    p.add_argument("--jobs", type=int, default=1)
+    p.add_argument("--max-envs", type=int, default=20, help="refuse to run more cells than this")
+    p.add_argument("--timeout", type=float, default=300.0)
+    p.add_argument("--memory-mb", type=int)
+    p.add_argument("--no-cache", action="store_true", help="ignore cached cell results")
+    p.add_argument("--backend", default="auto", choices=["auto", "pip", "uv"])
+    p.add_argument("--allow-install", action="store_true", help="authorize creating environments")
+    p.add_argument("--allow-tests", action="store_true", help="authorize running the test command")
+    p.add_argument("--report", metavar="FILE", help="write the full JSON report")
+
     p = sub.add_parser("diff", help="compare dependency states (Git revisions)")
     _common(p)
     p.add_argument("old", help="Git revision to compare from")
@@ -170,6 +194,7 @@ def _handlers() -> dict[str, Callable[[argparse.Namespace, Out], int]]:
         "repair": commands.repair,
         "diff": commands.diff,
         "verify": commands.verify,
+        "matrix": commands.matrix,
         "partition": commands.partition,
         "doctor": commands.doctor,
     }

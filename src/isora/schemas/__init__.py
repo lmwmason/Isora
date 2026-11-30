@@ -8,7 +8,7 @@ from typing import Any
 
 __all__ = ["NAMES", "load"]
 
-NAMES = ("check", "diff", "impact", "partition", "repair-plan", "verify")
+NAMES = ("check", "diff", "impact", "matrix", "partition", "repair-plan", "verify")
 
 
 def load(name: str) -> dict[str, Any]:

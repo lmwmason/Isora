@@ -1,0 +1,47 @@
+{
+  "$id": "isora.matrix/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "cells": {
+      "items": {
+        "required": [
+          "python",
+          "values",
+          "status",
+          "evidence",
+          "cached"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "failures": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "plan": {
+      "required": [
+        "strategy",
+        "full_size",
+        "runnable"
+      ],
+      "type": "object"
+    },
+    "schema": {
+      "const": "isora.matrix/1"
+    },
+    "summary": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "plan",
+    "cells",
+    "summary"
+  ],
+  "title": "isora.matrix/1",
+  "type": "object"
+}
