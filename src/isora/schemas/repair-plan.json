@@ -1,0 +1,106 @@
+{
+  "$defs": {
+    "finding": {
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "verified",
+            "metadata-conflict",
+            "inferred",
+            "unknown",
+            "unsupported",
+            "infrastructure-failure"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "package",
+        "message",
+        "level"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "isora.repair-plan/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "changes": {
+      "items": {
+        "required": [
+          "package",
+          "old",
+          "new",
+          "relaxes"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "cost": {
+      "type": "number"
+    },
+    "cost_breakdown": {
+      "type": "object"
+    },
+    "kind": {
+      "enum": [
+        "constraint-change",
+        "partition"
+      ]
+    },
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "partition": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "pins": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "requirements": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "schema": {
+      "const": "isora.repair-plan/1"
+    },
+    "strategy": {
+      "type": "string"
+    },
+    "validated": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema",
+    "strategy",
+    "kind",
+    "validated",
+    "cost",
+    "changes",
+    "requirements"
+  ],
+  "title": "isora.repair-plan/1",
+  "type": "object"
+}

@@ -186,9 +186,16 @@ def analyze_impact(
     declared = sorted(canonical_requirement(r) for r in declared)
     candidate = _apply(declared, changes)
     target_py = next((c.value for c in changes if c.kind == "python"), None)
+    base_broken = ""
     if baseline is None and declared:
-        baseline = resolver.resolve(declared)
+        try:
+            baseline = resolver.resolve(declared)
+        except ResolutionImpossible as exc:
+            expl = explain_conflict(resolver, declared)
+            base_broken = expl.message if expl else str(exc)
     base_findings = set(check_resolution(baseline)) if baseline else set()
+    if base_broken:
+        base_findings.add(Finding("conflict", "", base_broken))
     base_pins = {p.name: p.version for p in baseline.packages} if baseline else {}
     try:
         after = resolver.resolve(candidate) if candidate else Resolution((), ())
@@ -212,7 +219,7 @@ def analyze_impact(
     new_pins = {p.name: p.version for p in after.packages}
     roots = {normalize_name(parse_requirement(r).name) for r in candidate}
     pkg_changes = []
-    for n in sorted(set(base_pins) | set(new_pins)):
+    for n in sorted(set(base_pins) | set(new_pins)) if not base_broken else []:
         a, b = base_pins.get(n), new_pins.get(n)
         if a == b:
             continue
@@ -252,6 +259,17 @@ def analyze_impact(
                 "",
                 f"Python {target_py} checked against Requires-Python metadata of the current "
                 "pins only; the set was not re-resolved for that interpreter",
+                "inferred",
+            )
+        )
+    if base_broken:
+        findings.append(
+            Finding(
+                "baseline",
+                "",
+                "the current requirements do not resolve, so package-level changes cannot be "
+                "computed; the candidate set resolves to: "
+                + ", ".join(sorted(f"{n}=={v}" for n, v in new_pins.items())),
                 "inferred",
             )
         )

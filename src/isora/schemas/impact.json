@@ -1,0 +1,116 @@
+{
+  "$defs": {
+    "finding": {
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "verified",
+            "metadata-conflict",
+            "inferred",
+            "unknown",
+            "unsupported",
+            "infrastructure-failure"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "package",
+        "message",
+        "level"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "isora.impact/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "affected_packages": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "baseline_requirements": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "candidate_requirements": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "changes": {
+      "items": {
+        "properties": {
+          "status": {
+            "enum": [
+              "added",
+              "removed",
+              "upgraded",
+              "downgraded"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "status",
+          "before",
+          "after",
+          "direct"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/finding"
+      },
+      "type": "array"
+    },
+    "new_conflicts": {
+      "items": {
+        "$ref": "#/$defs/finding"
+      },
+      "type": "array"
+    },
+    "resolvable": {
+      "type": "boolean"
+    },
+    "resolved_conflicts": {
+      "items": {
+        "$ref": "#/$defs/finding"
+      },
+      "type": "array"
+    },
+    "runtime_compatibility": {
+      "const": "unknown"
+    },
+    "schema": {
+      "const": "isora.impact/1"
+    }
+  },
+  "required": [
+    "schema",
+    "resolvable",
+    "changes",
+    "new_conflicts",
+    "affected_packages",
+    "runtime_compatibility"
+  ],
+  "title": "isora.impact/1",
+  "type": "object"
+}

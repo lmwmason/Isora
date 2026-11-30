@@ -1,0 +1,78 @@
+{
+  "$defs": {
+    "finding": {
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "verified",
+            "metadata-conflict",
+            "inferred",
+            "unknown",
+            "unsupported",
+            "infrastructure-failure"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "package",
+        "message",
+        "level"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "isora.partition/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "environment_count": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "environments": {
+      "items": {
+        "required": [
+          "name",
+          "fingerprint",
+          "roots",
+          "packages"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "optimal": {
+      "type": "boolean"
+    },
+    "schema": {
+      "const": "isora.partition/1"
+    },
+    "separations": {
+      "type": "array"
+    },
+    "strategy": {
+      "enum": [
+        "greedy",
+        "exact"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "strategy",
+    "optimal",
+    "environment_count",
+    "environments"
+  ],
+  "title": "isora.partition/1",
+  "type": "object"
+}

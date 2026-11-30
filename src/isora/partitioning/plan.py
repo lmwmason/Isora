@@ -169,6 +169,7 @@ class Plan:
     def summary(self) -> Mapping[str, object]:
         """Machine-readable summary (used by ``--json`` output)."""
         return {
+            "schema": "isora.partition/1",
             "strategy": self.strategy,
             "optimal": self.optimal,
             "environment_count": len(self.environments),

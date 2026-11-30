@@ -1,0 +1,82 @@
+{
+  "$defs": {
+    "finding": {
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "verified",
+            "metadata-conflict",
+            "inferred",
+            "unknown",
+            "unsupported",
+            "infrastructure-failure"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "package",
+        "message",
+        "level"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "isora.diff/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "changed": {
+      "type": "boolean"
+    },
+    "constraints_changed": {
+      "type": "array"
+    },
+    "new_conflicts": {
+      "items": {
+        "$ref": "#/$defs/finding"
+      },
+      "type": "array"
+    },
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "pin_changes": {
+      "type": "array"
+    },
+    "requirements_added": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "requirements_removed": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "schema": {
+      "const": "isora.diff/1"
+    }
+  },
+  "required": [
+    "schema",
+    "changed",
+    "pin_changes",
+    "new_conflicts"
+  ],
+  "title": "isora.diff/1",
+  "type": "object"
+}

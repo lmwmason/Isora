@@ -192,3 +192,11 @@ def test_project_requires_manifest(tmp_path):
 
 def test_rich_index_constant_is_used():
     assert "numpy" in RICH_INDEX
+
+
+def test_impact_when_baseline_already_conflicts(make_project, rich):
+    p = make_project(["app-lib>=2", "other"], rich)
+    r = p.impact("-other")
+    assert r.resolvable and not r.changes
+    assert [f.kind for f in r.resolved_conflicts] == ["conflict"]
+    assert any(f.kind == "baseline" for f in r.findings)

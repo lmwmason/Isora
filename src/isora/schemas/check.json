@@ -1,0 +1,93 @@
+{
+  "$defs": {
+    "finding": {
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "verified",
+            "metadata-conflict",
+            "inferred",
+            "unknown",
+            "unsupported",
+            "infrastructure-failure"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "package",
+        "message",
+        "level"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "isora.check/1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "diagnostics": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "explanation": {
+      "properties": {
+        "core": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "higher_order": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/finding"
+      },
+      "type": "array"
+    },
+    "has_conflicts": {
+      "type": "boolean"
+    },
+    "origin": {
+      "type": "string"
+    },
+    "schema": {
+      "const": "isora.check/1"
+    }
+  },
+  "required": [
+    "schema",
+    "origin",
+    "has_conflicts",
+    "findings"
+  ],
+  "title": "isora.check/1",
+  "type": "object"
+}
