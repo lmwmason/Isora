@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import platform
 import subprocess
 import sys
@@ -33,10 +34,13 @@ def sh(*cmd: str) -> str:
 
 def run_one(case_id: str, outdir: Path, timeout: int) -> dict:
     out = outdir / (case_id.replace("/", "__").replace("#", "_") + ".json")
+    scratch = ROOT / ".bench-tmp"
+    scratch.mkdir(exist_ok=True)
+    env = {**os.environ, "TMPDIR": str(scratch)}  # pip may download whole wheels; /tmp can be tmpfs
     t0 = time.perf_counter()
     try:
         subprocess.run([sys.executable, str(HERE / "run_case.py"), str(HERE / "cases.json"), case_id, str(out)],
-                       capture_output=True, text=True, timeout=timeout)  # fmt: skip
+                       capture_output=True, text=True, timeout=timeout, env=env)  # fmt: skip
         data = (
             json.loads(out.read_text()) if out.exists() else {"id": case_id, "fatal": "no output"}
         )
