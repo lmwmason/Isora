@@ -129,7 +129,9 @@ def run_matrix(
         assert interp is not None
         roots = _apply(base_requirements, cell.values)
         resolver = CachedResolver(
-            PipResolver(index, python=interp, constraints=()), f"{index.digest()}|{interp}"
+            PipResolver(index, python=interp, constraints=()),
+            f"{index.digest()}|{interp}",
+            cache_dir() / "resolutions" if use_cache else None,
         )
         try:
             res = resolver.resolve(roots)
