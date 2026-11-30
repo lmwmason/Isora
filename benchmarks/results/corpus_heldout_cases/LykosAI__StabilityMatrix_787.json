@@ -1,0 +1,30 @@
+{
+ "id": "LykosAI/StabilityMatrix#787",
+ "split": "heldout",
+ "ecosystem": "pydantic",
+ "roots_source": "cannot-install-line",
+ "n_roots": 3,
+ "python_search": {
+  "3.1": "unsupported",
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "unsupported"
+ },
+ "python_evaluated": "3.1",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 0.5497711079951841,
+  "message": "ERROR: Ignored the following versions that require a different python version: 0.1.0 Requires-Python >=3.6; 0.1.10 Requires-Python >=3.6; 0.1.11 Requires-Python >=3.6; 0.1.12 Requires-Python >=3.6; 0.1.13 Requires-Python >=3.6; 0.1.14 Requires-Python >=3.6; 0.1.15 Requires-Python >=3.6; 0.1.16 Requi",
+  "reason": "python-version"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 0.578789000006509,
+  "message": "ERROR: Ignored the following versions that require a different python version: 0.1.0 Requires-Python >=3.6; 0.1.10 Requires-Python >=3.6; 0.1.11 Requires-Python >=3.6; 0.1.12 Requires-Python >=3.6; 0.1.13 Requires-Python >=3.6; 0.1.14 Requires-Python >=3.6; 0.1.15 Requires-Python >=3.6; 0.1.16 Requi"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 3.6660694659949513,
+ "peak_rss_mib_self": 23.33203125,
+ "peak_rss_mib_children": 54.62109375
+}

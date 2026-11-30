@@ -1,0 +1,67 @@
+{
+ "id": "xunhuang123/CC-BOS#3",
+ "split": "heldout",
+ "ecosystem": "fastapi",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 4,
+ "python_search": {
+  "3.14": "unsupported",
+  "3.12": "conflict"
+ },
+ "python_evaluated": "3.12",
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 7.690977405989543,
+  "message": "ERROR: Cannot install anthropic==0.34.2, fastapi==0.116.1, fschat==0.2.23 and pydantic==2.10.6 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 9.056704904010985,
+  "message": "ERROR: Cannot install anthropic==0.34.2, fastapi==0.116.1, fschat==0.2.23 and pydantic==2.10.6 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 61.50444140199397,
+  "error": null,
+  "core": [
+   "fschat==0.2.23",
+   "pydantic==2.10.6"
+  ],
+  "core_size": 2,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 7,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [
+   "pydantic"
+  ],
+  "culprit_agrees_with_report": true
+ },
+ "repair": {
+  "seconds": 215.96545959099603,
+  "error": null,
+  "n_plans": 4,
+  "n_constraint_plans": 3,
+  "any_constraint_repair": true,
+  "partition_offered": true,
+  "top_kind": "constraint-change",
+  "top_changes": 1,
+  "min_changes_among_candidates": 1,
+  "top_relaxes_user_constraint": true,
+  "top_cost": 24.65,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": 0
+ },
+ "partition": {
+  "seconds": 0.28944760000740644,
+  "error": null,
+  "environments": 2,
+  "exact_environments": 2,
+  "exact_seconds": 26.301483988005202
+ },
+ "resolver_calls": 88,
+ "wall_seconds": 329.08690906899574,
+ "peak_rss_mib_self": 46.37109375,
+ "peak_rss_mib_children": 150.4921875
+}

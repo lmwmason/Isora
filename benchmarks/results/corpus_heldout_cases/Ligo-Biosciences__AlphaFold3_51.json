@@ -1,0 +1,29 @@
+{
+ "id": "Ligo-Biosciences/AlphaFold3#51",
+ "split": "heldout",
+ "ecosystem": "pandas",
+ "roots_source": "message-and-user-requested",
+ "n_roots": 2,
+ "python_search": {
+  "3.13": "unsupported",
+  "3.12": "resolvable",
+  "3.11": "resolvable",
+  "3.10": "resolvable",
+  "3.9": "resolvable"
+ },
+ "python_evaluated": "3.12",
+ "dated": {
+  "verdict": "resolvable",
+  "seconds": 0.9964242779969936,
+  "message": null
+ },
+ "current": {
+  "verdict": "resolvable",
+  "seconds": 1.0723442490125308,
+  "message": null
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 6.3703587249910925,
+ "peak_rss_mib_self": 24.0078125,
+ "peak_rss_mib_children": 64.390625
+}

@@ -1,0 +1,66 @@
+{
+ "id": "Norfolk-Suffolk-ICS/PrimaryCareDemandAndCapacity#118",
+ "split": "heldout",
+ "ecosystem": "pydantic",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "python_search": {
+  "3.12": "conflict"
+ },
+ "python_evaluated": "3.12",
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 1.5021180280018598,
+  "message": "ERROR: Cannot install pydantic-core==2.10.1 and pydantic==2.8.2 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 1.4895818999939365,
+  "message": "ERROR: Cannot install pydantic-core==2.10.1 and pydantic==2.8.2 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 2.8670134880085243,
+  "error": null,
+  "core": [
+   "pydantic==2.8.2",
+   "pydantic_core==2.10.1"
+  ],
+  "core_size": 2,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 4,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [
+   "pydantic-core"
+  ],
+  "culprit_agrees_with_report": true
+ },
+ "repair": {
+  "seconds": 22.469006950006587,
+  "error": null,
+  "n_plans": 3,
+  "n_constraint_plans": 2,
+  "any_constraint_repair": true,
+  "partition_offered": true,
+  "top_kind": "constraint-change",
+  "top_changes": 1,
+  "min_changes_among_candidates": 1,
+  "top_relaxes_user_constraint": true,
+  "top_cost": 15.0,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": 0
+ },
+ "partition": {
+  "seconds": 0.0008565219904994592,
+  "error": null,
+  "environments": 2,
+  "exact_environments": 2,
+  "exact_seconds": 0.0007416380103677511
+ },
+ "resolver_calls": 47,
+ "wall_seconds": 28.329926271006116,
+ "peak_rss_mib_self": 70.73828125,
+ "peak_rss_mib_children": 99.87109375
+}

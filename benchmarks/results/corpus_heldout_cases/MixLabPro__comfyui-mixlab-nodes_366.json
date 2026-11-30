@@ -1,0 +1,30 @@
+{
+ "id": "MixLabPro/comfyui-mixlab-nodes#366",
+ "split": "heldout",
+ "ecosystem": "comfyui",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "python_search": {
+  "3.13": "unsupported",
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "unsupported"
+ },
+ "python_evaluated": "3.13",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 0.9264720890059834,
+  "message": "ERROR: Ignored the following yanked versions: 0.7.2, 0.7.6, 0.8.0, 0.8.1, 0.8.2, 0.8.4, 0.8.5, 0.8.8, 0.8.9, 0.9.0, 0.9.1, 0.9.2, 0.9.3, 0.9.4, 0.9.5, 0.9.6, 0.9.7rc2, 0.9.7, 0.9.8, 0.9.9rc23, 0.9.9, 0.9.10rc3, 0.9.10, 0.9.11rc1, 0.9.11rc2, 0.9.11, 0.9.12rc1, 0.9.12rc3, 0.9.12, 0.9.13, 0.9.14, 0.9.1",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 0.4547516500024358,
+  "message": "ERROR: Ignored the following yanked versions: 0.7.2, 0.7.6, 0.8.0, 0.8.1, 0.8.2, 0.8.4, 0.8.5, 0.8.8, 0.8.9, 0.9.0, 0.9.1, 0.9.2, 0.9.3, 0.9.4, 0.9.5, 0.9.6, 0.9.7rc2, 0.9.7, 0.9.8, 0.9.9rc23, 0.9.9, 0.9.10rc3, 0.9.10, 0.9.11rc1, 0.9.11rc2, 0.9.11, 0.9.12rc1, 0.9.12rc3, 0.9.12, 0.9.13, 0.9.14, 0.9.1"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 13.042600023007253,
+ "peak_rss_mib_self": 23.328125,
+ "peak_rss_mib_children": 78.046875
+}

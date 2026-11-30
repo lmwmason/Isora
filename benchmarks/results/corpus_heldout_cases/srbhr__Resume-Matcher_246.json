@@ -1,0 +1,66 @@
+{
+ "id": "srbhr/Resume-Matcher#246",
+ "split": "heldout",
+ "ecosystem": "fastapi",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "python_search": {
+  "3.12": "conflict"
+ },
+ "python_evaluated": "3.12",
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 2.9657690239982912,
+  "message": "ERROR: Cannot install fastapi==0.109.1 and typing-extensions==4.7.1 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 2.1743490810040385,
+  "message": "ERROR: Cannot install fastapi==0.109.1 and typing-extensions==4.7.1 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 6.36884594798903,
+  "error": null,
+  "core": [
+   "fastapi==0.109.1",
+   "typing_extensions==4.7.1"
+  ],
+  "core_size": 2,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 6,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [
+   "typing-extensions"
+  ],
+  "culprit_agrees_with_report": true
+ },
+ "repair": {
+  "seconds": 56.11036452501139,
+  "error": null,
+  "n_plans": 8,
+  "n_constraint_plans": 7,
+  "any_constraint_repair": true,
+  "partition_offered": true,
+  "top_kind": "constraint-change",
+  "top_changes": 1,
+  "min_changes_among_candidates": 1,
+  "top_relaxes_user_constraint": true,
+  "top_cost": 15.0,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": 0
+ },
+ "partition": {
+  "seconds": 0.007343990000663325,
+  "error": null,
+  "environments": 2,
+  "exact_environments": 2,
+  "exact_seconds": 0.02425250899977982
+ },
+ "resolver_calls": 46,
+ "wall_seconds": 67.65439634799259,
+ "peak_rss_mib_self": 33.265625,
+ "peak_rss_mib_children": 103.25
+}

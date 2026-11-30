@@ -1,0 +1,30 @@
+{
+ "id": "absadiki/subsai#164",
+ "split": "heldout",
+ "ecosystem": "pandas",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 9,
+ "python_search": {
+  "3.13": "unsupported",
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "unsupported"
+ },
+ "python_evaluated": "3.13",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 2.014134996003122,
+  "message": "ERROR: Could not find a version that satisfies the requirement openai-whisper==20240930 (from versions: none)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 1.0962949940003455,
+  "message": "ERROR: Could not find a version that satisfies the requirement openai-whisper==20240930 (from versions: none)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 7.769975570990937,
+ "peak_rss_mib_self": 23.2265625,
+ "peak_rss_mib_children": 45.6328125
+}

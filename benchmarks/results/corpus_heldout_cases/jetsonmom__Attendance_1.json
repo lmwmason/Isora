@@ -1,0 +1,29 @@
+{
+ "id": "jetsonmom/Attendance#1",
+ "split": "heldout",
+ "ecosystem": "opencv",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "python_search": {
+  "3.8": "resolvable",
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "unsupported"
+ },
+ "python_evaluated": "3.8",
+ "dated": {
+  "verdict": "resolvable",
+  "seconds": 1.1666336299967952,
+  "message": null
+ },
+ "current": {
+  "verdict": "resolvable",
+  "seconds": 0.6564768209937029,
+  "message": null
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 4.02314249399933,
+ "peak_rss_mib_self": 23.34375,
+ "peak_rss_mib_children": 58.46875
+}

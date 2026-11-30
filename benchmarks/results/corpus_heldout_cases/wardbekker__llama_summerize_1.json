@@ -1,0 +1,29 @@
+{
+ "id": "wardbekker/llama_summerize#1",
+ "split": "heldout",
+ "ecosystem": "numpy",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 3,
+ "python_search": {
+  "3.11": "unsupported",
+  "3.12": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "unsupported"
+ },
+ "python_evaluated": "3.11",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 2.619954677997157,
+  "message": "ERROR: Could not find a version that satisfies the requirement llama-cpp-python==0.1.77 (from versions: none)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 1.891757746998337,
+  "message": "ERROR: Could not find a version that satisfies the requirement llama-cpp-python==0.1.77 (from versions: none)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 9.757022511999821,
+ "peak_rss_mib_self": 23.26953125,
+ "peak_rss_mib_children": 45.73046875
+}

@@ -1,0 +1,66 @@
+{
+ "id": "logan-zou/Chat_with_Datawhale_langchain#10",
+ "split": "heldout",
+ "ecosystem": "langchain",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 10,
+ "python_search": {
+  "3.13": "unsupported",
+  "3.12": "unsupported",
+  "3.11": "conflict"
+ },
+ "python_evaluated": "3.11",
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 4.971454049999011,
+  "message": "ERROR: Cannot install altair==5.1.2, gradio-client==0.7.0, gradio==3.40.1, huggingface-hub==0.17.3, ipykernel==6.23.1, langchain-core==0.2.43, matplotlib==3.8.1 and packaging==23.1 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 4.0963593299966305,
+  "message": "ERROR: Cannot install altair==5.1.2, gradio-client==0.7.0, gradio==3.40.1, huggingface-hub==0.17.3, ipykernel==6.23.1, langchain-core==0.2.43, matplotlib==3.8.1 and packaging==23.1 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 74.39987203199416,
+  "error": null,
+  "core": [
+   "langchain-core==0.2.43",
+   "packaging==23.1"
+  ],
+  "core_size": 2,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 4,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [
+   "packaging"
+  ],
+  "culprit_agrees_with_report": true
+ },
+ "repair": {
+  "seconds": 685.0411033909913,
+  "error": null,
+  "n_plans": 7,
+  "n_constraint_plans": 6,
+  "any_constraint_repair": true,
+  "partition_offered": true,
+  "top_kind": "constraint-change",
+  "top_changes": 1,
+  "min_changes_among_candidates": 1,
+  "top_relaxes_user_constraint": true,
+  "top_cost": 38.69,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": 0
+ },
+ "partition": {
+  "seconds": 0.03450063300260808,
+  "error": null,
+  "environments": 2
+ },
+ "resolver_calls": 177,
+ "wall_seconds": 770.4240925280028,
+ "peak_rss_mib_self": 47.48046875,
+ "peak_rss_mib_children": 150.39453125
+}

@@ -1,0 +1,30 @@
+{
+ "id": "jupyter/nbviewer#1018",
+ "split": "heldout",
+ "ecosystem": "pandas",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "python_search": {
+  "3.7": "unsupported",
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "unsupported"
+ },
+ "python_evaluated": "3.7",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 0.8019548110023607,
+  "message": "ERROR: Ignored the following versions that require a different python version: 2.0.0 Requires-Python >=3.8; 2.0.0rc2 Requires-Python >=3.8; 2.0.0rc3 Requires-Python >=3.8",
+  "reason": "python-version"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 0.5960727910132846,
+  "message": "ERROR: Ignored the following versions that require a different python version: 2.0.0 Requires-Python >=3.8; 2.0.0rc2 Requires-Python >=3.8; 2.0.0rc3 Requires-Python >=3.8; 2.1.0 Requires-Python >=3.8; 2.1.1 Requires-Python >=3.8; 2.1.2 Requires-Python >=3.8; 2.1.3 Requires-Python >=3.8; 2.1.4 Requir"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 9.088858602000983,
+ "peak_rss_mib_self": 23.0703125,
+ "peak_rss_mib_children": 74.19140625
+}

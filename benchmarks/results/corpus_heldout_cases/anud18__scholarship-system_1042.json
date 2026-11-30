@@ -1,0 +1,66 @@
+{
+ "id": "anud18/scholarship-system#1042",
+ "split": "heldout",
+ "ecosystem": "fastapi",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "python_search": {
+  "3.14": "conflict"
+ },
+ "python_evaluated": "3.14",
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 1.5297887850028928,
+  "message": "ERROR: Cannot install fastapi==0.129.0 and starlette==1.3.1 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 1.2407920779951382,
+  "message": "ERROR: Cannot install fastapi==0.129.0 and starlette==1.3.1 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 6.531067135991179,
+  "error": null,
+  "core": [
+   "fastapi==0.129.0",
+   "starlette==1.3.1"
+  ],
+  "core_size": 2,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 4,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [
+   "starlette"
+  ],
+  "culprit_agrees_with_report": true
+ },
+ "repair": {
+  "seconds": 31.06077592499787,
+  "error": null,
+  "n_plans": 8,
+  "n_constraint_plans": 8,
+  "any_constraint_repair": true,
+  "partition_offered": false,
+  "top_kind": "constraint-change",
+  "top_changes": 1,
+  "min_changes_among_candidates": 1,
+  "top_relaxes_user_constraint": true,
+  "top_cost": 18.62,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": 0
+ },
+ "partition": {
+  "seconds": 0.0028652360051637515,
+  "error": null,
+  "environments": 2,
+  "exact_environments": 2,
+  "exact_seconds": 0.002748885002802126
+ },
+ "resolver_calls": 47,
+ "wall_seconds": 40.369534865996684,
+ "peak_rss_mib_self": 33.76171875,
+ "peak_rss_mib_children": 102.53125
+}

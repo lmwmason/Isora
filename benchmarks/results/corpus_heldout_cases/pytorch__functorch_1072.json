@@ -1,0 +1,30 @@
+{
+ "id": "pytorch/functorch#1072",
+ "split": "heldout",
+ "ecosystem": "pytorch",
+ "roots_source": "cannot-install-line",
+ "n_roots": 2,
+ "python_search": {
+  "3.8": "unsupported",
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "unsupported"
+ },
+ "python_evaluated": "3.8",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 3.3022170699987328,
+  "message": "ERROR: Could not find a version that satisfies the requirement torch==1.11.0a0+17540c5 (from versions: 1.4.0, 1.5.0, 1.5.1, 1.6.0, 1.7.0, 1.7.1, 1.8.0, 1.8.1, 1.9.0, 1.9.1, 1.10.0, 1.10.1, 1.10.2, 1.11.0, 1.12.0, 1.12.1, 1.13.0)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 2.3165994609880727,
+  "message": "ERROR: Could not find a version that satisfies the requirement torch==1.11.0a0+17540c5 (from versions: 1.4.0, 1.5.0, 1.5.1, 1.6.0, 1.7.0, 1.7.1, 1.8.0, 1.8.1, 1.9.0, 1.9.1, 1.10.0, 1.10.1, 1.10.2, 1.11.0, 1.12.0, 1.12.1, 1.13.0, 1.13.1, 2.0.0, 2.0.1, 2.1.0, 2.1.1, 2.1.2, 2.2.0, 2.2.1, 2.2.2, 2.3.0, "
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 12.653992539009778,
+ "peak_rss_mib_self": 23.3046875,
+ "peak_rss_mib_children": 50.234375
+}

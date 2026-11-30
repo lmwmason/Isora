@@ -1,0 +1,29 @@
+{
+ "id": "Karanmehra7107/Medical_Diagnosis#1",
+ "split": "heldout",
+ "ecosystem": "tensorflow",
+ "roots_source": "cannot-install-line",
+ "n_roots": 2,
+ "python_search": {
+  "3.11": "unsupported",
+  "3.12": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "unsupported"
+ },
+ "python_evaluated": "3.11",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 1.1436907660099678,
+  "message": "ERROR: Could not find a version that satisfies the requirement numpy==1.19.0 (from versions: 1.23.2, 1.23.3, 1.23.4, 1.23.5, 1.24.0, 1.24.1, 1.24.2)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 0.810726944997441,
+  "message": "ERROR: Ignored the following yanked versions: 2.4.0"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 4.065486198000144,
+ "peak_rss_mib_self": 23.3203125,
+ "peak_rss_mib_children": 58.4765625
+}

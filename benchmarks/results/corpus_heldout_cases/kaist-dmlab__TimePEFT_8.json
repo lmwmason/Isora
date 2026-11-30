@@ -1,0 +1,67 @@
+{
+ "id": "kaist-dmlab/TimePEFT#8",
+ "split": "heldout",
+ "ecosystem": "transformers",
+ "roots_source": "cannot-install-line",
+ "n_roots": 2,
+ "python_search": {
+  "3.10": "conflict"
+ },
+ "python_evaluated": "3.10",
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 1.6841153089917498,
+  "message": "ERROR: Cannot install momentfm==0.1.4 and transformers==4.44.2 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 0.6509030589950271,
+  "message": "ERROR: Cannot install momentfm==0.1.4 and transformers==4.44.2 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 8.180190362996655,
+  "error": null,
+  "core": [
+   "momentfm==0.1.4",
+   "transformers==4.44.2"
+  ],
+  "core_size": 2,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 8,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [
+   "tokenizers",
+   "transformers"
+  ],
+  "culprit_agrees_with_report": true
+ },
+ "repair": {
+  "seconds": 10.492124009993859,
+  "error": null,
+  "n_plans": 2,
+  "n_constraint_plans": 1,
+  "any_constraint_repair": true,
+  "partition_offered": true,
+  "top_kind": "constraint-change",
+  "top_changes": 1,
+  "min_changes_among_candidates": 1,
+  "top_relaxes_user_constraint": true,
+  "top_cost": 27.29,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": 0
+ },
+ "partition": {
+  "seconds": 0.060998682005447336,
+  "error": null,
+  "environments": 2,
+  "exact_environments": 2,
+  "exact_seconds": 0.06128620800154749
+ },
+ "resolver_calls": 43,
+ "wall_seconds": 21.130211372001213,
+ "peak_rss_mib_self": 65.28125,
+ "peak_rss_mib_children": 89.6171875
+}

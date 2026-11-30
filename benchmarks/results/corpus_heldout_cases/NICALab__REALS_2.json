@@ -1,0 +1,29 @@
+{
+ "id": "NICALab/REALS#2",
+ "split": "heldout",
+ "ecosystem": "numpy",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 7,
+ "python_search": {
+  "3.11": "unsupported",
+  "3.12": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "unsupported"
+ },
+ "python_evaluated": "3.11",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 0.8549474210012704,
+  "message": "ERROR: Could not find a version that satisfies the requirement h5py==3.3.0 (from versions: none)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 0.37193335899792146,
+  "message": "ERROR: Ignored the following yanked versions: 3.12.0"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 3.643466719004209,
+ "peak_rss_mib_self": 23.44140625,
+ "peak_rss_mib_children": 56.94921875
+}

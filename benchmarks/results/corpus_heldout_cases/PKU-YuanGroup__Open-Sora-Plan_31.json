@@ -1,0 +1,69 @@
+{
+ "id": "PKU-YuanGroup/Open-Sora-Plan#31",
+ "split": "heldout",
+ "ecosystem": "transformers",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "python_search": {
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "conflict"
+ },
+ "python_evaluated": "3.9",
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 1.5531366649956908,
+  "message": "ERROR: Cannot install tokenizers==0.10.3 and transformers==4.32.0 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 1.1631832760031102,
+  "message": "ERROR: Cannot install tokenizers==0.10.3 and transformers==4.32.0 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 2.6128395770065254,
+  "error": null,
+  "core": [
+   "tokenizers==0.10.3",
+   "transformers==4.32.0"
+  ],
+  "core_size": 2,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 4,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [
+   "tokenizers"
+  ],
+  "culprit_agrees_with_report": true
+ },
+ "repair": {
+  "seconds": 74.24715759600804,
+  "error": null,
+  "n_plans": 6,
+  "n_constraint_plans": 5,
+  "any_constraint_repair": true,
+  "partition_offered": true,
+  "top_kind": "constraint-change",
+  "top_changes": 1,
+  "min_changes_among_candidates": 1,
+  "top_relaxes_user_constraint": true,
+  "top_cost": 15.0,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": 0
+ },
+ "partition": {
+  "seconds": 0.04225651398883201,
+  "error": null,
+  "environments": 2,
+  "exact_environments": 2,
+  "exact_seconds": 0.028129234997322783
+ },
+ "resolver_calls": 48,
+ "wall_seconds": 81.98394434301008,
+ "peak_rss_mib_self": 41.41796875,
+ "peak_rss_mib_children": 98.85546875
+}

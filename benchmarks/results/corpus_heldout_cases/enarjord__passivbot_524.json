@@ -1,0 +1,69 @@
+{
+ "id": "enarjord/passivbot#524",
+ "split": "heldout",
+ "ecosystem": "pandas",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 3,
+ "python_search": {
+  "3.14": "unsupported",
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "conflict"
+ },
+ "python_evaluated": "3.10",
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 1.0213341630005743,
+  "message": "ERROR: Cannot install numba==0.59.1, numpy==1.22.4 and pandas==1.5.3 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 0.9974532580090454,
+  "message": "ERROR: Cannot install numba==0.59.1, numpy==1.22.4 and pandas==1.5.3 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 3.321477332006907,
+  "error": null,
+  "core": [
+   "numpy==1.22.4",
+   "pandas==1.5.3"
+  ],
+  "core_size": 2,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 5,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [
+   "numpy"
+  ],
+  "culprit_agrees_with_report": true
+ },
+ "repair": {
+  "seconds": 18.322941113001434,
+  "error": null,
+  "n_plans": 3,
+  "n_constraint_plans": 2,
+  "any_constraint_repair": true,
+  "partition_offered": true,
+  "top_kind": "constraint-change",
+  "top_changes": 1,
+  "min_changes_among_candidates": 1,
+  "top_relaxes_user_constraint": true,
+  "top_cost": 21.42,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": 0
+ },
+ "partition": {
+  "seconds": 0.0015027920017018914,
+  "error": null,
+  "environments": 2,
+  "exact_environments": 2,
+  "exact_seconds": 0.0014399130013771355
+ },
+ "resolver_calls": 64,
+ "wall_seconds": 25.30579093999404,
+ "peak_rss_mib_self": 45.27734375,
+ "peak_rss_mib_children": 63.71875
+}

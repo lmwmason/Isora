@@ -1,0 +1,29 @@
+{
+ "id": "jianchang512/clone-voice#14",
+ "split": "heldout",
+ "ecosystem": "opencv",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 20,
+ "python_search": {
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "unsupported"
+ },
+ "python_evaluated": "3.12",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 0.702468936011428,
+  "message": "ERROR: Could not find a version that satisfies the requirement encodec==0.1.1 (from versions: none)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 0.4478226189967245,
+  "message": "ERROR: Could not find a version that satisfies the requirement encodec==0.1.1 (from versions: none)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 2.65951131300244,
+ "peak_rss_mib_self": 23.32421875,
+ "peak_rss_mib_children": 50.48828125
+}

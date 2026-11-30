@@ -1,0 +1,29 @@
+{
+ "id": "intel/intel-extension-for-pytorch#793",
+ "split": "heldout",
+ "ecosystem": "pytorch",
+ "roots_source": "cannot-install-line",
+ "n_roots": 2,
+ "python_search": {
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "unsupported"
+ },
+ "python_evaluated": "3.12",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 1.4004398589895573,
+  "message": "ERROR: Could not find a version that satisfies the requirement torch==2.6.0+xpu (from versions: 2.2.0, 2.2.1, 2.2.2, 2.3.0, 2.3.1, 2.4.0, 2.4.1, 2.5.0, 2.5.1, 2.6.0)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 0.4198459440085571,
+  "message": "ERROR: Could not find a version that satisfies the requirement torch==2.6.0+xpu (from versions: 2.2.0, 2.2.1, 2.2.2, 2.3.0, 2.3.1, 2.4.0, 2.4.1, 2.5.0, 2.5.1, 2.6.0, 2.7.0, 2.7.1, 2.8.0, 2.9.0, 2.9.1, 2.10.0, 2.11.0, 2.12.0, 2.12.1, 2.13.0, 2.14.0, 2.14.1, 2.15.0)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 3.197566272006952,
+ "peak_rss_mib_self": 23.22265625,
+ "peak_rss_mib_children": 50.0234375
+}

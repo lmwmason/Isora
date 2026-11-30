@@ -1,0 +1,66 @@
+{
+ "id": "Ranlot/single-parameter-fit#17",
+ "split": "heldout",
+ "ecosystem": "jupyter",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 4,
+ "python_search": {
+  "3.7": "conflict"
+ },
+ "python_evaluated": "3.7",
+ "dated": {
+  "verdict": "conflict",
+  "seconds": 2.212576446007006,
+  "message": "ERROR: Cannot install ipykernel==5.1.0, jupyter-client==5.2.4, jupyter-console==6.0.0 and notebook==6.4.1 because these package versions have conflicting dependencies."
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 1.3243646280025132,
+  "message": "ERROR: Cannot install ipykernel==5.1.0, jupyter-client==5.2.4, jupyter-console==6.0.0 and notebook==6.4.1 because these package versions have conflicting dependencies."
+ },
+ "explain": {
+  "seconds": 21.784894062002422,
+  "error": null,
+  "core": [
+   "jupyter-client==5.2.4",
+   "notebook==6.4.1"
+  ],
+  "core_size": 2,
+  "minimum_cardinality": true,
+  "higher_order": false,
+  "evidence_lines": 6,
+  "core_is_unsat": true,
+  "core_inclusion_minimal": true,
+  "culprit_packages": [
+   "jupyter-client"
+  ],
+  "culprit_agrees_with_report": true
+ },
+ "repair": {
+  "seconds": 76.35892862400215,
+  "error": null,
+  "n_plans": 8,
+  "n_constraint_plans": 8,
+  "any_constraint_repair": true,
+  "partition_offered": false,
+  "top_kind": "constraint-change",
+  "top_changes": 1,
+  "min_changes_among_candidates": 1,
+  "top_relaxes_user_constraint": true,
+  "top_cost": 21.41,
+  "budget_exhausted": false,
+  "validated_all": true,
+  "unnecessary_changes_top": 0
+ },
+ "partition": {
+  "seconds": 0.05070637899916619,
+  "error": null,
+  "environments": 2,
+  "exact_environments": 2,
+  "exact_seconds": 5.793430143996375
+ },
+ "resolver_calls": 88,
+ "wall_seconds": 107.52604647300905,
+ "peak_rss_mib_self": 46.64453125,
+ "peak_rss_mib_children": 65.4375
+}

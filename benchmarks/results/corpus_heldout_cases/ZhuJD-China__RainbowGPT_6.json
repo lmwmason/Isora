@@ -1,0 +1,29 @@
+{
+ "id": "ZhuJD-China/RainbowGPT#6",
+ "split": "heldout",
+ "ecosystem": "langchain",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 4,
+ "python_search": {
+  "3.10": "unsupported",
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.9": "unsupported"
+ },
+ "python_evaluated": "3.10",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 3.821179271006258,
+  "message": "ERROR: Could not find a version that satisfies the requirement pypika>=0.48.9 (from chromadb) (from versions: none)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 5.017629880996537,
+  "message": "ERROR: Ignored the following versions that require a different python version: 0.162.6 Requires-Python >=3.11; 0.162.7 Requires-Python >=3.11; 0.163.0 Requires-Python >=3.11; 0.163.1 Requires-Python >=3.11; 0.163.2 Requires-Python >=3.11; 0.164.0 Requires-Python >=3.11; 0.165.0 Requires-Python >=3.1"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 14.90698114100087,
+ "peak_rss_mib_self": 23.17578125,
+ "peak_rss_mib_children": 74.28125
+}

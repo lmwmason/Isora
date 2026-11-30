@@ -1,0 +1,28 @@
+{
+ "id": "KumoSiunaus/ArkReport#3",
+ "split": "heldout",
+ "ecosystem": "opencv",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 4,
+ "python_search": {
+  "3.9": "resolvable",
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported"
+ },
+ "python_evaluated": "3.9",
+ "dated": {
+  "verdict": "resolvable",
+  "seconds": 4.093209393991856,
+  "message": null
+ },
+ "current": {
+  "verdict": "resolvable",
+  "seconds": 2.3854338840028504,
+  "message": null
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 8.171170715999324,
+ "peak_rss_mib_self": 25.421875,
+ "peak_rss_mib_children": 74.6015625
+}

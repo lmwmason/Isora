@@ -1,0 +1,58 @@
+benchmarks/results/corpus_dev_v2.json: 78 cases, commit 3dc395aea3, Linux-7.3.3-200.fc44.x86_64-x86_64-with-glibc2.43, pip 26.3 from /home/just_grassy/Desktop/01.Home/01.Projects/git/Isora/.venv/lib/python3.13/site-packages/pip (python 3.13)
+
+== ALL: 78 cases
+verdict at issue date: {'conflict': 31, 'unsupported': 39, 'resolvable': 8} | today: {'conflict': 33, 'unsupported': 38, 'resolvable': 7}
+conflict reproduced at date: 31/78 = 40% (95% CI 30-51%)
+  of which still conflicting today: 31/31 = 100% (95% CI 89-100%)
+explain produced a core: 30/31 = 97% (95% CI 84-99%)
+  core re-verified unsat: 30/30 = 100% (95% CI 89-100%)
+  core re-verified inclusion-minimal: 30/30 = 100% (95% CI 89-100%)
+  proven minimum-cardinality: 30/30 = 100% (95% CI 89-100%)
+  higher-order cores: 0 | mean core size: 1.73
+  culprit package named in report: 20/20 = 100% (95% CI 84-100%)
+valid constraint-change repair found: 25/31 = 81% (95% CI 64-91%)
+  partition offered: 12/31 = 39% (95% CI 24-56%) | budget exhausted: 0
+  top plan has minimum #changes among candidates: 25/25 = 100% (95% CI 87-100%) | top plan relaxes a user constraint: 25 / 25
+partition succeeded: 21/31 = 68% (95% CI 50-81%) | env counts: {2: 21}
+  greedy == exact env count (<=4 roots): 19/19 = 100% (95% CI 83-100%)
+fatal/timeouts: 0 | phase errors: 11
+
+== high-confidence roots: 25 cases
+verdict at issue date: {'resolvable': 6, 'conflict': 8, 'unsupported': 11} | today: {'resolvable': 5, 'conflict': 8, 'unsupported': 12}
+conflict reproduced at date: 8/25 = 32% (95% CI 17-52%)
+  of which still conflicting today: 8/8 = 100% (95% CI 68-100%)
+explain produced a core: 8/8 = 100% (95% CI 68-100%)
+  core re-verified unsat: 8/8 = 100% (95% CI 68-100%)
+  core re-verified inclusion-minimal: 8/8 = 100% (95% CI 68-100%)
+  proven minimum-cardinality: 8/8 = 100% (95% CI 68-100%)
+  higher-order cores: 0 | mean core size: 1.62
+  culprit package named in report: 3/3 = 100% (95% CI 44-100%)
+valid constraint-change repair found: 6/8 = 75% (95% CI 41-93%)
+  partition offered: 2/8 = 25% (95% CI 7-59%) | budget exhausted: 0
+  top plan has minimum #changes among candidates: 6/6 = 100% (95% CI 61-100%) | top plan relaxes a user constraint: 6 / 6
+partition succeeded: 5/8 = 62% (95% CI 31-86%) | env counts: {2: 5}
+  greedy == exact env count (<=4 roots): 5/5 = 100% (95% CI 57-100%)
+fatal/timeouts: 0 | phase errors: 3
+
+== low-confidence roots: 53 cases
+verdict at issue date: {'conflict': 23, 'unsupported': 28, 'resolvable': 2} | today: {'conflict': 25, 'unsupported': 26, 'resolvable': 2}
+conflict reproduced at date: 23/53 = 43% (95% CI 31-57%)
+  of which still conflicting today: 23/23 = 100% (95% CI 86-100%)
+explain produced a core: 22/23 = 96% (95% CI 79-99%)
+  core re-verified unsat: 22/22 = 100% (95% CI 85-100%)
+  core re-verified inclusion-minimal: 22/22 = 100% (95% CI 85-100%)
+  proven minimum-cardinality: 22/22 = 100% (95% CI 85-100%)
+  higher-order cores: 0 | mean core size: 1.77
+  culprit package named in report: 17/17 = 100% (95% CI 82-100%)
+valid constraint-change repair found: 19/23 = 83% (95% CI 63-93%)
+  partition offered: 10/23 = 43% (95% CI 26-63%) | budget exhausted: 0
+  top plan has minimum #changes among candidates: 19/19 = 100% (95% CI 83-100%) | top plan relaxes a user constraint: 19 / 19
+partition succeeded: 16/23 = 70% (95% CI 49-84%) | env counts: {2: 16}
+  greedy == exact env count (<=4 roots): 14/14 = 100% (95% CI 78-100%)
+fatal/timeouts: 0 | phase errors: 8
+
+per-case wall s: median 12.4 p90 103.6 max 741.9
+peak RSS MiB: isora process median 24 p90 71; largest pip child median 64 p90 124
+explain s: median 5.1 p90 27.5 (n=31)
+repair s: median 18.1 p90 176.2 (n=31)
+partition s: median 0.0 p90 2.0 (n=31)

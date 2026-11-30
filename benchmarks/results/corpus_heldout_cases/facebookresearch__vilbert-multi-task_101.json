@@ -1,0 +1,29 @@
+{
+ "id": "facebookresearch/vilbert-multi-task#101",
+ "split": "heldout",
+ "ecosystem": "numpy",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 4,
+ "python_search": {
+  "3.9": "unsupported",
+  "3.12": "unsupported",
+  "3.11": "unsupported",
+  "3.10": "unsupported"
+ },
+ "python_evaluated": "3.9",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 0.7455103870015591,
+  "message": "ERROR: Could not find a version that satisfies the requirement numpy==1.16.4 (from versions: 1.19.3, 1.19.4, 1.19.5, 1.20.0, 1.20.1, 1.20.2, 1.20.3, 1.21.0)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 0.6279434829921229,
+  "message": "ERROR: Could not find a version that satisfies the requirement numpy==1.16.4 (from versions: 1.19.3, 1.19.4, 1.19.5, 1.20.0, 1.20.1, 1.20.2, 1.20.3, 1.21.0, 1.21.1, 1.21.2, 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.22.0, 1.22.1, 1.22.2, 1.22.3, 1.22.4, 1.23.0, 1.23.1, 1.23.2, 1.23.3, 1.23.4, 1.23.5, 1.24.0,"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 3.0550656439882005,
+ "peak_rss_mib_self": 23.50390625,
+ "peak_rss_mib_children": 58.83203125
+}

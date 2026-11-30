@@ -1,0 +1,29 @@
+{
+ "id": "SillyTavern/SillyTavern-Extras#180",
+ "split": "heldout",
+ "ecosystem": "transformers",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 9,
+ "python_search": {
+  "3.11": "unsupported",
+  "3.12": "unsupported",
+  "3.10": "unsupported",
+  "3.9": "unsupported"
+ },
+ "python_evaluated": "3.11",
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 1.6311266260017874,
+  "message": "ERROR: Could not find a version that satisfies the requirement openai-whisper==20230314 (from versions: none)",
+  "reason": "no-installable-wheel (sdist-only, yanked or absent)"
+ },
+ "current": {
+  "verdict": "unsupported",
+  "seconds": 1.507998150002095,
+  "message": "ERROR: Could not find a version that satisfies the requirement openai-whisper==20230314 (from versions: none)"
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 7.050229061002028,
+ "peak_rss_mib_self": 22.92578125,
+ "peak_rss_mib_children": 47.65234375
+}
