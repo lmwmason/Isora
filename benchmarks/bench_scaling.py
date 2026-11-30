@@ -17,7 +17,7 @@ import argparse
 import json
 import platform
 import random
-import statistics
+import signal
 import sys
 import time
 import tracemalloc
@@ -91,40 +91,58 @@ def run_size(n: int, layers: int, k: int, density: float) -> dict:
 
 
 def run_resolver(n: int, density: float) -> dict:
+    """In-memory backtracking resolver on layered indexes.
+
+    Every package has versions 1..3. Edges constrain the next layer with ``<3`` (always
+    satisfiable) or, with probability ``density``, with ``>=2`` / ``<2`` chosen at random:
+    two parents imposing opposite constraints on one child make a genuine conflict.
+    All layer-0 packages are roots, so the solve touches most of the index.
+    """
     from isora.resolver import IndexResolver
 
     rng = random.Random(n)
-    idx = {}
     layers, per = 5, max(1, n // 5)
+    idx = {}
     for layer in range(layers):
         for i in range(per):
             deps = []
             if layer + 1 < layers:
                 for c in rng.sample(range(per), min(2, per)):
-                    spec = "<2" if rng.random() >= density else ">=3"
+                    spec = "<3" if rng.random() >= density else rng.choice([">=2", "<2"])
                     deps.append(f"q{layer + 1}x{c}{spec}")
-            idx[f"q{layer}x{i}"] = {"1": deps, "2": deps}
-    roots = [f"q0x{i}" for i in range(min(3, per))]
+            idx[f"q{layer}x{i}"] = {str(v): deps for v in (1, 2, 3)}
+    roots = [f"q0x{i}" for i in range(per)]
     r = IndexResolver(idx)
     t0 = time.perf_counter()
+
+    def on_alarm(*_: object) -> None:
+        raise TimeoutError
+
+    signal.signal(signal.SIGALRM, on_alarm)
+    signal.alarm(20)  # per-instance limit; the naive backtracker can be exponential
     try:
         res = r.resolve(roots)
         status, size = "resolved", len(res.packages)
+    except TimeoutError:
+        status, size = "timeout-20s", None
     except RecursionError:
         status, size = "recursion-limit", None
     except Exception as exc:
         status, size = type(exc).__name__, None
-    return {"n_index": layers * per, "conflict_density": density, "status": status,
-            "pins": size, "seconds": time.perf_counter() - t0}  # fmt: skip
+    finally:
+        signal.alarm(0)
+    return {"n_index": layers * per, "roots": len(roots), "conflict_density": density,
+            "status": status, "pins": size, "seconds": time.perf_counter() - t0}  # fmt: skip
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sizes", type=int, nargs="+", default=[10, 100, 1000, 10000])
     ap.add_argument("--label", default="scaling")
+    ap.add_argument("--skip-analysis", action="store_true", help="only the resolver section")
     args = ap.parse_args()
     rows = []
-    for n in args.sizes:
+    for n in [] if args.skip_analysis else args.sizes:
         for layers, k, dens in ((3, 2, 0.0), (10, 3, 0.0), (10, 3, 0.05)):
             if n // layers < 1:
                 continue
@@ -134,7 +152,7 @@ def main() -> None:
                 {k2: (round(v, 4) if isinstance(v, float) else v) for k2, v in row.items()},
                 flush=True,
             )
-    resolver_rows = [run_resolver(n, d) for n in args.sizes if n <= 1000 for d in (0.0, 0.1)]
+    resolver_rows = [run_resolver(n, d) for n in args.sizes if n <= 1000 for d in (0.0, 0.1, 0.3)]
     for r in resolver_rows:
         print(r, flush=True)
     meta = {"isora": __version__, "python": sys.version.split()[0], "platform": platform.platform(),
@@ -143,7 +161,7 @@ def main() -> None:
     out.write_text(
         json.dumps({"meta": meta, "analysis": rows, "resolver": resolver_rows}, indent=1)
     )
-    print("wrote", out, statistics.mean([r["check_s"] for r in rows]))
+    print("wrote", out)
 
 
 if __name__ == "__main__":

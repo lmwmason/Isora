@@ -56,6 +56,12 @@ class DependencyGraph:
         self.nodes: dict[str, Node] = {n.name: n for n in sorted(nodes)}
         self.edges: tuple[Edge, ...] = tuple(sorted(set(edges)))
         self.roots: tuple[str, ...] = tuple(sorted(set(roots)))
+        out: dict[str, list[Edge]] = {}
+        inc: dict[str, list[Edge]] = {}
+        for e in self.edges:
+            out.setdefault(e.parent, []).append(e)
+            inc.setdefault(e.child, []).append(e)
+        self._out, self._in = out, inc  # adjacency indexes: queries are O(degree), not O(edges)
 
     @classmethod
     def from_resolution(cls, res: Resolution) -> DependencyGraph:
@@ -83,12 +89,12 @@ class DependencyGraph:
     def dependencies_of(self, name: str) -> list[str]:
         """Direct dependencies of ``name`` (sorted)."""
         key = normalize_name(name)
-        return sorted({e.child for e in self.edges if e.parent == key})
+        return sorted({e.child for e in self._out.get(key, ())})
 
     def dependents_of(self, name: str) -> list[str]:
         """Packages (or ``<root>``) that directly require ``name``."""
         key = normalize_name(name)
-        return sorted({e.parent for e in self.edges if e.child == key})
+        return sorted({e.parent for e in self._in.get(key, ())})
 
     def transitive(self, name: str) -> list[str]:
         """All packages reachable from ``name`` (excluding itself), sorted."""
@@ -160,7 +166,7 @@ class DependencyGraph:
         lines.append(
             "  reached via: " + (" -> ".join(chain) if chain else "(not reachable from a root)")
         )
-        direct = [e for e in self.edges if e.child == key]
+        direct = list(self._in.get(key, ()))
         for e in direct:
             who = "root requirement" if e.parent == ROOT else self._label(e.parent)
             lines.append(f"  required by {who}{': ' + key + e.specifier if e.specifier else ''}")
@@ -177,8 +183,8 @@ class DependencyGraph:
         seen = {ROOT}
         while queue:
             cur = queue.popleft()
-            for edge in self.edges:
-                if edge.parent == cur and edge.child not in seen:
+            for edge in self._out.get(cur, ()):
+                if edge.child not in seen:
                     seen.add(edge.child)
                     prev[edge.child] = edge
                     queue.append(edge.child)

@@ -67,7 +67,7 @@ def main() -> None:
         hbar(f"Held-out corpus funnel ({n} real cases)",
              [("cases", n), ("conflict reproduced", len(rep)), ("explained (verified core)", len(ex)),
               ("valid single-env repair", len(rp)), ("partition into 2 envs", len(pa))], "cases", OUT / "corpus_funnel.svg")  # fmt: skip
-    f = RES / "scaling.json"
+    f = RES / "scaling_after_adjacency.json"
     if f.exists():
         rows = [
             r
