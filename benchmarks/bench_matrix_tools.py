@@ -24,7 +24,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from tests.fixtures.wheels import build_wheel  # noqa: E402
+from tests.fixtures.wheels import build_wheel
 
 PY = f"{sys.version_info.major}.{sys.version_info.minor}"
 

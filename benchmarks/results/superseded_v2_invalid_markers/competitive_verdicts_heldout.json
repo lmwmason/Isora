@@ -1,0 +1,1221 @@
+{
+ "tools": {
+  "pip-compile": "pip-compile, version 7.7.0",
+  "poetry": "Poetry (version 2.5.2)",
+  "uv": "uv 0.12.19 (x86_64-unknown-linux-gnu)"
+ },
+ "source": "benchmarks/results/corpus_heldout.json",
+ "rows": [
+  {
+   "id": "81NewArk/AntiCAP#2",
+   "python": "3.9",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 2.470094117001281,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.6388082519988529,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because ultralytics>=8.3.147 depends on opencv-python>=4.6.0 and you require opencv-python==3.4.16.59, we can conclude that your requirements and ultralytics>=8.3.147 are incompatible.\n         And because you require ultralytics==8.3.147, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.9"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 6.936232769992785,
+    "explanation_lines": 7,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause ultralytics (8.3.147) depends on opencv-python (>=4.6.0)\n and probe depends on opencv-python (3.4.16.59), ultralytics is forbidden.\nSo, because probe depends on ultralytics (8.3.147), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "BinNong/meet-libai#11",
+   "python": "3.12",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 6.038539225992281,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.3709940999979153,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because langchain==0.2.14 depends on langchain-core>=0.2.32,<0.3.0 and langchain-openai==0.0.8 depends on langchain-core>=0.1.27,<0.2.0, we can conclude that langchain==0.2.14 and langchain-openai==0.0.8 are incompatible.\n         And because you require langchain-openai==0.0.8 and langchain==0.2.14, we can conclude that your requiremen"
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.12"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 12.672441931004869,
+    "explanation_lines": 7,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause langchain (0.2.14) depends on langchain-core (>=0.2.32,<0.3.0)\n and langchain-openai (0.0.8) depends on langchain-core (>=0.1.27,<0.2.0), langchain (0.2.14) is incompatible with langchain-openai (0.0.8).\nSo, because probe depends on both langchain-openai (0.0.8) and langchain (0.2.14), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "Codium-ai/AlphaCodium#58",
+   "python": "3.12",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 3.1481190829945263,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.3037512229930144,
+    "explanation_lines": 12,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because fastapi==0.99.0 depends on one of:\n             pydantic>=1.7.4,<1.8\n             pydantic>1.8,<1.8.1\n             pydantic>1.8.1,<2.0.0\n         and you require fastapi==0.99.0, we can conclude that you require one of:\n             pydantic>=1.7.4,<1.8\n             pydantic>1.8,<1.8.1\n             pydantic>1.8.1,<2.0.0\n\n       "
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.12"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 7.447169604987721,
+    "explanation_lines": 6,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause probe depends on fastapi (0.99.0) which depends on pydantic (>=1.7.4,!=1.8,!=1.8.1,<2.0.0), pydantic is required.\nSo, because probe depends on pydantic (>=2.8.2), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "Correr-Zhou/OmniShow#6",
+   "python": "3.14",
+   "pip": {
+    "verdict": "resolvable",
+    "seconds": 15.586638149005012,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "resolvable",
+    "seconds": 0.8296724300016649,
+    "explanation_lines": 192,
+    "message": ""
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.14"
+   },
+   "poetry": {
+    "verdict": "resolvable",
+    "seconds": 49.545459953995305,
+    "explanation_lines": 5,
+    "message": "",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "resolvable",
+   "isora_today": "resolvable"
+  },
+  {
+   "id": "FlagOpen/RoboOS#46",
+   "python": "3.10",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 2.4069218469958287,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.2431783919892041,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because fastapi==0.115.12 depends on starlette>=0.40.0,<0.47.0 and you require fastapi==0.115.12, we can conclude that you require starlette>=0.40.0,<0.47.0.\n         And because you require starlette==0.47.0, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.10"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 7.326352866002708,
+    "explanation_lines": 6,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause probe depends on fastapi (0.115.12) which depends on starlette (>=0.40.0,<0.47.0), starlette is required.\nSo, because probe depends on starlette (0.47.0), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "FoundationAgents/OpenManus#684",
+   "python": "3.13",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 5.449225684002158,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.5093178709939821,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because pydantic==2.10.6 depends on pydantic-core==2.27.2 and you require pydantic==2.10.6, we can conclude that you require pydantic-core==2.27.2.\n         And because you require pydantic-core>=2.32.0,<2.33.dev0, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "error",
+    "seconds": 4.419286300995736,
+    "explanation_lines": 55,
+    "message": "ERROR: Cannot install -r /tmp/tmpouwpcdug/in.txt (line 1) and pydantic_core~=2.32.0 because these package versions have conflicting dependencies.\nTraceback (most recent call last):\n  File \"/tmp/competitors/lib/python3.13/site-packages/pip/_internal/resolution/resolvelib/resolver.py\", line 103, in re"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 8.303110581997316,
+    "explanation_lines": 6,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause probe depends on pydantic (2.10.6) which depends on pydantic-core (2.27.2), pydantic-core is required.\nSo, because probe depends on pydantic-core (>=2.32.0,<2.33.0), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "Gaius-Augustus/BRAKER4#42",
+   "python": "3.11",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 3.678835305996472,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.7643966440082295,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because snakemake-executor-plugin-slurm==2.6.0 depends on pandas>=2.2.3,<3.0.0 and you require pandas==2.0.2, we can conclude that your requirements and snakemake-executor-plugin-slurm==2.6.0 are incompatible.\n         And because you require snakemake-executor-plugin-slurm==2.6.0, we can conclude that your requirements are unsatisfiabl"
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.11"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 7.104576550002093,
+    "explanation_lines": 7,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause snakemake-executor-plugin-slurm (2.6.0) depends on pandas (>=2.2.3,<3.0.0)\n and probe depends on pandas (2.0.2), snakemake-executor-plugin-slurm is forbidden.\nSo, because probe depends on snakemake-executor-plugin-slurm (2.6.0), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "Isi-dev/ComfyUI-UniAnimate-W#45",
+   "python": "3.12",
+   "pip": {
+    "verdict": "resolvable",
+    "seconds": 11.657947194995359,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "resolvable",
+    "seconds": 0.9380377209890867,
+    "explanation_lines": 138,
+    "message": ""
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.12"
+   },
+   "poetry": {
+    "verdict": "resolvable",
+    "seconds": 54.042518542002654,
+    "explanation_lines": 5,
+    "message": "",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "resolvable",
+   "isora_today": "resolvable"
+  },
+  {
+   "id": "JosephIsaacTurner/easyreg_standalone#2",
+   "python": "3.12",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 7.72668405699369,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.9361774889985099,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because tensorflow>=2.16.1 depends on keras>=3.0.0 and you require keras==2.12.0, we can conclude that your requirements and tensorflow>=2.16.1 are incompatible.\n         And because you require tensorflow==2.16.1, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.12"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 7.591595346995746,
+    "explanation_lines": 7,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause tensorflow (2.16.1) depends on keras (>=3.0.0)\n and probe depends on keras (2.12.0), tensorflow is forbidden.\nSo, because probe depends on tensorflow (2.16.1), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "Kirogii/Manga-Translation-Suite#1",
+   "python": "3.11",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 5.3991665090143215,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.8569332370097982,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because paddleocr==2.7.0.3 depends on opencv-python<=4.6.0.66 and you require opencv-python==4.9.0.80, we can conclude that your requirements and paddleocr==2.7.0.3 are incompatible.\n         And because you require paddleocr==2.7.0.3, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.11"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 8.511249850998865,
+    "explanation_lines": 7,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause paddleocr (2.7.0.3) depends on opencv-python (<=4.6.0.66)\n and probe depends on opencv-python (4.9.0.80), paddleocr is forbidden.\nSo, because probe depends on paddleocr (2.7.0.3), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "KumoSiunaus/ArkReport#3",
+   "python": "3.9",
+   "pip": {
+    "verdict": "resolvable",
+    "seconds": 5.997787321000942,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "resolvable",
+    "seconds": 0.9568161889910698,
+    "explanation_lines": 54,
+    "message": ""
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.9"
+   },
+   "poetry": {
+    "verdict": "resolvable",
+    "seconds": 30.483394940005383,
+    "explanation_lines": 5,
+    "message": "",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "resolvable",
+   "isora_today": "resolvable"
+  },
+  {
+   "id": "Ligo-Biosciences/AlphaFold3#51",
+   "python": "3.12",
+   "pip": {
+    "verdict": "resolvable",
+    "seconds": 3.764429160000873,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "resolvable",
+    "seconds": 0.34455998899647966,
+    "explanation_lines": 17,
+    "message": ""
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.12"
+   },
+   "poetry": {
+    "verdict": "resolvable",
+    "seconds": 8.768254529000842,
+    "explanation_lines": 5,
+    "message": "",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "resolvable",
+   "isora_today": "resolvable"
+  },
+  {
+   "id": "Nike-Inc/koheesio#211",
+   "python": "3.13",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 2.7866649649949977,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.46590799500700086,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because databricks-sql-connector>=4.0.5 depends on pandas>=2.2.3,<2.3.0 and you require databricks-sql-connector==4.0.5, we can conclude that you require pandas>=2.2.3,<2.3.0.\n         And because you require pandas==2.3.1, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "error",
+    "seconds": 3.823296353992191,
+    "explanation_lines": 55,
+    "message": "ERROR: Cannot install -r /tmp/tmpz_na0167/in.txt (line 1) and pandas==2.3.1 because these package versions have conflicting dependencies.\nTraceback (most recent call last):\n  File \"/tmp/competitors/lib/python3.13/site-packages/pip/_internal/resolution/resolvelib/resolver.py\", line 103, in resolve\n  "
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 9.835017487988807,
+    "explanation_lines": 6,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause probe depends on databricks-sql-connector (4.0.5) which depends on pandas (>=2.2.3,<2.3.0), pandas is required.\nSo, because probe depends on pandas (2.3.1), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "Norfolk-Suffolk-ICS/PrimaryCareDemandAndCapacity#118",
+   "python": "3.12",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 4.7547248839982785,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.40367554100521374,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because pydantic==2.8.2 depends on pydantic-core==2.20.1 and you require pydantic==2.8.2, we can conclude that you require pydantic-core==2.20.1.\n         And because you require pydantic-core==2.10.1, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.12"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 9.80005734199949,
+    "explanation_lines": 6,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause probe depends on pydantic (2.8.2) which depends on pydantic-core (2.20.1), pydantic-core is required.\nSo, because probe depends on pydantic-core (2.10.1), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "Northwestern-CSSI/SciSciGPT#2",
+   "python": "3.12",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 4.498143342003459,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.5090070019941777,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because langchain-pinecone==0.2.0 depends on langchain-core>=0.3,<0.4 and you require langchain-pinecone==0.2.0, we can conclude that you require langchain-core>=0.3,<0.4.\n         And because you require langchain-core==1.1.3, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.12"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 12.122576253008447,
+    "explanation_lines": 6,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause probe depends on langchain-pinecone (0.2.0) which depends on langchain-core (>=0.3,<0.4), langchain-core is required.\nSo, because probe depends on langchain-core (1.1.3), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "NumbersStationAI/DuckDB-NSQL#8",
+   "python": "3.12",
+   "pip": {
+    "verdict": "resolvable",
+    "seconds": 10.612297034997027,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "resolvable",
+    "seconds": 0.5238009729946498,
+    "explanation_lines": 118,
+    "message": ""
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.12"
+   },
+   "poetry": {
+    "verdict": "resolvable",
+    "seconds": 44.62618608798948,
+    "explanation_lines": 5,
+    "message": "",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "resolvable",
+   "isora_today": "resolvable"
+  },
+  {
+   "id": "PKU-YuanGroup/Open-Sora-Plan#14",
+   "python": "3.9",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 5.156289063990698,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.5415654759999597,
+    "explanation_lines": 7,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because transformers==4.32.0 depends on one of:\n             tokenizers>=0.11.1,<0.11.3\n             tokenizers>0.11.3,<0.14\n         and you require tokenizers==0.10.3, we can conclude that your requirements and transformers==4.32.0 are incompatible.\n         And because you require transformers==4.32.0, we can conclude that your requi"
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.9"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 9.360924613007228,
+    "explanation_lines": 7,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause transformers (4.32.0) depends on tokenizers (>=0.11.1,!=0.11.3,<0.14)\n and probe depends on tokenizers (0.10.3), transformers is forbidden.\nSo, because probe depends on transformers (4.32.0), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "PKU-YuanGroup/Open-Sora-Plan#31",
+   "python": "3.9",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 5.97346940600255,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.1746119239978725,
+    "explanation_lines": 7,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because transformers==4.32.0 depends on one of:\n             tokenizers>=0.11.1,<0.11.3\n             tokenizers>0.11.3,<0.14\n         and you require tokenizers==0.10.3, we can conclude that your requirements and transformers==4.32.0 are incompatible.\n         And because you require transformers==4.32.0, we can conclude that your requi"
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.9"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 8.850004816995352,
+    "explanation_lines": 7,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause transformers (4.32.0) depends on tokenizers (>=0.11.1,!=0.11.3,<0.14)\n and probe depends on tokenizers (0.10.3), transformers is forbidden.\nSo, because probe depends on transformers (4.32.0), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "Ranlot/single-parameter-fit#17",
+   "python": "3.7",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 5.240995340995141,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 1.085656889990787,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because notebook==6.4.1 depends on jupyter-client>=5.3.4 and you require jupyter-client==5.2.4, we can conclude that your requirements and notebook==6.4.1 are incompatible.\n         And because you require notebook==6.4.1, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.7"
+   },
+   "poetry": {
+    "verdict": "skipped",
+    "message": "no Python 3.7 interpreter installed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "Sharly-Chess/sharly-chess#53",
+   "python": "3.12",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 4.115086308011087,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.2656278220092645,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because pydantic==2.9.2 depends on pydantic-core==2.23.4 and you require pydantic-core>=2.27.0,<2.28.dev0, we can conclude that your requirements and pydantic==2.9.2 are incompatible.\n         And because you require pydantic==2.9.2, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.12"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 8.593037041995558,
+    "explanation_lines": 7,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause pydantic (2.9.2) depends on pydantic-core (2.23.4)\n and probe depends on pydantic-core (>=2.27.0,<2.28.0), pydantic is forbidden.\nSo, because probe depends on pydantic (2.9.2), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "ZJUICSR/AIcert#3",
+   "python": "3.9",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 4.90199287100404,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.7839899079990573,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because tensorflow==2.7.4 depends on protobuf>=3.9.2,<3.20 and you require protobuf==3.20.0, we can conclude that your requirements and tensorflow==2.7.4 are incompatible.\n         And because you require tensorflow==2.7.4, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.9"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 8.197917723999126,
+    "explanation_lines": 7,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause tensorflow (2.7.4) depends on protobuf (>=3.9.2,<3.20)\n and probe depends on protobuf (3.20.0), tensorflow is forbidden.\nSo, because probe depends on tensorflow (2.7.4), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "anud18/scholarship-system#1042",
+   "python": "3.14",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 2.384388342004968,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.3839858080027625,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because fastapi==0.129.0 depends on starlette>=0.40.0,<1.0.0 and you require fastapi==0.129.0, we can conclude that you require starlette>=0.40.0,<1.0.0.\n         And because you require starlette==1.3.1, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.14"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 7.911940664998838,
+    "explanation_lines": 6,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause probe depends on fastapi (0.129.0) which depends on starlette (>=0.40.0,<1.0.0), starlette is required.\nSo, because probe depends on starlette (1.3.1), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "anud18/scholarship-system#1066",
+   "python": "3.14",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 1.8799925000057556,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.13407953501155134,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because fastapi==0.129.0 depends on starlette>=0.40.0,<1.0.0 and you require fastapi==0.129.0, we can conclude that you require starlette>=0.40.0,<1.0.0.\n         And because you require starlette==1.3.1, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.14"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 7.916445263996138,
+    "explanation_lines": 6,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause probe depends on fastapi (0.129.0) which depends on starlette (>=0.40.0,<1.0.0), starlette is required.\nSo, because probe depends on starlette (1.3.1), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "caiovicentino/polymarket-mcp-server#6",
+   "python": "3.14",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 2.9698908040008973,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.4821954389917664,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because mcp>=1.25.0 depends on anyio>=4.5 and fastapi==0.104.0 depends on anyio>=3.7.1,<4.0.0, we can conclude that fastapi==0.104.0 and mcp>=1.25.0 are incompatible.\n         And because you require fastapi==0.104.0 and mcp==1.25.0, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.14"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 8.367419677000726,
+    "explanation_lines": 7,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause fastapi (0.104.0) depends on anyio (>=3.7.1,<4.0.0)\n and mcp (1.25.0) depends on anyio (>=4.5), fastapi (0.104.0) is incompatible with mcp (1.25.0).\nSo, because probe depends on both fastapi (0.104.0) and mcp (1.25.0), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "databricks-demos/dbdemos#216",
+   "python": "3.13",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 4.885856757013244,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.4262737039971398,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because langchain-community==0.2.16 depends on langchain>=0.2.16,<0.3.0 and you require langchain-community==0.2.16, we can conclude that you require langchain>=0.2.16,<0.3.0.\n         And because you require langchain==0.3.19, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "error",
+    "seconds": 5.3005571979883825,
+    "explanation_lines": 55,
+    "message": "ERROR: Cannot install -r /tmp/tmppi6t55f7/in.txt (line 1) and langchain==0.3.19 because these package versions have conflicting dependencies.\nTraceback (most recent call last):\n  File \"/tmp/competitors/lib/python3.13/site-packages/pip/_internal/resolution/resolvelib/resolver.py\", line 103, in resolv"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 12.903327952997643,
+    "explanation_lines": 7,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause langchain (0.3.19) depends on langchain-core (>=0.3.35,<1.0.0)\n and langchain-community (0.2.16) depends on langchain-core (>=0.2.38,<0.3.0), langchain (0.3.19) is incompatible with langchain-community (0.2.16).\nSo, because probe depends on both langchain-community (0.2.16) and langchain (0.3.19), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "enarjord/passivbot#524",
+   "python": "3.10",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 3.238153466998483,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "resolvable",
+    "seconds": 0.4852447930024937,
+    "explanation_lines": 17,
+    "message": ""
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.10"
+   },
+   "poetry": {
+    "verdict": "resolvable",
+    "seconds": 9.267128941006376,
+    "explanation_lines": 5,
+    "message": "",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "enesagu/Object_detection_fastAPI_docker#23",
+   "python": "3.10",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 1.7399268969893456,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.25806253899645526,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because fastapi==0.115.11 depends on starlette>=0.40.0,<0.47.0 and you require fastapi==0.115.11, we can conclude that you require starlette>=0.40.0,<0.47.0.\n         And because you require starlette==0.47.2, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.10"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 9.867721557995537,
+    "explanation_lines": 6,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause probe depends on fastapi (0.115.11) which depends on starlette (>=0.40.0,<0.47.0), starlette is required.\nSo, because probe depends on starlette (0.47.2), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "feder-cr/Jobs_Applier_AI_Agent#1078",
+   "python": "3.12",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 8.009576758995536,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.6857159060018603,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because langchain-community==0.2.10 depends on langchain-core>=0.2.23,<0.3.0 and langchain-anthropic>=0.3.4 depends on langchain-core>=0.3.31,<0.4.0, we can conclude that langchain-anthropic>=0.3.4 and langchain-community==0.2.10 are incompatible.\n         And because you require langchain-anthropic==0.3.4 and langchain-community==0.2.1"
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.12"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 14.415912013995694,
+    "explanation_lines": 7,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause langchain-community (0.2.10) depends on langchain-core (>=0.2.23,<0.3.0)\n and langchain-anthropic (0.3.4) depends on langchain-core (>=0.3.31,<0.4.0), langchain-community (0.2.10) is incompatible with langchain-anthropic (0.3.4).\nSo, because probe depends on both langchain-anthropic (0.3.4) and langchain-community (0.2.10), version solving f",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "feram18/led-stock-ticker#46",
+   "python": "3.9",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 4.780873469004291,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.4530630669905804,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because yahooquery>=2.4.1 depends on pandas>=2.2.0 and you require pandas==2.1.3, we can conclude that your requirements and yahooquery>=2.4.1 are incompatible.\n         And because you require yahooquery==2.4.1, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.9"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 9.927613727006246,
+    "explanation_lines": 7,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause yahooquery (2.4.1) depends on pandas (>=2.2.0)\n and probe depends on pandas (2.1.3), yahooquery is forbidden.\nSo, because probe depends on yahooquery (2.4.1), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "jetsonmom/Attendance#1",
+   "python": "3.8",
+   "pip": {
+    "verdict": "resolvable",
+    "seconds": 2.6532285360008245,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "resolvable",
+    "seconds": 0.521614718993078,
+    "explanation_lines": 6,
+    "message": ""
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.8"
+   },
+   "poetry": {
+    "verdict": "error",
+    "seconds": 14.378808980996837,
+    "explanation_lines": 6,
+    "message": "The currently activated Python version 3.14.10 is not supported by the project (>=3.8,<3.9).\nTrying to find and use a compatible version. \nUsing python3 (3.8.20)\nCreating virtualenv probe in /tmp/tmpokqbfyk1/.venv\n\nthe bundled seeder no longer ships pip/setuptools for Python 3.8; the oldest supported target is Python 3.9 - pass --no-seed for an empty environment, use a seeder that provides Python ",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "resolvable",
+   "isora_today": "resolvable"
+  },
+  {
+   "id": "jupyter/nbgrader#1948",
+   "python": "3.13",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 9.253352219995577,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "resolvable",
+    "seconds": 1.8482029959995998,
+    "explanation_lines": 322,
+    "message": ""
+   },
+   "pip-compile": {
+    "verdict": "error",
+    "seconds": 13.46882699499838,
+    "explanation_lines": 55,
+    "message": "ERROR: Cannot install -r /tmp/tmpiqvlbpwk/in.txt (line 2), jupyterlab==4.3.1 and nbgrader because these package versions have conflicting dependencies.\nTraceback (most recent call last):\n  File \"/tmp/competitors/lib/python3.13/site-packages/pip/_internal/resolution/resolvelib/resolver.py\", line 103,"
+   },
+   "poetry": {
+    "verdict": "resolvable",
+    "seconds": 50.682500968003296,
+    "explanation_lines": 5,
+    "message": "",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "kaist-dmlab/TimePEFT#8",
+   "python": "3.10",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 4.35759742600203,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.3713197399920318,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because momentfm>=0.1.4 depends on transformers==4.33.3 and you require momentfm==0.1.4, we can conclude that you require transformers==4.33.3.\n         And because you require transformers==4.44.2, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.10"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 8.336966553004459,
+    "explanation_lines": 6,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause probe depends on momentfm (0.1.4) which depends on transformers (4.33.3), transformers is required.\nSo, because probe depends on transformers (4.44.2), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "leonarduk/allotmint#3099",
+   "python": "3.14",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 4.897647913006949,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.38215720700100064,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because pydantic==2.13.4 depends on typing-extensions>=4.14.1 and you require pydantic==2.13.4, we can conclude that you require typing-extensions>=4.14.1.\n         And because you require typing-extensions>=4.12.2,<4.13.dev0, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.14"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 8.786729845000082,
+    "explanation_lines": 6,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause probe depends on pydantic (2.13.4) which depends on typing-extensions (>=4.14.1), typing-extensions is required.\nSo, because probe depends on typing-extensions (>=4.12.2,<4.13.0), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "logan-zou/Chat_with_Datawhale_langchain#10",
+   "python": "3.11",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 15.664812746996176,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.7012314870080445,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because langchain-core==0.2.43 depends on packaging>=23.2,<25 and you require langchain-core==0.2.43, we can conclude that you require packaging>=23.2,<25.\n         And because you require packaging==23.1, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.11"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 20.610555010003736,
+    "explanation_lines": 6,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause probe depends on langchain-core (0.2.43) which depends on packaging (>=23.2,<25), packaging is required.\nSo, because probe depends on packaging (23.1), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "mgflast/easymode#14",
+   "python": "3.10",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 4.991454530987539,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.4037898620008491,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because tensorflow==2.11.0 depends on protobuf>=3.9.2,<3.20 and you require protobuf==3.20.3, we can conclude that your requirements and tensorflow==2.11.0 are incompatible.\n         And because you require tensorflow==2.11.0, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.10"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 7.754083636988071,
+    "explanation_lines": 7,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause tensorflow (2.11.0) depends on protobuf (>=3.9.2,<3.20)\n and probe depends on protobuf (3.20.3), tensorflow is forbidden.\nSo, because probe depends on tensorflow (2.11.0), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "microsoft/azuredatastudio#26075",
+   "python": "3.8",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 4.283078268999816,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.5912989989883499,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because jupyterlab==4.2.6 depends on ipykernel>=6.5.0 and you require ipykernel==5.5.5, we can conclude that your requirements and jupyterlab==4.2.6 are incompatible.\n         And because you require jupyterlab==4.2.6, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.8"
+   },
+   "poetry": {
+    "verdict": "error",
+    "seconds": 12.625226492004003,
+    "explanation_lines": 6,
+    "message": "The currently activated Python version 3.14.10 is not supported by the project (>=3.8,<3.9).\nTrying to find and use a compatible version. \nUsing python3 (3.8.20)\nCreating virtualenv probe in /tmp/tmp44di2qig/.venv\n\nthe bundled seeder no longer ships pip/setuptools for Python 3.8; the oldest supported target is Python 3.9 - pass --no-seed for an empty environment, use a seeder that provides Python ",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "microsoft/azuredatastudio#26130",
+   "python": "3.13",
+   "pip": {
+    "verdict": "resolvable",
+    "seconds": 12.26644490500621,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "resolvable",
+    "seconds": 0.975004039995838,
+    "explanation_lines": 294,
+    "message": ""
+   },
+   "pip-compile": {
+    "verdict": "error",
+    "seconds": 17.79216364400054,
+    "explanation_lines": 3,
+    "message": "WARNING: --strip-extras is becoming the default in version 8.0.0. To silence this warning, either use --strip-extras to opt into the new default or use --no-strip-extras to retain the existing behavior.\nError: Could not open file '/dev/null': Permission denied"
+   },
+   "poetry": {
+    "verdict": "resolvable",
+    "seconds": 48.70627832200262,
+    "explanation_lines": 5,
+    "message": "",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "resolvable",
+   "isora_today": "resolvable"
+  },
+  {
+   "id": "mikecokina/puppet-warp#9",
+   "python": "3.10",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 2.836471860995516,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.7726163760089548,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because puppet-warp>=0.2 depends on opencv-python==4.5.4.60 and you require opencv-python==4.7.0.72, we can conclude that your requirements and puppet-warp>=0.2 are incompatible.\n         And because you require puppet-warp==0.2, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.10"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 8.795461145011359,
+    "explanation_lines": 7,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause puppet-warp (0.2) depends on opencv-python (4.5.4.60)\n and probe depends on opencv-python (4.7.0.72), puppet-warp is forbidden.\nSo, because probe depends on puppet-warp (0.2), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "ntoskernel/deepsecrets#10",
+   "python": "3.12",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 3.8367179310007486,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.7787008879968198,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because deepsecrets>=1.2.0 depends on pydantic>=1.10.14,<2.0.0 and you require deepsecrets==1.2.0, we can conclude that you require pydantic>=1.10.14,<2.0.0.\n         And because you require pydantic==2.9.2, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.12"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 10.093627262991504,
+    "explanation_lines": 6,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause probe depends on deepsecrets (1.2.0) which depends on pydantic (>=1.10.14,<2.0.0), pydantic is required.\nSo, because probe depends on pydantic (2.9.2), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "srbhr/Resume-Matcher#246",
+   "python": "3.12",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 2.6460553979995893,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.3091773310006829,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because fastapi==0.109.1 depends on typing-extensions>=4.8.0 and you require fastapi==0.109.1, we can conclude that you require typing-extensions>=4.8.0.\n         And because you require typing-extensions==4.7.1, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.12"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 7.688132646988379,
+    "explanation_lines": 6,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause probe depends on fastapi (0.109.1) which depends on typing-extensions (>=4.8.0), typing-extensions is required.\nSo, because probe depends on typing-extensions (4.7.1), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "waymo-research/waymo-open-dataset#910",
+   "python": "3.11",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 6.99591268801305,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.5432160169875715,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because pandas==1.5.3 depends on numpy>=1.23.2 and waymo-open-dataset-tf-2-12-0>=1.6.4 depends on numpy==1.23, we can conclude that pandas==1.5.3 and waymo-open-dataset-tf-2-12-0>=1.6.4 are incompatible.\n         And because you require pandas==1.5.3 and waymo-open-dataset-tf-2-12-0==1.6.4, we can conclude that your requirements are uns"
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.11"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 21.502822591006407,
+    "explanation_lines": 7,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause waymo-open-dataset-tf-2-12-0 (1.6.4) depends on numpy (1.23)\n and pandas (1.5.3) depends on numpy (>=1.23.2), waymo-open-dataset-tf-2-12-0 (1.6.4) is incompatible with pandas (1.5.3).\nSo, because probe depends on both pandas (1.5.3) and waymo-open-dataset-tf-2-12-0 (1.6.4), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "websideproject/paddle-billing-client#775",
+   "python": "3.12",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 2.74305302000721,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.5333771810110193,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because paddle-billing-client>=0.3.0 depends on pydantic>=2.0,<=2.12.5 and you require paddle-billing-client==0.3.0, we can conclude that you require pydantic>=2.0,<=2.12.5.\n         And because you require pydantic==2.13.4, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.12"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 7.544178511991049,
+    "explanation_lines": 6,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause probe depends on paddle-billing-client (0.3.0) which depends on pydantic (>=2.0,<=2.12.5), pydantic is required.\nSo, because probe depends on pydantic (2.13.4), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  },
+  {
+   "id": "xunhuang123/CC-BOS#3",
+   "python": "3.12",
+   "pip": {
+    "verdict": "conflict",
+    "seconds": 8.192481053003576,
+    "explanation_lines": null
+   },
+   "uv": {
+    "verdict": "conflict",
+    "seconds": 0.8621746800054098,
+    "explanation_lines": 4,
+    "message": "error: No solution found when resolving dependencies\n  cause: Because fschat==0.2.23 depends on pydantic>=1,<2 and you require fschat==0.2.23, we can conclude that you require pydantic>=1,<2.\n         And because you require pydantic==2.10.6, we can conclude that your requirements are unsatisfiable."
+   },
+   "pip-compile": {
+    "verdict": "skipped",
+    "message": "runs only for its own Python (3.13), case needs 3.12"
+   },
+   "poetry": {
+    "verdict": "conflict",
+    "seconds": 11.535659080007463,
+    "explanation_lines": 6,
+    "message": "Updating dependencies\nResolving dependencies...\n\nBecause probe depends on fschat (0.2.23) which depends on pydantic (>=1,<2), pydantic is required.\nSo, because probe depends on pydantic (2.10.6), version solving failed.",
+    "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"
+   },
+   "isora_dated": "conflict",
+   "isora_today": "conflict"
+  }
+ ]
+}

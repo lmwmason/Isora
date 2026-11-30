@@ -47,6 +47,8 @@ def classify(rc: int, text: str) -> str:
     low = text.lower()
     if rc == 124:
         return "timeout"
+    if "Traceback (most recent call last)" in text:
+        return "error"  # the tool crashed (e.g. could not be configured like-for-like)
     if rc == 0:
         return "resolvable"
     if any(k in low for k in ("resolutionimpossible", "conflicting dependencies", "no solution found",
@@ -81,29 +83,51 @@ def evaluate(rid: str, root: Path, py: str, date: str, tools: Path) -> dict:
                       "--no-build", "--python-platform", "linux", "-q"], stdin="\n".join(roots))  # fmt: skip
     out["uv"] = {"verdict": classify(rc, txt), "seconds": s, "explanation_lines": explanation_size("uv", txt),
                  "message": txt.strip()[:400] if rc else ""}  # fmt: skip
+    from isora.matrix import find_interpreter
+
+    tools_py = "{}.{}".format(*subprocess.run([str(pyexe), "-c", "import sys;print(*sys.version_info[:2])"],
+                                              capture_output=True, text=True).stdout.split())  # fmt: skip
     with tempfile.TemporaryDirectory() as td:
-        (Path(td) / "in.txt").write_text("\n".join(roots))
-        rc, txt, s = run([str(tools / "bin" / "pip-compile"), "--no-header", "--quiet", "-o", "/dev/null",
-                          "--pip-args", f"--python-version {py} --only-binary=:all: --uploaded-prior-to {date}",
-                          str(Path(td) / "in.txt")])  # fmt: skip
-        out["pip-compile"] = {"verdict": classify(rc, txt), "seconds": s, "explanation_lines": explanation_size("pip-compile", txt),
-                              "message": txt.strip()[:300] if rc else ""}  # fmt: skip
-        major = py.split(".")
-        (Path(td) / "pyproject.toml").write_text(
-            '[project]\nname="probe"\nversion="0"\nrequires-python=">=%s"\ndependencies=[]\n[tool.poetry]\npackage-mode=false\n'
-            % py
-        )
-        env = {**os.environ, "POETRY_VIRTUALENVS_CREATE": "false", "POETRY_NO_INTERACTION": "1"}
-        t0 = time.perf_counter()
-        try:
-            p = subprocess.run([str(tools / "bin" / "poetry"), "add", "--lock", *roots], capture_output=True,
+        if py == tools_py:
+            (Path(td) / "in.txt").write_text("\n".join(roots))
+            rc, txt, s = run([str(tools / "bin" / "pip-compile"), "--no-header", "--quiet", "-o", "/dev/null",
+                              "--pip-args", f"--only-binary=:all: --uploaded-prior-to {date}",
+                              str(Path(td) / "in.txt")])  # fmt: skip
+            out["pip-compile"] = {"verdict": classify(rc, txt), "seconds": s,
+                                  "explanation_lines": explanation_size("pip-compile", txt),
+                                  "message": txt.strip()[:300] if rc else ""}  # fmt: skip
+        else:
+            out["pip-compile"] = {
+                "verdict": "skipped",
+                "message": f"runs only for its own Python ({tools_py}), case needs {py}",
+            }
+        interp = find_interpreter(py)
+        if interp is None:
+            out["poetry"] = {
+                "verdict": "skipped",
+                "message": f"no Python {py} interpreter installed",
+            }
+        else:
+            nxt = f"{py.split('.')[0]}.{int(py.split('.')[1]) + 1}"
+            (Path(td) / "pyproject.toml").write_text(
+                f'[project]\nname="probe"\nversion="0"\nrequires-python=">={py},<{nxt}"\n'
+                "dependencies=[]\n[tool.poetry]\npackage-mode=false\n"
+            )
+            env = {**os.environ, "POETRY_VIRTUALENVS_IN_PROJECT": "true", "POETRY_NO_INTERACTION": "1",
+                   "POETRY_CACHE_DIR": str(Path(td) / "pcache")}  # fmt: skip
+            t0 = time.perf_counter()
+            try:
+                subprocess.run([str(tools / "bin" / "poetry"), "env", "use", interp], capture_output=True,
                                text=True, timeout=300, cwd=td, env=env)  # fmt: skip
-            rc, txt = p.returncode, p.stdout + p.stderr
-        except subprocess.TimeoutExpired:
-            rc, txt = 124, "timeout"
-        out["poetry"] = {"verdict": classify(rc, txt), "seconds": time.perf_counter() - t0,
-                         "explanation_lines": explanation_size("poetry", txt), "message": txt.strip()[:400] if rc else ""}  # fmt: skip
-        del major
+                p = subprocess.run([str(tools / "bin" / "poetry"), "add", "--lock", *roots], capture_output=True,
+                                   text=True, timeout=300, cwd=td, env=env)  # fmt: skip
+                rc, txt = p.returncode, p.stdout + p.stderr
+            except subprocess.TimeoutExpired:
+                rc, txt = 124, "timeout"
+            out["poetry"] = {"verdict": classify(rc, txt), "seconds": time.perf_counter() - t0,
+                             "explanation_lines": explanation_size("poetry", txt),
+                             "message": txt.strip()[:400] if rc else "",
+                             "note": "no date cutoff / wheels-only mode: today's index, sdist metadata allowed"}  # fmt: skip
     return out
 
 

@@ -1,8 +1,8 @@
 """Evaluate Isora on ONE corpus case in a fresh process (so memory is measured per case).
 
-Reproduction environment: pip resolves against PyPI *as of the issue date*
-(``--uploaded-prior-to``), for the issue's Python (reported, else the newest release at
-that date), wheels only, host platform tags (Linux x86_64). Roots are the reconstructed
+Reproduction environment: pip (run under a real interpreter) resolves against PyPI *as of the
+issue date* (``--uploaded-prior-to``), for the issue's Python if installed (else the first
+installed of 3.12/3.13/3.14), wheels only, host platform tags (Linux x86_64). Roots are the reconstructed
 pinned requirements stored in cases.json.
 
 Usage: python run_case.py CASES_JSON CASE_ID OUT_JSON
@@ -26,6 +26,7 @@ from isora.exceptions import (
     ResolutionError,
     ResolutionImpossible,
 )
+from isora.matrix import find_interpreter
 from isora.partitioning import partition
 from isora.repair import repair_roots
 from isora.resolver import CachedResolver, IndexConfig, PipResolver
@@ -53,7 +54,7 @@ def verdict(resolver, roots) -> tuple[str, str]:
         return "error", str(exc)[:300]
 
 
-PY_FALLBACKS = ["3.12", "3.11", "3.10", "3.9"]
+PY_FALLBACKS = ["3.12", "3.13", "3.14", "3.11", "3.10", "3.9"]  # only installed ones are used
 
 
 def reason(message: str) -> str:
@@ -63,15 +64,22 @@ def reason(message: str) -> str:
     return "no-installable-wheel (sdist-only, yanked or absent)"
 
 
-def make_resolver(case, dated: bool, python: str | None = None):
-    args = ["--python-version", python or case["python_used"], "--only-binary=:all:"]
+def make_resolver(case, dated: bool, python: str):
+    """Resolve under a REAL interpreter (``pip --python``) so environment markers are right.
+
+    pip's ``--python-version`` flag changes wheel tags and Requires-Python but NOT marker
+    evaluation, which produced false conflicts in an earlier protocol (v2, superseded).
+    """
+    exe = find_interpreter(python)
+    assert exe is not None
     inner = PipResolver(
         IndexConfig(),
-        extra_args=args,
+        python=exe,
+        extra_args=["--only-binary=:all:"],
         uploaded_prior_to=case["created_at"] if dated else None,
         timeout=240,
     )
-    return Counting(CachedResolver(inner, f"{case['id']}|{dated}"))
+    return Counting(CachedResolver(inner, f"{case['id']}|{dated}|{exe}"))
 
 
 def timed(fn):
@@ -88,7 +96,10 @@ def evaluate(case: dict) -> dict:
                  "roots_source": case["roots_source"], "n_roots": len(roots)}  # fmt: skip
     # Fixed protocol: the reported/contemporary Python first, then 3.12..3.9; the first Python
     # on which the reported conflict reproduces wins, else the first non-"unsupported" verdict.
-    pythons = list(dict.fromkeys([case["python_used"], *PY_FALLBACKS]))
+    pythons = [
+        p for p in dict.fromkeys([case["python_used"], *PY_FALLBACKS]) if find_interpreter(p)
+    ]
+    out["python_unavailable"] = case["python_used"] not in pythons
     tried: dict[str, str] = {}
     chosen = None
     for py in pythons:
