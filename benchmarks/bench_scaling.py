@@ -104,8 +104,6 @@ def run_resolver(n: int, density: float) -> dict:
                     spec = "<2" if rng.random() >= density else ">=3"
                     deps.append(f"q{layer + 1}x{c}{spec}")
             idx[f"q{layer}x{i}"] = {"1": deps, "2": deps}
-    for layer in range(layers):
-        pass
     roots = [f"q0x{i}" for i in range(min(3, per))]
     r = IndexResolver(idx)
     t0 = time.perf_counter()
@@ -114,7 +112,7 @@ def run_resolver(n: int, density: float) -> dict:
         status, size = "resolved", len(res.packages)
     except RecursionError:
         status, size = "recursion-limit", None
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         status, size = type(exc).__name__, None
     return {"n_index": layers * per, "conflict_density": density, "status": status,
             "pins": size, "seconds": time.perf_counter() - t0}  # fmt: skip

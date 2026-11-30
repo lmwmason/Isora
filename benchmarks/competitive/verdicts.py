@@ -68,7 +68,6 @@ def explanation_size(tool: str, text: str) -> int | None:
 
 def evaluate(rid: str, root: Path, py: str, date: str, tools: Path) -> dict:
     roots = CASES[rid]["roots"]
-    day = date[:10]
     out: dict = {"id": rid, "python": py}
     pyexe = tools / "bin" / "python"
     rc, txt, s = run([str(pyexe), "-m", "pip", "install", "--dry-run", "--ignore-installed", "--quiet",

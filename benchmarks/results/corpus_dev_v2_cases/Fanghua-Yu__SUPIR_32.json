@@ -1,0 +1,21 @@
+{
+ "id": "Fanghua-Yu/SUPIR#32",
+ "split": "dev",
+ "ecosystem": "fastapi",
+ "roots_source": "low-confidence-first-listed-version",
+ "n_roots": 2,
+ "dated": {
+  "verdict": "unsupported",
+  "seconds": 3.124688914991566,
+  "message": "ERROR: Could not find a version that satisfies the requirement ffmpy (from gradio) (from versions: none)"
+ },
+ "current": {
+  "verdict": "conflict",
+  "seconds": 5.241667932990822,
+  "message": "ERROR: Cannot install fastapi==0.95.1 and gradio==4.16.0 because these package versions have conflicting dependencies."
+ },
+ "note": "reported conflict not reproduced at the issue date; explain/repair/partition skipped",
+ "wall_seconds": 8.366514100009226,
+ "peak_rss_mib_self": 23.2109375,
+ "peak_rss_mib_children": 76.42578125
+}
