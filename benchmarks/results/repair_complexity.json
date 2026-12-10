@@ -1,0 +1,775 @@
+{
+  "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+  "python": "3.13.15",
+  "repetitions": 5,
+  "cases": [
+    {
+      "family": "higher-order",
+      "size": 2,
+      "roots": 2,
+      "oracle_min_edits": 1,
+      "oracle_core_size": 2,
+      "reported_core_size": 2,
+      "minimum_core_certified": true,
+      "higher_order": false,
+      "diagnose_seconds": 0.0011221439999644645,
+      "partition_seconds": 0.022521856000821572,
+      "partition_envs": 2,
+      "default": [
+        {
+          "seconds": 0.0012032819940941408,
+          "resolver_calls": 7,
+          "valid_plans": 4,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.0010984870023094118,
+          "resolver_calls": 7,
+          "valid_plans": 4,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.0011130600032629445,
+          "resolver_calls": 7,
+          "valid_plans": 4,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.0012073660036548972,
+          "resolver_calls": 7,
+          "valid_plans": 4,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.0011870479938806966,
+          "resolver_calls": 7,
+          "valid_plans": 4,
+          "top_plan_edits": 1
+        }
+      ],
+      "expanded": []
+    },
+    {
+      "family": "higher-order",
+      "size": 3,
+      "roots": 3,
+      "oracle_min_edits": 1,
+      "oracle_core_size": 3,
+      "reported_core_size": 3,
+      "minimum_core_certified": true,
+      "higher_order": true,
+      "diagnose_seconds": 0.0011278379970462993,
+      "partition_seconds": 0.0012809179970645346,
+      "partition_envs": 2,
+      "default": [
+        {
+          "seconds": 0.0025135850009974092,
+          "resolver_calls": 13,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.0024511930023436435,
+          "resolver_calls": 13,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.0024164850037777796,
+          "resolver_calls": 13,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.0028003340048599057,
+          "resolver_calls": 13,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.002485445002093911,
+          "resolver_calls": 13,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        }
+      ],
+      "expanded": []
+    },
+    {
+      "family": "higher-order",
+      "size": 4,
+      "roots": 4,
+      "oracle_min_edits": 1,
+      "oracle_core_size": 4,
+      "reported_core_size": 4,
+      "minimum_core_certified": true,
+      "higher_order": true,
+      "diagnose_seconds": 0.002577837003627792,
+      "partition_seconds": 0.002855204998923,
+      "partition_envs": 2,
+      "default": [
+        {
+          "seconds": 0.004639832004613709,
+          "resolver_calls": 17,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.004611133997968864,
+          "resolver_calls": 17,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.00464939400262665,
+          "resolver_calls": 17,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.004531186001258902,
+          "resolver_calls": 17,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.00487626000540331,
+          "resolver_calls": 17,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        }
+      ],
+      "expanded": []
+    },
+    {
+      "family": "higher-order",
+      "size": 6,
+      "roots": 6,
+      "oracle_min_edits": 1,
+      "oracle_core_size": 6,
+      "reported_core_size": 6,
+      "minimum_core_certified": false,
+      "higher_order": true,
+      "diagnose_seconds": 0.014086654999118764,
+      "partition_seconds": 0.007996166998054832,
+      "partition_envs": 2,
+      "default": [
+        {
+          "seconds": 0.010915271996054798,
+          "resolver_calls": 25,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.01083980999828782,
+          "resolver_calls": 25,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.010982722000335343,
+          "resolver_calls": 25,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.010404724998807069,
+          "resolver_calls": 25,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.010533519998716656,
+          "resolver_calls": 25,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        }
+      ],
+      "expanded": []
+    },
+    {
+      "family": "higher-order",
+      "size": 8,
+      "roots": 8,
+      "oracle_min_edits": 1,
+      "oracle_core_size": 8,
+      "reported_core_size": 8,
+      "minimum_core_certified": false,
+      "higher_order": true,
+      "diagnose_seconds": 0.01563984899985371,
+      "partition_seconds": 0.01744243000575807,
+      "partition_envs": 2,
+      "default": [
+        {
+          "seconds": 0.020700398003100418,
+          "resolver_calls": 33,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.0199936639983207,
+          "resolver_calls": 33,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.03576158399664564,
+          "resolver_calls": 33,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.028983231000893284,
+          "resolver_calls": 33,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.021982755002682097,
+          "resolver_calls": 33,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        }
+      ],
+      "expanded": []
+    },
+    {
+      "family": "higher-order",
+      "size": 10,
+      "roots": 10,
+      "oracle_min_edits": 1,
+      "oracle_core_size": 10,
+      "reported_core_size": 10,
+      "minimum_core_certified": false,
+      "higher_order": true,
+      "diagnose_seconds": 0.021188664002693258,
+      "partition_seconds": 0.0310110970021924,
+      "partition_envs": 2,
+      "default": [
+        {
+          "seconds": 0.03705514399916865,
+          "resolver_calls": 41,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.036731169995618984,
+          "resolver_calls": 41,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.03758989999914775,
+          "resolver_calls": 41,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.03690546199504752,
+          "resolver_calls": 41,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.03750119500182336,
+          "resolver_calls": 41,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        }
+      ],
+      "expanded": []
+    },
+    {
+      "family": "higher-order",
+      "size": 12,
+      "roots": 12,
+      "oracle_min_edits": 1,
+      "oracle_core_size": 12,
+      "reported_core_size": 12,
+      "minimum_core_certified": false,
+      "higher_order": true,
+      "diagnose_seconds": 0.03268941499845823,
+      "partition_seconds": 0.05161510100151645,
+      "partition_envs": 2,
+      "default": [
+        {
+          "seconds": 0.06208792400138918,
+          "resolver_calls": 49,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.060839876998215914,
+          "resolver_calls": 49,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.06202997799846344,
+          "resolver_calls": 49,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.06452275600167923,
+          "resolver_calls": 49,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.06294215699745109,
+          "resolver_calls": 49,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        }
+      ],
+      "expanded": []
+    },
+    {
+      "family": "higher-order",
+      "size": 16,
+      "roots": 16,
+      "oracle_min_edits": 1,
+      "oracle_core_size": 16,
+      "reported_core_size": 16,
+      "minimum_core_certified": false,
+      "higher_order": true,
+      "diagnose_seconds": 0.07181007799954386,
+      "partition_seconds": 0.11926384799880907,
+      "partition_envs": 2,
+      "default": [
+        {
+          "seconds": 0.14314222000393784,
+          "resolver_calls": 65,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.14358227400225587,
+          "resolver_calls": 65,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.1472112310002558,
+          "resolver_calls": 65,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.1433941759969457,
+          "resolver_calls": 65,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.14140514400060056,
+          "resolver_calls": 65,
+          "valid_plans": 5,
+          "top_plan_edits": 1
+        }
+      ],
+      "expanded": []
+    },
+    {
+      "family": "independent",
+      "size": 1,
+      "roots": 2,
+      "oracle_min_edits": 1,
+      "oracle_core_size": 2,
+      "reported_core_size": 2,
+      "minimum_core_certified": true,
+      "higher_order": false,
+      "diagnose_seconds": 0.00045770100405206904,
+      "partition_seconds": 0.0004959049983881414,
+      "partition_envs": 2,
+      "default": [
+        {
+          "seconds": 0.0007019820041023195,
+          "resolver_calls": 5,
+          "valid_plans": 2,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.000686380997649394,
+          "resolver_calls": 5,
+          "valid_plans": 2,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.0006703820035909303,
+          "resolver_calls": 5,
+          "valid_plans": 2,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.0006721340032527223,
+          "resolver_calls": 5,
+          "valid_plans": 2,
+          "top_plan_edits": 1
+        },
+        {
+          "seconds": 0.0006733970003551804,
+          "resolver_calls": 5,
+          "valid_plans": 2,
+          "top_plan_edits": 1
+        }
+      ],
+      "expanded": []
+    },
+    {
+      "family": "independent",
+      "size": 2,
+      "roots": 4,
+      "oracle_min_edits": 2,
+      "oracle_core_size": 2,
+      "reported_core_size": 2,
+      "minimum_core_certified": true,
+      "higher_order": false,
+      "diagnose_seconds": 0.0008847319986671209,
+      "partition_seconds": 0.0014210010049282573,
+      "partition_envs": 2,
+      "default": [
+        {
+          "seconds": 0.00434106400643941,
+          "resolver_calls": 19,
+          "valid_plans": 4,
+          "top_plan_edits": 2
+        },
+        {
+          "seconds": 0.003966841999499593,
+          "resolver_calls": 19,
+          "valid_plans": 4,
+          "top_plan_edits": 2
+        },
+        {
+          "seconds": 0.004132936002861243,
+          "resolver_calls": 19,
+          "valid_plans": 4,
+          "top_plan_edits": 2
+        },
+        {
+          "seconds": 0.004104648003703915,
+          "resolver_calls": 19,
+          "valid_plans": 4,
+          "top_plan_edits": 2
+        },
+        {
+          "seconds": 0.004444167003384791,
+          "resolver_calls": 19,
+          "valid_plans": 4,
+          "top_plan_edits": 2
+        }
+      ],
+      "expanded": []
+    },
+    {
+      "family": "independent",
+      "size": 3,
+      "roots": 6,
+      "oracle_min_edits": 3,
+      "oracle_core_size": 2,
+      "reported_core_size": 2,
+      "minimum_core_certified": true,
+      "higher_order": false,
+      "diagnose_seconds": 0.0016038859976106323,
+      "partition_seconds": 0.0033051200007321313,
+      "partition_envs": 2,
+      "default": [
+        {
+          "seconds": 0.005409516998042818,
+          "resolver_calls": 27,
+          "valid_plans": 0,
+          "top_plan_edits": null
+        },
+        {
+          "seconds": 0.005927780002821237,
+          "resolver_calls": 27,
+          "valid_plans": 0,
+          "top_plan_edits": null
+        },
+        {
+          "seconds": 0.005606383005215321,
+          "resolver_calls": 27,
+          "valid_plans": 0,
+          "top_plan_edits": null
+        },
+        {
+          "seconds": 0.00652813399938168,
+          "resolver_calls": 27,
+          "valid_plans": 0,
+          "top_plan_edits": null
+        },
+        {
+          "seconds": 0.0058592069981386885,
+          "resolver_calls": 27,
+          "valid_plans": 0,
+          "top_plan_edits": null
+        }
+      ],
+      "expanded": [
+        {
+          "seconds": 0.01465251500485465,
+          "resolver_calls": 49,
+          "valid_plans": 5,
+          "top_plan_edits": 3
+        },
+        {
+          "seconds": 0.014746246997674461,
+          "resolver_calls": 49,
+          "valid_plans": 5,
+          "top_plan_edits": 3
+        },
+        {
+          "seconds": 0.014592359002563171,
+          "resolver_calls": 49,
+          "valid_plans": 5,
+          "top_plan_edits": 3
+        },
+        {
+          "seconds": 0.017239827997400425,
+          "resolver_calls": 49,
+          "valid_plans": 5,
+          "top_plan_edits": 3
+        },
+        {
+          "seconds": 0.014942861002054997,
+          "resolver_calls": 49,
+          "valid_plans": 5,
+          "top_plan_edits": 3
+        }
+      ]
+    },
+    {
+      "family": "independent",
+      "size": 4,
+      "roots": 8,
+      "oracle_min_edits": 4,
+      "oracle_core_size": 2,
+      "reported_core_size": 2,
+      "minimum_core_certified": true,
+      "higher_order": false,
+      "diagnose_seconds": 0.0026484780028113164,
+      "partition_seconds": 0.005727730997023173,
+      "partition_envs": 2,
+      "default": [
+        {
+          "seconds": 0.00844071699975757,
+          "resolver_calls": 35,
+          "valid_plans": 0,
+          "top_plan_edits": null
+        },
+        {
+          "seconds": 0.008562736999010667,
+          "resolver_calls": 35,
+          "valid_plans": 0,
+          "top_plan_edits": null
+        },
+        {
+          "seconds": 0.008203226003388409,
+          "resolver_calls": 35,
+          "valid_plans": 0,
+          "top_plan_edits": null
+        },
+        {
+          "seconds": 0.009049266001966316,
+          "resolver_calls": 35,
+          "valid_plans": 0,
+          "top_plan_edits": null
+        },
+        {
+          "seconds": 0.008696819000761025,
+          "resolver_calls": 35,
+          "valid_plans": 0,
+          "top_plan_edits": null
+        }
+      ],
+      "expanded": [
+        {
+          "seconds": 0.04630920599447563,
+          "resolver_calls": 111,
+          "valid_plans": 5,
+          "top_plan_edits": 4
+        },
+        {
+          "seconds": 0.04493898499640636,
+          "resolver_calls": 111,
+          "valid_plans": 5,
+          "top_plan_edits": 4
+        },
+        {
+          "seconds": 0.047774339000170585,
+          "resolver_calls": 111,
+          "valid_plans": 5,
+          "top_plan_edits": 4
+        },
+        {
+          "seconds": 0.04497921599977417,
+          "resolver_calls": 111,
+          "valid_plans": 5,
+          "top_plan_edits": 4
+        },
+        {
+          "seconds": 0.045545961998868734,
+          "resolver_calls": 111,
+          "valid_plans": 5,
+          "top_plan_edits": 4
+        }
+      ]
+    },
+    {
+      "family": "independent",
+      "size": 5,
+      "roots": 10,
+      "oracle_min_edits": 5,
+      "oracle_core_size": 2,
+      "reported_core_size": 2,
+      "minimum_core_certified": true,
+      "higher_order": false,
+      "diagnose_seconds": 0.0033903380026458763,
+      "partition_seconds": 0.009160903995507397,
+      "partition_envs": 2,
+      "default": [
+        {
+          "seconds": 0.011158882000017911,
+          "resolver_calls": 43,
+          "valid_plans": 0,
+          "top_plan_edits": null
+        },
+        {
+          "seconds": 0.010813786000653636,
+          "resolver_calls": 43,
+          "valid_plans": 0,
+          "top_plan_edits": null
+        },
+        {
+          "seconds": 0.014481834004982375,
+          "resolver_calls": 43,
+          "valid_plans": 0,
+          "top_plan_edits": null
+        },
+        {
+          "seconds": 0.011034562005079351,
+          "resolver_calls": 43,
+          "valid_plans": 0,
+          "top_plan_edits": null
+        },
+        {
+          "seconds": 0.011119967995909974,
+          "resolver_calls": 43,
+          "valid_plans": 0,
+          "top_plan_edits": null
+        }
+      ],
+      "expanded": [
+        {
+          "seconds": 0.12284209099743748,
+          "resolver_calls": 237,
+          "valid_plans": 5,
+          "top_plan_edits": 5
+        },
+        {
+          "seconds": 0.12765906200365862,
+          "resolver_calls": 237,
+          "valid_plans": 5,
+          "top_plan_edits": 5
+        },
+        {
+          "seconds": 0.1296202040030039,
+          "resolver_calls": 237,
+          "valid_plans": 5,
+          "top_plan_edits": 5
+        },
+        {
+          "seconds": 0.12337636600568658,
+          "resolver_calls": 237,
+          "valid_plans": 5,
+          "top_plan_edits": 5
+        },
+        {
+          "seconds": 0.12413245900097536,
+          "resolver_calls": 237,
+          "valid_plans": 5,
+          "top_plan_edits": 5
+        }
+      ]
+    },
+    {
+      "family": "independent",
+      "size": 6,
+      "roots": 12,
+      "oracle_min_edits": 6,
+      "oracle_core_size": 2,
+      "reported_core_size": 2,
+      "minimum_core_certified": true,
+      "higher_order": false,
+      "diagnose_seconds": 0.004641088002244942,
+      "partition_seconds": 0.012303799994697329,
+      "partition_envs": 2,
+      "default": [
+        {
+          "seconds": 0.014502619997074362,
+          "resolver_calls": 51,
+          "valid_plans": 0,
+          "top_plan_edits": null
+        },
+        {
+          "seconds": 0.014158621997921728,
+          "resolver_calls": 51,
+          "valid_plans": 0,
+          "top_plan_edits": null
+        },
+        {
+          "seconds": 0.014412049000384286,
+          "resolver_calls": 51,
+          "valid_plans": 0,
+          "top_plan_edits": null
+        },
+        {
+          "seconds": 0.016345571995771024,
+          "resolver_calls": 51,
+          "valid_plans": 0,
+          "top_plan_edits": null
+        },
+        {
+          "seconds": 0.014542612996592652,
+          "resolver_calls": 51,
+          "valid_plans": 0,
+          "top_plan_edits": null
+        }
+      ],
+      "expanded": [
+        {
+          "seconds": 0.3713559930038173,
+          "resolver_calls": 491,
+          "valid_plans": 5,
+          "top_plan_edits": 6
+        },
+        {
+          "seconds": 0.3472603190020891,
+          "resolver_calls": 491,
+          "valid_plans": 5,
+          "top_plan_edits": 6
+        },
+        {
+          "seconds": 0.38669568699697265,
+          "resolver_calls": 491,
+          "valid_plans": 5,
+          "top_plan_edits": 6
+        },
+        {
+          "seconds": 0.4470381200007978,
+          "resolver_calls": 491,
+          "valid_plans": 5,
+          "top_plan_edits": 6
+        },
+        {
+          "seconds": 0.3233141139935469,
+          "resolver_calls": 491,
+          "valid_plans": 5,
+          "top_plan_edits": 6
+        }
+      ]
+    }
+  ]
+}

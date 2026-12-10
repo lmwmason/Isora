@@ -72,6 +72,87 @@ def chart(
         fig.savefig(CHARTS / f"{filename}.png", dpi=200, metadata={"Title": title})
 
 
+def plot_installed_repair(data: dict) -> None:
+    names = {
+        "add-httpx": "Healthy app",
+        "pydantic-v2-upgrade": "Pydantic upgrade",
+        "higher-order-plugins": "Three-plugin conflict",
+    }
+    labels = (("pip", "pip rule", BLUE), ("uv", "uv rule", GRAY), ("isora", "Isora", TEAL))
+    rows = [
+        (
+            f"{name} / {label}",
+            median(run[tool]["wall_seconds"] for run in data["cases"][key]["runs"]),
+            color,
+        )
+        for key, name in names.items()
+        for tool, label, color in labels
+    ]
+    chart(
+        "installed_repair_comparison",
+        "Repairing an already installed environment",
+        f"{data['repetitions']} repetitions per case. Includes verification. Setup and downloads excluded.",
+        "Median time to a verified environment (s)",
+        rows,
+        2,
+    )
+
+
+def plot_repair_complexity(data: dict) -> None:
+    independent = [row for row in data["cases"] if row["family"] == "independent"]
+    xs = [row["oracle_min_edits"] for row in independent]
+    default = [median(run["resolver_calls"] for run in row["default"]) for row in independent]
+    expanded = [
+        median(run["resolver_calls"] for run in (row["expanded"] or row["default"]))
+        for row in independent
+    ]
+    failed = [
+        (x, calls)
+        for x, calls, row in zip(xs, default, independent, strict=True)
+        if row["default"][0]["top_plan_edits"] is None
+    ]
+    title = "Repair effort as required edits increase"
+    with matplotlib.rc_context(
+        {"font.size": 10, "svg.fonttype": "none", "svg.hashsalt": "repair-complexity"}
+    ):
+        fig = Figure(figsize=(8.3, 4.5), facecolor="white")
+        FigureCanvasAgg(fig)
+        ax = fig.add_axes((0.115, 0.22, 0.80, 0.57))
+        ax.plot(xs, expanded, color=TEAL, marker="o", label="Edit limit raised to match fixture")
+        ax.plot(xs, default, color=BLUE, linestyle="--", marker=".", label="Default two-edit limit")
+        if failed:
+            ax.scatter(
+                *zip(*failed, strict=True),
+                color=BLUE,
+                marker="x",
+                s=60,
+                label="Default returned no single-environment plan",
+            )
+        ax.grid(axis="y", color="#dce4ed", linewidth=0.8)
+        ax.set(
+            xticks=xs,
+            ylim=(0, max(expanded) * 1.15),
+            xlabel="Minimum root edits required by fixture",
+            ylabel="Median resolver calls",
+        )
+        ax.legend(loc="upper left", frameon=False, fontsize=9)
+        for spine in ("top", "right"):
+            ax.spines[spine].set_visible(False)
+        fig.text(0.07, 0.91, title, fontsize=16, weight="bold", color="#172538")
+        fig.text(
+            0.07,
+            0.07,
+            f"Synthetic independent conflicts. {data['repetitions']} runs per setting. In-memory resolver.",
+            fontsize=9,
+            color="#405269",
+        )
+        fig.savefig(CHARTS / "repair_complexity.png", dpi=200, metadata={"Title": title})
+        svg = io.StringIO()
+        fig.savefig(svg, format="svg", metadata={"Title": title, "Date": None})
+        clean = "\n".join(line.rstrip() for line in svg.getvalue().splitlines())
+        (CHARTS / "repair_complexity.svg").write_text(clean + "\n", encoding="utf-8")
+
+
 def main() -> None:
     CHARTS.mkdir(parents=True, exist_ok=True)
     checks = json.loads((RESULTS / "competitive_installed_checks_optimized.json").read_text())
@@ -167,6 +248,14 @@ def main() -> None:
             installs,
             2,
         )
+
+    for filename, plot in (
+        ("installed_repair_comparison.json", plot_installed_repair),
+        ("repair_complexity.json", plot_repair_complexity),
+    ):
+        path = RESULTS / filename
+        if path.is_file():
+            plot(json.loads(path.read_text()))
 
 
 if __name__ == "__main__":

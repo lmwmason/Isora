@@ -4,6 +4,11 @@ Last updated: 2026-12-10. Resume here.
 
 ## Verified locally (Linux x86_64, CPython 3.13 dev venv; NumPy demo on CPython 3.12)
 
+* Separate benchmark suites now cover in-place repair from a preinstalled environment
+  and repair coverage as conflict size and necessary root edits increase. The uv
+  relaxation rule led in-place timing on both conflicts. Isora repaired synthetic
+  cores through 16 roots and projects requiring six edits with an expanded limit.
+  [Protocols and charts](benchmarks.md#repair-after-dependencies-are-already-installed).
 * Pip-default optimization: defer bytecode compilation, inspect fresh environments
   in one probe, and batch independent offline pip queries. The paired FastAPI and
   higher-order workloads took 7% to 30% less end-to-end time with pip, with all

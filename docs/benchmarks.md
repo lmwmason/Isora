@@ -17,7 +17,7 @@ between a "before" and "after" run of the same suite are more trustworthy than a
 No cold/warm distinction was possible for pip's HTTP cache in the corpus runs (shared, warm);
 Isora's own resolution cache was cold for every case.
 
-## Status of the ten required suites
+## Benchmark suite status
 
 | # | Suite | Status |
 |---|---|---|
@@ -31,6 +31,8 @@ Isora's own resolution cache was cold for every case.
 | 8 | Coding-agent effectiveness | **Pending, not run**: harness only (`evals/agent_discovery`). Needs an owner-approved model budget; condition C is blocked until Isora is public |
 | 9 | CLI startup and resources | **Run** (interleaved sampling, vs pip, uv, pipdeptree, pip-compile, Poetry, tox, nox) |
 | 10 | Scalability | **Run** for Isora's analysis (10 to 10,000 packages, with an optimization loop) and for the in-memory resolver (which does **not** scale) |
+| 11 | Repair an already installed environment | **Run**: [in-place timings](#repair-after-dependencies-are-already-installed) with Isora and fixed repair rules using pip or uv |
+| 12 | Repair complexity and coverage | **Run**: [known-answer fixtures](#repair-complexity-and-coverage) vary the size of a higher-order conflict and the minimum changes needed across independent conflicts |
 
 Not done and therefore not claimed: held-out agent experiments, Windows/macOS benchmark measurements (tests do run there in CI),
 multi-platform corpus cases, impact-analysis latency on real
@@ -314,6 +316,91 @@ python -m pip download --only-binary=:all: --no-deps -d "$bench_dir/workload-whe
   --out benchmarks/results/repair_workloads_pip_default.json
 python benchmarks/plot_competitive.py
 ```
+
+## Repair after dependencies are already installed
+
+Every run starts with the same set of installed versions in a disposable venv.
+The FastAPI workload starts after Pydantic has been upgraded, with the old
+FastAPI still installed. The three-plugin workload starts with all three old
+plugins installed and a shared dependency that satisfies two of them. The
+healthy FastAPI/HTTPX app serves as a no-repair control. Venv creation, the
+initial package installation and downloads are outside the timer.
+
+The clock starts before the installed-state check and ends after the repair was
+applied in place, `pip check` passed, and the same application smoke test passed.
+The timing includes the replacement install when needed. Each repair updates the
+temporary project manifest. The three tools receive the same protected pins
+and available local wheels.
+
+The pip and uv rows use a shared rule written for this benchmark. It relaxes
+one unprotected root pin at a time in manifest order and installs the first
+resolvable candidate. The rule uses each tool's own resolver and installer.
+Isora uses its own search and ranking, with the installed packages as its
+reference and pip as its installer. The rule is particularly effective here
+because both broken cases can be repaired by relaxing the first eligible pin.
+A failed multi-edit search by that rule would describe the rule's limit.
+
+| Scenario | pip + rule | uv + rule | Isora |
+| --- | ---: | ---: | ---: |
+| Healthy FastAPI app, check and test | 0.99 s | 0.89 s | 1.00 s |
+| Repair installed FastAPI after a Pydantic 2 upgrade | 1.68 s | 0.91 s | 3.77 s |
+| Repair the installed three-plugin conflict | 1.03 s | 0.36 s | 2.71 s |
+
+Times are the median of three rounds on Linux with CPython 3.12.14 and local
+wheels. Tool order rotates between rounds. All 27 runs passed the smoke test and
+each workload ended with identical installed versions, root requirements, and
+smoke-test outputs across tools. For the two conflicts, detection plus choosing
+a repair took **0.72 s / 0.64 s** with pip, **0.05 s / 0.05 s** with uv, and
+**2.81 s / 2.27 s** with Isora. Isora spends longer generating and ranking
+candidate plans for these fixtures.
+
+![Repair and test time after all dependencies are already installed.](charts/installed_repair_comparison.png)
+
+Reproduce with the FastAPI wheelhouse above. Pass a second directory containing
+one wheel each for the current Isora build, packaging 26.4 and pip 26.3.1.
+The initial seed environments are prepared with uv outside the timer.
+
+```bash
+python benchmarks/competitive/installed_repair.py --wheelhouse "$bench_dir/workload-wheels" \
+  --support-wheels "$bench_dir/check-wheels" --out benchmarks/results/installed_repair_comparison.json
+```
+
+[Raw installed inventories, per-stage timings and smoke-test outputs](../benchmarks/results/installed_repair_comparison.json).
+
+## Repair complexity and coverage
+
+This suite uses a deterministic in-memory resolver with two fixture families and
+known minimum repairs. It separates the number of roots in a conflict from the
+number of changes needed to repair the project.
+
+| Fixture family | Tested range | Default single-environment repair | With a larger edit limit |
+| --- | --- | --- | --- |
+| Higher-order conflict | 2–16 roots in the same conflict | One verified root change at every tested size | One edit already suffices |
+| Independent conflicts | 1–6 disjoint conflicts | One or two changes found for the first two sizes. No single-environment plan for sizes 3–6. | Verified plans with the expected 3, 4, 5 and 6 changes |
+
+The higher-order generator makes every strict subset satisfiable. The reported
+core size matched the known size in every fixture. Under the default
+minimum-cardinality search budget, Isora certified the minimum through the
+four-root fixture. At the larger tested sizes it returned the full core
+without that certificate.
+
+The independent-conflict generator protects one root in each pair. Each pair
+forces its own unprotected root to change. Raising `max_changes` increases
+the candidate search cost. Six changes required **491 resolver calls** in this
+suite, compared with **49** for three changes. The 16-root higher-order
+fixture used **65** resolver calls for repair. Partitioning also produced two
+resolver-verified environments in every fixture. These are synthetic reach and
+search-effort measurements. The in-memory timings apply to this resolver and
+fixture set.
+
+![Resolver calls as the required edit count grows, with default-limit cases marked where no single-environment plan was found.](charts/repair_complexity.png)
+
+```bash
+python benchmarks/competitive/repair_complexity.py --out benchmarks/results/repair_complexity.json
+python benchmarks/plot_competitive.py
+```
+
+[Raw complexity results and resolver call counts](../benchmarks/results/repair_complexity.json).
 
 ## Version isolation against Depfix
 

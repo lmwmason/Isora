@@ -1,0 +1,977 @@
+{
+  "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+  "python": "3.12.14",
+  "repetitions": 3,
+  "uv": "uv 0.13.13 (x86_64-unknown-linux-gnu)",
+  "support_wheel_sha256": {
+    "isora-0.1.0.dev0-py3-none-any.whl": "25e73f842daca6ace02411dc5bf932475069945d59fe50ccc4fb7ef21a1210af",
+    "packaging-26.4-py3-none-any.whl": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "pip-26.3.1-py3-none-any.whl": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb"
+  },
+  "cases": {
+    "add-httpx": {
+      "installed_before": {
+        "starlette": "0.27.0",
+        "annotated-types": "0.8.0",
+        "pydantic": "2.0.3",
+        "anyio": "4.16.0",
+        "httpcore": "1.0.9",
+        "fastapi": "0.100.0",
+        "httpx": "0.28.1",
+        "idna": "3.21",
+        "certifi": "2026.11.20",
+        "h11": "0.16.0",
+        "typing_extensions": "4.16.0",
+        "pydantic_core": "2.3.0",
+        "pip": "26.3.1",
+        "isora": "0.1.0.dev0",
+        "packaging": "26.4"
+      },
+      "runs": [
+        {
+          "order": [
+            "pip",
+            "uv",
+            "isora"
+          ],
+          "pip": {
+            "initially_broken": false,
+            "applied_roots": [
+              "fastapi==0.100.0",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "candidate_attempts": null,
+            "seconds": {
+              "detect": 0.31944770800328115,
+              "find_repair": 1.7799902707338333e-07,
+              "apply": 8.599454304203391e-08,
+              "verify": 0.6719361650029896
+            },
+            "wall_seconds": 0.9913868450021255,
+            "smoke_test_output": "0.100.0 2.0.3 0.28.1",
+            "installed_after": {
+              "starlette": "0.27.0",
+              "annotated-types": "0.8.0",
+              "pydantic": "2.0.3",
+              "anyio": "4.16.0",
+              "httpcore": "1.0.9",
+              "fastapi": "0.100.0",
+              "httpx": "0.28.1",
+              "idna": "3.21",
+              "certifi": "2026.11.20",
+              "h11": "0.16.0",
+              "typing_extensions": "4.16.0",
+              "pydantic_core": "2.3.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          },
+          "uv": {
+            "initially_broken": false,
+            "applied_roots": [
+              "fastapi==0.100.0",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "candidate_attempts": null,
+            "seconds": {
+              "detect": 0.03880899000068894,
+              "find_repair": 3.399982233531773e-07,
+              "apply": 1.1399970389902592e-07,
+              "verify": 0.8544533039967064
+            },
+            "wall_seconds": 0.8932663619998493,
+            "smoke_test_output": "0.100.0 2.0.3 0.28.1",
+            "installed_after": {
+              "pydantic": "2.0.3",
+              "h11": "0.16.0",
+              "fastapi": "0.100.0",
+              "httpcore": "1.0.9",
+              "starlette": "0.27.0",
+              "anyio": "4.16.0",
+              "httpx": "0.28.1",
+              "idna": "3.21",
+              "certifi": "2026.11.20",
+              "typing_extensions": "4.16.0",
+              "annotated-types": "0.8.0",
+              "pydantic_core": "2.3.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          },
+          "isora": {
+            "initially_broken": false,
+            "applied_roots": [
+              "fastapi==0.100.0",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "candidate_attempts": null,
+            "seconds": {
+              "detect": 0.09264243999496102,
+              "find_repair": 3.66999302059412e-07,
+              "apply": 8.499773684889078e-08,
+              "verify": 0.8551265770001919
+            },
+            "wall_seconds": 0.9477731359947938,
+            "smoke_test_output": "0.100.0 2.0.3 0.28.1",
+            "installed_after": {
+              "pydantic": "2.0.3",
+              "starlette": "0.27.0",
+              "anyio": "4.16.0",
+              "idna": "3.21",
+              "fastapi": "0.100.0",
+              "httpcore": "1.0.9",
+              "httpx": "0.28.1",
+              "h11": "0.16.0",
+              "certifi": "2026.11.20",
+              "typing_extensions": "4.16.0",
+              "annotated-types": "0.8.0",
+              "pydantic_core": "2.3.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          }
+        },
+        {
+          "order": [
+            "uv",
+            "isora",
+            "pip"
+          ],
+          "uv": {
+            "initially_broken": false,
+            "applied_roots": [
+              "fastapi==0.100.0",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "candidate_attempts": null,
+            "seconds": {
+              "detect": 0.045130109996534884,
+              "find_repair": 3.540044417604804e-07,
+              "apply": 1.0299845598638058e-07,
+              "verify": 0.8443338079960085
+            },
+            "wall_seconds": 0.8894673839968164,
+            "smoke_test_output": "0.100.0 2.0.3 0.28.1",
+            "installed_after": {
+              "pydantic": "2.0.3",
+              "fastapi": "0.100.0",
+              "starlette": "0.27.0",
+              "anyio": "4.16.0",
+              "certifi": "2026.11.20",
+              "httpx": "0.28.1",
+              "httpcore": "1.0.9",
+              "idna": "3.21",
+              "typing_extensions": "4.16.0",
+              "h11": "0.16.0",
+              "annotated-types": "0.8.0",
+              "pydantic_core": "2.3.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          },
+          "isora": {
+            "initially_broken": false,
+            "applied_roots": [
+              "fastapi==0.100.0",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "candidate_attempts": null,
+            "seconds": {
+              "detect": 0.09011176700005308,
+              "find_repair": 3.4599361242726445e-07,
+              "apply": 1.00000761449337e-07,
+              "verify": 0.9126866959995823
+            },
+            "wall_seconds": 1.0028016150026815,
+            "smoke_test_output": "0.100.0 2.0.3 0.28.1",
+            "installed_after": {
+              "anyio": "4.16.0",
+              "httpx": "0.28.1",
+              "fastapi": "0.100.0",
+              "h11": "0.16.0",
+              "pydantic": "2.0.3",
+              "starlette": "0.27.0",
+              "httpcore": "1.0.9",
+              "idna": "3.21",
+              "certifi": "2026.11.20",
+              "typing_extensions": "4.16.0",
+              "annotated-types": "0.8.0",
+              "pydantic_core": "2.3.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          },
+          "pip": {
+            "initially_broken": false,
+            "applied_roots": [
+              "fastapi==0.100.0",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "candidate_attempts": null,
+            "seconds": {
+              "detect": 0.30933771599666215,
+              "find_repair": 3.7299469113349915e-07,
+              "apply": 9.599898476153612e-08,
+              "verify": 0.6612039610045031
+            },
+            "wall_seconds": 0.9705449969987967,
+            "smoke_test_output": "0.100.0 2.0.3 0.28.1",
+            "installed_after": {
+              "anyio": "4.16.0",
+              "fastapi": "0.100.0",
+              "pydantic": "2.0.3",
+              "httpcore": "1.0.9",
+              "starlette": "0.27.0",
+              "httpx": "0.28.1",
+              "h11": "0.16.0",
+              "idna": "3.21",
+              "certifi": "2026.11.20",
+              "annotated-types": "0.8.0",
+              "typing_extensions": "4.16.0",
+              "pydantic_core": "2.3.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          }
+        },
+        {
+          "order": [
+            "isora",
+            "pip",
+            "uv"
+          ],
+          "isora": {
+            "initially_broken": false,
+            "applied_roots": [
+              "fastapi==0.100.0",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "candidate_attempts": null,
+            "seconds": {
+              "detect": 0.12900612499652198,
+              "find_repair": 4.6400236897170544e-07,
+              "apply": 1.1600059224292636e-07,
+              "verify": 0.8888364489976084
+            },
+            "wall_seconds": 1.0178476549990592,
+            "smoke_test_output": "0.100.0 2.0.3 0.28.1",
+            "installed_after": {
+              "pydantic": "2.0.3",
+              "fastapi": "0.100.0",
+              "httpcore": "1.0.9",
+              "starlette": "0.27.0",
+              "anyio": "4.16.0",
+              "httpx": "0.28.1",
+              "h11": "0.16.0",
+              "certifi": "2026.11.20",
+              "annotated-types": "0.8.0",
+              "idna": "3.21",
+              "typing_extensions": "4.16.0",
+              "pydantic_core": "2.3.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          },
+          "pip": {
+            "initially_broken": false,
+            "applied_roots": [
+              "fastapi==0.100.0",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "candidate_attempts": null,
+            "seconds": {
+              "detect": 0.41017271899909247,
+              "find_repair": 3.1899980967864394e-07,
+              "apply": 1.0800431482493877e-07,
+              "verify": 0.7227222000001348
+            },
+            "wall_seconds": 1.132898310002929,
+            "smoke_test_output": "0.100.0 2.0.3 0.28.1",
+            "installed_after": {
+              "pydantic": "2.0.3",
+              "fastapi": "0.100.0",
+              "httpcore": "1.0.9",
+              "anyio": "4.16.0",
+              "starlette": "0.27.0",
+              "httpx": "0.28.1",
+              "idna": "3.21",
+              "certifi": "2026.11.20",
+              "h11": "0.16.0",
+              "typing_extensions": "4.16.0",
+              "annotated-types": "0.8.0",
+              "pydantic_core": "2.3.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          },
+          "uv": {
+            "initially_broken": false,
+            "applied_roots": [
+              "fastapi==0.100.0",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "candidate_attempts": null,
+            "seconds": {
+              "detect": 0.03896033599448856,
+              "find_repair": 2.7299392968416214e-07,
+              "apply": 1.3400131138041615e-07,
+              "verify": 0.8599604080009158
+            },
+            "wall_seconds": 0.8989257199937128,
+            "smoke_test_output": "0.100.0 2.0.3 0.28.1",
+            "installed_after": {
+              "starlette": "0.27.0",
+              "httpcore": "1.0.9",
+              "h11": "0.16.0",
+              "httpx": "0.28.1",
+              "pydantic": "2.0.3",
+              "anyio": "4.16.0",
+              "fastapi": "0.100.0",
+              "idna": "3.21",
+              "certifi": "2026.11.20",
+              "typing_extensions": "4.16.0",
+              "annotated-types": "0.8.0",
+              "pydantic_core": "2.3.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          }
+        }
+      ]
+    },
+    "pydantic-v2-upgrade": {
+      "installed_before": {
+        "fastapi": "0.99.1",
+        "h11": "0.16.0",
+        "idna": "3.21",
+        "pydantic": "2.0.3",
+        "httpcore": "1.0.9",
+        "starlette": "0.27.0",
+        "anyio": "4.16.0",
+        "httpx": "0.28.1",
+        "certifi": "2026.11.20",
+        "annotated-types": "0.8.0",
+        "pydantic_core": "2.3.0",
+        "typing_extensions": "4.16.0",
+        "pip": "26.3.1",
+        "isora": "0.1.0.dev0",
+        "packaging": "26.4"
+      },
+      "runs": [
+        {
+          "order": [
+            "pip",
+            "uv",
+            "isora"
+          ],
+          "pip": {
+            "initially_broken": true,
+            "applied_roots": [
+              "fastapi",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "candidate_attempts": 1,
+            "seconds": {
+              "detect": 0.3020162960019661,
+              "find_repair": 0.41877471200132277,
+              "apply": 0.28418665299977874,
+              "verify": 0.6773448599997209
+            },
+            "wall_seconds": 1.6823278600058984,
+            "smoke_test_output": "0.100.0 2.0.3 0.28.1",
+            "installed_after": {
+              "fastapi": "0.100.0",
+              "h11": "0.16.0",
+              "idna": "3.21",
+              "pydantic": "2.0.3",
+              "httpcore": "1.0.9",
+              "starlette": "0.27.0",
+              "anyio": "4.16.0",
+              "httpx": "0.28.1",
+              "certifi": "2026.11.20",
+              "annotated-types": "0.8.0",
+              "pydantic_core": "2.3.0",
+              "typing_extensions": "4.16.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          },
+          "uv": {
+            "initially_broken": true,
+            "applied_roots": [
+              "fastapi",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "candidate_attempts": 1,
+            "seconds": {
+              "detect": 0.037714994003181346,
+              "find_repair": 0.010892209997109603,
+              "apply": 0.015088906002347358,
+              "verify": 0.8893028679958661
+            },
+            "wall_seconds": 0.9530040550016565,
+            "smoke_test_output": "0.100.0 2.0.3 0.28.1",
+            "installed_after": {
+              "fastapi": "0.100.0",
+              "anyio": "4.16.0",
+              "httpx": "0.28.1",
+              "idna": "3.21",
+              "starlette": "0.27.0",
+              "annotated-types": "0.8.0",
+              "certifi": "2026.11.20",
+              "pydantic": "2.0.3",
+              "httpcore": "1.0.9",
+              "h11": "0.16.0",
+              "typing_extensions": "4.16.0",
+              "pydantic_core": "2.3.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          },
+          "isora": {
+            "initially_broken": true,
+            "applied_roots": [
+              "fastapi",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "candidate_attempts": null,
+            "seconds": {
+              "detect": 0.09005598300427664,
+              "find_repair": 2.716500035006902,
+              "apply": 0.269114743998216,
+              "verify": 0.6947810689962353
+            },
+            "wall_seconds": 3.7704562230064766,
+            "smoke_test_output": "0.100.0 2.0.3 0.28.1",
+            "installed_after": {
+              "fastapi": "0.100.0",
+              "pydantic": "2.0.3",
+              "starlette": "0.27.0",
+              "anyio": "4.16.0",
+              "httpx": "0.28.1",
+              "httpcore": "1.0.9",
+              "annotated-types": "0.8.0",
+              "h11": "0.16.0",
+              "idna": "3.21",
+              "certifi": "2026.11.20",
+              "typing_extensions": "4.16.0",
+              "pydantic_core": "2.3.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          }
+        },
+        {
+          "order": [
+            "uv",
+            "isora",
+            "pip"
+          ],
+          "uv": {
+            "initially_broken": true,
+            "applied_roots": [
+              "fastapi",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "candidate_attempts": 1,
+            "seconds": {
+              "detect": 0.03816670000378508,
+              "find_repair": 0.010008375000325032,
+              "apply": 0.014414912002393976,
+              "verify": 0.8453607639967231
+            },
+            "wall_seconds": 0.9079562570041162,
+            "smoke_test_output": "0.100.0 2.0.3 0.28.1",
+            "installed_after": {
+              "fastapi": "0.100.0",
+              "pydantic": "2.0.3",
+              "anyio": "4.16.0",
+              "httpcore": "1.0.9",
+              "starlette": "0.27.0",
+              "h11": "0.16.0",
+              "idna": "3.21",
+              "certifi": "2026.11.20",
+              "httpx": "0.28.1",
+              "typing_extensions": "4.16.0",
+              "annotated-types": "0.8.0",
+              "pydantic_core": "2.3.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          },
+          "isora": {
+            "initially_broken": true,
+            "applied_roots": [
+              "fastapi",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "candidate_attempts": null,
+            "seconds": {
+              "detect": 0.09237082499748794,
+              "find_repair": 2.7092421619963716,
+              "apply": 0.2999056079934235,
+              "verify": 0.6979939449956873
+            },
+            "wall_seconds": 3.799518427993462,
+            "smoke_test_output": "0.100.0 2.0.3 0.28.1",
+            "installed_after": {
+              "fastapi": "0.100.0",
+              "httpx": "0.28.1",
+              "h11": "0.16.0",
+              "pydantic": "2.0.3",
+              "httpcore": "1.0.9",
+              "starlette": "0.27.0",
+              "anyio": "4.16.0",
+              "certifi": "2026.11.20",
+              "idna": "3.21",
+              "typing_extensions": "4.16.0",
+              "annotated-types": "0.8.0",
+              "pydantic_core": "2.3.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          },
+          "pip": {
+            "initially_broken": true,
+            "applied_roots": [
+              "fastapi",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "candidate_attempts": 1,
+            "seconds": {
+              "detect": 0.29166107299533905,
+              "find_repair": 0.43642274599551456,
+              "apply": 0.2566411779989721,
+              "verify": 0.6557607470022049
+            },
+            "wall_seconds": 1.6404911979989265,
+            "smoke_test_output": "0.100.0 2.0.3 0.28.1",
+            "installed_after": {
+              "fastapi": "0.100.0",
+              "httpcore": "1.0.9",
+              "pydantic": "2.0.3",
+              "starlette": "0.27.0",
+              "anyio": "4.16.0",
+              "httpx": "0.28.1",
+              "h11": "0.16.0",
+              "certifi": "2026.11.20",
+              "idna": "3.21",
+              "typing_extensions": "4.16.0",
+              "annotated-types": "0.8.0",
+              "pydantic_core": "2.3.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          }
+        },
+        {
+          "order": [
+            "isora",
+            "pip",
+            "uv"
+          ],
+          "isora": {
+            "initially_broken": true,
+            "applied_roots": [
+              "fastapi",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "candidate_attempts": null,
+            "seconds": {
+              "detect": 0.09045729799981927,
+              "find_repair": 2.7217279769974994,
+              "apply": 0.280432359999395,
+              "verify": 0.6623816670035012
+            },
+            "wall_seconds": 3.7550036600005114,
+            "smoke_test_output": "0.100.0 2.0.3 0.28.1",
+            "installed_after": {
+              "fastapi": "0.100.0",
+              "pydantic": "2.0.3",
+              "anyio": "4.16.0",
+              "starlette": "0.27.0",
+              "httpx": "0.28.1",
+              "httpcore": "1.0.9",
+              "h11": "0.16.0",
+              "idna": "3.21",
+              "certifi": "2026.11.20",
+              "annotated-types": "0.8.0",
+              "typing_extensions": "4.16.0",
+              "pydantic_core": "2.3.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          },
+          "pip": {
+            "initially_broken": true,
+            "applied_roots": [
+              "fastapi",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "candidate_attempts": 1,
+            "seconds": {
+              "detect": 0.3033062989998143,
+              "find_repair": 0.4044286989956163,
+              "apply": 0.30134031300258357,
+              "verify": 0.673687141003029
+            },
+            "wall_seconds": 1.6827677229957771,
+            "smoke_test_output": "0.100.0 2.0.3 0.28.1",
+            "installed_after": {
+              "fastapi": "0.100.0",
+              "pydantic": "2.0.3",
+              "anyio": "4.16.0",
+              "httpcore": "1.0.9",
+              "httpx": "0.28.1",
+              "starlette": "0.27.0",
+              "idna": "3.21",
+              "certifi": "2026.11.20",
+              "annotated-types": "0.8.0",
+              "h11": "0.16.0",
+              "typing_extensions": "4.16.0",
+              "pydantic_core": "2.3.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          },
+          "uv": {
+            "initially_broken": true,
+            "applied_roots": [
+              "fastapi",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "candidate_attempts": 1,
+            "seconds": {
+              "detect": 0.03718232500250451,
+              "find_repair": 0.010766110994154587,
+              "apply": 0.01274334699701285,
+              "verify": 0.8424028880035621
+            },
+            "wall_seconds": 0.9030987259975518,
+            "smoke_test_output": "0.100.0 2.0.3 0.28.1",
+            "installed_after": {
+              "fastapi": "0.100.0",
+              "anyio": "4.16.0",
+              "starlette": "0.27.0",
+              "annotated-types": "0.8.0",
+              "pydantic": "2.0.3",
+              "httpcore": "1.0.9",
+              "httpx": "0.28.1",
+              "h11": "0.16.0",
+              "certifi": "2026.11.20",
+              "idna": "3.21",
+              "typing_extensions": "4.16.0",
+              "pydantic_core": "2.3.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          }
+        }
+      ]
+    },
+    "higher-order-plugins": {
+      "installed_before": {
+        "bench-plugin-a": "1.0",
+        "bench-shared": "3.0",
+        "bench-plugin-c": "1.0",
+        "bench-plugin-b": "1.0",
+        "pip": "26.3.1",
+        "isora": "0.1.0.dev0",
+        "packaging": "26.4"
+      },
+      "runs": [
+        {
+          "order": [
+            "pip",
+            "uv",
+            "isora"
+          ],
+          "pip": {
+            "initially_broken": true,
+            "applied_roots": [
+              "bench-plugin-a",
+              "bench-plugin-b==1.0",
+              "bench-plugin-c==1.0"
+            ],
+            "candidate_attempts": 1,
+            "seconds": {
+              "detect": 0.3060349299994414,
+              "find_repair": 0.33183456100232434,
+              "apply": 0.25244585600012215,
+              "verify": 0.12615017899952363
+            },
+            "wall_seconds": 1.0164711510005873,
+            "smoke_test_output": "3.0",
+            "installed_after": {
+              "bench-plugin-a": "2.0",
+              "bench-shared": "3.0",
+              "bench-plugin-c": "1.0",
+              "bench-plugin-b": "1.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          },
+          "uv": {
+            "initially_broken": true,
+            "applied_roots": [
+              "bench-plugin-a",
+              "bench-plugin-b==1.0",
+              "bench-plugin-c==1.0"
+            ],
+            "candidate_attempts": 1,
+            "seconds": {
+              "detect": 0.04133677399659064,
+              "find_repair": 0.008488161998684518,
+              "apply": 0.01254352099931566,
+              "verify": 0.28992810400086455
+            },
+            "wall_seconds": 0.35230200099613285,
+            "smoke_test_output": "3.0",
+            "installed_after": {
+              "bench-plugin-a": "2.0",
+              "bench-plugin-c": "1.0",
+              "bench-shared": "3.0",
+              "bench-plugin-b": "1.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          },
+          "isora": {
+            "initially_broken": true,
+            "applied_roots": [
+              "bench-plugin-a",
+              "bench-plugin-b==1.0",
+              "bench-plugin-c==1.0"
+            ],
+            "candidate_attempts": null,
+            "seconds": {
+              "detect": 0.08603429199865786,
+              "find_repair": 2.24841108200053,
+              "apply": 0.2550313579995418,
+              "verify": 0.12796842199895764
+            },
+            "wall_seconds": 2.7174497849991894,
+            "smoke_test_output": "3.0",
+            "installed_after": {
+              "bench-plugin-a": "2.0",
+              "bench-shared": "3.0",
+              "bench-plugin-c": "1.0",
+              "bench-plugin-b": "1.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          }
+        },
+        {
+          "order": [
+            "uv",
+            "isora",
+            "pip"
+          ],
+          "uv": {
+            "initially_broken": true,
+            "applied_roots": [
+              "bench-plugin-a",
+              "bench-plugin-b==1.0",
+              "bench-plugin-c==1.0"
+            ],
+            "candidate_attempts": 1,
+            "seconds": {
+              "detect": 0.04078264900454087,
+              "find_repair": 0.010020977999374736,
+              "apply": 0.012912618003610987,
+              "verify": 0.29723496500082547
+            },
+            "wall_seconds": 0.36095660900173243,
+            "smoke_test_output": "3.0",
+            "installed_after": {
+              "bench-plugin-a": "2.0",
+              "bench-plugin-c": "1.0",
+              "bench-shared": "3.0",
+              "bench-plugin-b": "1.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          },
+          "isora": {
+            "initially_broken": true,
+            "applied_roots": [
+              "bench-plugin-a",
+              "bench-plugin-b==1.0",
+              "bench-plugin-c==1.0"
+            ],
+            "candidate_attempts": null,
+            "seconds": {
+              "detect": 0.08947055599855958,
+              "find_repair": 2.181570679000288,
+              "apply": 0.3062872500013327,
+              "verify": 0.13455597199936165
+            },
+            "wall_seconds": 2.7118890560013824,
+            "smoke_test_output": "3.0",
+            "installed_after": {
+              "bench-plugin-a": "2.0",
+              "bench-shared": "3.0",
+              "bench-plugin-c": "1.0",
+              "bench-plugin-b": "1.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          },
+          "pip": {
+            "initially_broken": true,
+            "applied_roots": [
+              "bench-plugin-a",
+              "bench-plugin-b==1.0",
+              "bench-plugin-c==1.0"
+            ],
+            "candidate_attempts": 1,
+            "seconds": {
+              "detect": 0.29314590099966154,
+              "find_repair": 0.3468325069989078,
+              "apply": 0.2569322139970609,
+              "verify": 0.13342129300144734
+            },
+            "wall_seconds": 1.0303363929997431,
+            "smoke_test_output": "3.0",
+            "installed_after": {
+              "bench-plugin-a": "2.0",
+              "bench-plugin-c": "1.0",
+              "bench-shared": "3.0",
+              "bench-plugin-b": "1.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          }
+        },
+        {
+          "order": [
+            "isora",
+            "pip",
+            "uv"
+          ],
+          "isora": {
+            "initially_broken": true,
+            "applied_roots": [
+              "bench-plugin-a",
+              "bench-plugin-b==1.0",
+              "bench-plugin-c==1.0"
+            ],
+            "candidate_attempts": null,
+            "seconds": {
+              "detect": 0.08797962000244297,
+              "find_repair": 2.175814481000998,
+              "apply": 0.2575822450016858,
+              "verify": 0.12761184100236278
+            },
+            "wall_seconds": 2.648991660003958,
+            "smoke_test_output": "3.0",
+            "installed_after": {
+              "bench-plugin-a": "2.0",
+              "bench-shared": "3.0",
+              "bench-plugin-c": "1.0",
+              "bench-plugin-b": "1.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          },
+          "pip": {
+            "initially_broken": true,
+            "applied_roots": [
+              "bench-plugin-a",
+              "bench-plugin-b==1.0",
+              "bench-plugin-c==1.0"
+            ],
+            "candidate_attempts": 1,
+            "seconds": {
+              "detect": 0.29492265899898484,
+              "find_repair": 0.3352360429998953,
+              "apply": 0.2657299049969879,
+              "verify": 0.13140386799932458
+            },
+            "wall_seconds": 1.0272978680004599,
+            "smoke_test_output": "3.0",
+            "installed_after": {
+              "bench-plugin-a": "2.0",
+              "bench-shared": "3.0",
+              "bench-plugin-c": "1.0",
+              "bench-plugin-b": "1.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          },
+          "uv": {
+            "initially_broken": true,
+            "applied_roots": [
+              "bench-plugin-a",
+              "bench-plugin-b==1.0",
+              "bench-plugin-c==1.0"
+            ],
+            "candidate_attempts": 1,
+            "seconds": {
+              "detect": 0.03730764600186376,
+              "find_repair": 0.011489265998534393,
+              "apply": 0.012661665001360234,
+              "verify": 0.2987586720046238
+            },
+            "wall_seconds": 0.36022226700151805,
+            "smoke_test_output": "3.0",
+            "installed_after": {
+              "bench-plugin-a": "2.0",
+              "bench-shared": "3.0",
+              "bench-plugin-c": "1.0",
+              "bench-plugin-b": "1.0",
+              "pip": "26.3.1",
+              "isora": "0.1.0.dev0",
+              "packaging": "26.4"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
