@@ -179,7 +179,11 @@ def test_worker_output_never_corrupts_protocol(session):
     try:
         b = w.request("import", module="builtins")
         b.print("hello from worker")
-        assert b.len([1, 2, 3]) == 3 and "hello from worker" in w.stderr_tail()
+        assert b.len([1, 2, 3]) == 3
+        deadline = time.time() + 5  # stderr is drained by a reader thread: wait for it
+        while "hello from worker" not in w.stderr_tail() and time.time() < deadline:
+            time.sleep(0.05)
+        assert "hello from worker" in w.stderr_tail()
     finally:
         w.close()
 
