@@ -102,3 +102,30 @@ def test_local_batch_preserves_order_findings_and_cache(pip, tmp_path):
     with pytest.raises(ResolutionImpossible):
         cached.resolve(["new-app", "old-app<2"])
     assert cached.misses == 3
+
+
+@pytest.mark.parametrize(("neutral", "expected_calls"), [("neutral==1.0", 2), ("neutral>=1", 3)])
+def test_first_valid_only_reuses_pip_solution_for_safe_exact_pins(
+    pip, monkeypatch, neutral, expected_calls
+):
+    from isora.repair import repair_roots
+    from isora.resolver import CachedResolver, Resolution, ResolvedPackage
+
+    roots = ["old-app==1.0", "new-app==1.0", neutral]
+    current = Resolution((), (ResolvedPackage("new-app", "1.0"),), {})
+    actual_resolve = pip.resolve
+    calls = []
+
+    def count(requirements):
+        calls.append(tuple(sorted(requirements)))
+        return actual_resolve(requirements)
+
+    monkeypatch.setattr(pip, "resolve", count)
+    plans = repair_roots(
+        CachedResolver(pip), roots, protected=["new-app"], current=current,
+        first_valid=True, include_partition=False,
+    )  # fmt: skip
+    assert len(plans) == 1 and len(calls) == expected_calls
+    assert plans[0].requirements == ("neutral==1.0" if expected_calls == 2 else neutral,
+                                      "new-app==1.0", "old-app")  # fmt: skip
+    assert plans[0].resolution == actual_resolve(plans[0].requirements)

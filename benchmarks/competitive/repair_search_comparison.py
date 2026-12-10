@@ -15,6 +15,8 @@ import time
 import venv
 from pathlib import Path
 from statistics import median
+from threading import Lock
+from unittest.mock import patch
 
 from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name
@@ -98,16 +100,6 @@ def uv_search(
     raise RuntimeError("no repair within configured edit limit")
 
 
-class CountingPip(PipResolver):
-    def __init__(self, index: IndexConfig) -> None:
-        super().__init__(index)
-        self.calls = 0
-
-    def resolve(self, requirements):
-        self.calls += 1
-        return super().resolve(requirements)
-
-
 def trial(
     label: str,
     uv: str,
@@ -127,16 +119,27 @@ def trial(
                   for r in map(Requirement, roots)),
             {},
         )  # fmt: skip
-        backend = CountingPip(index)
-        start = time.perf_counter()
-        plans = repair_roots(
-            CachedResolver(backend), roots, current=current, protected=protected,
-            include_partition=False, max_changes=edits, first_valid=True,
-        )  # fmt: skip
-        elapsed = time.perf_counter() - start
+        backend = PipResolver(index)
+        calls = 0
+        lock = Lock()
+        original = PipResolver.resolve
+
+        def count_resolve(self, requirements):
+            nonlocal calls
+            with lock:
+                calls += 1
+            return original(self, requirements)
+
+        with patch.object(PipResolver, "resolve", count_resolve):
+            start = time.perf_counter()
+            plans = repair_roots(
+                CachedResolver(backend), roots, current=current, protected=protected,
+                include_partition=False, max_changes=edits, first_valid=True,
+            )  # fmt: skip
+            elapsed = time.perf_counter() - start
         if not plans:
             raise RuntimeError("Isora did not find the fixture repair")
-        result, calls = list(plans[0].requirements), backend.calls
+        result = list(plans[0].requirements)
         assert plans[0].resolution is not None
         pins = plans[0].resolution.pins()
     else:

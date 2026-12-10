@@ -188,20 +188,30 @@ def _descend(
     visit(roots, [], core)
 
 
-def _relaxed_candidate(
-    resolver: Resolver, roots: list[str], protected: set[str], max_changes: int
-) -> tuple[list[str], list[ConstraintChange], Resolution] | None:
-    """Keep original constraints already satisfied by one relaxed resolution."""
-    relaxed: dict[str, str] = {}
+def _relaxable_roots(roots: list[str], protected: set[str]) -> dict[str, str]:
+    relaxed = {}
     for root in roots:
         req = parse_requirement(root)
         if req.specifier and normalize_name(req.name) not in protected:
             relaxed[root] = _rewrite(root, "")
-    if not relaxed:
-        return None
+    return relaxed
 
+
+def _relaxed_candidate(
+    resolver: Resolver,
+    roots: list[str],
+    relaxed: dict[str, str],
+    max_changes: int,
+    prefetched: Resolution | ResolutionError | None,
+    reuse_exact_pins: bool,
+) -> tuple[list[str], list[ConstraintChange], Resolution] | None:
+    """Keep original constraints already satisfied by one relaxed resolution."""
+    if isinstance(prefetched, ResolutionError):
+        return None
+    relaxed_roots = [relaxed.get(root, root) for root in roots]
     try:
-        resolved = resolver.resolve([relaxed.get(root, root) for root in roots])
+        resolved = prefetched if prefetched is not None else resolver.resolve(relaxed_roots)
+        exact_witness = reuse_exact_pins
         candidate = list(roots)
         changes = []
         for i, root in enumerate(roots):
@@ -214,7 +224,17 @@ def _relaxed_candidate(
                 continue
             name = normalize_name(req.name)
             package = resolved.get(name)
-            if package is None or req.specifier.contains(package.version, prereleases=True):
+            if package is None:
+                exact_witness = False
+                continue
+            if req.specifier.contains(package.version, prereleases=True):
+                spec = next(iter(req.specifier))
+                exact_witness &= (
+                    len(req.specifier) == 1
+                    and spec.operator == "=="
+                    and not spec.version.endswith(".*")
+                    and not Version(package.version).is_prerelease
+                )
                 continue
             candidate[i] = relaxed[root]
             changes.append(ConstraintChange(name, _spec(root), "", True))
@@ -224,7 +244,14 @@ def _relaxed_candidate(
             or len({c.package for c in changes}) != len(changes)
         ):
             return None
-        final = resolver.resolve(candidate)
+        if sorted(candidate) == sorted(relaxed_roots):
+            final = resolved
+        elif exact_witness:
+            # Each restored active root pins its already selected stable version.
+            # Markers, extras, selected artifacts and pip's transitive solution stay intact.
+            final = replace(resolved, requirements=tuple(sorted(candidate)))
+        else:
+            final = resolver.resolve(candidate)
     except ResolutionError:
         return None
     return candidate, changes, final
@@ -333,11 +360,31 @@ def repair_roots(
     w = weights or strat.weights
     prot = {normalize_name(p) for p in protected}
     roots = sorted({canonical_requirement(r) for r in roots})
-    try:
-        resolver.resolve(roots)
-        return []
-    except ResolutionImpossible:
-        pass
+    fast = first_valid and strategy == "minimal-change" and limit > 0
+    relaxed = _relaxable_roots(roots, prot) if fast else {}
+    reuse_exact_pins = (
+        bool(relaxed) and isinstance(resolver, CachedResolver) and resolver.batches_local_pip
+    )
+    prefetched: Resolution | ResolutionError | None = None
+    if (
+        relaxed
+        and reuse_exact_pins
+        and isinstance(resolver, CachedResolver)
+        and max_resolves is None
+    ):
+        initial, prefetched = resolver.resolve_local_batch(
+            [roots, [relaxed.get(root, root) for root in roots]]
+        )
+        if isinstance(initial, Resolution):
+            return []
+        if not isinstance(initial, ResolutionImpossible):
+            raise initial
+    else:
+        try:
+            resolver.resolve(roots)
+            return []
+        except ResolutionImpossible:
+            pass
     ref = _reference(resolver, roots, current)
     resolver = _Budgeted(resolver, max_resolves)
     list_versions = getattr(resolver, "versions", None)
@@ -425,8 +472,10 @@ def repair_roots(
 
     if not strat.partition_only:
         try:
-            if first_valid and strategy == "minimal-change" and limit > 0:
-                quick = _relaxed_candidate(resolver, roots, prot, max_changes)
+            if relaxed:
+                quick = _relaxed_candidate(
+                    resolver, roots, relaxed, max_changes, prefetched, reuse_exact_pins
+                )
                 if quick is not None:
                     evaluate(*quick)
                     if plans:

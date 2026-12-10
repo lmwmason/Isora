@@ -128,12 +128,16 @@ def repair(args: argparse.Namespace, out: Out) -> int:
     """``isora repair``."""
     proj = _project(args)
     search_options = _repair_search_options(args)
+    plans = (
+        proj.repair(args.strategy, limit=args.limit, **search_options) if args.first_valid else None
+    )
     rep = proj.check("resolve", explain=not args.first_valid)
     if not rep.has_conflicts:
         msg = "No conflict in the declared requirements; nothing to repair."
         out.emit({"conflict": False, "plans": []}, msg)
         return EXIT_OK
-    plans = proj.repair(args.strategy, limit=args.limit, **search_options)
+    if plans is None:
+        plans = proj.repair(args.strategy, limit=args.limit, **search_options)
     if args.apply is not None:
         if not 1 <= args.apply <= len(plans):
             raise IsoraError(f"--apply {args.apply}: choose a plan between 1 and {len(plans)}")

@@ -221,6 +221,28 @@ def plot_fast_complexity(data: dict) -> None:
         (CHARTS / "repair_complexity_first_valid.svg").write_text(clean + "\n", encoding="utf-8")
 
 
+def plot_first_valid_latency(data: dict) -> None:
+    labels = (("before", "Isora before", BLUE), ("after", "Isora after", TEAL),
+              ("uv_same_shortcut", "uv shortcut", GRAY))  # fmt: skip
+    rows = [
+        (
+            f"{case.split('-')[0]} {'edit' if case.startswith('1-') else 'edits'} / {label}",
+            1000 * median(run[tool]["seconds"] for run in runs),
+            color,
+        )
+        for case, runs in data["cases"].items()
+        for tool, label, color in labels
+    ]
+    chart(
+        "first_valid_latency",
+        "Cold first-valid repair search",
+        f"{data['repetitions']} paired runs per fixture. Identical pins revalidated by pip.",
+        "Median search wall time (ms)",
+        rows,
+        0,
+    )
+
+
 def main() -> None:
     CHARTS.mkdir(parents=True, exist_ok=True)
     checks = json.loads((RESULTS / "competitive_installed_checks_optimized.json").read_text())
@@ -321,6 +343,7 @@ def main() -> None:
         ("installed_repair_comparison.json", plot_installed_repair),
         ("repair_complexity.json", plot_repair_complexity),
         ("repair_search_comparison.json", plot_repair_search),
+        ("first_valid_latency.json", plot_first_valid_latency),
         ("repair_complexity_first_valid.json", plot_fast_complexity),
     ):
         path = RESULTS / filename

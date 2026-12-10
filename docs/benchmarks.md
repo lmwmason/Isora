@@ -457,6 +457,48 @@ Use the same CPython 3.12 and uv 0.13.13 setup as the installed-workload
 comparison. The optional pip wheel is pip 26.3.1 and enables the preinstalled
 4-edit case. [Raw search times, resolver counts and verified pins](../benchmarks/results/repair_search_comparison.json).
 
+### Faster first-valid search on a local wheelhouse
+
+The fast path can run the initial and relaxed pip resolutions together for
+local find-links directories. A relaxed solution can serve as a validation
+witness for the final requirements when the only restored active constraints
+are exact pins on the stable versions pip already selected. The shortcut
+preserves markers, extras, selected artifacts and dependency edges. Range pins
+and other cases without that witness use the normal resolver. The apply step
+still resolves the edited manifest.
+
+These are five paired runs per fixture with separate cold Isora processes,
+the same local wheels, and pip 26.3.1. The before build is commit `96294df`.
+Every run in the benchmark independently re-resolved the returned plan with
+pip after timing, and all selected pins and changed roots matched.
+
+| Required edits | Isora before | Isora after | uv with same shortcut |
+| --- | ---: | ---: | ---: |
+| 1 | 526 ms | 338 ms | 28 ms |
+| 3 | 772 ms | 336 ms | 29 ms |
+| 4 | 776 ms | 340 ms | 28 ms |
+
+With four edits, the median search time fell by **56%** and pip resolution
+calls fell from **3 to 2**. The single-edit case also used two calls before the
+change, so its improvement comes from combining independent subprocess runs.
+The measured interval covers repair search, including candidate validation.
+It excludes environment setup, installation, and the independent benchmark
+cross-check.
+
+![Cold repair search shows lower Isora latency on all three fixtures, with uv remaining fastest.](charts/first_valid_latency.png)
+
+Use the same tool versions as the previous offline suite. Build and install
+the baseline and optimized Isora wheels in separate environments. Run the
+driver from the optimized environment with uv on PATH.
+
+```bash
+"$optimized_python" benchmarks/competitive/first_valid_latency.py \
+  --baseline-python "$baseline_python" --out benchmarks/results/first_valid_latency.json
+python benchmarks/plot_competitive.py
+```
+
+[Raw timings, resolver calls and returned pins](../benchmarks/results/first_valid_latency.json).
+
 ## Version isolation against Depfix
 
 Each tool ran each workload in a fresh CPython 3.12.14 host process, using

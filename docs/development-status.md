@@ -4,6 +4,10 @@ Last updated: 2026-12-10. Resume here.
 
 ## Verified locally (Linux x86_64, CPython 3.13 dev venv; NumPy demo on CPython 3.12)
 
+* Cold first-valid optimization for local wheels: parallel pip probes and safe
+  reuse of exact selected pins cut the four-edit search median from 776 ms to
+  340 ms on paired fixtures. uv still led the same-shortcut control.
+  [Paired timings and chart](benchmarks.md#faster-first-valid-search-on-a-local-wheelhouse).
 * First-valid repair and multi-edit search: equivalent requirement states
   are visited once during deeper ranking. The opt-in shortcut validated
   up to 16 edits in the synthetic sweep. Isora led the uv enumeration
