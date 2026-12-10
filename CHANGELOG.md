@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `uv.lock` forks: a lock with several versions of one package now produces a diagnostic instead of
+  silently keeping the last entry.
+- README: capabilities and limits of the resolver, above the benchmarks.
+
 ## 0.1.0 (2026-12-10)
 
 - Optional native components (not in the PyPI wheel; build from `benchmarks/competitive/`):

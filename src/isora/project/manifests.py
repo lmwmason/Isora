@@ -274,6 +274,7 @@ def read_uv_lock(text: str, source: str = "uv.lock") -> Manifest:
         return man
     man.requires_python = data.get("requires-python")
     pkgs: dict[str, ResolvedPackage] = {}
+    forked: set[str] = set()
     roots: list[str] = []
     for p in data.get("package", []):
         name = normalize_name(p["name"])
@@ -290,8 +291,16 @@ def read_uv_lock(text: str, source: str = "uv.lock") -> Manifest:
             extras = f"[{','.join(d['extra'])}]" if d.get("extra") else ""
             mk = f" ; {d['marker']}" if d.get("marker") else ""
             requires.append(f"{d['name']}{extras}{mk}")
+        if name in pkgs:
+            forked.add(name)
         pkgs[name] = ResolvedPackage(name, str(p.get("version", "")), tuple(requires))
     man.requirements = sorted(set(roots))
+    if forked:
+        # shortcut: one version per package for forked locks, upgrade with universal resolution
+        man.diagnostics.append(
+            f"{source}: forked lock with several versions of {', '.join(sorted(forked))}; "
+            "only the last entry of each is used"
+        )
     man.resolution = Resolution(
         tuple(man.requirements), tuple(_reachable(pkgs, roots, _env()).values()), _env()
     )

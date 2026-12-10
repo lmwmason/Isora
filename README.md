@@ -159,6 +159,33 @@ from isora.resolver import RemoteResolver
 print(RemoteResolver(cache="~/.cache/isora-remote").resolve(["fastapi", "httpx"]).pins())
 ```
 
+## What the resolver can and cannot do
+
+Isora has two resolution paths. **The general path delegates to pip** (`pip install --dry-run
+--report`), so markers, extras, constraints and index handling are pip's, and Isora's conflict
+explanations and repairs are built on pip's results. Isora's own backtracking resolvers
+(`WheelhouseResolver`, `IndexResolver`, and the optional native resolver) are limited to wheels
+for a single target environment. None of them is claimed to be as capable as pip, uv or Poetry.
+
+| Feature | Status |
+|---|---|
+| Environment markers | Supported. Evaluated for the chosen interpreter, by pip or by Isora's resolvers |
+| Extras | Supported, including extras added later to an already pinned package |
+| `Requires-Python` | Supported (filters wheels and candidate releases) |
+| Dependency groups (PEP 735) | Read from `pyproject.toml`, including `include-group` and cycle detection |
+| `requirements.txt`, `poetry.lock`, `pyproject.toml` | Read, with `-r` and `-c` for requirements files |
+| `uv.lock` | Read as exact pins only. **Forked locks keep one version per package**, and Isora reports a diagnostic instead of hiding it |
+| Forked or universal resolution across marker combinations | **Not supported.** Isora resolves one interpreter and one marker environment at a time, so conflicts that exist only in one fork cannot be reproduced or explained |
+| Source distributions and builds | Not evaluated. The library refuses source builds unless you allow them |
+| Direct URL requirements | Rejected by the wheelhouse and native resolvers. pip handles them in the general path |
+| uv or Poetry specific semantics (overrides, sources, index pinning) | Not modelled |
+
+How it is tested: unit tests for the resolvers (markers, extras, cycles, backtracking, late
+conflicts), pip-parity integration tests, and brute-force comparison for conflict explanation,
+repair and partitioning on small generated cases. There is **no large differential suite against
+pip, uv or Poetry**, so equivalence with them is checked only on the cases listed in
+[docs/benchmarks.md](docs/benchmarks.md).
+
 ## Benchmarks
 
 Every figure below is a median from one Linux x86-64 machine, comparing Isora with the tool
@@ -223,16 +250,14 @@ intervals: [docs/benchmark-results.md](https://github.com/lmwmason/Isora/blob/ma
 * A validated repair is not a tested repair. Application behavior was checked only for the
   Boto3 and FastAPI examples.
 
-## Limits you should know
+## Other limits
 
 * Results are metadata-based. A validated repair is not a tested repair; use `isora verify`.
 * Resolution is for the interpreter you choose (`python=`/`--python`), from your index (or
-  `find-links` with `--offline`). Sdist-only dependencies are not evaluated by the corpus
-  protocol; the library itself refuses source builds unless you allow them.
-* Tested on Linux with Python 3.13 (and 3.12 for the NumPy demonstration). Python 3.10 to 3.14,
-  macOS and Windows: the test suite passes on Ubuntu, macOS and Windows with Python 3.10-3.14
-  in CI (private repo, default selection; no network tests or benchmarks there). Shared memory is
-  not used on Windows.
+  `find-links` with `--offline`).
+* Linux with Python 3.13 is the primary platform (3.12 for the NumPy demonstration). The test
+  suite runs in CI on Ubuntu, macOS and Windows with Python 3.10 to 3.14, without network tests
+  or benchmarks. Shared memory is not used on Windows.
 * Real-world conflicts in the corpus were pairwise; higher-order conflict handling is validated
   on synthetic cases only.
 

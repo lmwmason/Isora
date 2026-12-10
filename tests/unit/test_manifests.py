@@ -190,3 +190,14 @@ def test_installed_metadata_matches_standard_parser(tmp_path, monkeypatch, summa
     assert package.version == dist.version
     assert package.requires == tuple(dist.requires or ())
     assert package.requires_python == dist.metadata["Requires-Python"]
+
+
+def test_uv_lock_reports_forked_versions_instead_of_hiding_them():
+    text = (
+        '[[package]]\nname="app"\nversion="0.1"\nsource={virtual="."}\n'
+        '[package.metadata]\nrequires-dist=[{name="lib"}]\n'
+        '[[package]]\nname="lib"\nversion="2.0"\n'
+        '[[package]]\nname="lib"\nversion="1.0"\n'
+    )
+    m = read_uv_lock(text)
+    assert any("forked lock" in d and "lib" in d for d in m.diagnostics)
