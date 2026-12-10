@@ -13,7 +13,7 @@ conflict, plans the smallest validated repair, verifies it in a separate environ
 single environment can satisfy everything, partitions the requirements into the fewest consistent
 environments and lets you run them side by side.
 
-> Status: alpha (`0.1.0a2`). Everything marked
+> Status: first release (`0.1.0`); the API may still change. Everything marked
 > *implemented* is covered by tests here. What was and was not measured is in
 > [docs/benchmarks.md](https://github.com/lmwmason/Isora/blob/main/docs/benchmarks.md); read its "Status of the ten required suites" first.
 
@@ -31,7 +31,7 @@ Scope, charts and the cases where uv is ahead are in [Benchmarks](#benchmarks).
 ## Try it in one minute
 
 ```bash
-pip install --pre isora       # alpha release; or from a checkout: pip install .
+pip install isora             # or from a checkout: pip install .
 python examples/conflict-demo/make_demo.py /tmp/demo     # local wheels, no network
 isora explain   --project /tmp/demo     # why it conflicts, with causal chains
 isora repair    --project /tmp/demo     # ranked, resolver-validated fixes; changes nothing

@@ -13,7 +13,7 @@ license-files = ["LICENSE"]
 authors = [{ name = "just_grassy" }]
 keywords = ["dependency-conflict", "resolutionimpossible", "pip", "dependency-resolution", "dependency-repair", "requirements", "partitioning", "impact-analysis"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",

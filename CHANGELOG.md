@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 (2026-12-10)
 
 - Optional native components (not in the PyPI wheel; build from `benchmarks/competitive/`):
   `isora-remote-resolve` (live-PyPI resolution with an HTTP-aware cache, used through
