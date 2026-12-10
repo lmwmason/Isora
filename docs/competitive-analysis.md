@@ -35,7 +35,7 @@ official documentation before it is relied on in public material.
 - Measure overlapping tools against Isora on the same workloads (see
   `docs/development-status.md`, benchmark tasks).
 
-## Measured comparisons (this repository, 2026-11-30)
+## Measured comparisons (November–December 2026)
 
 Details, protocol and caveats: [benchmarks.md](benchmarks.md); numbers:
 [benchmark-results.md](benchmark-results.md).
@@ -52,5 +52,12 @@ Details, protocol and caveats: [benchmarks.md](benchmarks.md); numbers:
 * **Runtime vs a hand-rolled subprocess RPC**: Isora is several times slower per call.
 * **pyisolate**: warm scalar RPC measured on an offline two-version workload. See
   [the runtime comparison](benchmarks.md#warm-scalar-rpc-against-pyisolate).
-* **Not compared**: depfix, comfy-env, Dependabot,
+* **Installed checks**: Isora, pip, uv and pipdeptree agreed with all 12 labeled fixtures.
+  uv and pipdeptree had lower CLI latency than Isora. See the
+  [installed-check comparison](benchmarks.md#competitive-checks-on-installed-environments).
+* **Depfix**: both tools passed the pure-Python fixture and the Boto3/Botocore
+  workload. With its default configuration, Depfix rejected the second native
+  NumPy version in one process. See the
+  [version isolation comparison](benchmarks.md#version-isolation-against-depfix).
+* **Not compared**: comfy-env, Dependabot,
   Renovate; these remain documentation-level statements only.

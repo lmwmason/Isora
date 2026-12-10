@@ -1,0 +1,1554 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+  "tools": {
+    "isora": "isora 0.1.0.dev0",
+    "uv": "uv 0.13.13 (x86_64-unknown-linux-gnu)",
+    "pipdeptree": "4.2.0",
+    "pip": "26.3.1"
+  },
+  "fixtures": {
+    "lib1": [
+      "bench-lib",
+      "1.5",
+      []
+    ],
+    "lib2": [
+      "bench-lib",
+      "2.0",
+      []
+    ],
+    "range": [
+      "bench-range",
+      "1.0",
+      [
+        "bench-lib>=1,<2"
+      ]
+    ],
+    "exact": [
+      "bench-exact",
+      "1.0",
+      [
+        "bench-lib==2"
+      ]
+    ],
+    "inactive": [
+      "bench-inactive",
+      "1.0",
+      [
+        "bench-lib; python_version < '3.0'"
+      ]
+    ],
+    "active": [
+      "bench-active",
+      "1.0",
+      [
+        "bench-lib; python_version >= '3.0'"
+      ]
+    ],
+    "optional": [
+      "bench-optional",
+      "1.0",
+      [
+        "bench-lib; extra == \"fast\""
+      ]
+    ],
+    "top": [
+      "bench-top",
+      "1.0",
+      [
+        "bench-range==1"
+      ]
+    ]
+  },
+  "repetitions": 5,
+  "order_seed": 1234,
+  "cases": [
+    {
+      "case": "compatible-range",
+      "packages": [
+        "range",
+        "lib1"
+      ],
+      "expected": "healthy",
+      "runs": [
+        {
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.43257492699922295,
+            "exit_code": 0,
+            "output": "No broken requirements found."
+          },
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.009597448999556946,
+            "exit_code": 0,
+            "output": "Using Python 3.12.14 environment at: venv\nChecked 5 packages in 0.42ms\nAll installed packages are compatible"
+          },
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.17956367100123316,
+            "exit_code": 0,
+            "output": "{\n  \"diagnostics\": [],\n  \"explanation\": null,\n  \"findings\": [],\n  \"has_conflicts\": false,\n  \"origin\": \"installed\",\n  \"schema\": \"isora.check/1\"\n}"
+          },
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.05880111499936902,
+            "exit_code": 0,
+            "output": "bench-range==1.0\n\u2514\u2500\u2500 bench-lib [required: >=1,<2, installed: 1.5]\nisora==0.1.0.dev0\n\u2514\u2500\u2500 packaging [required: >=23.2, installed: 26.4]\npip==26.3.1"
+          }
+        },
+        {
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.20630795900069643,
+            "exit_code": 0
+          },
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.07549097099763458,
+            "exit_code": 0
+          },
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.0066052949987351894,
+            "exit_code": 0
+          },
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.11894673699862324,
+            "exit_code": 0
+          }
+        },
+        {
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.008988887999294093,
+            "exit_code": 0
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.1782028599991463,
+            "exit_code": 0
+          },
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.06805889799943543,
+            "exit_code": 0
+          },
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.11771869500080356,
+            "exit_code": 0
+          }
+        },
+        {
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.07025972399787861,
+            "exit_code": 0
+          },
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.010156559001188725,
+            "exit_code": 0
+          },
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.12010970800110954,
+            "exit_code": 0
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.18055852300312836,
+            "exit_code": 0
+          }
+        },
+        {
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.07265719999850262,
+            "exit_code": 0
+          },
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.008565140997234266,
+            "exit_code": 0
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.15793863799990504,
+            "exit_code": 0
+          },
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.12702411400096025,
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    {
+      "case": "incompatible-range",
+      "packages": [
+        "range",
+        "lib2"
+      ],
+      "expected": "broken",
+      "runs": [
+        {
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.4033538449984917,
+            "exit_code": 1,
+            "output": "bench-range 1.0 has requirement bench-lib<2,>=1, but you have bench-lib 2.0."
+          },
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.010048247000668198,
+            "exit_code": 1,
+            "output": "Using Python 3.12.14 environment at: venv\nChecked 5 packages in 0.64ms\nFound 1 incompatibility\nThe package `bench-range` requires `bench-lib>=1,<2`, but `2.0` is installed"
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.1683902019976813,
+            "exit_code": 1,
+            "output": "{\n  \"diagnostics\": [],\n  \"explanation\": null,\n  \"findings\": [\n    {\n      \"kind\": \"conflict\",\n      \"level\": \"metadata-conflict\",\n      \"message\": \"bench-range==1.0 requires bench-lib<2,>=1 but bench-lib==2.0 is present\",\n      \"package\": \"bench-lib\"\n    }\n  ],\n  \"has_conflicts\": true,\n  \"origin\": \"installed\",\n  \"schema\": \"isora.check/1\"\n}"
+          },
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.05907181500151637,
+            "exit_code": 1,
+            "output": "bench-range==1.0\n\u2514\u2500\u2500 bench-lib [required: >=1,<2, installed: 2.0]\nisora==0.1.0.dev0\n\u2514\u2500\u2500 packaging [required: >=23.2, installed: 26.4]\npip==26.3.1\n\nWarning: dependency problems found:\n* bench-range==1.0\n  - bench-lib [required: >=1,<2, installed: 2.0]\n------------------------------------------------------------------------"
+          }
+        },
+        {
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.06149338899922441,
+            "exit_code": 1
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.11367627000072389,
+            "exit_code": 1
+          },
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.009509723000519443,
+            "exit_code": 1
+          },
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.16106877399943187,
+            "exit_code": 1
+          }
+        },
+        {
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.0728400860025431,
+            "exit_code": 1
+          },
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.18352030499954708,
+            "exit_code": 1
+          },
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.007239764996484155,
+            "exit_code": 1
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.10987883399866405,
+            "exit_code": 1
+          }
+        },
+        {
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.007521899999119341,
+            "exit_code": 1
+          },
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.06946170099763549,
+            "exit_code": 1
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.10678480900241993,
+            "exit_code": 1
+          },
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.1717091669997899,
+            "exit_code": 1
+          }
+        },
+        {
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.19554212300135987,
+            "exit_code": 1
+          },
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.06521792000057758,
+            "exit_code": 1
+          },
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.008177924999472452,
+            "exit_code": 1
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.11348814000302809,
+            "exit_code": 1
+          }
+        }
+      ]
+    },
+    {
+      "case": "missing-direct",
+      "packages": [
+        "range"
+      ],
+      "expected": "broken",
+      "runs": [
+        {
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.008112335999612696,
+            "exit_code": 1,
+            "output": "Using Python 3.12.14 environment at: venv\nChecked 4 packages in 0.31ms\nFound 1 incompatibility\nThe package `bench-range` requires `bench-lib>=1,<2`, but it's not installed"
+          },
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.06566657499934081,
+            "exit_code": 1,
+            "output": "bench-range==1.0\n\u2514\u2500\u2500 bench-lib [required: >=1,<2, installed: ?]\nisora==0.1.0.dev0\n\u2514\u2500\u2500 packaging [required: >=23.2, installed: 26.4]\npip==26.3.1\n\nWarning: dependency problems found:\n* bench-range==1.0\n  - bench-lib [required: >=1,<2, installed: ?]\n------------------------------------------------------------------------"
+          },
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.43120705100227497,
+            "exit_code": 1,
+            "output": "bench-range 1.0 requires bench-lib, which is not installed."
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.19374968400006765,
+            "exit_code": 1,
+            "output": "{\n  \"diagnostics\": [],\n  \"explanation\": null,\n  \"findings\": [\n    {\n      \"kind\": \"missing\",\n      \"level\": \"metadata-conflict\",\n      \"message\": \"bench-range==1.0 requires bench-lib>=1,<2 but it is not present\",\n      \"package\": \"bench-lib\"\n    }\n  ],\n  \"has_conflicts\": true,\n  \"origin\": \"installed\",\n  \"schema\": \"isora.check/1\"\n}"
+          }
+        },
+        {
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.1414788129986846,
+            "exit_code": 1
+          },
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.07081605499843135,
+            "exit_code": 1
+          },
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.19283463600004325,
+            "exit_code": 1
+          },
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.009535719000268728,
+            "exit_code": 1
+          }
+        },
+        {
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.16968290899967542,
+            "exit_code": 1
+          },
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.060008394000760745,
+            "exit_code": 1
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.1421707890003745,
+            "exit_code": 1
+          },
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.008994857998914085,
+            "exit_code": 1
+          }
+        },
+        {
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.19850770099947113,
+            "exit_code": 1
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.12926867900023353,
+            "exit_code": 1
+          },
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.00976651199744083,
+            "exit_code": 1
+          },
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.0708308230023249,
+            "exit_code": 1
+          }
+        },
+        {
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.009821614999964368,
+            "exit_code": 1
+          },
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.15868590299942298,
+            "exit_code": 1
+          },
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.06874435300051118,
+            "exit_code": 1
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.1330151219990512,
+            "exit_code": 1
+          }
+        }
+      ]
+    },
+    {
+      "case": "exact-match",
+      "packages": [
+        "exact",
+        "lib2"
+      ],
+      "expected": "healthy",
+      "runs": [
+        {
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.1872036320019106,
+            "exit_code": 0,
+            "output": "{\n  \"diagnostics\": [],\n  \"explanation\": null,\n  \"findings\": [],\n  \"has_conflicts\": false,\n  \"origin\": \"installed\",\n  \"schema\": \"isora.check/1\"\n}"
+          },
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.06285992999983137,
+            "exit_code": 0,
+            "output": "bench-exact==1.0\n\u2514\u2500\u2500 bench-lib [required: ==2, installed: 2.0]\nisora==0.1.0.dev0\n\u2514\u2500\u2500 packaging [required: >=23.2, installed: 26.4]\npip==26.3.1"
+          },
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.009674691998952767,
+            "exit_code": 0,
+            "output": "Using Python 3.12.14 environment at: venv\nChecked 5 packages in 0.50ms\nAll installed packages are compatible"
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.40595088099871646,
+            "exit_code": 0,
+            "output": "No broken requirements found."
+          }
+        },
+        {
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.16958324299775995,
+            "exit_code": 0
+          },
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.009331722001661547,
+            "exit_code": 0
+          },
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.10361998900043545,
+            "exit_code": 0
+          },
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.07559680399936042,
+            "exit_code": 0
+          }
+        },
+        {
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.08372016199791688,
+            "exit_code": 0
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.17401764300302602,
+            "exit_code": 0
+          },
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.00859698199928971,
+            "exit_code": 0
+          },
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.09054691300116247,
+            "exit_code": 0
+          }
+        },
+        {
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.05948757199803367,
+            "exit_code": 0
+          },
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.007800458999554394,
+            "exit_code": 0
+          },
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.08890285600136849,
+            "exit_code": 0
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.18834502599929692,
+            "exit_code": 0
+          }
+        },
+        {
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.008676839002873749,
+            "exit_code": 0
+          },
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.05040109099718393,
+            "exit_code": 0
+          },
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.08001005099868053,
+            "exit_code": 0
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.13235055500263115,
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    {
+      "case": "exact-mismatch",
+      "packages": [
+        "exact",
+        "lib1"
+      ],
+      "expected": "broken",
+      "runs": [
+        {
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.3407622260019707,
+            "exit_code": 1,
+            "output": "bench-exact 1.0 has requirement bench-lib==2, but you have bench-lib 1.5."
+          },
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.04666061300304136,
+            "exit_code": 1,
+            "output": "bench-exact==1.0\n\u2514\u2500\u2500 bench-lib [required: ==2, installed: 1.5]\nisora==0.1.0.dev0\n\u2514\u2500\u2500 packaging [required: >=23.2, installed: 26.4]\npip==26.3.1\n\nWarning: dependency problems found:\n* bench-exact==1.0\n  - bench-lib [required: ==2, installed: 1.5]\n------------------------------------------------------------------------"
+          },
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.008829577000142308,
+            "exit_code": 1,
+            "output": "Using Python 3.12.14 environment at: venv\nChecked 5 packages in 0.33ms\nFound 1 incompatibility\nThe package `bench-exact` requires `bench-lib==2`, but `1.5` is installed"
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.1412865470010729,
+            "exit_code": 1,
+            "output": "{\n  \"diagnostics\": [],\n  \"explanation\": null,\n  \"findings\": [\n    {\n      \"kind\": \"conflict\",\n      \"level\": \"metadata-conflict\",\n      \"message\": \"bench-exact==1.0 requires bench-lib==2 but bench-lib==1.5 is present\",\n      \"package\": \"bench-lib\"\n    }\n  ],\n  \"has_conflicts\": true,\n  \"origin\": \"installed\",\n  \"schema\": \"isora.check/1\"\n}"
+          }
+        },
+        {
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.05225393400178291,
+            "exit_code": 1
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.08221035600217874,
+            "exit_code": 1
+          },
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.17942496099931304,
+            "exit_code": 1
+          },
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.009043349000421586,
+            "exit_code": 1
+          }
+        },
+        {
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.008928344999731053,
+            "exit_code": 1
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.1345664399996167,
+            "exit_code": 1
+          },
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.12315930999830016,
+            "exit_code": 1
+          },
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.04929710100259399,
+            "exit_code": 1
+          }
+        },
+        {
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.0092924269993091,
+            "exit_code": 1
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.07630927699938184,
+            "exit_code": 1
+          },
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.05259101800038479,
+            "exit_code": 1
+          },
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.14233675699870219,
+            "exit_code": 1
+          }
+        },
+        {
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.04918249500042293,
+            "exit_code": 1
+          },
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.11981065699728788,
+            "exit_code": 1
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.0744958739996946,
+            "exit_code": 1
+          },
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.008872301001247251,
+            "exit_code": 1
+          }
+        }
+      ]
+    },
+    {
+      "case": "inactive-marker",
+      "packages": [
+        "inactive"
+      ],
+      "expected": "healthy",
+      "runs": [
+        {
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.05276037300063763,
+            "exit_code": 0,
+            "output": "bench-inactive==1.0\nisora==0.1.0.dev0\n\u2514\u2500\u2500 packaging [required: >=23.2, installed: 26.4]\npip==26.3.1"
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.29568493199985824,
+            "exit_code": 0,
+            "output": "No broken requirements found."
+          },
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.008377823000046192,
+            "exit_code": 0,
+            "output": "Using Python 3.12.14 environment at: venv\nChecked 4 packages in 0.36ms\nAll installed packages are compatible"
+          },
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.1196710570002324,
+            "exit_code": 0,
+            "output": "{\n  \"diagnostics\": [],\n  \"explanation\": null,\n  \"findings\": [],\n  \"has_conflicts\": false,\n  \"origin\": \"installed\",\n  \"schema\": \"isora.check/1\"\n}"
+          }
+        },
+        {
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.08115901799828862,
+            "exit_code": 0
+          },
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.044468608997703996,
+            "exit_code": 0
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.12433261000114726,
+            "exit_code": 0
+          },
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.008513395998306805,
+            "exit_code": 0
+          }
+        },
+        {
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.007449308002833277,
+            "exit_code": 0
+          },
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.08763871400151402,
+            "exit_code": 0
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.13108772900159238,
+            "exit_code": 0
+          },
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.05070576800062554,
+            "exit_code": 0
+          }
+        },
+        {
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.1222900109969487,
+            "exit_code": 0
+          },
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.07755508899936103,
+            "exit_code": 0
+          },
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.007497067999793217,
+            "exit_code": 0
+          },
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.05409625999891432,
+            "exit_code": 0
+          }
+        },
+        {
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.09000776700122515,
+            "exit_code": 0
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.14232858999821474,
+            "exit_code": 0
+          },
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.008691611998074222,
+            "exit_code": 0
+          },
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.05618828799924813,
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    {
+      "case": "active-marker-missing",
+      "packages": [
+        "active"
+      ],
+      "expected": "broken",
+      "runs": [
+        {
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.049768607001169585,
+            "exit_code": 1,
+            "output": "bench-active==1.0\n\u2514\u2500\u2500 bench-lib [required: Any, installed: ?]\nisora==0.1.0.dev0\n\u2514\u2500\u2500 packaging [required: >=23.2, installed: 26.4]\npip==26.3.1\n\nWarning: dependency problems found:\n* bench-active==1.0\n  - bench-lib [required: Any, installed: ?]\n------------------------------------------------------------------------"
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.12394557500010706,
+            "exit_code": 1,
+            "output": "{\n  \"diagnostics\": [],\n  \"explanation\": null,\n  \"findings\": [\n    {\n      \"kind\": \"missing\",\n      \"level\": \"metadata-conflict\",\n      \"message\": \"bench-active==1.0 requires bench-lib; python_version >= '3.0' but it is not present\",\n      \"package\": \"bench-lib\"\n    }\n  ],\n  \"has_conflicts\": true,\n  \"origin\": \"installed\",\n  \"schema\": \"isora.check/1\"\n}"
+          },
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.3001822660007747,
+            "exit_code": 1,
+            "output": "bench-active 1.0 requires bench-lib, which is not installed."
+          },
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.008765672999288654,
+            "exit_code": 1,
+            "output": "Using Python 3.12.14 environment at: venv\nChecked 4 packages in 0.41ms\nFound 1 incompatibility\nThe package `bench-active` requires `bench-lib ; python_full_version >= '3'`, but it's not installed"
+          }
+        },
+        {
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.08486227299727034,
+            "exit_code": 1
+          },
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.009160831999906804,
+            "exit_code": 1
+          },
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.05558317199756857,
+            "exit_code": 1
+          },
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.12331603599886876,
+            "exit_code": 1
+          }
+        },
+        {
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.12145880900061456,
+            "exit_code": 1
+          },
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.06757366500096396,
+            "exit_code": 1
+          },
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.007087567999406019,
+            "exit_code": 1
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.09021949700036203,
+            "exit_code": 1
+          }
+        },
+        {
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.12391158699756488,
+            "exit_code": 1
+          },
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.00820247699812171,
+            "exit_code": 1
+          },
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.13647973199840635,
+            "exit_code": 1
+          },
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.04706005900152377,
+            "exit_code": 1
+          }
+        },
+        {
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.008320656001160387,
+            "exit_code": 1
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.08545709399913903,
+            "exit_code": 1
+          },
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.05495552700085682,
+            "exit_code": 1
+          },
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.12511671999891405,
+            "exit_code": 1
+          }
+        }
+      ]
+    },
+    {
+      "case": "inactive-extra",
+      "packages": [
+        "optional"
+      ],
+      "expected": "healthy",
+      "runs": [
+        {
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.14502610199997434,
+            "exit_code": 0,
+            "output": "{\n  \"diagnostics\": [],\n  \"explanation\": null,\n  \"findings\": [],\n  \"has_conflicts\": false,\n  \"origin\": \"installed\",\n  \"schema\": \"isora.check/1\"\n}"
+          },
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.059119335001014406,
+            "exit_code": 0,
+            "output": "bench-optional==1.0\nisora==0.1.0.dev0\n\u2514\u2500\u2500 packaging [required: >=23.2, installed: 26.4]\npip==26.3.1"
+          },
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.009831675000896212,
+            "exit_code": 0,
+            "output": "Using Python 3.12.14 environment at: venv\nChecked 4 packages in 0.44ms\nAll installed packages are compatible"
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.3388644270016812,
+            "exit_code": 0,
+            "output": "No broken requirements found."
+          }
+        },
+        {
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.10706950099847745,
+            "exit_code": 0
+          },
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.06930003199886414,
+            "exit_code": 0
+          },
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.007883644000685308,
+            "exit_code": 0
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.13495664400034002,
+            "exit_code": 0
+          }
+        },
+        {
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.1373683380006696,
+            "exit_code": 0
+          },
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.08800524999969639,
+            "exit_code": 0
+          },
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.007177956998930313,
+            "exit_code": 0
+          },
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.056546879997767974,
+            "exit_code": 0
+          }
+        },
+        {
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.008542919000319671,
+            "exit_code": 0
+          },
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.06715378399894689,
+            "exit_code": 0
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.15881456400165916,
+            "exit_code": 0
+          },
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.0820139810020919,
+            "exit_code": 0
+          }
+        },
+        {
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.007179886000812985,
+            "exit_code": 0
+          },
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.05348201000015251,
+            "exit_code": 0
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.13327949300219188,
+            "exit_code": 0
+          },
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.09868924600232276,
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    {
+      "case": "transitive-compatible",
+      "packages": [
+        "top",
+        "range",
+        "lib1"
+      ],
+      "expected": "healthy",
+      "runs": [
+        {
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.0680162989992823,
+            "exit_code": 0,
+            "output": "bench-top==1.0\n\u2514\u2500\u2500 bench-range [required: ==1, installed: 1.0]\n    \u2514\u2500\u2500 bench-lib [required: >=1,<2, installed: 1.5]\nisora==0.1.0.dev0\n\u2514\u2500\u2500 packaging [required: >=23.2, installed: 26.4]\npip==26.3.1"
+          },
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.14198368999859667,
+            "exit_code": 0,
+            "output": "{\n  \"diagnostics\": [],\n  \"explanation\": null,\n  \"findings\": [],\n  \"has_conflicts\": false,\n  \"origin\": \"installed\",\n  \"schema\": \"isora.check/1\"\n}"
+          },
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.007755852999252966,
+            "exit_code": 0,
+            "output": "Using Python 3.12.14 environment at: venv\nChecked 6 packages in 0.51ms\nAll installed packages are compatible"
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.34313026100062416,
+            "exit_code": 0,
+            "output": "No broken requirements found."
+          }
+        },
+        {
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.09310042699871701,
+            "exit_code": 0
+          },
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.05197243800284923,
+            "exit_code": 0
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.13552173399875755,
+            "exit_code": 0
+          },
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.009418431000085548,
+            "exit_code": 0
+          }
+        },
+        {
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.05345777500042459,
+            "exit_code": 0
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.13537470199662494,
+            "exit_code": 0
+          },
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.00863813000250957,
+            "exit_code": 0
+          },
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.08884214700083248,
+            "exit_code": 0
+          }
+        },
+        {
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.0582966120018682,
+            "exit_code": 0
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.14036126000064542,
+            "exit_code": 0
+          },
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.009257945999706862,
+            "exit_code": 0
+          },
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.11040412799775368,
+            "exit_code": 0
+          }
+        },
+        {
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.009309441000368679,
+            "exit_code": 0
+          },
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.047410021998075536,
+            "exit_code": 0
+          },
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.09309081899846205,
+            "exit_code": 0
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.14110319300016272,
+            "exit_code": 0
+          }
+        }
+      ]
+    },
+    {
+      "case": "transitive-incompatible",
+      "packages": [
+        "top",
+        "range",
+        "lib2"
+      ],
+      "expected": "broken",
+      "runs": [
+        {
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.15464022400192334,
+            "exit_code": 1,
+            "output": "{\n  \"diagnostics\": [],\n  \"explanation\": null,\n  \"findings\": [\n    {\n      \"kind\": \"conflict\",\n      \"level\": \"metadata-conflict\",\n      \"message\": \"bench-range==1.0 requires bench-lib<2,>=1 but bench-lib==2.0 is present\",\n      \"package\": \"bench-lib\"\n    }\n  ],\n  \"has_conflicts\": true,\n  \"origin\": \"installed\",\n  \"schema\": \"isora.check/1\"\n}"
+          },
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.05536849900090601,
+            "exit_code": 1,
+            "output": "bench-top==1.0\n\u2514\u2500\u2500 bench-range [required: ==1, installed: 1.0]\n    \u2514\u2500\u2500 bench-lib [required: >=1,<2, installed: 2.0]\nisora==0.1.0.dev0\n\u2514\u2500\u2500 packaging [required: >=23.2, installed: 26.4]\npip==26.3.1\n\nWarning: dependency problems found:\n* bench-range==1.0\n  - bench-lib [required: >=1,<2, installed: 2.0]\n------------------------------------------------------------------------"
+          },
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.00688296099906438,
+            "exit_code": 1,
+            "output": "Using Python 3.12.14 environment at: venv\nChecked 6 packages in 0.46ms\nFound 1 incompatibility\nThe package `bench-range` requires `bench-lib>=1,<2`, but `2.0` is installed"
+          },
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.3179780860009487,
+            "exit_code": 1,
+            "output": "bench-range 1.0 has requirement bench-lib<2,>=1, but you have bench-lib 2.0."
+          }
+        },
+        {
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.008396689001529012,
+            "exit_code": 1
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.09840188100133673,
+            "exit_code": 1
+          },
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.062486899998475565,
+            "exit_code": 1
+          },
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.13609475699922768,
+            "exit_code": 1
+          }
+        },
+        {
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.15483794900137582,
+            "exit_code": 1
+          },
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.009199584001180483,
+            "exit_code": 1
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.09242475900100544,
+            "exit_code": 1
+          },
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.048925906001386466,
+            "exit_code": 1
+          }
+        },
+        {
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.057602893000876065,
+            "exit_code": 1
+          },
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.1816607769978873,
+            "exit_code": 1
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.0850303420011187,
+            "exit_code": 1
+          },
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.00965577999886591,
+            "exit_code": 1
+          }
+        },
+        {
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.11150591600016924,
+            "exit_code": 1
+          },
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.007201409996923758,
+            "exit_code": 1
+          },
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.059718055999837816,
+            "exit_code": 1
+          },
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.13051521400120691,
+            "exit_code": 1
+          }
+        }
+      ]
+    },
+    {
+      "case": "incompatible-consumers",
+      "packages": [
+        "range",
+        "exact",
+        "lib2"
+      ],
+      "expected": "broken",
+      "runs": [
+        {
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.373585170997103,
+            "exit_code": 1,
+            "output": "bench-range 1.0 has requirement bench-lib<2,>=1, but you have bench-lib 2.0."
+          },
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.05586651699923095,
+            "exit_code": 1,
+            "output": "bench-exact==1.0\n\u2514\u2500\u2500 bench-lib [required: ==2, installed: 2.0]\nbench-range==1.0\n\u2514\u2500\u2500 bench-lib [required: >=1,<2, installed: 2.0]\nisora==0.1.0.dev0\n\u2514\u2500\u2500 packaging [required: >=23.2, installed: 26.4]\npip==26.3.1\n\nWarning: dependency problems found:\n* bench-range==1.0\n  - bench-lib [required: >=1,<2, installed: 2.0]\n------------------------------------------------------------------------"
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.14041238500067266,
+            "exit_code": 1,
+            "output": "{\n  \"diagnostics\": [],\n  \"explanation\": null,\n  \"findings\": [\n    {\n      \"kind\": \"conflict\",\n      \"level\": \"metadata-conflict\",\n      \"message\": \"bench-range==1.0 requires bench-lib<2,>=1 but bench-lib==2.0 is present\",\n      \"package\": \"bench-lib\"\n    }\n  ],\n  \"has_conflicts\": true,\n  \"origin\": \"installed\",\n  \"schema\": \"isora.check/1\"\n}"
+          },
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.008826245000818744,
+            "exit_code": 1,
+            "output": "Using Python 3.12.14 environment at: venv\nChecked 6 packages in 0.47ms\nFound 1 incompatibility\nThe package `bench-range` requires `bench-lib>=1,<2`, but `2.0` is installed"
+          }
+        },
+        {
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.1783955379978579,
+            "exit_code": 1
+          },
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.053166064997640206,
+            "exit_code": 1
+          },
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.008611772002041107,
+            "exit_code": 1
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.09908909200021299,
+            "exit_code": 1
+          }
+        },
+        {
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.0632455109989678,
+            "exit_code": 1
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.08407585399982054,
+            "exit_code": 1
+          },
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.009492316999967443,
+            "exit_code": 1
+          },
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.1373678550007753,
+            "exit_code": 1
+          }
+        },
+        {
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.19362159799857181,
+            "exit_code": 1
+          },
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.0567307070014067,
+            "exit_code": 1
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.0886160080008267,
+            "exit_code": 1
+          },
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.028078698000172153,
+            "exit_code": 1
+          }
+        },
+        {
+          "pip": {
+            "verdict": "broken",
+            "seconds": 0.18254045499998028,
+            "exit_code": 1
+          },
+          "pipdeptree": {
+            "verdict": "broken",
+            "seconds": 0.052349056997627486,
+            "exit_code": 1
+          },
+          "uv": {
+            "verdict": "broken",
+            "seconds": 0.010661398999218363,
+            "exit_code": 1
+          },
+          "isora": {
+            "verdict": "broken",
+            "seconds": 0.08056941499671666,
+            "exit_code": 1
+          }
+        }
+      ]
+    },
+    {
+      "case": "standalone",
+      "packages": [
+        "lib2"
+      ],
+      "expected": "healthy",
+      "runs": [
+        {
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.06696611599909374,
+            "exit_code": 0,
+            "output": "bench-lib==2.0\nisora==0.1.0.dev0\n\u2514\u2500\u2500 packaging [required: >=23.2, installed: 26.4]\npip==26.3.1"
+          },
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.009156111002084799,
+            "exit_code": 0,
+            "output": "Using Python 3.12.14 environment at: venv\nChecked 4 packages in 0.27ms\nAll installed packages are compatible"
+          },
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.1279177799988247,
+            "exit_code": 0,
+            "output": "{\n  \"diagnostics\": [],\n  \"explanation\": null,\n  \"findings\": [],\n  \"has_conflicts\": false,\n  \"origin\": \"installed\",\n  \"schema\": \"isora.check/1\"\n}"
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.320177789999434,
+            "exit_code": 0,
+            "output": "No broken requirements found."
+          }
+        },
+        {
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.08501487399917096,
+            "exit_code": 0
+          },
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.009067203998711193,
+            "exit_code": 0
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.14794074299788917,
+            "exit_code": 0
+          },
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.05169323999871267,
+            "exit_code": 0
+          }
+        },
+        {
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.07773818599889637,
+            "exit_code": 0
+          },
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.053461637002328644,
+            "exit_code": 0
+          },
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.007421694001095602,
+            "exit_code": 0
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.1318890430011379,
+            "exit_code": 0
+          }
+        },
+        {
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.08873775900065084,
+            "exit_code": 0
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.21839931800059276,
+            "exit_code": 0
+          },
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.0964707740022277,
+            "exit_code": 0
+          },
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.009960487997886958,
+            "exit_code": 0
+          }
+        },
+        {
+          "uv": {
+            "verdict": "healthy",
+            "seconds": 0.009088961000088602,
+            "exit_code": 0
+          },
+          "isora": {
+            "verdict": "healthy",
+            "seconds": 0.0813661169995612,
+            "exit_code": 0
+          },
+          "pip": {
+            "verdict": "healthy",
+            "seconds": 0.12550930499855895,
+            "exit_code": 0
+          },
+          "pipdeptree": {
+            "verdict": "healthy",
+            "seconds": 0.05386224399990169,
+            "exit_code": 0
+          }
+        }
+      ]
+    }
+  ]
+}

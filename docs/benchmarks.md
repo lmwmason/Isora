@@ -178,6 +178,73 @@ python benchmarks/bench_pyisolate.py --seed-wheels "$bench_dir/wheels" \
   --out "$bench_dir/pyisolate_scalar_rpc.json"
 ```
 
+## Competitive checks on installed environments
+
+Four commands inspected the same 12 synthetic virtual environments on Linux x86-64
+with CPython 3.12.14. The fixture metadata sets the expected verdict. Six
+environments were healthy and six had a missing dependency or incompatible
+version. Cases cover direct and transitive dependencies, version pins and
+ranges, active and inactive environment markers, and an inactive extra.
+
+| Command | Correct fixtures | Correct runs | Median CLI time |
+| --- | ---: | ---: | ---: |
+| `uv pip check` (0.13.13) | 12/12 | 60/60 | 8.8 ms |
+| `pipdeptree --warn fail` (4.2.0) | 12/12 | 60/60 | 58.0 ms |
+| `isora check --source installed --json` (0.1.0.dev0) | 12/12 | 60/60 | 101.4 ms |
+| `python -m pip check` (26.3.1) | 12/12 | 60/60 | 165.3 ms |
+
+Each check ran five times per environment with tool order shuffled using seed
+1234. Time includes process startup, inspection, and each command's rendering.
+Fixture setup is excluded. The 60 runs per tool measure timing repeatability
+over 12 fixtures. The suite scores the overall health verdict. It does not score
+diagnostic detail, active extras, conflicting duplicate distributions, or
+metadata corruption. [Raw results and first-run output](../benchmarks/results/competitive_installed_checks.json).
+
+## Version isolation against Depfix
+
+Each tool ran each workload in a fresh CPython 3.12.14 host process, using
+the same local wheelhouse. The probes alternated old/new/old/new and checked
+versions and returned values. Isora used subprocess workers. Depfix 0.12.7 used
+its default import strategy with a temporary loopback HTTPS index. The Boto3
+probe reads bundled S3 endpoint metadata and makes no AWS calls.
+
+| Workload | Isora | Depfix |
+| --- | --- | --- |
+| Two generated consumers require different versions of a shared pure-Python dependency | Correct transitive version on every call | Same |
+| Boto3 1.34.0 and 1.36.0 with Botocore 1.34.162 and 1.36.26 | Correct versions and S3 region data on every call | Same |
+| NumPy 1.26.4 and 2.2.0 in one host application | Both versions returned the expected sum on alternating calls | Loaded 1.26.4, then rejected 2.2.0 with `SharedImportConflictError` |
+
+The NumPy result exercises Depfix's documented one-native-version-per-process
+policy. These checks measure correctness for three workloads. They do not measure
+latency or compare Depfix to Isora when each library is used with separate host processes.
+[Raw results and wheel hashes](../benchmarks/results/competitive_version_isolation.json).
+
+### Reproduce both comparisons
+
+Use a temporary CPython 3.12 virtual environment on Linux with uv and OpenSSL.
+Download the wheels ahead of time. The benchmarks install only from local wheels
+and the isolation benchmark creates its own temporary certificate authority,
+trusted only by its child processes.
+
+```bash
+bench_dir=$(mktemp -d)
+uv venv --python 3.12 --seed "$bench_dir/venv"
+source "$bench_dir/venv/bin/activate"
+uv pip install -e . build pip==26.3.1 packaging==26.4 uv==0.13.13 pipdeptree==4.2.0 depfix==0.12.7 numpy==2.2.0
+python -m build --wheel --outdir "$bench_dir/check-wheels"
+python -m pip download --only-binary=:all: --no-deps -d "$bench_dir/check-wheels" pip==26.3.1 packaging==26.4
+python benchmarks/competitive/installed_checks.py --support-wheels "$bench_dir/check-wheels" \
+  --out "$bench_dir/competitive_installed_checks.json"
+
+python -m pip download --only-binary=:all: --no-deps -d "$bench_dir/runtime-wheels" \
+  boto3==1.34.0 botocore==1.34.162 s3transfer==0.9.0 jmespath==1.1.0 \
+  python-dateutil==2.9.0.post0 six==1.17.0 urllib3==2.8.0 numpy==1.26.4
+python -m pip download --only-binary=:all: --no-deps -d "$bench_dir/runtime-wheels" \
+  boto3==1.36.0 botocore==1.36.26 s3transfer==0.11.3 numpy==2.2.0
+python benchmarks/competitive/version_isolation.py --wheelhouse "$bench_dir/runtime-wheels" \
+  --out "$bench_dir/competitive_version_isolation.json"
+```
+
 ## Suite 9 and 6: CLI and matrix
 
 CLI startup compares process launch cost only (the tools do different work). Isora's import cost

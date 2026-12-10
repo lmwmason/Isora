@@ -4,6 +4,10 @@ Last updated: 2026-12-10. Resume here.
 
 ## Verified locally (Linux x86_64, CPython 3.13 dev venv; NumPy demo on CPython 3.12)
 
+* 2026-12-10 competitive benchmarks: installed-health checks across 12 labeled
+  environments for Isora, pip, uv and pipdeptree, plus version-isolation checks
+  against Depfix using generated wheels, Boto3/Botocore and native NumPy.
+  Results and reproduction commands are in [benchmarks.md](benchmarks.md).
 * 2026-12-10 Linux matrix and evaluation follow-up: the 150-test audit baseline passed
   on CPython 3.10 through 3.14. The expanded eight-test harness suite also passed on
   every version and from the extracted sdist. The task manifest no longer exposes Isora
