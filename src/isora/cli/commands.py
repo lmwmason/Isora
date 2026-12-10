@@ -439,7 +439,9 @@ def run(args: argparse.Namespace, out: Out) -> int:
     environ["VIRTUAL_ENV"] = str(env.path / "venv")
     environ.pop("PYTHONHOME", None)
     try:
-        return subprocess.run(cmd, env=environ, check=False).returncode
+        from ..verification.verify import resolve_command
+
+        return subprocess.run(resolve_command(cmd, environ), env=environ, check=False).returncode
     except OSError as exc:
         raise IsoraError(f"cannot run {cmd[0]!r}: {exc}") from exc
 

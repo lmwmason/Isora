@@ -144,6 +144,18 @@ def _limits(memory_mb: int | None) -> Any:
     return apply
 
 
+def resolve_command(cmd: Sequence[str], env_vars: dict[str, str]) -> list[str]:
+    """Resolve ``cmd[0]`` against the *child's* PATH.
+
+    On Windows ``CreateProcess`` searches the parent's PATH, not ``env=``, so ``python`` would
+    silently run the host interpreter instead of the environment's.
+    """
+    import shutil
+
+    exe = shutil.which(cmd[0], path=env_vars.get("PATH"))
+    return [exe or cmd[0], *cmd[1:]]
+
+
 def _clean_env(env: Environment, project: Path | None) -> dict[str, str]:
     keep = ("PATH", "HOME", "USERPROFILE", "SYSTEMROOT", "TEMP", "TMP", "TMPDIR", "LANG", "LC_ALL")
     out = {k: v for k, v in os.environ.items() if k in keep}
@@ -278,13 +290,14 @@ def verify_specs(
                 continue
             t0 = time.perf_counter()
             try:
+                test_env = _clean_env(env, project_root)
                 proc = subprocess.run(
-                    list(test_command),
+                    resolve_command(test_command, test_env),
                     capture_output=True,
                     text=True,
                     timeout=timeout,
                     cwd=project_root,
-                    env=_clean_env(env, project_root),
+                    env=test_env,
                     preexec_fn=_limits(memory_mb),
                 )
                 out = proc.stdout + "\n" + proc.stderr

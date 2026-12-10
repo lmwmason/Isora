@@ -326,3 +326,22 @@ def test_repair_finds_two_change_fix_needing_a_second_core():
              if p.kind == "constraint-change"]  # fmt: skip
     assert plans and len(plans[0].changes) == 2
     assert all(satisfiable(idx, list(p.requirements)) for p in plans)
+
+
+def test_resolve_command_uses_child_path_not_parent_path(tmp_path):
+    """Regression (found on Windows CI): `python` must resolve against the environment's PATH."""
+    import stat
+    import sys
+
+    from isora.verification.verify import resolve_command
+
+    name = "isora-probe-tool.exe" if sys.platform == "win32" else "isora-probe-tool"
+    tool = tmp_path / name
+    tool.write_text("")
+    tool.chmod(tool.stat().st_mode | stat.S_IXUSR)
+    out = resolve_command(["isora-probe-tool", "--x"], {"PATH": str(tmp_path)})
+    assert out[1:] == ["--x"] and out[0] == str(tool)
+    assert (
+        resolve_command(["definitely-missing-tool"], {"PATH": str(tmp_path)})[0]
+        == "definitely-missing-tool"
+    )
