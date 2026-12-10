@@ -13,9 +13,15 @@ conflict, plans the smallest validated repair, verifies it in a separate environ
 single environment can satisfy everything, partitions the requirements into the fewest consistent
 environments and lets you run them side by side.
 
-> Status: alpha (`0.1.0a1`). Everything marked
+> Status: alpha (`0.1.0a2`). Everything marked
 > *implemented* is covered by tests here. What was and was not measured is in
 > [docs/benchmarks.md](https://github.com/lmwmason/Isora/blob/main/docs/benchmarks.md); read its "Status of the ten required suites" first.
+
+### Built with
+
+**Core:** ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) ![Rust](https://img.shields.io/badge/Rust-000000?style=flat&logo=rust&logoColor=white) ![pip](https://img.shields.io/badge/pip-3775A9?style=flat&logo=pypi&logoColor=white) ![uv](https://img.shields.io/badge/uv-DE5FE9?style=flat&logo=uv&logoColor=white) ![packaging](https://img.shields.io/badge/packaging-3775A9?style=flat&logo=python&logoColor=white) ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy&logoColor=white)
+
+**Build and test:** ![Hatch](https://img.shields.io/badge/Hatch-4051B5?style=flat&logo=hatch&logoColor=white) ![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat&logo=pytest&logoColor=white) ![Hypothesis](https://img.shields.io/badge/Hypothesis-FFCB00?style=flat&logo=hypothesis&logoColor=black) ![Ruff](https://img.shields.io/badge/Ruff-D7FF64?style=flat&logo=ruff&logoColor=black) ![mypy](https://img.shields.io/badge/mypy-2A6DB2?style=flat&logo=python&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat&logo=python&logoColor=white) ![GitHub_Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat&logo=githubactions&logoColor=white)
 
 **Measured speed.** On eleven live-PyPI root sets, an installed-environment check and local
 wheelhouse resolution, Isora's optional native components were faster than uv while returning the
