@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 from importlib import metadata as importlib_metadata
 from typing import Any
 
-from packaging.markers import default_environment
+from packaging.markers import Marker, default_environment
 from packaging.requirements import InvalidRequirement, Requirement
 
 from ..metadata import canonical_requirement, normalize_name, parse_requirement
@@ -264,8 +264,22 @@ def _reachable(
     return {n: p for n, p in pkgs.items() if n in seen}
 
 
-def read_uv_lock(text: str, source: str = "uv.lock") -> Manifest:
-    """Read pins from ``uv.lock``. Dependency specifiers are only known for the root project."""
+def _applies(markers: object, env: Mapping[str, str]) -> bool:
+    """Whether a uv.lock entry's ``resolution-markers`` (a fork) holds in ``env``."""
+    if not isinstance(markers, list) or not markers:
+        return True
+    return any(Marker(str(m)).evaluate({**env, "extra": ""}) for m in markers)
+
+
+def read_uv_lock(
+    text: str, source: str = "uv.lock", environment: Mapping[str, str] | None = None
+) -> Manifest:
+    """Read pins from ``uv.lock``. Dependency specifiers are only known for the root project.
+
+    A forked lock lists one package several times, each with ``resolution-markers``. The entry
+    whose markers hold in ``environment`` (default: the running interpreter) is used.
+    """
+    env = environment if environment is not None else _env()
     man = Manifest(source)
     try:
         data = tomllib.loads(text)
@@ -291,18 +305,20 @@ def read_uv_lock(text: str, source: str = "uv.lock") -> Manifest:
             extras = f"[{','.join(d['extra'])}]" if d.get("extra") else ""
             mk = f" ; {d['marker']}" if d.get("marker") else ""
             requires.append(f"{d['name']}{extras}{mk}")
+        if not _applies(p.get("resolution-markers"), env):
+            continue
         if name in pkgs:
             forked.add(name)
         pkgs[name] = ResolvedPackage(name, str(p.get("version", "")), tuple(requires))
     man.requirements = sorted(set(roots))
     if forked:
-        # shortcut: one version per package for forked locks, upgrade with universal resolution
+        # shortcut: overlapping forks keep the last entry, upgrade if uv.lock ever nests them
         man.diagnostics.append(
-            f"{source}: forked lock with several versions of {', '.join(sorted(forked))}; "
-            "only the last entry of each is used"
+            f"{source}: several entries of {', '.join(sorted(forked))} apply to this environment; "
+            "only the last is used"
         )
     man.resolution = Resolution(
-        tuple(man.requirements), tuple(_reachable(pkgs, roots, _env()).values()), _env()
+        tuple(man.requirements), tuple(_reachable(pkgs, roots, env).values()), dict(env)
     )
     man.diagnostics.append(f"{source}: lock records exact pins only; dependency ranges unknown")
     return man

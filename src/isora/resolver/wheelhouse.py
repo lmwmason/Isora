@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 import re
 import subprocess
-from collections.abc import Callable, Iterable, Iterator, Sequence
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import replace
 from functools import lru_cache, partial
 from hashlib import sha256
@@ -389,16 +389,19 @@ class WheelhouseResolver:
         constraints: Sequence[str] = (),
         workers: int = 1,
         mp_context: BaseContext | None = None,
+        environment: Mapping[str, str] | None = None,
     ) -> None:
         if workers < 1:
             raise ValueError("wheelhouse workers must be positive")
         self.directory = Path(directory).resolve()
         env = {key: str(value) for key, value in default_environment().items()}
-        environment = {**env, "extra": ""}
+        if environment is not None:
+            env.update(environment)
+        constraint_env = {**env, "extra": ""}
         active_constraints = []
         for text in constraints:
             constraint = parse_requirement(text)
-            if constraint.marker is not None and not constraint.marker.evaluate(environment):
+            if constraint.marker is not None and not constraint.marker.evaluate(constraint_env):
                 continue
             if constraint.url or constraint.extras:
                 raise ResolutionError(f"unsupported wheelhouse constraint: {text}")
@@ -418,6 +421,10 @@ class WheelhouseResolver:
         except OSError as exc:
             raise ResolutionError(f"cannot list wheelhouse {directory!s}: {exc}") from exc
         wheels.sort()
+        if environment is not None:
+            # shortcut: another target environment has no wheel tags to rank, so only
+            # universal wheels are candidates; upgrade when tag sets are supplied per target
+            wheels = [path for path in wheels if (c := _candidate(path)) and c.tags is None]
 
         python_version = env["python_full_version"]
         if all(

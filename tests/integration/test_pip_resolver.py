@@ -83,6 +83,16 @@ def test_python_incompatible_is_classified(wheels):
         r.resolve(["future-only"])
 
 
+def test_several_python_incompatible_candidates_are_classified(wheels):
+    from isora.exceptions import PythonIncompatible
+
+    for version in ("1.0", "2.0"):  # pip words this case "Packages require a different Python"
+        build_wheel(wheels, "future-only", version, requires_python=">=99")
+    r = PipResolver(IndexConfig(find_links=(str(wheels),), no_index=True))
+    with pytest.raises(PythonIncompatible):
+        r.resolve(["future-only>=1"])
+
+
 def test_local_batch_preserves_order_findings_and_cache(pip, tmp_path):
     from isora.resolver import CachedResolver
 

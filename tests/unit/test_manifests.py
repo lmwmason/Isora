@@ -200,4 +200,19 @@ def test_uv_lock_reports_forked_versions_instead_of_hiding_them():
         '[[package]]\nname="lib"\nversion="1.0"\n'
     )
     m = read_uv_lock(text)
-    assert any("forked lock" in d and "lib" in d for d in m.diagnostics)
+    assert any("apply to this environment" in d and "lib" in d for d in m.diagnostics)
+
+
+# Written by ``uv lock`` (uv 0.12.19) for a project that needs lib<2 before Python 3.10 and lib>=2
+# from 3.10 on, so the lock forks on the interpreter version.
+FORKED_UV_LOCK = 'version = 1\nrevision = 3\nrequires-python = ">=3.9"\nresolution-markers = [\n    "python_full_version >= \'3.10\'",\n    "python_full_version < \'3.10\'",\n]\n\n[[package]]\nname = "demo"\nversion = "0.1"\nsource = { virtual = "." }\ndependencies = [\n    { name = "lib", version = "1.0", source = { registry = "wheels" }, marker = "python_full_version < \'3.10\'" },\n    { name = "lib", version = "2.0", source = { registry = "wheels" }, marker = "python_full_version >= \'3.10\'" },\n]\n\n[package.metadata]\nrequires-dist = [\n    { name = "lib", marker = "python_full_version < \'3.10\'", specifier = "<2" },\n    { name = "lib", marker = "python_full_version >= \'3.10\'", specifier = ">=2" },\n]\n\n[[package]]\nname = "lib"\nversion = "1.0"\nsource = { registry = "wheels" }\nresolution-markers = [\n    "python_full_version < \'3.10\'",\n]\nwheels = [\n    { path = "lib-1.0-py3-none-any.whl" },\n]\n\n[[package]]\nname = "lib"\nversion = "2.0"\nsource = { registry = "wheels" }\nresolution-markers = [\n    "python_full_version >= \'3.10\'",\n]\nwheels = [\n    { path = "lib-2.0-py3-none-any.whl" },\n]\n'
+
+
+def test_forked_uv_lock_picks_the_entry_for_each_environment():
+    from isora.resolver import marker_environment
+
+    old = read_uv_lock(FORKED_UV_LOCK, environment=marker_environment("3.9"))
+    new = read_uv_lock(FORKED_UV_LOCK, environment=marker_environment("3.12"))
+    assert old.resolution.pins() == ["lib==1.0"]
+    assert new.resolution.pins() == ["lib==2.0"]
+    assert not any("apply to this environment" in d for d in old.diagnostics + new.diagnostics)

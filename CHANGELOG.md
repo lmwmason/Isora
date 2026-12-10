@@ -2,8 +2,13 @@
 
 ## Unreleased
 
-- `uv.lock` forks: a lock with several versions of one package now produces a diagnostic instead of
-  silently keeping the last entry.
+- `resolve_forks`, `marker_environment` and `WheelhouseResolver(environment=...)`: resolve for
+  several Python versions and platforms and group environments with equal pins.
+- `read_uv_lock(..., environment=...)` selects the fork entry whose `resolution-markers` hold;
+  overlapping entries produce a diagnostic instead of being dropped silently.
+- Fixed: pip's plural "Packages require a different Python" message is classified as
+  `PythonIncompatible`.
+- Generated differential tests against pip and uv.
 - README: capabilities and limits of the resolver, above the benchmarks.
 
 ## 0.1.0 (2026-12-10)

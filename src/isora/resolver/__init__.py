@@ -16,6 +16,7 @@ from .base import (
 
 if TYPE_CHECKING:
     from .cache import CachedResolver
+    from .forks import Fork, marker_environment, resolve_forks
     from .index import IndexResolver, SyntheticIndex
     from .pip import PipResolver, merge_requirements
     from .remote import RemoteResolver
@@ -23,7 +24,10 @@ if TYPE_CHECKING:
 
 _LAZY = {
     "CachedResolver": "cache",
+    "Fork": "forks",
     "IndexResolver": "index",
+    "marker_environment": "forks",
+    "resolve_forks": "forks",
     "PipResolver": "pip",
     "RemoteResolver": "remote",
     "SyntheticIndex": "index",
@@ -33,6 +37,7 @@ _LAZY = {
 
 __all__ = [
     "CachedResolver",
+    "Fork",
     "IndexConfig",
     "IndexResolver",
     "PipResolver",
@@ -43,9 +48,11 @@ __all__ = [
     "SyntheticIndex",
     "WheelhouseResolver",
     "fingerprint",
+    "marker_environment",
     "merge_requirements",
     "resolution_from_dict",
     "resolution_to_dict",
+    "resolve_forks",
     "sanitize_url",
 ]
 

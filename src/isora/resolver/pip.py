@@ -181,7 +181,7 @@ def _classify(stderr: str, reqs: tuple[str, ...], multi: set[str]) -> Resolution
     )
     if "resolutionimpossible" in low or "conflicting dependencies" in low:
         return ResolutionImpossible(summary, reqs, text)
-    if "requires a different python" in low:
+    if "a different python" in low:
         return PythonIncompatible(summary.removeprefix("ERROR: "), reqs, text)
     if any(f"requirement {name}" in low for name in multi) and "from versions:" in low:
         return ResolutionImpossible(summary, reqs, text)
