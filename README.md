@@ -1,5 +1,7 @@
 # Isora
 
+[![PyPI](https://img.shields.io/pypi/v/isora?include_prereleases)](https://pypi.org/project/isora/) [![Python](https://img.shields.io/pypi/pyversions/isora)](https://pypi.org/project/isora/) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/lmwmason/Isora/blob/main/LICENSE)
+
 ### Faster than uv on every PyPI resolution we measured, and it fixes the conflict too.
 
 uv and pip report a conflict and stop. Isora also finds the smallest change that resolves it and
