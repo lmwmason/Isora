@@ -4,6 +4,13 @@ Last updated: 2026-12-10. Resume here.
 
 ## Verified locally (Linux x86_64, CPython 3.13 dev venv; NumPy demo on CPython 3.12)
 
+* 2026-12-10 Linux matrix and evaluation follow-up: the 150-test audit baseline passed
+  on CPython 3.10 through 3.14. The expanded eight-test harness suite also passed on
+  every version and from the extracted sdist. The task manifest no longer exposes Isora
+  configuration and the grader rejects removed or disabled dependencies. Scripted
+  runs exercised offline pip in the conventional condition and real `isora repair`
+  in the preinstalled condition. Both passed the independent grader. The full
+  post-change CPython 3.13 suite passed 154 tests.
 * 2026-12-10 audit follow-up: fixed CI protection for names ending in digits, matrix
   timeout caching and memory-limit scheduling, 16-character environment removal, and cutoff
   version listing through the configured index. Documented unsigned verification evidence

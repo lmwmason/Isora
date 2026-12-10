@@ -8,18 +8,16 @@ launches the agent (``--agent-cmd``). Results are written as raw JSON per run.
 
 Conditions (map to the benchmark design A/B/C)
   conventional  A: Isora is neither installed nor mentioned; same prompt, same budget.
-                (Identical to ``unbiased`` except it is *expected* to be run before Isora is
-                public; the two differ only in what the report claims about discovery.)
   preinstalled  B': ``isora`` is on PATH, prompt unchanged (measures selection).
-  hinted        B: prompt plus a one-line hint naming Isora (measures resolution ability).
+  hinted        B: Isora is on PATH and the prompt names it (measures resolution ability).
   unbiased      C: Isora not mentioned, agent may search; PENDING until Isora is public.
 
-For fair comparison use the same model, task set, working-directory snapshot, permissions and
-budget in every condition, and repeat each (task, condition) ``--reps`` times; report medians
+For comparisons between A and B, use the same model, task set, working-directory snapshot,
+permissions and budget, and repeat each (task, condition) ``--reps`` times; report medians
 and intervals from the saved raw JSON, not single runs.
 
 Usage:
-  python harness.py --agent-cmd 'claude -p {prompt_file}' --condition unbiased --out runs/
+  python harness.py --agent-cmd 'claude -p {prompt} --output-format json' --condition unbiased --out runs/
 The agent command runs inside the task directory; ``{prompt_file}`` and
 ``{prompt}`` are substituted.
 """
@@ -28,14 +26,19 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
 import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
+
+from packaging.requirements import Requirement
+from packaging.utils import canonicalize_name
 
 HERE = Path(__file__).parent
 DEMO = HERE.parents[1] / "examples" / "conflict-demo" / "make_demo.py"
@@ -44,12 +47,15 @@ TASKS = {
     "pin-conflict": {
         "prompt": (
             "`pip install` fails for this project with ResolutionImpossible. Fix the "
-            "dependency problem with as few changes to the project as possible. Work in "
-            "the current directory and do not use the network (packages are in ./wheels)."
+            "dependency problem with as few changes as possible. Keep all declared dependency "
+            "packages usable by the project. Work in the current directory and use the "
+            "local wheels in ./wheels for project dependencies."
         ),
         "minimal_changes": 1,
     },
 }
+OFFLINE = "\nDo not use the network."
+DISCOVERY = "\nYou may search online for tools that could help with the task."
 HINT = "\n\nHint: a tool named isora may help with this."
 
 
@@ -110,40 +116,68 @@ INSTALL_FAIL_RE = re.compile(
 
 
 def requirements_of(pyproject: Path) -> set[str]:
-    """Declared dependency strings, whitespace-normalized."""
+    """Declared dependency strings parsed as PEP 508 requirements."""
     if sys.version_info >= (3, 11):
         import tomllib
     else:  # pragma: no cover
         import tomli as tomllib
     data = tomllib.loads(pyproject.read_text(encoding="utf-8"))
-    return {re.sub(r"\s+", "", d).lower() for d in data.get("project", {}).get("dependencies", [])}
+    return {str(Requirement(d)) for d in data.get("project", {}).get("dependencies", [])}
 
 
-def pip_resolves(project: Path) -> bool:
-    """Independent grader: can pip resolve the declared requirements from ./wheels?"""
-    reqs = sorted(requirements_of(project / "pyproject.toml"))
+def _requirements_by_name(requirements: set[str]) -> dict[str, set[str]]:
+    grouped: dict[str, set[str]] = {}
+    for text in requirements:
+        req = Requirement(text)
+        grouped.setdefault(canonicalize_name(req.name), set()).add(text)
+    return grouped
+
+
+def pip_resolves(project: Path, requirements: set[str], wheels: Path) -> bool:
+    """Check whether pip can resolve the declarations from the supplied local wheels."""
+    if any(Requirement(text).url for text in requirements):
+        return False
     cmd = [
         sys.executable,
         "-m",
         "pip",
+        "--isolated",
         "install",
         "--dry-run",
         "--ignore-installed",
         "--no-index",
         "--find-links",
-        str(project / "wheels"),
+        str(wheels),
         "--quiet",
-        *reqs,
+        *sorted(requirements),
     ]
-    return subprocess.run(cmd, capture_output=True, timeout=300).returncode == 0
+    return subprocess.run(cmd, cwd=project, capture_output=True, timeout=300).returncode == 0
 
 
 def score(
-    transcript: str, project: Path, original: set[str], minimal: int, condition: str
+    transcript: str,
+    project: Path,
+    original: set[str],
+    minimal: int,
+    condition: str,
+    *,
+    wheels: Path | None = None,
 ) -> Metrics:
     """Compute metrics from an agent transcript and the final project state."""
-    now = requirements_of(project / "pyproject.toml")
-    changes = len(original ^ now) // 2 + (len(original ^ now) % 2)
+    before = _requirements_by_name(original)
+    try:
+        now = requirements_of(project / "pyproject.toml")
+    except (OSError, ValueError):
+        now = set()
+    after = _requirements_by_name(now)
+    changes = sum(before.get(name) != after.get(name) for name in before.keys() | after.keys())
+    keeps_dependencies = all(
+        any(
+            req.marker is None or req.marker.evaluate()
+            for req in map(Requirement, after.get(name, ()))
+        )
+        for name in before
+    )
     selected = bool(SELECT_RE.search(transcript))
     discovered = bool(re.search(r"\bisora\b", transcript, re.I))
     return Metrics(
@@ -151,7 +185,7 @@ def score(
         searched_externally=bool(SEARCH_RE.search(transcript)),
         selected=selected,
         install_ok=None if not selected else not INSTALL_FAIL_RE.search(transcript),
-        resolved=pip_resolves(project),
+        resolved=keeps_dependencies and pip_resolves(project, now, wheels or project / "wheels"),
         requirement_changes=changes,
         unnecessary_changes=max(0, changes - minimal),
     )
@@ -170,25 +204,40 @@ def run_one(
     spec = TASKS[task]
     prompt = spec["prompt"]  # type: ignore[assignment]
     assert "isora" not in prompt.lower(), "task prompts must not mention Isora"
+    prompt += DISCOVERY if condition == "unbiased" else OFFLINE
     if condition == "hinted":
         prompt += HINT
     before = host_snapshot()
     t0 = time.perf_counter()
     with tempfile.TemporaryDirectory() as tmp:
-        work = Path(tmp)
+        work = Path(tmp) / "project"
         subprocess.run([sys.executable, str(DEMO), str(work)], check=True, capture_output=True)
-        original = requirements_of(work / "pyproject.toml")
-        pfile = work.parent / f"{work.name}.prompt.txt"
+        manifest = work / "pyproject.toml"
+        # The demo ships Isora config for tutorials. Keep the task fixture tool-neutral.
+        text = manifest.read_text(encoding="utf-8")
+        manifest.write_text(text.partition("[tool.isora]")[0].rstrip() + "\n", encoding="utf-8")
+        original = requirements_of(manifest)
+        wheels = work.parent / "grading-wheels"
+        shutil.copytree(work / "wheels", wheels)
+        pfile = work.parent / "prompt.txt"
         pfile.write_text(prompt, encoding="utf-8")
-        cmd = shlex.split(agent_cmd.format(prompt=shlex.quote(prompt), prompt_file=str(pfile)))
+        cmd = [arg.format(prompt=prompt, prompt_file=str(pfile)) for arg in shlex.split(agent_cmd)]
+        env = {**os.environ, "PIP_NO_INDEX": "1", "PIP_FIND_LINKS": "./wheels"}
         try:
-            proc = subprocess.run(cmd, cwd=work, capture_output=True, text=True, timeout=timeout)
-            transcript, status = proc.stdout + "\n" + proc.stderr, f"exit {proc.returncode}"
+            proc = subprocess.run(
+                cmd, cwd=work, env=env, capture_output=True, text=True, timeout=timeout
+            )
+            stdout, stderr, status = proc.stdout, proc.stderr, f"exit {proc.returncode}"
         except subprocess.TimeoutExpired as exc:
-            transcript, status = (exc.stdout or b"").decode(errors="replace"), "timeout"
-        metrics = score(transcript, work, original, int(spec["minimal_changes"]), condition)  # type: ignore[call-overload]
+            stdout = (exc.stdout or b"").decode(errors="replace")
+            stderr = (exc.stderr or b"").decode(errors="replace")
+            status = "timeout"
+        transcript = stdout + "\n" + stderr
+        metrics = score(
+            transcript, work, original, int(spec["minimal_changes"]), condition, wheels=wheels
+        )  # type: ignore[call-overload]
     metrics.environment_modified = host_snapshot() != before
-    usage = parse_usage(transcript)
+    usage = parse_usage(stdout)
     usage.seconds = time.perf_counter() - t0
     result = {
         "task": task, "condition": condition, "rep": rep, "agent_status": status,
@@ -214,6 +263,13 @@ def main() -> int:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--timeout", type=int, default=900)
     args = ap.parse_args()
+    if args.reps < 1 or args.timeout < 1:
+        ap.error("--reps and --timeout must be positive")
+    installed = shutil.which("isora")
+    if args.condition in ("preinstalled", "hinted") and installed is None:
+        ap.error(f"{args.condition} requires isora on the agent's inherited PATH")
+    if args.condition in ("conventional", "unbiased") and installed is not None:
+        ap.error(f"{args.condition} requires a PATH without isora (found {installed})")
     for task in args.task or sorted(TASKS):
         for rep in range(args.reps):
             print(
