@@ -50,9 +50,9 @@ def test_boundary_changes_one_dimension_at_a_time():
 
 
 def test_plan_marks_missing_interpreter_skipped_and_never_downloads():
-    plan = plan_matrix(["2.6", "3.13"], {"x": ["x==1", "x==2"]}, "full")
-    assert all(c.python != "2.6" for c in plan.cells)
-    assert {c.python for c, _ in plan.skipped} == {"2.6"}
+    plan = plan_matrix(["2.6", "2.7"], {"x": ["x==1", "x==2"]}, "full")
+    assert plan.cells == []
+    assert {c.python for c, _ in plan.skipped} == {"2.6", "2.7"}
     assert "never downloads" in plan.skipped[0][1]
 
 
