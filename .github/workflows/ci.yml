@@ -15,10 +15,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install -e . pytest hypothesis jsonschema ruff mypy
-      - run: ruff check .
-      - run: ruff format --check .
-      - run: mypy
+      - run: python -m pip install -e . pytest hypothesis jsonschema numpy build tomli
+      - run: python -m pip install ruff mypy
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
+      - run: ruff check . && ruff format --check . && mypy
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
       - run: pytest
   build:
     runs-on: ubuntu-latest
