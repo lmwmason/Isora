@@ -105,3 +105,29 @@ def test_hostile_metadata_is_rejected(tmp_path):
     with pytest.raises(Exception):
         requirements_lines((ResolvedPackage("evil", "1.0 --index-url http://x", ()),))
     assert sys.executable
+
+
+def test_auto_uses_pip_even_if_uv_is_available(setup, tmp_path, monkeypatch):
+    index, plan = setup
+    monkeypatch.setattr("isora.environment.manager.shutil.which", lambda _: "uv")
+    env = EnvironmentManager(tmp_path, index=index).ensure(
+        plan.environments[0], authorize_install=True
+    )
+    assert env.backend == "pip"
+
+
+def test_uv_rejects_wheel_that_does_not_match_plan_hash(setup, tmp_path):
+    import shutil
+    from dataclasses import replace
+
+    if shutil.which("uv") is None:
+        pytest.skip("uv executable is required")
+    index, plan = setup
+    spec = plan.environments[0]
+    packages = list(spec.resolution.packages)
+    packages[0] = replace(packages[0], hashes=("sha256:" + "0" * 64,))
+    resolution = replace(spec.resolution, packages=tuple(packages))
+    manager = EnvironmentManager(tmp_path, index=index, backend="uv")
+    with pytest.raises(EnvironmentCreationError, match=r"(?i)hash"):
+        manager.ensure_resolution(resolution, spec.fingerprint, authorize_install=True)
+    assert manager.environments() == []

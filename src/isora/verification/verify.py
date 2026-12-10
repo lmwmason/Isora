@@ -238,6 +238,7 @@ def verify_specs(
         try:
             env = manager.ensure_resolution(res, fp, authorize_install=authorize_install)
             res_v.installation = "ok"
+            res_v.details["backend"] = env.backend
         except AuthorizationRequired as exc:
             res_v.installation = "not-authorized"
             res_v.details["installation"] = str(exc)

@@ -81,3 +81,24 @@ def test_python_incompatible_is_classified(wheels):
     r = PipResolver(IndexConfig(find_links=(str(wheels),), no_index=True))
     with pytest.raises(PythonIncompatible):
         r.resolve(["future-only"])
+
+
+def test_local_batch_preserves_order_findings_and_cache(pip, tmp_path):
+    from isora.resolver import CachedResolver
+
+    cached = CachedResolver(pip, cache_dir=tmp_path)
+    requests = [
+        ["neutral"],
+        ["old-app<2", "new-app"],
+        ["does-not-exist"],
+        ["neutral"],
+    ]
+    results = cached.resolve_local_batch(requests)
+    assert results[0].pins() == ["base-lib==2.0", "neutral==1.0"]
+    assert isinstance(results[1], ResolutionImpossible)
+    assert isinstance(results[2], NoMatchingDistribution)
+    assert results[3] == results[0]
+    assert cached.misses == 3 and cached.resolve(["neutral"]) == results[0]
+    with pytest.raises(ResolutionImpossible):
+        cached.resolve(["new-app", "old-app<2"])
+    assert cached.misses == 3

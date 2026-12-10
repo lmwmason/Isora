@@ -4,6 +4,11 @@ Last updated: 2026-12-10. Resume here.
 
 ## Verified locally (Linux x86_64, CPython 3.13 dev venv; NumPy demo on CPython 3.12)
 
+* Pip-default optimization: defer bytecode compilation, inspect fresh environments
+  in one probe, and batch independent offline pip queries. The paired FastAPI and
+  higher-order workloads took 7% to 30% less end-to-end time with pip, with all
+  smoke tests passing. The explicit uv installer remains available.
+  [Workloads, charts and raw timings](benchmarks.md#pip-default-performance-on-everyday-and-higher-order-workloads).
 * 2026-12-10 check optimization: paired CLI median 85.4 ms to 76.9 ms with
   all 60 JSON reports and exit codes unchanged. Iterative cycle detection covers
   deep graphs. The separate Boto3/Botocore repair was installed and test-verified

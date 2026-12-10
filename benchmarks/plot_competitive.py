@@ -41,9 +41,11 @@ def chart(
             "ytick.color": "#172538",
         }
     ):
-        fig = Figure(figsize=(8.3, 3.85), facecolor="white")
+        height = 3.85 if len(rows) <= 6 else 5.0
+        fig = Figure(figsize=(8.3, height), facecolor="white")
         FigureCanvasAgg(fig)
-        ax = fig.add_axes((0.245, 0.23, 0.67, 0.59))
+        left = 0.245 if len(rows) <= 6 else 0.31
+        ax = fig.add_axes((left, 0.23, 0.915 - left, 0.59))
         labels, values, colors = zip(*rows, strict=True)
         bars = ax.barh(labels, values, color=colors, height=0.58, zorder=3)
         precision = 10**-decimals
@@ -116,6 +118,55 @@ def main() -> None:
         ],
         2,
     )
+
+    workloads_path = RESULTS / "repair_workloads_pip_default.json"
+    if workloads_path.is_file():
+        workloads = json.loads(workloads_path.read_text())
+        names = {
+            "add-httpx": "Add httpx",
+            "pydantic-v2-upgrade": "Pydantic v2 upgrade",
+            "higher-order-plugins": "Three-plugin conflict",
+        }
+        runs = workloads["cases"]
+        labels = (
+            ("baseline", "before", BLUE),
+            ("optimized", "after", TEAL),
+            ("uv_install", "uv option", GRAY),
+        )
+        totals = [
+            (f"{name} / {phase}", median(run[tool]["wall_seconds"] for run in runs[key]), color)
+            for key, name in names.items()
+            for tool, phase, color in labels
+        ]
+        installs = [
+            (
+                f"{name} / {phase}",
+                median(
+                    run[tool]["evidence"]["environments"][0]["seconds"]["install"]
+                    for run in runs[key]
+                ),
+                color,
+            )
+            for key, name in names.items()
+            for tool, phase, color in labels
+        ]
+        tail = f"{len(runs['add-httpx'])} cold runs per workload. Linux · Python {workloads['python']}."
+        chart(
+            "repair_workload_comparison",
+            "Dependency workflows before and after",
+            f"All workflows test-verified. {tail}",
+            "Median end-to-end wall time (s)",
+            totals,
+            2,
+        )
+        chart(
+            "repair_workload_install",
+            "Fresh environment creation and installation",
+            f"Same local wheelhouse. {tail}",
+            "Median install stage wall time (s)",
+            installs,
+            2,
+        )
 
 
 if __name__ == "__main__":

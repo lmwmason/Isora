@@ -29,7 +29,6 @@ from packaging.requirements import Requirement
 
 from .. import __version__
 from ..exceptions import EnvironmentCreationError, EnvironmentNotFound, IsoraError
-from ..metadata import interpreter_info
 from ..paths import cache_dir
 from ..resolver.base import IndexConfig, Resolution, ResolvedPackage
 from ..resolver.pipcmd import pip_base_command
@@ -43,14 +42,15 @@ __all__ = ["AuthorizationRequired", "Environment", "EnvironmentManager"]
 MARKER = ".isora-complete"
 _HASH = re.compile(r"^sha256:[0-9a-f]{64}$")
 _LIST_SCRIPT = (
-    "import json,sys;from importlib import metadata as m;out=[];seen=set()\n"
+    "import json,platform;from importlib import metadata as m;out=[];seen=set()\n"
     "for d in m.distributions():\n"
-    "  n=d.metadata['Name']\n"
+    "  meta=d.metadata;n=meta['Name']\n"
     "  if n and n.lower() not in seen:\n"
     "    seen.add(n.lower())\n"
-    "    out.append({'name':n,'version':d.version,'requires':list(d.requires or []),"
-    "'requires_python':d.metadata['Requires-Python']})\n"
-    "print(json.dumps(out))"
+    "    requires=meta.get_all('Requires-Dist') or d.requires or []\n"
+    "    out.append({'name':n,'version':meta['Version'],'requires':requires,"
+    "'requires_python':meta['Requires-Python']})\n"
+    "print(json.dumps([platform.python_version(),out]))"
 )
 
 
@@ -132,7 +132,7 @@ class EnvironmentManager:
 
     Args:
         root: Cache root (default: :func:`isora.paths.cache_dir`).
-        backend: ``"pip"``, ``"uv"`` or ``"auto"`` (pip unless unavailable).
+        backend: ``"pip"``, ``"uv"`` or ``"auto"`` (defaults to pip).
         index: Where packages are installed from.
         python: Interpreter used to create environments (default: the running one).
         allow_sdist: Permit source distributions (executes build code).
@@ -270,18 +270,21 @@ class EnvironmentManager:
                     "-q",
                     "--python",
                     str(py),
-                    *flags[:1],
+                    "--no-deps",
                     "-r",
                     req_path,
                 ]
                 if not self.allow_sdist:
                     cmd.append("--no-build")
+                if hashed:
+                    cmd.append("--require-hashes")
                 cmd += _uv_index_args(self.index)
             else:
                 cmd = [
                     *self._pip_for(py),
                     "install",
                     "--no-input",
+                    "--no-compile",
                     "--disable-pip-version-check",
                     "--quiet",
                     *flags,
@@ -291,17 +294,16 @@ class EnvironmentManager:
                 ]
             _run(cmd, "package installation", self.timeout)
             os.unlink(req_path)
-        installed = self.installed(py)
+        python_version, installed = self._probe_environment(py)
         want = {p.name: p.version for p in res.packages}
         have = {_norm(i["name"]): i["version"] for i in installed}
         missing = {n: v for n, v in want.items() if have.get(n) != v}
         if missing:
             raise EnvironmentCreationError(f"installed set differs from the plan: {missing}")
-        info = interpreter_info(str(py))
         meta = {
             "fingerprint": fingerprint, "packages": res.pins(), "backend": backend,
             "created": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-            "python_version": info.version, "isora": __version__,
+            "python_version": python_version, "isora": __version__,
         }  # fmt: skip
         tmp = d / (MARKER + ".tmp")
         tmp.write_text(json.dumps(meta, indent=1), encoding="utf-8")
@@ -324,9 +326,13 @@ class EnvironmentManager:
     @staticmethod
     def installed(python: str | Path) -> list[dict[str, Any]]:
         """Distributions installed in the environment of ``python`` (name, version, requires)."""
+        return EnvironmentManager._probe_environment(python)[1]
+
+    @staticmethod
+    def _probe_environment(python: str | Path) -> tuple[str, list[dict[str, Any]]]:
         out = _run([str(python), "-I", "-c", _LIST_SCRIPT], "environment inspection", 120)
-        data: list[dict[str, Any]] = json.loads(out.stdout)
-        return data
+        python_version, packages = json.loads(out.stdout)
+        return python_version, packages
 
     def inspect(self, env: Environment) -> Resolution:
         """Read the environment's *actual* installed metadata as a resolution."""

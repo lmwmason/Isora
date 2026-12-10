@@ -38,6 +38,7 @@ from ..partitioning.partitioner import partition
 from ..partitioning.plan import Plan
 from ..reporting import schema_id
 from ..resolver.base import Resolution, Resolver
+from ..resolver.cache import CachedResolver
 
 __all__ = ["STRATEGIES", "ConstraintChange", "CostWeights", "RepairPlan", "repair_roots"]
 
@@ -314,13 +315,19 @@ def repair_roots(
 
     avail_cache: dict[str, list[str]] = {}
 
-    def evaluate(new_roots: list[str], changes: list[ConstraintChange]) -> None:
+    def evaluate(
+        new_roots: list[str],
+        changes: list[ConstraintChange],
+        result: Resolution | ResolutionError | None = None,
+    ) -> None:
         key = tuple(sorted(new_roots))
         if key in seen:
             return
         seen.add(key)
         try:
-            res = resolver.resolve(new_roots)
+            if isinstance(result, ResolutionError):
+                return
+            res = result if result is not None else resolver.resolve(new_roots)
         except ResolutionError:
             return
         root_names = {normalize_name(parse_requirement(r).name) for r in new_roots}
@@ -360,7 +367,9 @@ def repair_roots(
             out.append((new_req, ConstraintChange(name, old, "", True), 99))
         if callable(list_versions):
             try:
-                avail = avail_cache.setdefault(name, list(list_versions(name)))
+                if name not in avail_cache:
+                    avail_cache[name] = list(list_versions(name))
+                avail = avail_cache[name]
             except AttributeError:
                 avail = []
                 notes.append("resolver cannot list versions; only constraint removal was tried")
@@ -385,9 +394,23 @@ def repair_roots(
     if not strat.partition_only:
         try:
             singles = {r: candidates(r) for r in core}
-            for r, cands in singles.items():
-                for new_req, change, _rank in cands:
-                    evaluate([x for x in roots if x != r] + [new_req], [change])
+            singles_to_check = [
+                ([x for x in roots if x != r] + [new_req], change)
+                for r, proposals in singles.items()
+                for new_req, change, _ in proposals
+            ]
+            inner = resolver.inner
+            if (
+                max_resolves is None
+                and isinstance(inner, CachedResolver)
+                and inner.batches_local_pip
+            ):
+                results = inner.resolve_local_batch([reqs for reqs, _ in singles_to_check])
+                for (reqs, change), result in zip(singles_to_check, results, strict=True):
+                    evaluate(reqs, [change], result)
+            else:
+                for reqs, change in singles_to_check:
+                    evaluate(reqs, [change])
             if not plans and max_changes >= 2:
                 _descend(resolver, roots, [], core, candidates, evaluate, max_changes, prot)
         except _BudgetExhausted:

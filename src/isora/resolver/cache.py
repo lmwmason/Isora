@@ -8,11 +8,13 @@ import os
 import tempfile
 import time
 from collections.abc import Sequence
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from ..exceptions import ResolutionImpossible
+from ..exceptions import ResolutionError, ResolutionImpossible
 from ..metadata import canonical_requirement
 from .base import Resolution, Resolver, resolution_from_dict, resolution_to_dict
+from .pip import PipResolver
 
 __all__ = ["CachedResolver"]
 
@@ -95,6 +97,52 @@ class CachedResolver:
                 raise AttributeError("inner resolver cannot list versions")
             self._versions[name] = list(inner(name))
         return self._versions[name]
+
+    @property
+    def batches_local_pip(self) -> bool:
+        """Independent pip queries can run concurrently against local package sources."""
+        return type(self.inner) is PipResolver and (
+            self.inner.index.uses_local_wheelhouse() and not self.inner.extra_args
+        )
+
+    def resolve_local_batch(
+        self, sets: Sequence[Sequence[str]]
+    ) -> list[Resolution | ResolutionError]:
+        """Resolve independent local requests in order, retaining their individual failures."""
+        results: dict[str, Resolution | ResolutionError] = {}
+        pending: dict[str, Sequence[str]] = {}
+        keys = []
+        for requirements in sets:
+            key = self._key(requirements)
+            keys.append(key)
+            if key in results or key in pending:
+                self.hits += 1
+                continue
+            cached = self._memory.get(key) or self._disk_get(key)
+            if cached is None:
+                pending[key] = requirements
+            else:
+                self.hits += 1
+                results[key] = self._memory[key] = cached
+
+        def load(requirements: Sequence[str]) -> Resolution | ResolutionError:
+            try:
+                return self.inner.resolve(requirements)
+            except ResolutionError as exc:
+                return exc
+
+        if len(pending) > 1 and self.batches_local_pip:
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                results.update(zip(pending, pool.map(load, pending.values()), strict=True))
+        else:
+            results.update((key, load(reqs)) for key, reqs in pending.items())
+        self.misses += len(pending)
+        for key in pending:
+            value = results[key]
+            if isinstance(value, (Resolution, ResolutionImpossible)):
+                self._memory[key] = value
+                self._disk_put(key, value)
+        return [results[key] for key in keys]
 
     def resolve(self, requirements: Sequence[str]) -> Resolution:
         """Return the cached result for ``requirements`` or delegate to ``inner``."""

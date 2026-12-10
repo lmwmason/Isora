@@ -6,6 +6,7 @@ import hashlib
 import json
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Protocol, runtime_checkable
 from urllib.parse import urlsplit, urlunsplit
 
@@ -44,6 +45,15 @@ class IndexConfig:
     extra_index_urls: tuple[str, ...] = ()
     find_links: tuple[str, ...] = ()
     no_index: bool = False
+
+    def uses_local_wheelhouse(self) -> bool:
+        """Whether all configured package sources are local find-links directories."""
+        return (
+            self.no_index
+            and not self.extra_index_urls
+            and bool(self.find_links)
+            and all(Path(link).is_dir() for link in self.find_links)
+        )
 
     def pip_args(self) -> list[str]:
         """Command-line options for pip."""

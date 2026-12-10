@@ -12,7 +12,8 @@ from ..exceptions import (
     ResolutionError,
     ResolutionImpossible,
 )
-from ..resolver.base import Resolver
+from ..resolver.base import Resolution, Resolver
+from ..resolver.cache import CachedResolver
 
 __all__ = ["ConflictExplanation", "explain_conflict", "minimal_core"]
 
@@ -47,13 +48,30 @@ class _Probe:
         self.resolver = resolver
         self.calls = 0
         self.memo: dict[tuple[str, ...], bool] = {}
+        self.prefetched: dict[tuple[str, ...], Resolution | ResolutionError] = {}
+
+    def prefetch(self, sets: Sequence[Sequence[str]], limit: int = 4) -> None:
+        if not (isinstance(self.resolver, CachedResolver) and self.resolver.batches_local_pip):
+            return
+        keys = dict.fromkeys(tuple(sorted(reqs)) for reqs in sets)
+        pending = [key for key in keys if key not in self.memo and key not in self.prefetched][
+            :limit
+        ]
+        if len(pending) > 1:
+            self.prefetched.update(
+                zip(pending, self.resolver.resolve_local_batch(pending), strict=True)
+            )
 
     def unsat(self, roots: Sequence[str]) -> bool:
         key = tuple(sorted(roots))
         if key not in self.memo:
             self.calls += 1
             try:
-                self.resolver.resolve(list(key))
+                prefetched = self.prefetched.get(key)
+                if isinstance(prefetched, ResolutionError):
+                    raise prefetched
+                if prefetched is None:
+                    self.resolver.resolve(list(key))
                 self.memo[key] = False
             except _DEFINITIVE:
                 self.memo[key] = True
@@ -69,6 +87,8 @@ def _conflicts(resolver: Resolver, roots: Sequence[str]) -> bool:
 
 def _deletion_core(probe: _Probe, roots: Sequence[str]) -> list[str]:
     core = sorted(roots)
+    if 2 <= len(core) <= 4 and len(set(core)) == len(core):
+        probe.prefetch([[req for req in core if req != root] for root in core])
     for r in sorted(roots):
         rest = [x for x in core if x != r]
         if rest and probe.unsat(rest):
@@ -104,6 +124,8 @@ def explain_conflict(
     if len(core) > 1:
         found: list[str] | None = None
         pool = sorted(roots)
+        if 2 <= len(pool) <= 4:
+            probe.prefetch([(r,) for r in pool], limit=max(0, max_calls - probe.calls))
         for k in range(1, len(core)):
             for sub in itertools.combinations(pool, k):
                 if tuple(sorted(sub)) not in probe.memo and probe.calls >= max_calls:

@@ -1,0 +1,2685 @@
+{
+  "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+  "python": "3.12.14",
+  "uv": "uv 0.13.13 (x86_64-unknown-linux-gnu)",
+  "baseline_commit": "c959c0a",
+  "input_wheel_sha256": {
+    "annotated_types-0.8.0-py3-none-any.whl": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+    "anyio-4.16.0-py3-none-any.whl": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+    "certifi-2026.11.20-py3-none-any.whl": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+    "fastapi-0.100.0-py3-none-any.whl": "271662daf986da8fa98dc2b7c7f61c4abdfdccfb4786d79ed8b2878f172c6d5f",
+    "fastapi-0.99.1-py3-none-any.whl": "976df7bab51ac7beda9f68c4513b8c4490b5c1135c72aafd0a5ee4023ec5282e",
+    "h11-0.16.0-py3-none-any.whl": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+    "httpcore-1.0.9-py3-none-any.whl": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+    "httpx-0.28.1-py3-none-any.whl": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad",
+    "idna-3.21-py3-none-any.whl": "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7",
+    "pydantic-1.10.24-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": "4a9e92b9c78d7f3cfa085c21c110e7000894446e24a836d006aabfc6ae3f1813",
+    "pydantic-2.0.3-py3-none-any.whl": "614eb3321eb600c81899a88fa9858b008e3c79e0d4f1b49ab1f516b4b0c27cfb",
+    "pydantic_core-2.3.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": "1aefebb506bc1fe355d91d25f12bcdea7f4d7c2d9f0f6716dd025543777c99a5",
+    "starlette-0.27.0-py3-none-any.whl": "918416370e846586541235ccd38a474c08b80443ed31c578a418e2209b3eef91",
+    "typing_extensions-4.16.0-py3-none-any.whl": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+  },
+  "cases": {
+    "add-httpx": [
+      {
+        "order": [
+          "baseline",
+          "optimized",
+          "uv_install"
+        ],
+        "baseline": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "fastapi==0.100.0",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "conflict_core": [],
+          "higher_order": false,
+          "applied_requirements": [
+            "fastapi==0.100.0",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "seconds": {
+            "diagnose": 0.35906980599975213,
+            "plan": 0.00018172800628235564,
+            "verify": 1.8754853840000578,
+            "apply_and_recheck": 0.0009072569955606014
+          },
+          "wall_seconds": 2.2415129830042133,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:30:26Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "fastapi==0.100.0",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "plan_kind": "current",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "fastapi",
+                "pydantic",
+                "httpx"
+              ],
+              "test_command": "python -c 'import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "auto",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "current",
+                "roots": [
+                  "fastapi==0.100.0",
+                  "httpx==0.28.1",
+                  "pydantic==2.0.3"
+                ],
+                "fingerprint": "1106a575f354f6f4cd73f9cb91b3dd52e61fbb5e8d95eadd82faac23983cb466",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "0.100.0 2.0.3 0.28.1\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.895,
+                  "inspect": 0.063,
+                  "import:fastapi": 0.373,
+                  "import:pydantic": 0.061,
+                  "import:httpx": 0.055,
+                  "tests": 0.391
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "optimized": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "fastapi==0.100.0",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "conflict_core": [],
+          "higher_order": false,
+          "applied_requirements": [
+            "fastapi==0.100.0",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "seconds": {
+            "diagnose": 0.35465379700326594,
+            "plan": 0.0001894630040624179,
+            "verify": 1.6566432179970434,
+            "apply_and_recheck": 0.0008881129979272373
+          },
+          "wall_seconds": 2.024518922000425,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:30:28Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "fastapi==0.100.0",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "plan_kind": "current",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "fastapi",
+                "pydantic",
+                "httpx"
+              ],
+              "test_command": "python -c 'import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "auto",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "current",
+                "roots": [
+                  "fastapi==0.100.0",
+                  "httpx==0.28.1",
+                  "pydantic==2.0.3"
+                ],
+                "fingerprint": "1106a575f354f6f4cd73f9cb91b3dd52e61fbb5e8d95eadd82faac23983cb466",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "backend": "pip",
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "0.100.0 2.0.3 0.28.1\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.558,
+                  "inspect": 0.044,
+                  "import:fastapi": 0.51,
+                  "import:pydantic": 0.06,
+                  "import:httpx": 0.081,
+                  "tests": 0.365
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "uv_install": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "fastapi==0.100.0",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "conflict_core": [],
+          "higher_order": false,
+          "applied_requirements": [
+            "fastapi==0.100.0",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "seconds": {
+            "diagnose": 0.3646351630013669,
+            "plan": 0.0001822949998313561,
+            "verify": 1.2527003000068362,
+            "apply_and_recheck": 0.0009026030020322651
+          },
+          "wall_seconds": 1.6260491229986656,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:30:29Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "fastapi==0.100.0",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "plan_kind": "current",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "fastapi",
+                "pydantic",
+                "httpx"
+              ],
+              "test_command": "python -c 'import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "uv",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "current",
+                "roots": [
+                  "fastapi==0.100.0",
+                  "httpx==0.28.1",
+                  "pydantic==2.0.3"
+                ],
+                "fingerprint": "1106a575f354f6f4cd73f9cb91b3dd52e61fbb5e8d95eadd82faac23983cb466",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "backend": "uv",
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "0.100.0 2.0.3 0.28.1\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.141,
+                  "inspect": 0.05,
+                  "import:fastapi": 0.494,
+                  "import:pydantic": 0.071,
+                  "import:httpx": 0.094,
+                  "tests": 0.37
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "uv_resolve_only": {
+          "seconds": 0.041719127002579626,
+          "exit_code": 0,
+          "initial_verdict": "resolved",
+          "output": "# This file was autogenerated by uv via the following command:\n#    uv --no-config --offline pip compile --no-index --no-build --python <python> -\nannotated-types==0.8.0\n    # via pydantic\nanyio==4.16.0\n    # via\n    #   httpx\n    #   starlette\ncertifi==2026.11.20\n    # via\n    #   httpcore\n    #   httpx\nfastapi==0.100.0\nh11==0.16.0\n    # via httpcore\nhttpcore==1.0.9\n    # via httpx\nhttpx==0.28.1\nidna==3.21\n    # via\n    #   anyio\n    #   httpx\npydantic==2.0.3\n    # via fastapi\npydantic-core==2.3.0\n    # via pydantic\nstarlette==0.27.0\n    # via fastapi\ntyping-extensions==4.16.0\n    # via\n    #   anyio\n    #   fastapi\n    #   pydantic\n    #   pydantic-core\nResolved 12 packages in 2ms\n"
+        }
+      },
+      {
+        "order": [
+          "optimized",
+          "uv_install",
+          "baseline"
+        ],
+        "optimized": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "fastapi==0.100.0",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "conflict_core": [],
+          "higher_order": false,
+          "applied_requirements": [
+            "fastapi==0.100.0",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "seconds": {
+            "diagnose": 0.37486801100021694,
+            "plan": 0.0002038689999608323,
+            "verify": 1.6922452750004595,
+            "apply_and_recheck": 0.0009404559968970716
+          },
+          "wall_seconds": 2.07400050599972,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:30:32Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "fastapi==0.100.0",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "plan_kind": "current",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "fastapi",
+                "pydantic",
+                "httpx"
+              ],
+              "test_command": "python -c 'import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "auto",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "current",
+                "roots": [
+                  "fastapi==0.100.0",
+                  "httpx==0.28.1",
+                  "pydantic==2.0.3"
+                ],
+                "fingerprint": "1106a575f354f6f4cd73f9cb91b3dd52e61fbb5e8d95eadd82faac23983cb466",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "backend": "pip",
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "0.100.0 2.0.3 0.28.1\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.535,
+                  "inspect": 0.046,
+                  "import:fastapi": 0.533,
+                  "import:pydantic": 0.068,
+                  "import:httpx": 0.082,
+                  "tests": 0.394
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "uv_install": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "fastapi==0.100.0",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "conflict_core": [],
+          "higher_order": false,
+          "applied_requirements": [
+            "fastapi==0.100.0",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "seconds": {
+            "diagnose": 0.3863596259980113,
+            "plan": 0.00018024799646809697,
+            "verify": 1.2711296340057743,
+            "apply_and_recheck": 0.0009355360016343184
+          },
+          "wall_seconds": 1.664419688997441,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:30:33Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "fastapi==0.100.0",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "plan_kind": "current",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "fastapi",
+                "pydantic",
+                "httpx"
+              ],
+              "test_command": "python -c 'import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "uv",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "current",
+                "roots": [
+                  "fastapi==0.100.0",
+                  "httpx==0.28.1",
+                  "pydantic==2.0.3"
+                ],
+                "fingerprint": "1106a575f354f6f4cd73f9cb91b3dd52e61fbb5e8d95eadd82faac23983cb466",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "backend": "uv",
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "0.100.0 2.0.3 0.28.1\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.143,
+                  "inspect": 0.043,
+                  "import:fastapi": 0.512,
+                  "import:pydantic": 0.066,
+                  "import:httpx": 0.086,
+                  "tests": 0.388
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "baseline": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "fastapi==0.100.0",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "conflict_core": [],
+          "higher_order": false,
+          "applied_requirements": [
+            "fastapi==0.100.0",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "seconds": {
+            "diagnose": 0.36318430400569923,
+            "plan": 0.000322576001053676,
+            "verify": 1.8598278290010057,
+            "apply_and_recheck": 0.000961836994974874
+          },
+          "wall_seconds": 2.2300534660025733,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:30:36Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "fastapi==0.100.0",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "plan_kind": "current",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "fastapi",
+                "pydantic",
+                "httpx"
+              ],
+              "test_command": "python -c 'import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "auto",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "current",
+                "roots": [
+                  "fastapi==0.100.0",
+                  "httpx==0.28.1",
+                  "pydantic==2.0.3"
+                ],
+                "fingerprint": "1106a575f354f6f4cd73f9cb91b3dd52e61fbb5e8d95eadd82faac23983cb466",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "0.100.0 2.0.3 0.28.1\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.89,
+                  "inspect": 0.052,
+                  "import:fastapi": 0.384,
+                  "import:pydantic": 0.072,
+                  "import:httpx": 0.05,
+                  "tests": 0.372
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "uv_resolve_only": {
+          "seconds": 0.04356120200100122,
+          "exit_code": 0,
+          "initial_verdict": "resolved",
+          "output": "# This file was autogenerated by uv via the following command:\n#    uv --no-config --offline pip compile --no-index --no-build --python <python> -\nannotated-types==0.8.0\n    # via pydantic\nanyio==4.16.0\n    # via\n    #   httpx\n    #   starlette\ncertifi==2026.11.20\n    # via\n    #   httpcore\n    #   httpx\nfastapi==0.100.0\nh11==0.16.0\n    # via httpcore\nhttpcore==1.0.9\n    # via httpx\nhttpx==0.28.1\nidna==3.21\n    # via\n    #   anyio\n    #   httpx\npydantic==2.0.3\n    # via fastapi\npydantic-core==2.3.0\n    # via pydantic\nstarlette==0.27.0\n    # via fastapi\ntyping-extensions==4.16.0\n    # via\n    #   anyio\n    #   fastapi\n    #   pydantic\n    #   pydantic-core\nResolved 12 packages in 2ms\n"
+        }
+      },
+      {
+        "order": [
+          "uv_install",
+          "baseline",
+          "optimized"
+        ],
+        "uv_install": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "fastapi==0.100.0",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "conflict_core": [],
+          "higher_order": false,
+          "applied_requirements": [
+            "fastapi==0.100.0",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "seconds": {
+            "diagnose": 0.3609861139993882,
+            "plan": 0.00020607400074368343,
+            "verify": 1.2918430130011984,
+            "apply_and_recheck": 0.001020594994770363
+          },
+          "wall_seconds": 1.6607634920001146,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:30:37Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "fastapi==0.100.0",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "plan_kind": "current",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "fastapi",
+                "pydantic",
+                "httpx"
+              ],
+              "test_command": "python -c 'import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "uv",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "current",
+                "roots": [
+                  "fastapi==0.100.0",
+                  "httpx==0.28.1",
+                  "pydantic==2.0.3"
+                ],
+                "fingerprint": "1106a575f354f6f4cd73f9cb91b3dd52e61fbb5e8d95eadd82faac23983cb466",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "backend": "uv",
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "0.100.0 2.0.3 0.28.1\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.141,
+                  "inspect": 0.046,
+                  "import:fastapi": 0.514,
+                  "import:pydantic": 0.059,
+                  "import:httpx": 0.093,
+                  "tests": 0.404
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "baseline": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "fastapi==0.100.0",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "conflict_core": [],
+          "higher_order": false,
+          "applied_requirements": [
+            "fastapi==0.100.0",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "seconds": {
+            "diagnose": 0.36183402399910847,
+            "plan": 0.0001697959960438311,
+            "verify": 1.8634325460006949,
+            "apply_and_recheck": 0.0009140180045505986
+          },
+          "wall_seconds": 2.2320826450013556,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:30:40Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "fastapi==0.100.0",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "plan_kind": "current",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "fastapi",
+                "pydantic",
+                "httpx"
+              ],
+              "test_command": "python -c 'import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "auto",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "current",
+                "roots": [
+                  "fastapi==0.100.0",
+                  "httpx==0.28.1",
+                  "pydantic==2.0.3"
+                ],
+                "fingerprint": "1106a575f354f6f4cd73f9cb91b3dd52e61fbb5e8d95eadd82faac23983cb466",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "0.100.0 2.0.3 0.28.1\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.892,
+                  "inspect": 0.058,
+                  "import:fastapi": 0.388,
+                  "import:pydantic": 0.066,
+                  "import:httpx": 0.05,
+                  "tests": 0.378
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "optimized": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "fastapi==0.100.0",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "conflict_core": [],
+          "higher_order": false,
+          "applied_requirements": [
+            "fastapi==0.100.0",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "seconds": {
+            "diagnose": 0.37726947299961466,
+            "plan": 0.00019327299378346652,
+            "verify": 1.7414399409972248,
+            "apply_and_recheck": 0.0019285969974589534
+          },
+          "wall_seconds": 2.126608190003026,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:30:42Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "fastapi==0.100.0",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "plan_kind": "current",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "fastapi",
+                "pydantic",
+                "httpx"
+              ],
+              "test_command": "python -c 'import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "auto",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "current",
+                "roots": [
+                  "fastapi==0.100.0",
+                  "httpx==0.28.1",
+                  "pydantic==2.0.3"
+                ],
+                "fingerprint": "1106a575f354f6f4cd73f9cb91b3dd52e61fbb5e8d95eadd82faac23983cb466",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "backend": "pip",
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "0.100.0 2.0.3 0.28.1\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.562,
+                  "inspect": 0.048,
+                  "import:fastapi": 0.515,
+                  "import:pydantic": 0.079,
+                  "import:httpx": 0.091,
+                  "tests": 0.409
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "uv_resolve_only": {
+          "seconds": 0.05563811399770202,
+          "exit_code": 0,
+          "initial_verdict": "resolved",
+          "output": "# This file was autogenerated by uv via the following command:\n#    uv --no-config --offline pip compile --no-index --no-build --python <python> -\nannotated-types==0.8.0\n    # via pydantic\nanyio==4.16.0\n    # via\n    #   httpx\n    #   starlette\ncertifi==2026.11.20\n    # via\n    #   httpcore\n    #   httpx\nfastapi==0.100.0\nh11==0.16.0\n    # via httpcore\nhttpcore==1.0.9\n    # via httpx\nhttpx==0.28.1\nidna==3.21\n    # via\n    #   anyio\n    #   httpx\npydantic==2.0.3\n    # via fastapi\npydantic-core==2.3.0\n    # via pydantic\nstarlette==0.27.0\n    # via fastapi\ntyping-extensions==4.16.0\n    # via\n    #   anyio\n    #   fastapi\n    #   pydantic\n    #   pydantic-core\nResolved 12 packages in 2ms\n"
+        }
+      }
+    ],
+    "pydantic-v2-upgrade": [
+      {
+        "order": [
+          "baseline",
+          "optimized",
+          "uv_install"
+        ],
+        "baseline": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "fastapi==0.99.1",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "conflict_core": [
+            "fastapi==0.99.1",
+            "pydantic==2.0.3"
+          ],
+          "higher_order": false,
+          "applied_requirements": [
+            "fastapi",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "seconds": {
+            "diagnose": 2.1829534780044924,
+            "plan": 1.1575402119997307,
+            "verify": 1.9286883280001348,
+            "apply_and_recheck": 0.00443855000048643
+          },
+          "wall_seconds": 5.27860642199812,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:30:47Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "fastapi",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "plan_kind": "constraint-change",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "fastapi",
+                "pydantic",
+                "httpx"
+              ],
+              "test_command": "python -c 'import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "auto",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "plan",
+                "roots": [
+                  "fastapi",
+                  "httpx==0.28.1",
+                  "pydantic==2.0.3"
+                ],
+                "fingerprint": "1106a575f354f6f4cd73f9cb91b3dd52e61fbb5e8d95eadd82faac23983cb466",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "0.100.0 2.0.3 0.28.1\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.94,
+                  "inspect": 0.06,
+                  "import:fastapi": 0.384,
+                  "import:pydantic": 0.061,
+                  "import:httpx": 0.071,
+                  "tests": 0.395
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "optimized": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "fastapi==0.99.1",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "conflict_core": [
+            "fastapi==0.99.1",
+            "pydantic==2.0.3"
+          ],
+          "higher_order": false,
+          "applied_requirements": [
+            "fastapi",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "seconds": {
+            "diagnose": 1.6689471989957383,
+            "plan": 0.5970237270012149,
+            "verify": 1.6827868379987194,
+            "apply_and_recheck": 0.0053066520049469545
+          },
+          "wall_seconds": 3.958828431997972,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:30:51Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "fastapi",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "plan_kind": "constraint-change",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "fastapi",
+                "pydantic",
+                "httpx"
+              ],
+              "test_command": "python -c 'import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "auto",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "plan",
+                "roots": [
+                  "fastapi",
+                  "httpx==0.28.1",
+                  "pydantic==2.0.3"
+                ],
+                "fingerprint": "1106a575f354f6f4cd73f9cb91b3dd52e61fbb5e8d95eadd82faac23983cb466",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "backend": "pip",
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "0.100.0 2.0.3 0.28.1\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.533,
+                  "inspect": 0.056,
+                  "import:fastapi": 0.522,
+                  "import:pydantic": 0.06,
+                  "import:httpx": 0.104,
+                  "tests": 0.392
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "uv_install": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "fastapi==0.99.1",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "conflict_core": [
+            "fastapi==0.99.1",
+            "pydantic==2.0.3"
+          ],
+          "higher_order": false,
+          "applied_requirements": [
+            "fastapi",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "seconds": {
+            "diagnose": 1.6542300110013457,
+            "plan": 0.5755712889949791,
+            "verify": 1.3354846830043243,
+            "apply_and_recheck": 0.004712287001893856
+          },
+          "wall_seconds": 3.574758455004485,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:30:55Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "fastapi",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "plan_kind": "constraint-change",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "fastapi",
+                "pydantic",
+                "httpx"
+              ],
+              "test_command": "python -c 'import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "uv",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "plan",
+                "roots": [
+                  "fastapi",
+                  "httpx==0.28.1",
+                  "pydantic==2.0.3"
+                ],
+                "fingerprint": "1106a575f354f6f4cd73f9cb91b3dd52e61fbb5e8d95eadd82faac23983cb466",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "backend": "uv",
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "0.100.0 2.0.3 0.28.1\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.15,
+                  "inspect": 0.042,
+                  "import:fastapi": 0.567,
+                  "import:pydantic": 0.062,
+                  "import:httpx": 0.086,
+                  "tests": 0.41
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "uv_resolve_only": {
+          "seconds": 0.036351103997731116,
+          "exit_code": 1,
+          "initial_verdict": "conflict",
+          "output": "error: No solution found when resolving dependencies\n  cause: Because fastapi<=0.99.1 depends on one of:\n             pydantic>=1.7.4,<1.8\n             pydantic>1.8,<1.8.1\n             pydantic>1.8.1,<2.0.0\n         and you require fastapi==0.99.1, we can conclude that you require one of:\n             pydantic>=1.7.4,<1.8\n             pydantic>1.8,<1.8.1\n             pydantic>1.8.1,<2.0.0\n\n         And because you require pydantic==2.0.3, we can conclude that your requirements are unsatisfiable.\n"
+        }
+      },
+      {
+        "order": [
+          "optimized",
+          "uv_install",
+          "baseline"
+        ],
+        "optimized": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "fastapi==0.99.1",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "conflict_core": [
+            "fastapi==0.99.1",
+            "pydantic==2.0.3"
+          ],
+          "higher_order": false,
+          "applied_requirements": [
+            "fastapi",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "seconds": {
+            "diagnose": 1.638092362001771,
+            "plan": 0.5624948660042719,
+            "verify": 1.72127187300066,
+            "apply_and_recheck": 0.004290933000447694
+          },
+          "wall_seconds": 3.93077278900455,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:30:59Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "fastapi",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "plan_kind": "constraint-change",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "fastapi",
+                "pydantic",
+                "httpx"
+              ],
+              "test_command": "python -c 'import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "auto",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "plan",
+                "roots": [
+                  "fastapi",
+                  "httpx==0.28.1",
+                  "pydantic==2.0.3"
+                ],
+                "fingerprint": "1106a575f354f6f4cd73f9cb91b3dd52e61fbb5e8d95eadd82faac23983cb466",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "backend": "pip",
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "0.100.0 2.0.3 0.28.1\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.535,
+                  "inspect": 0.051,
+                  "import:fastapi": 0.556,
+                  "import:pydantic": 0.058,
+                  "import:httpx": 0.086,
+                  "tests": 0.419
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "uv_install": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "fastapi==0.99.1",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "conflict_core": [
+            "fastapi==0.99.1",
+            "pydantic==2.0.3"
+          ],
+          "higher_order": false,
+          "applied_requirements": [
+            "fastapi",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "seconds": {
+            "diagnose": 1.6229271330012125,
+            "plan": 0.5435498560036649,
+            "verify": 1.3240522429987323,
+            "apply_and_recheck": 0.004400167003041133
+          },
+          "wall_seconds": 3.499445735003974,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:31:03Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "fastapi",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "plan_kind": "constraint-change",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "fastapi",
+                "pydantic",
+                "httpx"
+              ],
+              "test_command": "python -c 'import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "uv",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "plan",
+                "roots": [
+                  "fastapi",
+                  "httpx==0.28.1",
+                  "pydantic==2.0.3"
+                ],
+                "fingerprint": "1106a575f354f6f4cd73f9cb91b3dd52e61fbb5e8d95eadd82faac23983cb466",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "backend": "uv",
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "0.100.0 2.0.3 0.28.1\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.149,
+                  "inspect": 0.043,
+                  "import:fastapi": 0.553,
+                  "import:pydantic": 0.068,
+                  "import:httpx": 0.097,
+                  "tests": 0.397
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "baseline": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "fastapi==0.99.1",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "conflict_core": [
+            "fastapi==0.99.1",
+            "pydantic==2.0.3"
+          ],
+          "higher_order": false,
+          "applied_requirements": [
+            "fastapi",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "seconds": {
+            "diagnose": 2.198586777994933,
+            "plan": 1.2278603869999642,
+            "verify": 1.9296546830009902,
+            "apply_and_recheck": 0.0038144139980431646
+          },
+          "wall_seconds": 5.364938261998759,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:31:08Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "fastapi",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "plan_kind": "constraint-change",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "fastapi",
+                "pydantic",
+                "httpx"
+              ],
+              "test_command": "python -c 'import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "auto",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "plan",
+                "roots": [
+                  "fastapi",
+                  "httpx==0.28.1",
+                  "pydantic==2.0.3"
+                ],
+                "fingerprint": "1106a575f354f6f4cd73f9cb91b3dd52e61fbb5e8d95eadd82faac23983cb466",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "0.100.0 2.0.3 0.28.1\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.924,
+                  "inspect": 0.056,
+                  "import:fastapi": 0.409,
+                  "import:pydantic": 0.063,
+                  "import:httpx": 0.051,
+                  "tests": 0.411
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "uv_resolve_only": {
+          "seconds": 0.05090626499440987,
+          "exit_code": 1,
+          "initial_verdict": "conflict",
+          "output": "error: No solution found when resolving dependencies\n  cause: Because fastapi<=0.99.1 depends on one of:\n             pydantic>=1.7.4,<1.8\n             pydantic>1.8,<1.8.1\n             pydantic>1.8.1,<2.0.0\n         and you require fastapi==0.99.1, we can conclude that you require one of:\n             pydantic>=1.7.4,<1.8\n             pydantic>1.8,<1.8.1\n             pydantic>1.8.1,<2.0.0\n\n         And because you require pydantic==2.0.3, we can conclude that your requirements are unsatisfiable.\n"
+        }
+      },
+      {
+        "order": [
+          "uv_install",
+          "baseline",
+          "optimized"
+        ],
+        "uv_install": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "fastapi==0.99.1",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "conflict_core": [
+            "fastapi==0.99.1",
+            "pydantic==2.0.3"
+          ],
+          "higher_order": false,
+          "applied_requirements": [
+            "fastapi",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "seconds": {
+            "diagnose": 1.6450593490008032,
+            "plan": 0.5657325060019502,
+            "verify": 1.3276262049985235,
+            "apply_and_recheck": 0.003821564001555089
+          },
+          "wall_seconds": 3.54708387300343,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:31:12Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "fastapi",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "plan_kind": "constraint-change",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "fastapi",
+                "pydantic",
+                "httpx"
+              ],
+              "test_command": "python -c 'import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "uv",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "plan",
+                "roots": [
+                  "fastapi",
+                  "httpx==0.28.1",
+                  "pydantic==2.0.3"
+                ],
+                "fingerprint": "1106a575f354f6f4cd73f9cb91b3dd52e61fbb5e8d95eadd82faac23983cb466",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "backend": "uv",
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "0.100.0 2.0.3 0.28.1\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.145,
+                  "inspect": 0.068,
+                  "import:fastapi": 0.518,
+                  "import:pydantic": 0.078,
+                  "import:httpx": 0.107,
+                  "tests": 0.39
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "baseline": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "fastapi==0.99.1",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "conflict_core": [
+            "fastapi==0.99.1",
+            "pydantic==2.0.3"
+          ],
+          "higher_order": false,
+          "applied_requirements": [
+            "fastapi",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "seconds": {
+            "diagnose": 2.01965098400251,
+            "plan": 1.1319116140002734,
+            "verify": 1.9604997990027186,
+            "apply_and_recheck": 0.004234585001540836
+          },
+          "wall_seconds": 5.121456027998647,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:31:17Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "fastapi",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "plan_kind": "constraint-change",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "fastapi",
+                "pydantic",
+                "httpx"
+              ],
+              "test_command": "python -c 'import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "auto",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "plan",
+                "roots": [
+                  "fastapi",
+                  "httpx==0.28.1",
+                  "pydantic==2.0.3"
+                ],
+                "fingerprint": "1106a575f354f6f4cd73f9cb91b3dd52e61fbb5e8d95eadd82faac23983cb466",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "0.100.0 2.0.3 0.28.1\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.919,
+                  "inspect": 0.049,
+                  "import:fastapi": 0.435,
+                  "import:pydantic": 0.066,
+                  "import:httpx": 0.056,
+                  "tests": 0.415
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "optimized": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "fastapi==0.99.1",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "conflict_core": [
+            "fastapi==0.99.1",
+            "pydantic==2.0.3"
+          ],
+          "higher_order": false,
+          "applied_requirements": [
+            "fastapi",
+            "httpx==0.28.1",
+            "pydantic==2.0.3"
+          ],
+          "seconds": {
+            "diagnose": 1.612479779003479,
+            "plan": 0.5807473229942843,
+            "verify": 1.7309076759993332,
+            "apply_and_recheck": 0.004456351998669561
+          },
+          "wall_seconds": 3.9332852290026494,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:31:21Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "fastapi",
+              "httpx==0.28.1",
+              "pydantic==2.0.3"
+            ],
+            "plan_kind": "constraint-change",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "fastapi",
+                "pydantic",
+                "httpx"
+              ],
+              "test_command": "python -c 'import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "auto",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "plan",
+                "roots": [
+                  "fastapi",
+                  "httpx==0.28.1",
+                  "pydantic==2.0.3"
+                ],
+                "fingerprint": "1106a575f354f6f4cd73f9cb91b3dd52e61fbb5e8d95eadd82faac23983cb466",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "backend": "pip",
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import asyncio\nimport fastapi\nimport httpx\nimport pydantic\n\napp = fastapi.FastAPI()\nclass Health(pydantic.BaseModel):\n    status: str\n\n@app.get(\"/health\", response_model=Health)\nasync def health():\n    return {\"status\": \"ok\"}\n\nasync def main():\n    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=\"http://local\") as client:\n        response = await client.get(\"/health\")\n    assert response.status_code == 200 and response.json() == {\"status\": \"ok\"}\n    assert \"/health\" in app.openapi()[\"paths\"]\n    print(fastapi.__version__, pydantic.__version__, httpx.__version__)\n\nasyncio.run(main())\n"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "0.100.0 2.0.3 0.28.1\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.56,
+                  "inspect": 0.046,
+                  "import:fastapi": 0.538,
+                  "import:pydantic": 0.059,
+                  "import:httpx": 0.106,
+                  "tests": 0.403
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "uv_resolve_only": {
+          "seconds": 0.04207688700262224,
+          "exit_code": 1,
+          "initial_verdict": "conflict",
+          "output": "error: No solution found when resolving dependencies\n  cause: Because fastapi<=0.99.1 depends on one of:\n             pydantic>=1.7.4,<1.8\n             pydantic>1.8,<1.8.1\n             pydantic>1.8.1,<2.0.0\n         and you require fastapi==0.99.1, we can conclude that you require one of:\n             pydantic>=1.7.4,<1.8\n             pydantic>1.8,<1.8.1\n             pydantic>1.8.1,<2.0.0\n\n         And because you require pydantic==2.0.3, we can conclude that your requirements are unsatisfiable.\n"
+        }
+      }
+    ],
+    "higher-order-plugins": [
+      {
+        "order": [
+          "baseline",
+          "optimized",
+          "uv_install"
+        ],
+        "baseline": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "bench-plugin-a==1.0",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "conflict_core": [
+            "bench-plugin-a==1.0",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "higher_order": true,
+          "applied_requirements": [
+            "bench-plugin-a",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "seconds": {
+            "diagnose": 1.8544243880023714,
+            "plan": 0.677827357998467,
+            "verify": 0.6009507529961411,
+            "apply_and_recheck": 0.0028555140015669167
+          },
+          "wall_seconds": 3.1407279830018524,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:31:24Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "bench-plugin-a",
+              "bench-plugin-b==1.0",
+              "bench-plugin-c==1.0"
+            ],
+            "plan_kind": "constraint-change",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "bench_plugin_a",
+                "bench_plugin_b",
+                "bench_plugin_c"
+              ],
+              "test_command": "python -c 'import bench_plugin_a, bench_plugin_b, bench_plugin_c, bench_shared; assert bench_shared.__version__ == '\"'\"'3.0'\"'\"'; print(bench_shared.__version__)'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "auto",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "plan",
+                "roots": [
+                  "bench-plugin-a",
+                  "bench-plugin-b==1.0",
+                  "bench-plugin-c==1.0"
+                ],
+                "fingerprint": "343efa41d95b648b30f5990a66a7158017c60b0aaea5177015dc05639e104ab9",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import bench_plugin_a, bench_plugin_b, bench_plugin_c, bench_shared; assert bench_shared.__version__ == '3.0'; print(bench_shared.__version__)"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "3.0\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.495,
+                  "inspect": 0.045,
+                  "import:bench_plugin_a": 0.009,
+                  "import:bench_plugin_b": 0.009,
+                  "import:bench_plugin_c": 0.01,
+                  "tests": 0.009
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "optimized": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "bench-plugin-a==1.0",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "conflict_core": [
+            "bench-plugin-a==1.0",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "higher_order": true,
+          "applied_requirements": [
+            "bench-plugin-a",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "seconds": {
+            "diagnose": 1.1107267919942387,
+            "plan": 0.48183296299976064,
+            "verify": 0.5769056389981415,
+            "apply_and_recheck": 0.002630320996104274
+          },
+          "wall_seconds": 2.1767178349982714,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:31:27Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "bench-plugin-a",
+              "bench-plugin-b==1.0",
+              "bench-plugin-c==1.0"
+            ],
+            "plan_kind": "constraint-change",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "bench_plugin_a",
+                "bench_plugin_b",
+                "bench_plugin_c"
+              ],
+              "test_command": "python -c 'import bench_plugin_a, bench_plugin_b, bench_plugin_c, bench_shared; assert bench_shared.__version__ == '\"'\"'3.0'\"'\"'; print(bench_shared.__version__)'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "auto",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "plan",
+                "roots": [
+                  "bench-plugin-a",
+                  "bench-plugin-b==1.0",
+                  "bench-plugin-c==1.0"
+                ],
+                "fingerprint": "343efa41d95b648b30f5990a66a7158017c60b0aaea5177015dc05639e104ab9",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "backend": "pip",
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import bench_plugin_a, bench_plugin_b, bench_plugin_c, bench_shared; assert bench_shared.__version__ == '3.0'; print(bench_shared.__version__)"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "3.0\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.479,
+                  "inspect": 0.043,
+                  "import:bench_plugin_a": 0.011,
+                  "import:bench_plugin_b": 0.009,
+                  "import:bench_plugin_c": 0.008,
+                  "tests": 0.01
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "uv_install": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "bench-plugin-a==1.0",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "conflict_core": [
+            "bench-plugin-a==1.0",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "higher_order": true,
+          "applied_requirements": [
+            "bench-plugin-a",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "seconds": {
+            "diagnose": 1.1036100470009842,
+            "plan": 0.5403092979977373,
+            "verify": 0.23544339899672195,
+            "apply_and_recheck": 0.0022135239996714517
+          },
+          "wall_seconds": 1.8861631410036352,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:31:29Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "bench-plugin-a",
+              "bench-plugin-b==1.0",
+              "bench-plugin-c==1.0"
+            ],
+            "plan_kind": "constraint-change",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "bench_plugin_a",
+                "bench_plugin_b",
+                "bench_plugin_c"
+              ],
+              "test_command": "python -c 'import bench_plugin_a, bench_plugin_b, bench_plugin_c, bench_shared; assert bench_shared.__version__ == '\"'\"'3.0'\"'\"'; print(bench_shared.__version__)'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "uv",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "plan",
+                "roots": [
+                  "bench-plugin-a",
+                  "bench-plugin-b==1.0",
+                  "bench-plugin-c==1.0"
+                ],
+                "fingerprint": "343efa41d95b648b30f5990a66a7158017c60b0aaea5177015dc05639e104ab9",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "backend": "uv",
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import bench_plugin_a, bench_plugin_b, bench_plugin_c, bench_shared; assert bench_shared.__version__ == '3.0'; print(bench_shared.__version__)"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "3.0\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.131,
+                  "inspect": 0.043,
+                  "import:bench_plugin_a": 0.012,
+                  "import:bench_plugin_b": 0.012,
+                  "import:bench_plugin_c": 0.008,
+                  "tests": 0.008
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "uv_resolve_only": {
+          "seconds": 0.038471724998089485,
+          "exit_code": 1,
+          "initial_verdict": "conflict",
+          "output": "error: No solution found when resolving dependencies\n  cause: Because all versions of bench-plugin-c depend on bench-shared>1.0 and only the following versions of bench-shared are available:\n             bench-shared==1.0\n             bench-shared==2.0\n             bench-shared==3.0\n         we can conclude that all versions of bench-plugin-c depend on bench-shared>=2.0.\n         And because all versions of bench-plugin-b depend on one of:\n             bench-shared<2.0\n             bench-shared>2.0\n         we can conclude that all versions of bench-plugin-b, all versions of bench-plugin-c, bench-shared!=3.0 are incompatible.\n         And because bench-plugin-a<=1.0 depends on bench-shared<3.0 and you require bench-plugin-a==1.0, we can conclude that your requirements, all versions of bench-plugin-b, all versions of bench-plugin-c are incompatible.\n         And because you require bench-plugin-b==1.0 and bench-plugin-c==1.0, we can conclude that your requirements are unsatisfiable.\n"
+        }
+      },
+      {
+        "order": [
+          "optimized",
+          "uv_install",
+          "baseline"
+        ],
+        "optimized": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "bench-plugin-a==1.0",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "conflict_core": [
+            "bench-plugin-a==1.0",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "higher_order": true,
+          "applied_requirements": [
+            "bench-plugin-a",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "seconds": {
+            "diagnose": 1.1075005660022725,
+            "plan": 0.4937791889969958,
+            "verify": 0.594481223000912,
+            "apply_and_recheck": 0.0026678799986257218
+          },
+          "wall_seconds": 2.203818781999871,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:31:31Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "bench-plugin-a",
+              "bench-plugin-b==1.0",
+              "bench-plugin-c==1.0"
+            ],
+            "plan_kind": "constraint-change",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "bench_plugin_a",
+                "bench_plugin_b",
+                "bench_plugin_c"
+              ],
+              "test_command": "python -c 'import bench_plugin_a, bench_plugin_b, bench_plugin_c, bench_shared; assert bench_shared.__version__ == '\"'\"'3.0'\"'\"'; print(bench_shared.__version__)'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "auto",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "plan",
+                "roots": [
+                  "bench-plugin-a",
+                  "bench-plugin-b==1.0",
+                  "bench-plugin-c==1.0"
+                ],
+                "fingerprint": "343efa41d95b648b30f5990a66a7158017c60b0aaea5177015dc05639e104ab9",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "backend": "pip",
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import bench_plugin_a, bench_plugin_b, bench_plugin_c, bench_shared; assert bench_shared.__version__ == '3.0'; print(bench_shared.__version__)"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "3.0\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.477,
+                  "inspect": 0.048,
+                  "import:bench_plugin_a": 0.014,
+                  "import:bench_plugin_b": 0.015,
+                  "import:bench_plugin_c": 0.011,
+                  "tests": 0.011
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "uv_install": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "bench-plugin-a==1.0",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "conflict_core": [
+            "bench-plugin-a==1.0",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "higher_order": true,
+          "applied_requirements": [
+            "bench-plugin-a",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "seconds": {
+            "diagnose": 1.1307239100060542,
+            "plan": 0.4822017010010313,
+            "verify": 0.2277286929966067,
+            "apply_and_recheck": 0.002845137001713738
+          },
+          "wall_seconds": 1.8483745900011854,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:31:33Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "bench-plugin-a",
+              "bench-plugin-b==1.0",
+              "bench-plugin-c==1.0"
+            ],
+            "plan_kind": "constraint-change",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "bench_plugin_a",
+                "bench_plugin_b",
+                "bench_plugin_c"
+              ],
+              "test_command": "python -c 'import bench_plugin_a, bench_plugin_b, bench_plugin_c, bench_shared; assert bench_shared.__version__ == '\"'\"'3.0'\"'\"'; print(bench_shared.__version__)'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "uv",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "plan",
+                "roots": [
+                  "bench-plugin-a",
+                  "bench-plugin-b==1.0",
+                  "bench-plugin-c==1.0"
+                ],
+                "fingerprint": "343efa41d95b648b30f5990a66a7158017c60b0aaea5177015dc05639e104ab9",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "backend": "uv",
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import bench_plugin_a, bench_plugin_b, bench_plugin_c, bench_shared; assert bench_shared.__version__ == '3.0'; print(bench_shared.__version__)"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "3.0\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.128,
+                  "inspect": 0.041,
+                  "import:bench_plugin_a": 0.009,
+                  "import:bench_plugin_b": 0.009,
+                  "import:bench_plugin_c": 0.009,
+                  "tests": 0.012
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "baseline": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "bench-plugin-a==1.0",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "conflict_core": [
+            "bench-plugin-a==1.0",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "higher_order": true,
+          "applied_requirements": [
+            "bench-plugin-a",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "seconds": {
+            "diagnose": 1.8794766529972549,
+            "plan": 0.6653797120015952,
+            "verify": 0.5885733459945186,
+            "apply_and_recheck": 0.002944070001831278
+          },
+          "wall_seconds": 3.141178560006665,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:31:36Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "bench-plugin-a",
+              "bench-plugin-b==1.0",
+              "bench-plugin-c==1.0"
+            ],
+            "plan_kind": "constraint-change",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "bench_plugin_a",
+                "bench_plugin_b",
+                "bench_plugin_c"
+              ],
+              "test_command": "python -c 'import bench_plugin_a, bench_plugin_b, bench_plugin_c, bench_shared; assert bench_shared.__version__ == '\"'\"'3.0'\"'\"'; print(bench_shared.__version__)'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "auto",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "plan",
+                "roots": [
+                  "bench-plugin-a",
+                  "bench-plugin-b==1.0",
+                  "bench-plugin-c==1.0"
+                ],
+                "fingerprint": "343efa41d95b648b30f5990a66a7158017c60b0aaea5177015dc05639e104ab9",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import bench_plugin_a, bench_plugin_b, bench_plugin_c, bench_shared; assert bench_shared.__version__ == '3.0'; print(bench_shared.__version__)"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "3.0\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.489,
+                  "inspect": 0.044,
+                  "import:bench_plugin_a": 0.008,
+                  "import:bench_plugin_b": 0.01,
+                  "import:bench_plugin_c": 0.01,
+                  "tests": 0.011
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "uv_resolve_only": {
+          "seconds": 0.03844137800479075,
+          "exit_code": 1,
+          "initial_verdict": "conflict",
+          "output": "error: No solution found when resolving dependencies\n  cause: Because all versions of bench-plugin-c depend on bench-shared>1.0 and only the following versions of bench-shared are available:\n             bench-shared==1.0\n             bench-shared==2.0\n             bench-shared==3.0\n         we can conclude that all versions of bench-plugin-c depend on bench-shared>=2.0.\n         And because all versions of bench-plugin-b depend on one of:\n             bench-shared<2.0\n             bench-shared>2.0\n         we can conclude that all versions of bench-plugin-b, all versions of bench-plugin-c, bench-shared!=3.0 are incompatible.\n         And because bench-plugin-a<=1.0 depends on bench-shared<3.0 and you require bench-plugin-a==1.0, we can conclude that your requirements, all versions of bench-plugin-b, all versions of bench-plugin-c are incompatible.\n         And because you require bench-plugin-b==1.0 and bench-plugin-c==1.0, we can conclude that your requirements are unsatisfiable.\n"
+        }
+      },
+      {
+        "order": [
+          "uv_install",
+          "baseline",
+          "optimized"
+        ],
+        "uv_install": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "bench-plugin-a==1.0",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "conflict_core": [
+            "bench-plugin-a==1.0",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "higher_order": true,
+          "applied_requirements": [
+            "bench-plugin-a",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "seconds": {
+            "diagnose": 1.1514986670008511,
+            "plan": 0.5576759210016462,
+            "verify": 0.25573615499888547,
+            "apply_and_recheck": 0.002740349002124276
+          },
+          "wall_seconds": 1.9725076210015686,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:31:38Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "bench-plugin-a",
+              "bench-plugin-b==1.0",
+              "bench-plugin-c==1.0"
+            ],
+            "plan_kind": "constraint-change",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "bench_plugin_a",
+                "bench_plugin_b",
+                "bench_plugin_c"
+              ],
+              "test_command": "python -c 'import bench_plugin_a, bench_plugin_b, bench_plugin_c, bench_shared; assert bench_shared.__version__ == '\"'\"'3.0'\"'\"'; print(bench_shared.__version__)'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "uv",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "plan",
+                "roots": [
+                  "bench-plugin-a",
+                  "bench-plugin-b==1.0",
+                  "bench-plugin-c==1.0"
+                ],
+                "fingerprint": "343efa41d95b648b30f5990a66a7158017c60b0aaea5177015dc05639e104ab9",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "backend": "uv",
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import bench_plugin_a, bench_plugin_b, bench_plugin_c, bench_shared; assert bench_shared.__version__ == '3.0'; print(bench_shared.__version__)"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "3.0\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.139,
+                  "inspect": 0.048,
+                  "import:bench_plugin_a": 0.01,
+                  "import:bench_plugin_b": 0.011,
+                  "import:bench_plugin_c": 0.011,
+                  "tests": 0.015
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "baseline": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "bench-plugin-a==1.0",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "conflict_core": [
+            "bench-plugin-a==1.0",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "higher_order": true,
+          "applied_requirements": [
+            "bench-plugin-a",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "seconds": {
+            "diagnose": 1.8353090960008558,
+            "plan": 0.6806105069990736,
+            "verify": 0.5789839019998908,
+            "apply_and_recheck": 0.002867930001229979
+          },
+          "wall_seconds": 3.102402919997985,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:31:41Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "bench-plugin-a",
+              "bench-plugin-b==1.0",
+              "bench-plugin-c==1.0"
+            ],
+            "plan_kind": "constraint-change",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "bench_plugin_a",
+                "bench_plugin_b",
+                "bench_plugin_c"
+              ],
+              "test_command": "python -c 'import bench_plugin_a, bench_plugin_b, bench_plugin_c, bench_shared; assert bench_shared.__version__ == '\"'\"'3.0'\"'\"'; print(bench_shared.__version__)'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "auto",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "plan",
+                "roots": [
+                  "bench-plugin-a",
+                  "bench-plugin-b==1.0",
+                  "bench-plugin-c==1.0"
+                ],
+                "fingerprint": "343efa41d95b648b30f5990a66a7158017c60b0aaea5177015dc05639e104ab9",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import bench_plugin_a, bench_plugin_b, bench_plugin_c, bench_shared; assert bench_shared.__version__ == '3.0'; print(bench_shared.__version__)"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "3.0\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.483,
+                  "inspect": 0.039,
+                  "import:bench_plugin_a": 0.009,
+                  "import:bench_plugin_b": 0.009,
+                  "import:bench_plugin_c": 0.01,
+                  "tests": 0.011
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "optimized": {
+          "isora": "0.1.0.dev0",
+          "python": "3.12.14",
+          "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+          "roots": [
+            "bench-plugin-a==1.0",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "conflict_core": [
+            "bench-plugin-a==1.0",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "higher_order": true,
+          "applied_requirements": [
+            "bench-plugin-a",
+            "bench-plugin-b==1.0",
+            "bench-plugin-c==1.0"
+          ],
+          "seconds": {
+            "diagnose": 1.1616954570054077,
+            "plan": 0.4813217499977327,
+            "verify": 0.565331977995811,
+            "apply_and_recheck": 0.0032929060034803115
+          },
+          "wall_seconds": 2.216336458004662,
+          "evidence": {
+            "schema": "isora.verify/1",
+            "isora": "0.1.0.dev0",
+            "started": "2026-12-10T08:31:44Z",
+            "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+            "python": "3.12.14",
+            "target_requirements": [
+              "bench-plugin-a",
+              "bench-plugin-b==1.0",
+              "bench-plugin-c==1.0"
+            ],
+            "plan_kind": "constraint-change",
+            "evidence": "test-verified",
+            "options": {
+              "imports": [
+                "bench_plugin_a",
+                "bench_plugin_b",
+                "bench_plugin_c"
+              ],
+              "test_command": "python -c 'import bench_plugin_a, bench_plugin_b, bench_plugin_c, bench_shared; assert bench_shared.__version__ == '\"'\"'3.0'\"'\"'; print(bench_shared.__version__)'",
+              "authorize_install": true,
+              "authorize_tests": true,
+              "timeout": 300.0,
+              "extra_requirements": [],
+              "backend": "auto",
+              "memory_mb": null
+            },
+            "environments": [
+              {
+                "name": "plan",
+                "roots": [
+                  "bench-plugin-a",
+                  "bench-plugin-b==1.0",
+                  "bench-plugin-c==1.0"
+                ],
+                "fingerprint": "343efa41d95b648b30f5990a66a7158017c60b0aaea5177015dc05639e104ab9",
+                "evidence": "test-verified",
+                "resolution": "metadata-validated",
+                "installation": "ok",
+                "consistency": "ok",
+                "imports": "ok",
+                "tests": "passed",
+                "infrastructure_failure": null,
+                "details": {
+                  "backend": "pip",
+                  "test": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import bench_plugin_a, bench_plugin_b, bench_plugin_c, bench_shared; assert bench_shared.__version__ == '3.0'; print(bench_shared.__version__)"
+                    ],
+                    "returncode": 0,
+                    "counts": {},
+                    "output_tail": "3.0\n\n"
+                  }
+                },
+                "seconds": {
+                  "install": 0.452,
+                  "inspect": 0.042,
+                  "import:bench_plugin_a": 0.008,
+                  "import:bench_plugin_b": 0.014,
+                  "import:bench_plugin_c": 0.009,
+                  "tests": 0.014
+                }
+              }
+            ],
+            "note": "virtual environments are not security sandboxes"
+          }
+        },
+        "uv_resolve_only": {
+          "seconds": 0.0423503010024433,
+          "exit_code": 1,
+          "initial_verdict": "conflict",
+          "output": "error: No solution found when resolving dependencies\n  cause: Because all versions of bench-plugin-c depend on bench-shared>1.0 and only the following versions of bench-shared are available:\n             bench-shared==1.0\n             bench-shared==2.0\n             bench-shared==3.0\n         we can conclude that all versions of bench-plugin-c depend on bench-shared>=2.0.\n         And because all versions of bench-plugin-b depend on one of:\n             bench-shared<2.0\n             bench-shared>2.0\n         we can conclude that all versions of bench-plugin-b, all versions of bench-plugin-c, bench-shared!=3.0 are incompatible.\n         And because bench-plugin-a<=1.0 depends on bench-shared<3.0 and you require bench-plugin-a==1.0, we can conclude that your requirements, all versions of bench-plugin-b, all versions of bench-plugin-c are incompatible.\n         And because you require bench-plugin-b==1.0 and bench-plugin-c==1.0, we can conclude that your requirements are unsatisfiable.\n"
+        }
+      }
+    ]
+  }
+}

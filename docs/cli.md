@@ -51,3 +51,6 @@ These need explicit authorization flags. Virtual environments are **not** securi
 | `repair --apply N --yes [--evidence FILE --min-evidence import-verified]` | explicit | requires an unsigned local verification record matching the plan and reaching the requested level |
 
 Python API: `isora.Session(authorize_install=True)`; `session.load("numpy==1.26.4", module="numpy")`.
+
+The default environment installer (`--backend auto`) uses pip. If uv is installed,
+select it explicitly with `--backend uv` on commands that expose the option.

@@ -247,6 +247,74 @@ python benchmarks/plot_competitive.py
 
 [Raw repair timings and verification record](../benchmarks/results/verified_repair_boto3.json).
 
+## Pip-default performance on everyday and higher-order workloads
+
+Isora's default installer remains pip. The optimized default leaves bytecode
+compilation to first import and inspects the new interpreter and its packages in
+one probe. For local find-links directories with no package index, independent
+pip resolution queries run concurrently in a pool of up to four workers. The
+conflict search consumes their results in the same order, and repair ranking
+still uses validated resolutions. Explicit resolve budgets use sequential
+candidate evaluation. The optional uv installer also enforces available lock
+hashes. See [uv's hash-checking option](https://docs.astral.sh/uv/reference/cli/#uv-pip-install--require-hashes).
+
+The paired run uses three repetitions per case and rotates the order of baseline
+Isora, optimized Isora with its default pip installer, and optimized Isora with
+the explicit uv installer. Each run has a fresh environment and cache. The uv
+resolve-only control receives identical roots and wheels and reports whether
+they resolve. Its time covers that verdict. Isora's end-to-end time also covers
+diagnosis, repair when needed, installation, and the application smoke test.
+
+- **Add HTTPX** models adding a compatible dependency to a small FastAPI service.
+  An in-process HTTP request verifies the response body and generated API schema.
+- **Pydantic v2 upgrade** models upgrading Pydantic while keeping an older
+  FastAPI pin. The repair keeps the new Pydantic pin and upgrades FastAPI.
+  Version 0.100.0 added Pydantic v2 support. [FastAPI release notes](https://fastapi.tiangolo.com/release-notes/#01000).
+- **Three-plugin conflict** is a synthetic higher-order case. Every pair can
+  install, but the three plugins exclude all available versions of a shared
+  dependency. A one-constraint repair upgrades the unprotected plugin and
+  the smoke test checks the installed shared version.
+
+| Workload | Baseline Isora, pip | Optimized Isora, pip | Optimized Isora, uv | uv resolve-only |
+| --- | ---: | ---: | ---: | ---: |
+| Add HTTPX | 2.23 s | 2.07 s | 1.66 s | 44 ms |
+| Pydantic v2 upgrade | 5.28 s | 3.93 s | 3.55 s | 42 ms |
+| Three-plugin conflict | 3.14 s | 2.20 s | 1.89 s | 38 ms |
+
+Pip-default end-to-end medians fell by **7%**, **25%**, and **30%**, respectively.
+For the Pydantic upgrade, conflict diagnosis fell from 2.18 s to 1.64 s, repair
+search from 1.16 s to 0.58 s, and the install stage from 0.92 s to 0.54 s.
+With explicit uv, the same install stage was 0.15 s. All 27 Isora runs passed
+the application smoke test. Per workload, the conflict core, applied requirements
+and smoke-test output matched across variants. These are medians from one Linux
+machine, using local wheels and small fixture wheelhouses.
+
+![End-to-end times for three workloads, grouped by pip before, pip after, and uv installation option.](charts/repair_workload_comparison.png)
+
+![Fresh install-stage times for the same three workloads and installer configurations.](charts/repair_workload_install.png)
+
+[Raw stage timings, verification records and uv verdicts](../benchmarks/results/repair_workloads_pip_default.json).
+
+### Reproduce the paired workflows
+
+Build and install Isora at commit `c959c0a` in one CPython 3.12 venv and the
+optimized build in another. Use pip 26.3.1 and packaging 26.4 in both environments.
+Put uv 0.13.13 on PATH for the opt-in and control measurements. The following
+prepares the wheelhouse with the recorded versions. The driver adds the
+synthetic plugins and records hashes of the input wheels.
+
+```bash
+python -m pip download --only-binary=:all: --no-deps -d "$bench_dir/workload-wheels" \
+  fastapi==0.99.1 pydantic==1.10.24 starlette==0.27.0 typing-extensions==4.16.0 \
+  httpx==0.28.1 httpcore==1.0.9 h11==0.16.0 anyio==4.16.0 certifi==2026.11.20 idna==3.21
+python -m pip download --only-binary=:all: --no-deps -d "$bench_dir/workload-wheels" \
+  fastapi==0.100.0 pydantic==2.0.3 pydantic-core==2.3.0 annotated-types==0.8.0
+"$optimized_python" benchmarks/competitive/repair_workloads.py \
+  --baseline-python "$baseline_python" --wheelhouse "$bench_dir/workload-wheels" \
+  --out benchmarks/results/repair_workloads_pip_default.json
+python benchmarks/plot_competitive.py
+```
+
 ## Version isolation against Depfix
 
 Each tool ran each workload in a fresh CPython 3.12.14 host process, using
