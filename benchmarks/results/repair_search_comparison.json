@@ -1,0 +1,661 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+  "uv": "uv 0.13.13 (x86_64-unknown-linux-gnu)",
+  "cases": {
+    "1-edits-0-unrelated": {
+      "direct_roots": 2,
+      "min_edits": 1,
+      "runs": [
+        {
+          "isora": {
+            "seconds": 0.4981974679976702,
+            "calls": 2,
+            "changes": [
+              "group-01-a"
+            ],
+            "pins": [
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2"
+            ]
+          },
+          "uv_enumeration": {
+            "seconds": 0.01736673099367181,
+            "calls": 2,
+            "changes": [
+              "group-01-a"
+            ],
+            "pins": [
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2"
+            ]
+          },
+          "uv_relax_once": {
+            "seconds": 0.02726907900068909,
+            "calls": 3,
+            "changes": [
+              "group-01-a"
+            ],
+            "pins": [
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2"
+            ]
+          }
+        },
+        {
+          "uv_enumeration": {
+            "seconds": 0.01856463400326902,
+            "calls": 2,
+            "changes": [
+              "group-01-a"
+            ],
+            "pins": [
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2"
+            ]
+          },
+          "uv_relax_once": {
+            "seconds": 0.026128331999643706,
+            "calls": 3,
+            "changes": [
+              "group-01-a"
+            ],
+            "pins": [
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2"
+            ]
+          },
+          "isora": {
+            "seconds": 0.45770493400050327,
+            "calls": 2,
+            "changes": [
+              "group-01-a"
+            ],
+            "pins": [
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2"
+            ]
+          }
+        },
+        {
+          "uv_relax_once": {
+            "seconds": 0.02530900800047675,
+            "calls": 3,
+            "changes": [
+              "group-01-a"
+            ],
+            "pins": [
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2"
+            ]
+          },
+          "isora": {
+            "seconds": 0.4256371289957315,
+            "calls": 2,
+            "changes": [
+              "group-01-a"
+            ],
+            "pins": [
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2"
+            ]
+          },
+          "uv_enumeration": {
+            "seconds": 0.016833635003422387,
+            "calls": 2,
+            "changes": [
+              "group-01-a"
+            ],
+            "pins": [
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2"
+            ]
+          }
+        }
+      ],
+      "median_seconds": {
+        "isora": 0.45770493400050327,
+        "uv_enumeration": 0.01736673099367181,
+        "uv_relax_once": 0.026128331999643706
+      }
+    },
+    "3-edits-4-unrelated": {
+      "direct_roots": 10,
+      "min_edits": 3,
+      "runs": [
+        {
+          "isora": {
+            "seconds": 0.6956515410056454,
+            "calls": 3,
+            "changes": [
+              "group-01-a",
+              "group-02-a",
+              "group-03-a"
+            ],
+            "pins": [
+              "addon-00==1",
+              "addon-01==1",
+              "addon-02==1",
+              "addon-03==1",
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2",
+              "group-02-a==2",
+              "group-02-b==1",
+              "group-02-shared==2",
+              "group-03-a==2",
+              "group-03-b==1",
+              "group-03-shared==2"
+            ]
+          },
+          "uv_enumeration": {
+            "seconds": 0.551246380993689,
+            "calls": 64,
+            "changes": [
+              "group-01-a",
+              "group-02-a",
+              "group-03-a"
+            ],
+            "pins": [
+              "addon-00==1",
+              "addon-01==1",
+              "addon-02==1",
+              "addon-03==1",
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2",
+              "group-02-a==2",
+              "group-02-b==1",
+              "group-02-shared==2",
+              "group-03-a==2",
+              "group-03-b==1",
+              "group-03-shared==2"
+            ]
+          },
+          "uv_relax_once": {
+            "seconds": 0.02785938799934229,
+            "calls": 3,
+            "changes": [
+              "group-01-a",
+              "group-02-a",
+              "group-03-a"
+            ],
+            "pins": [
+              "addon-00==1",
+              "addon-01==1",
+              "addon-02==1",
+              "addon-03==1",
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2",
+              "group-02-a==2",
+              "group-02-b==1",
+              "group-02-shared==2",
+              "group-03-a==2",
+              "group-03-b==1",
+              "group-03-shared==2"
+            ]
+          }
+        },
+        {
+          "uv_enumeration": {
+            "seconds": 0.5411897099984344,
+            "calls": 64,
+            "changes": [
+              "group-01-a",
+              "group-02-a",
+              "group-03-a"
+            ],
+            "pins": [
+              "addon-00==1",
+              "addon-01==1",
+              "addon-02==1",
+              "addon-03==1",
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2",
+              "group-02-a==2",
+              "group-02-b==1",
+              "group-02-shared==2",
+              "group-03-a==2",
+              "group-03-b==1",
+              "group-03-shared==2"
+            ]
+          },
+          "uv_relax_once": {
+            "seconds": 0.027084322995506227,
+            "calls": 3,
+            "changes": [
+              "group-01-a",
+              "group-02-a",
+              "group-03-a"
+            ],
+            "pins": [
+              "addon-00==1",
+              "addon-01==1",
+              "addon-02==1",
+              "addon-03==1",
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2",
+              "group-02-a==2",
+              "group-02-b==1",
+              "group-02-shared==2",
+              "group-03-a==2",
+              "group-03-b==1",
+              "group-03-shared==2"
+            ]
+          },
+          "isora": {
+            "seconds": 0.702451942001062,
+            "calls": 3,
+            "changes": [
+              "group-01-a",
+              "group-02-a",
+              "group-03-a"
+            ],
+            "pins": [
+              "addon-00==1",
+              "addon-01==1",
+              "addon-02==1",
+              "addon-03==1",
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2",
+              "group-02-a==2",
+              "group-02-b==1",
+              "group-02-shared==2",
+              "group-03-a==2",
+              "group-03-b==1",
+              "group-03-shared==2"
+            ]
+          }
+        },
+        {
+          "uv_relax_once": {
+            "seconds": 0.02732984199974453,
+            "calls": 3,
+            "changes": [
+              "group-01-a",
+              "group-02-a",
+              "group-03-a"
+            ],
+            "pins": [
+              "addon-00==1",
+              "addon-01==1",
+              "addon-02==1",
+              "addon-03==1",
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2",
+              "group-02-a==2",
+              "group-02-b==1",
+              "group-02-shared==2",
+              "group-03-a==2",
+              "group-03-b==1",
+              "group-03-shared==2"
+            ]
+          },
+          "isora": {
+            "seconds": 0.7148786769976141,
+            "calls": 3,
+            "changes": [
+              "group-01-a",
+              "group-02-a",
+              "group-03-a"
+            ],
+            "pins": [
+              "addon-00==1",
+              "addon-01==1",
+              "addon-02==1",
+              "addon-03==1",
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2",
+              "group-02-a==2",
+              "group-02-b==1",
+              "group-02-shared==2",
+              "group-03-a==2",
+              "group-03-b==1",
+              "group-03-shared==2"
+            ]
+          },
+          "uv_enumeration": {
+            "seconds": 0.5448502899962477,
+            "calls": 64,
+            "changes": [
+              "group-01-a",
+              "group-02-a",
+              "group-03-a"
+            ],
+            "pins": [
+              "addon-00==1",
+              "addon-01==1",
+              "addon-02==1",
+              "addon-03==1",
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2",
+              "group-02-a==2",
+              "group-02-b==1",
+              "group-02-shared==2",
+              "group-03-a==2",
+              "group-03-b==1",
+              "group-03-shared==2"
+            ]
+          }
+        }
+      ],
+      "median_seconds": {
+        "isora": 0.702451942001062,
+        "uv_enumeration": 0.5448502899962477,
+        "uv_relax_once": 0.02732984199974453
+      }
+    },
+    "4-edits-6-unrelated": {
+      "direct_roots": 14,
+      "min_edits": 4,
+      "runs": [
+        {
+          "isora": {
+            "seconds": 0.7006928119953955,
+            "calls": 3,
+            "changes": [
+              "group-01-a",
+              "group-02-a",
+              "group-03-a",
+              "group-04-a"
+            ],
+            "pins": [
+              "addon-00==1",
+              "addon-01==1",
+              "addon-02==1",
+              "addon-03==1",
+              "addon-04==1",
+              "addon-05==1",
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2",
+              "group-02-a==2",
+              "group-02-b==1",
+              "group-02-shared==2",
+              "group-03-a==2",
+              "group-03-b==1",
+              "group-03-shared==2",
+              "group-04-a==2",
+              "group-04-b==1",
+              "group-04-shared==2"
+            ],
+            "verified_wall_seconds": 1.4639180929953
+          },
+          "uv_enumeration": {
+            "seconds": 3.353645064999,
+            "calls": 386,
+            "changes": [
+              "group-01-a",
+              "group-02-a",
+              "group-03-a",
+              "group-04-a"
+            ],
+            "pins": [
+              "addon-00==1",
+              "addon-01==1",
+              "addon-02==1",
+              "addon-03==1",
+              "addon-04==1",
+              "addon-05==1",
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2",
+              "group-02-a==2",
+              "group-02-b==1",
+              "group-02-shared==2",
+              "group-03-a==2",
+              "group-03-b==1",
+              "group-03-shared==2",
+              "group-04-a==2",
+              "group-04-b==1",
+              "group-04-shared==2"
+            ],
+            "verified_wall_seconds": 3.6788615659970674
+          },
+          "uv_relax_once": {
+            "seconds": 0.029327769996598363,
+            "calls": 3,
+            "changes": [
+              "group-01-a",
+              "group-02-a",
+              "group-03-a",
+              "group-04-a"
+            ],
+            "pins": [
+              "addon-00==1",
+              "addon-01==1",
+              "addon-02==1",
+              "addon-03==1",
+              "addon-04==1",
+              "addon-05==1",
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2",
+              "group-02-a==2",
+              "group-02-b==1",
+              "group-02-shared==2",
+              "group-03-a==2",
+              "group-03-b==1",
+              "group-03-shared==2",
+              "group-04-a==2",
+              "group-04-b==1",
+              "group-04-shared==2"
+            ],
+            "verified_wall_seconds": 0.369186293995881
+          }
+        },
+        {
+          "uv_enumeration": {
+            "seconds": 3.524556507996749,
+            "calls": 386,
+            "changes": [
+              "group-01-a",
+              "group-02-a",
+              "group-03-a",
+              "group-04-a"
+            ],
+            "pins": [
+              "addon-00==1",
+              "addon-01==1",
+              "addon-02==1",
+              "addon-03==1",
+              "addon-04==1",
+              "addon-05==1",
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2",
+              "group-02-a==2",
+              "group-02-b==1",
+              "group-02-shared==2",
+              "group-03-a==2",
+              "group-03-b==1",
+              "group-03-shared==2",
+              "group-04-a==2",
+              "group-04-b==1",
+              "group-04-shared==2"
+            ],
+            "verified_wall_seconds": 3.8525996179960202
+          },
+          "uv_relax_once": {
+            "seconds": 0.029158836005080957,
+            "calls": 3,
+            "changes": [
+              "group-01-a",
+              "group-02-a",
+              "group-03-a",
+              "group-04-a"
+            ],
+            "pins": [
+              "addon-00==1",
+              "addon-01==1",
+              "addon-02==1",
+              "addon-03==1",
+              "addon-04==1",
+              "addon-05==1",
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2",
+              "group-02-a==2",
+              "group-02-b==1",
+              "group-02-shared==2",
+              "group-03-a==2",
+              "group-03-b==1",
+              "group-03-shared==2",
+              "group-04-a==2",
+              "group-04-b==1",
+              "group-04-shared==2"
+            ],
+            "verified_wall_seconds": 0.369353410002077
+          },
+          "isora": {
+            "seconds": 0.705799498995475,
+            "calls": 3,
+            "changes": [
+              "group-01-a",
+              "group-02-a",
+              "group-03-a",
+              "group-04-a"
+            ],
+            "pins": [
+              "addon-00==1",
+              "addon-01==1",
+              "addon-02==1",
+              "addon-03==1",
+              "addon-04==1",
+              "addon-05==1",
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2",
+              "group-02-a==2",
+              "group-02-b==1",
+              "group-02-shared==2",
+              "group-03-a==2",
+              "group-03-b==1",
+              "group-03-shared==2",
+              "group-04-a==2",
+              "group-04-b==1",
+              "group-04-shared==2"
+            ],
+            "verified_wall_seconds": 1.396288158990501
+          }
+        },
+        {
+          "uv_relax_once": {
+            "seconds": 0.029613617996801622,
+            "calls": 3,
+            "changes": [
+              "group-01-a",
+              "group-02-a",
+              "group-03-a",
+              "group-04-a"
+            ],
+            "pins": [
+              "addon-00==1",
+              "addon-01==1",
+              "addon-02==1",
+              "addon-03==1",
+              "addon-04==1",
+              "addon-05==1",
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2",
+              "group-02-a==2",
+              "group-02-b==1",
+              "group-02-shared==2",
+              "group-03-a==2",
+              "group-03-b==1",
+              "group-03-shared==2",
+              "group-04-a==2",
+              "group-04-b==1",
+              "group-04-shared==2"
+            ],
+            "verified_wall_seconds": 0.3432700389967067
+          },
+          "isora": {
+            "seconds": 0.7316568039968843,
+            "calls": 3,
+            "changes": [
+              "group-01-a",
+              "group-02-a",
+              "group-03-a",
+              "group-04-a"
+            ],
+            "pins": [
+              "addon-00==1",
+              "addon-01==1",
+              "addon-02==1",
+              "addon-03==1",
+              "addon-04==1",
+              "addon-05==1",
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2",
+              "group-02-a==2",
+              "group-02-b==1",
+              "group-02-shared==2",
+              "group-03-a==2",
+              "group-03-b==1",
+              "group-03-shared==2",
+              "group-04-a==2",
+              "group-04-b==1",
+              "group-04-shared==2"
+            ],
+            "verified_wall_seconds": 1.449323288994492
+          },
+          "uv_enumeration": {
+            "seconds": 3.410848285006068,
+            "calls": 386,
+            "changes": [
+              "group-01-a",
+              "group-02-a",
+              "group-03-a",
+              "group-04-a"
+            ],
+            "pins": [
+              "addon-00==1",
+              "addon-01==1",
+              "addon-02==1",
+              "addon-03==1",
+              "addon-04==1",
+              "addon-05==1",
+              "group-01-a==2",
+              "group-01-b==1",
+              "group-01-shared==2",
+              "group-02-a==2",
+              "group-02-b==1",
+              "group-02-shared==2",
+              "group-03-a==2",
+              "group-03-b==1",
+              "group-03-shared==2",
+              "group-04-a==2",
+              "group-04-b==1",
+              "group-04-shared==2"
+            ],
+            "verified_wall_seconds": 3.7585835410063737
+          }
+        }
+      ],
+      "median_seconds": {
+        "isora": 0.705799498995475,
+        "uv_enumeration": 3.410848285006068,
+        "uv_relax_once": 0.029327769996598363
+      }
+    }
+  }
+}

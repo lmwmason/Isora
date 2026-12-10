@@ -153,6 +153,74 @@ def plot_repair_complexity(data: dict) -> None:
         (CHARTS / "repair_complexity.svg").write_text(clean + "\n", encoding="utf-8")
 
 
+def plot_repair_search(data: dict) -> None:
+    cases = data["cases"]
+    labels = (("isora", "Isora + pip", TEAL), ("uv_enumeration", "uv enumeration", BLUE),
+              ("uv_relax_once", "uv same shortcut", GRAY))  # fmt: skip
+    rows = [
+        (
+            f"{case['min_edits']} edit{'s' if case['min_edits'] != 1 else ''} / {label}",
+            case["median_seconds"][tool],
+            color,
+        )
+        for case in cases.values()
+        for tool, label, color in labels
+    ]
+    chart(
+        "repair_search_comparison",
+        "Verified repair search",
+        "Synthetic local wheels. Search time includes resolution of the final requirements.",
+        "Median repair search wall time (s)",
+        rows,
+        2,
+    )
+
+
+def plot_fast_complexity(data: dict) -> None:
+    cases = [row for row in data["cases"] if row["family"] == "independent"]
+    xs = [row["oracle_min_edits"] for row in cases]
+    fast = [median(run["resolver_calls"] for run in row["first_valid"]) for row in cases]
+    ranked = [(x, median(run["resolver_calls"] for run in row["expanded"] or row["default"]))
+              for x, row in zip(xs, cases, strict=True)
+              if row["expanded"] or row["default"][0]["top_plan_edits"] is not None]  # fmt: skip
+    title = "First valid repair across independent conflicts"
+    with matplotlib.rc_context(
+        {"font.size": 10, "svg.fonttype": "none", "svg.hashsalt": "fast-complexity"}
+    ):
+        fig = Figure(figsize=(8.3, 4.5), facecolor="white")
+        FigureCanvasAgg(fig)
+        ax = fig.add_axes((0.115, 0.22, 0.80, 0.57))
+        ax.plot(xs, fast, color=TEAL, marker="o", label="First valid plan")
+        ax.plot(*zip(*ranked, strict=True), color=BLUE, marker="s",
+                label="Ranked plans, expanded edit limit")  # fmt: skip
+        ax.set(
+            yscale="log",
+            ylim=(1, 1000),
+            xticks=xs,
+            xlabel="Minimum root edits required by fixture",
+            ylabel="Median resolver calls (log scale)",
+        )
+        ax.grid(axis="y", color="#dce4ed", linewidth=0.8)
+        ax.legend(loc="upper right", frameon=False, fontsize=9)
+        for spine in ("top", "right"):
+            ax.spines[spine].set_visible(False)
+        fig.text(0.07, 0.91, title, fontsize=16, weight="bold", color="#172538")
+        fig.text(
+            0.07,
+            0.07,
+            f"Synthetic fixtures. {data['repetitions']} runs per setting. Ranked search measured through six edits.",
+            fontsize=9,
+            color="#405269",
+        )
+        fig.savefig(
+            CHARTS / "repair_complexity_first_valid.png", dpi=200, metadata={"Title": title}
+        )
+        svg = io.StringIO()
+        fig.savefig(svg, format="svg", metadata={"Title": title, "Date": None})
+        clean = "\n".join(line.rstrip() for line in svg.getvalue().splitlines())
+        (CHARTS / "repair_complexity_first_valid.svg").write_text(clean + "\n", encoding="utf-8")
+
+
 def main() -> None:
     CHARTS.mkdir(parents=True, exist_ok=True)
     checks = json.loads((RESULTS / "competitive_installed_checks_optimized.json").read_text())
@@ -252,6 +320,8 @@ def main() -> None:
     for filename, plot in (
         ("installed_repair_comparison.json", plot_installed_repair),
         ("repair_complexity.json", plot_repair_complexity),
+        ("repair_search_comparison.json", plot_repair_search),
+        ("repair_complexity_first_valid.json", plot_fast_complexity),
     ):
         path = RESULTS / filename
         if path.is_file():

@@ -26,7 +26,7 @@ the versions each root resolves to on its own.
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from typing import Any
 
 from packaging.specifiers import SpecifierSet
@@ -149,52 +149,85 @@ class _Budgeted:
 
 
 def _descend(
-    resolver: Any,
+    resolver: Resolver,
     roots: list[str],
-    changes: list[ConstraintChange],
     core: Sequence[str],
     candidates: Any,
     evaluate: Any,
     max_changes: int,
     protected: set[str],
 ) -> None:
-    """Depth-limited guided search for repairs that rewrite several roots."""
+    """Visit each conflicting set of rewritten requirements once."""
     from ..analysis.conflict import minimal_core
 
-    if len(changes) + 1 >= max_changes:
-        return
-    changed_names = {c.package for c in changes}
-    for r in core:
-        name = normalize_name(parse_requirement(r).name)
-        if name in changed_names or name in protected:
-            continue
-        for new_req, change, _rank in candidates(r):
-            nxt = [x for x in roots if x != r] + [new_req]
-            try:
-                resolver.resolve(nxt)
-                continue  # a single further rewrite already fixed it: handled as depth 1
-            except _BudgetExhausted:
-                raise
-            except ResolutionError as exc:
-                if not isinstance(exc, ResolutionImpossible):
+    visited: set[tuple[str, ...]] = set()
+
+    def visit(current: list[str], changes: list[ConstraintChange], conflict: Sequence[str]) -> None:
+        changed = {change.package for change in changes}
+        for root in conflict:
+            name = normalize_name(parse_requirement(root).name)
+            if name in changed or name in protected:
+                continue
+            for replacement, change, _rank in candidates(root):
+                updated = [r for r in current if r != root] + [replacement]
+                key = tuple(sorted(updated))
+                if key in visited:
                     continue
-            core2 = minimal_core(resolver, nxt)
-            for r2 in core2:
-                name2 = normalize_name(parse_requirement(r2).name)
-                if name2 in changed_names | {name} or name2 in protected:
+                visited.add(key)
+                next_changes = [*changes, change]
+                try:
+                    resolved = resolver.resolve(updated)
+                except ResolutionImpossible:
+                    if len(next_changes) < max_changes:
+                        visit(updated, next_changes, minimal_core(resolver, updated))
+                except ResolutionError:
                     continue
-                for new2, change2, _rank2 in candidates(r2):
-                    evaluate([x for x in nxt if x != r2] + [new2], [*changes, change, change2])
-            _descend(
-                resolver,
-                nxt,
-                [*changes, change],
-                core2,
-                candidates,
-                evaluate,
-                max_changes,
-                protected,
-            )
+                else:
+                    evaluate(updated, next_changes, resolved)
+
+    visit(roots, [], core)
+
+
+def _relaxed_candidate(
+    resolver: Resolver, roots: list[str], protected: set[str], max_changes: int
+) -> tuple[list[str], list[ConstraintChange], Resolution] | None:
+    """Keep original constraints already satisfied by one relaxed resolution."""
+    relaxed: dict[str, str] = {}
+    for root in roots:
+        req = parse_requirement(root)
+        if req.specifier and normalize_name(req.name) not in protected:
+            relaxed[root] = _rewrite(root, "")
+    if not relaxed:
+        return None
+
+    try:
+        resolved = resolver.resolve([relaxed.get(root, root) for root in roots])
+        candidate = list(roots)
+        changes = []
+        for i, root in enumerate(roots):
+            if root not in relaxed:
+                continue
+            req = parse_requirement(root)
+            if req.marker is not None and not req.marker.evaluate(
+                {**resolved.marker_environment, "extra": ""}
+            ):
+                continue
+            name = normalize_name(req.name)
+            package = resolved.get(name)
+            if package is None or req.specifier.contains(package.version, prereleases=True):
+                continue
+            candidate[i] = relaxed[root]
+            changes.append(ConstraintChange(name, _spec(root), "", True))
+        if (
+            not changes
+            or len(changes) > max_changes
+            or len({c.package for c in changes}) != len(changes)
+        ):
+            return None
+        final = resolver.resolve(candidate)
+    except ResolutionError:
+        return None
+    return candidate, changes, final
 
 
 def _vdist(a: str, b: str) -> float:
@@ -259,6 +292,7 @@ def repair_roots(
     core: Sequence[str] | None = None,
     max_resolves: int | None = None,
     max_changes: int = 2,
+    first_valid: bool = False,
 ) -> list[RepairPlan]:
     """Generate up to ``limit`` validated repair candidates, best first.
 
@@ -281,6 +315,8 @@ def repair_roots(
             Search is guided: after one rewrite, the new minimal conflict is recomputed and only
             its members are rewritten next, which is complete up to ``max_changes`` within the
             tried version sets. Larger values cost many more resolver calls.
+        first_valid: Try a validated, bounded relaxation before ranking candidates. If it
+            succeeds, return that plan. Otherwise use the regular guided search.
         max_resolves: Stop generating candidates after this many resolver calls; the
             result then carries a note that the candidate set is incomplete.
 
@@ -300,12 +336,8 @@ def repair_roots(
     try:
         resolver.resolve(roots)
         return []
-    except ResolutionError as exc:
-        from ..exceptions import ResolutionImpossible
-
-        if not isinstance(exc, ResolutionImpossible):
-            raise
-    core = list(core) if core is not None else minimal_core(resolver, roots)
+    except ResolutionImpossible:
+        pass
     ref = _reference(resolver, roots, current)
     resolver = _Budgeted(resolver, max_resolves)
     list_versions = getattr(resolver, "versions", None)
@@ -393,6 +425,13 @@ def repair_roots(
 
     if not strat.partition_only:
         try:
+            if first_valid and strategy == "minimal-change" and limit > 0:
+                quick = _relaxed_candidate(resolver, roots, prot, max_changes)
+                if quick is not None:
+                    evaluate(*quick)
+                    if plans:
+                        return [replace(plans[0], notes=("first validated repair",))]
+            core = list(core) if core is not None else minimal_core(resolver.inner, roots)
             singles = {r: candidates(r) for r in core}
             singles_to_check = [
                 ([x for x in roots if x != r] + [new_req], change)
@@ -412,7 +451,7 @@ def repair_roots(
                 for reqs, change in singles_to_check:
                     evaluate(reqs, [change])
             if not plans and max_changes >= 2:
-                _descend(resolver, roots, [], core, candidates, evaluate, max_changes, prot)
+                _descend(resolver, roots, core, candidates, evaluate, max_changes, prot)
         except _BudgetExhausted:
             notes.append(
                 f"resolver-call budget ({max_resolves}) exhausted: candidate set is incomplete"

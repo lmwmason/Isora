@@ -183,14 +183,16 @@ class Project:
         """Build the dependency graph (see ``explain`` and ``reverse_dependencies``)."""
         return DependencyGraph.from_resolution(self.snapshot(source)[0])
 
-    def check(self, source: str = "auto") -> CheckReport:
+    def check(self, source: str = "auto", *, explain: bool = True) -> CheckReport:
         """Check consistency of the dependency set from ``source`` (see :meth:`snapshot`)."""
         try:
             res, origin = self.snapshot(source)
         except ResolutionImpossible as exc:
-            from ..analysis.conflict import explain_conflict
+            expl = None
+            if explain:
+                from ..analysis.conflict import explain_conflict
 
-            expl = explain_conflict(self.resolver, self.declared())
+                expl = explain_conflict(self.resolver, self.declared())
             msg = expl.message if expl else str(exc)
             return CheckReport(
                 "resolved",

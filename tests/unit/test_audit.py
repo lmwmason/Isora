@@ -350,3 +350,45 @@ def test_resolve_command_uses_child_path_not_parent_path(tmp_path):
         resolve_command(["definitely-missing-tool"], {"PATH": str(tmp_path)})[0]
         == "definitely-missing-tool"
     )
+
+
+def test_first_valid_repairs_multiple_independent_conflicts_with_protected_pins():
+    from isora.repair import repair_roots
+    from isora.resolver import CachedResolver
+
+    index = {}
+    roots = []
+    fixed = []
+    for number in range(4):
+        shared, a, b = f"shared-{number}", f"plugin-a-{number}", f"plugin-b-{number}"
+        index[shared] = {"1": [], "2": []}
+        index[a] = {"1": [f"{shared}==1"], "2": [f"{shared}==2"]}
+        index[b] = {"1": [f"{shared}==2"]}
+        roots.extend((f"{a}==1", f"{b}==1"))
+        fixed.append(b)
+    resolver = CachedResolver(IndexResolver(index))
+    plans = repair_roots(
+        resolver, roots, protected=fixed, first_valid=True, max_changes=4, include_partition=False
+    )
+    assert len(plans) == 1 and len(plans[0].changes) == 4
+    assert not set(fixed).intersection(change.package for change in plans[0].changes)
+    assert resolver.resolve(plans[0].requirements) == plans[0].resolution
+    assert not repair_roots(
+        resolver, roots, protected=fixed, first_valid=True, max_changes=3, include_partition=False
+    )
+
+
+def test_first_valid_falls_back_when_broad_relaxation_would_exceed_limit():
+    from isora.repair import repair_roots
+
+    index = {
+        "shared": {"1": [], "2": []},
+        "a": {"1": ["shared==1"], "2": ["shared==2"]},
+        "b": {"1": ["shared==2"], "2": ["shared==2"]},
+        "unrelated": {"1": [], "2": []},
+    }
+    roots = ["a==1", "b==1", "unrelated==1"]
+    plans = repair_roots(
+        IndexResolver(index), roots, first_valid=True, max_changes=1, include_partition=False
+    )
+    assert plans and all(len(p.changes) == 1 and p.changes[0].package == "a" for p in plans)

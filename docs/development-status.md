@@ -4,6 +4,12 @@ Last updated: 2026-12-10. Resume here.
 
 ## Verified locally (Linux x86_64, CPython 3.13 dev venv; NumPy demo on CPython 3.12)
 
+* First-valid repair and multi-edit search: equivalent requirement states
+  are visited once during deeper ranking. The opt-in shortcut validated
+  up to 16 edits in the synthetic sweep. Isora led the uv enumeration
+  workflow on the four-edit preinstalled fixture. The same shortcut
+  implemented with uv was faster than Isora's pip path.
+  [Search benchmarks and graphs](benchmarks.md#first-valid-repair-search-against-uv-based-workflows).
 * Separate benchmark suites now cover in-place repair from a preinstalled environment
   and repair coverage as conflict size and necessary root edits increase. The uv
   relaxation rule led in-place timing on both conflicts. Isora repaired synthetic

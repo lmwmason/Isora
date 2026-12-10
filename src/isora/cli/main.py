@@ -58,6 +58,17 @@ def _common(p: argparse.ArgumentParser, *, offline: bool = True) -> None:
         )
 
 
+def _repair_search_options(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--first-valid",
+        action="store_true",
+        help="with minimal-change, try a fast validated repair before ranking candidates",
+    )
+    parser.add_argument(
+        "--max-changes", type=int, default=2, help="maximum number of root constraints to change"
+    )
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Create the top-level parser."""
     parser = argparse.ArgumentParser(
@@ -102,6 +113,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--strategy", help="minimal-change (default), minimal-movement, preserve-direct, ..."
     )
     p.add_argument("--limit", type=int, default=5)
+    _repair_search_options(p)
     p.add_argument("--dry-run", action="store_true", help="show plans only (the default)")
     p.add_argument("--apply", type=int, metavar="N", help="preview applying plan N to the manifest")
     p.add_argument("--yes", action="store_true", help="with --apply: actually write the change")
@@ -122,6 +134,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--plan", type=int, metavar="N", help="repair plan N (default: the declared set)"
     )
     p.add_argument("--strategy", help="repair strategy used to regenerate plans for --plan")
+    _repair_search_options(p)
     p.add_argument(
         "--import", dest="imports", action="append", metavar="MODULE", help="import check"
     )

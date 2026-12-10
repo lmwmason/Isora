@@ -54,3 +54,11 @@ Python API: `isora.Session(authorize_install=True)`; `session.load("numpy==1.26.
 
 The default environment installer (`--backend auto`) uses pip. If uv is installed,
 select it explicitly with `--backend uv` on commands that expose the option.
+
+Use `isora repair --first-valid --max-changes 4` to try a quick validated
+single-environment repair with up to four edited root constraints. With the
+default `minimal-change` strategy, the shortcut relaxes editable constraints,
+restores those satisfied by the selected versions, and resolves the final set
+again. Successful shortcut runs return one plan and skip candidate ranking.
+If the shortcut cannot produce a plan within the limit, the regular search
+runs. Pass the same search flags to `verify --plan 1` when regenerating a plan.

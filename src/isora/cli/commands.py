@@ -118,15 +118,22 @@ def impact(args: argparse.Namespace, out: Out) -> int:
     return EXIT_OK if rep.resolvable else EXIT_UNRESOLVABLE
 
 
+def _repair_search_options(args: argparse.Namespace) -> dict[str, Any]:
+    if args.max_changes < 1:
+        raise IsoraError("--max-changes must be at least 1")
+    return {"first_valid": args.first_valid, "max_changes": args.max_changes}
+
+
 def repair(args: argparse.Namespace, out: Out) -> int:
     """``isora repair``."""
     proj = _project(args)
-    rep = proj.check("resolve")
+    search_options = _repair_search_options(args)
+    rep = proj.check("resolve", explain=not args.first_valid)
     if not rep.has_conflicts:
         msg = "No conflict in the declared requirements; nothing to repair."
         out.emit({"conflict": False, "plans": []}, msg)
         return EXIT_OK
-    plans = proj.repair(args.strategy, limit=args.limit)
+    plans = proj.repair(args.strategy, limit=args.limit, **search_options)
     if args.apply is not None:
         if not 1 <= args.apply <= len(plans):
             raise IsoraError(f"--apply {args.apply}: choose a plan between 1 and {len(plans)}")
@@ -265,7 +272,7 @@ def verify(args: argparse.Namespace, out: Out) -> int:
     proj = _project(args)
     plan = None
     if args.plan is not None:
-        plans = proj.repair(args.strategy)
+        plans = proj.repair(args.strategy, **_repair_search_options(args))
         if not 1 <= args.plan <= len(plans):
             raise IsoraError(f"--plan {args.plan}: choose a plan between 1 and {len(plans)}")
         plan = plans[args.plan - 1]

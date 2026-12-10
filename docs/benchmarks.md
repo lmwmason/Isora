@@ -33,6 +33,7 @@ Isora's own resolution cache was cold for every case.
 | 10 | Scalability | **Run** for Isora's analysis (10 to 10,000 packages, with an optimization loop) and for the in-memory resolver (which does **not** scale) |
 | 11 | Repair an already installed environment | **Run**: [in-place timings](#repair-after-dependencies-are-already-installed) with Isora and fixed repair rules using pip or uv |
 | 12 | Repair complexity and coverage | **Run**: [known-answer fixtures](#repair-complexity-and-coverage) vary the size of a higher-order conflict and the minimum changes needed across independent conflicts |
+| 13 | Fast repair search against uv | **Run**: [paired local-wheel comparisons](#first-valid-repair-search-against-uv-based-workflows) include both candidate enumeration and the same shortcut using uv |
 
 Not done and therefore not claimed: held-out agent experiments, Windows/macOS benchmark measurements (tests do run there in CI),
 multi-platform corpus cases, impact-analysis latency on real
@@ -401,6 +402,60 @@ python benchmarks/plot_competitive.py
 ```
 
 [Raw complexity results and resolver call counts](../benchmarks/results/repair_complexity.json).
+
+## First-valid repair search against uv-based workflows
+
+The `--first-valid` path tries one relaxation of editable constraints, retains
+the original constraints already satisfied by the chosen versions, then resolves
+the resulting requirements again. The default ranked path remains available and
+now visits each rewritten requirement set once during deeper search. The
+shortcut retains protected pins and falls back to the ranked path when it
+cannot find a plan inside the edit limit. Its output is the first validated
+repair from the shortcut.
+
+The comparison uses synthetic wheel metadata with independent conflicts and
+unrelated pinned roots. Both uv controls can relax up to the same number of
+root constraints. One enumerates subsets in increasing size. The other uses
+the same relax-and-restore shortcut as Isora. These are scripted workflows
+using uv's resolver. Three repetitions rotate the execution order. Each result
+passed an independent pip resolution or an installed-environment check and
+returned the same pins across workflows.
+
+| Fixture | Isora first-valid + pip | uv enumeration | uv with same shortcut |
+| --- | ---: | ---: | ---: |
+| 1 edit, 2 direct requirements | 0.46 s | 0.017 s | 0.026 s |
+| 3 edits, 10 direct requirements | 0.70 s | 0.55 s | 0.027 s |
+| 4 edits, 14 direct requirements | 0.71 s | 3.41 s | 0.029 s |
+| Same 4-edit fixture, apply and verify in preinstalled environment | 1.45 s | 3.76 s | 0.37 s |
+
+On the 4-edit fixture Isora made **3** pip resolver calls and the uv enumeration
+made **386** uv resolver calls. With the same shortcut, uv made **3** calls and
+finished sooner. The installed run starts with the same broken pins and times
+the search, package replacement, `pip check`, and imports. Environment setup,
+initial package installation, and downloads are excluded. Isora installs with pip.
+
+![Three repair-search timings per synthetic fixture, including uv with the same shortcut.](charts/repair_search_comparison.png)
+
+The extended [complexity sweep](../benchmarks/results/repair_complexity_first_valid.json)
+validated first-valid repairs through **16 independent conflicts requiring 16
+root edits** with a matching edit limit and a supplied starting version
+reference. These synthetic cases used **two** resolver calls per repair. At
+six edits the ranked run still used **491** resolver calls. The sweep
+uses an in-memory resolver and times planning rather than package installation.
+
+![Resolver calls versus the minimum number of required root edits. The first-valid line stays at two calls through sixteen edits on the synthetic fixtures.](charts/repair_complexity_first_valid.png)
+
+```bash
+python benchmarks/competitive/repair_search_comparison.py --pip-wheel "$pip_wheel" \
+  --out benchmarks/results/repair_search_comparison.json
+python benchmarks/competitive/repair_complexity.py --include-fast \
+  --out benchmarks/results/repair_complexity_first_valid.json
+python benchmarks/plot_competitive.py
+```
+
+Use the same CPython 3.12 and uv 0.13.13 setup as the installed-workload
+comparison. The optional pip wheel is pip 26.3.1 and enables the preinstalled
+4-edit case. [Raw search times, resolver counts and verified pins](../benchmarks/results/repair_search_comparison.json).
 
 ## Version isolation against Depfix
 

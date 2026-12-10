@@ -8,10 +8,12 @@ import platform
 import time
 from pathlib import Path
 
+from packaging.requirements import Requirement
+
 from isora.analysis.conflict import explain_conflict
 from isora.partitioning import partition
 from isora.repair import repair_roots
-from isora.resolver import CachedResolver, IndexResolver
+from isora.resolver import CachedResolver, IndexResolver, Resolution, ResolvedPackage
 
 
 def higher_order(size: int) -> tuple[dict, list[str], tuple[str, ...]]:
@@ -41,12 +43,21 @@ def independent(size: int) -> tuple[dict, list[str], tuple[str, ...]]:
     return metadata, roots, tuple(protected)
 
 
-def repair_sample(metadata: dict, roots: list[str], protected: tuple[str, ...], limit: int) -> dict:
+def repair_sample(
+    metadata: dict, roots: list[str], protected: tuple[str, ...], limit: int, *, fast: bool = False
+) -> dict:
     backend = IndexResolver(metadata)
     resolver = CachedResolver(backend)
+    current = Resolution(
+        (),
+        tuple(ResolvedPackage(r.name, next(iter(r.specifier)).version)
+              for r in map(Requirement, roots)),
+        {},
+    ) if fast else None  # fmt: skip
     before = time.perf_counter()
     plans = repair_roots(
         resolver, roots, protected=protected, include_partition=False, max_changes=limit,
+        first_valid=fast, current=current,
     )  # fmt: skip
     seconds = time.perf_counter() - before
     calls = backend.calls
@@ -62,7 +73,7 @@ def repair_sample(metadata: dict, roots: list[str], protected: tuple[str, ...], 
     }
 
 
-def evaluate(family: str, size: int, reps: int) -> dict:
+def evaluate(family: str, size: int, reps: int, include_fast: bool = False) -> dict:
     is_higher = family == "higher-order"
     metadata, roots, protected = higher_order(size) if is_higher else independent(size)
     oracle_edits, oracle_core = (1, size) if is_higher else (size, 2)
@@ -79,8 +90,11 @@ def evaluate(family: str, size: int, reps: int) -> dict:
     default = [repair_sample(metadata, roots, protected, 2) for _ in range(reps)]
     expanded = [
         repair_sample(metadata, roots, protected, oracle_edits) for _ in range(reps)
-    ] if oracle_edits > 2 else []  # fmt: skip
-    for row in default + expanded:
+    ] if 2 < oracle_edits <= 6 else []  # fmt: skip
+    fast = [
+        repair_sample(metadata, roots, protected, oracle_edits, fast=True) for _ in range(reps)
+    ] if include_fast else []  # fmt: skip
+    for row in default + expanded + fast:
         if row["top_plan_edits"] is not None:
             assert row["top_plan_edits"] >= oracle_edits
     return {
@@ -89,6 +103,7 @@ def evaluate(family: str, size: int, reps: int) -> dict:
         "minimum_core_certified": explanation.minimum, "higher_order": explanation.higher_order,
         "diagnose_seconds": diagnose_s, "partition_seconds": partition_s,
         "partition_envs": len(isolated.environments), "default": default, "expanded": expanded,
+        **({"first_valid": fast} if include_fast else {}),
     }  # fmt: skip
 
 
@@ -96,16 +111,21 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--reps", type=int, default=5)
+    parser.add_argument("--include-fast", action="store_true")
     args = parser.parse_args()
     if args.reps < 1:
         parser.error("--reps must be positive")
     sizes = {"higher-order": (2, 3, 4, 6, 8, 10, 12, 16), "independent": (1, 2, 3, 4, 5, 6)}
+    if args.include_fast:
+        sizes["independent"] += (8, 12, 16)
     data = {
         "platform": platform.platform(),
         "python": platform.python_version(),
         "repetitions": args.reps,
         "cases": [
-            evaluate(family, size, args.reps) for family, values in sizes.items() for size in values
+            evaluate(family, size, args.reps, args.include_fast)
+            for family, values in sizes.items()
+            for size in values
         ],
     }
     args.out.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
