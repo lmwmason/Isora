@@ -32,7 +32,7 @@ Isora's own resolution cache was cold for every case.
 | 9 | CLI startup and resources | **Run** (interleaved sampling, vs pip, uv, pipdeptree, pip-compile, Poetry, tox, nox) |
 | 10 | Scalability | **Run** for Isora's analysis (10 to 10,000 packages, with an optimization loop) and for the in-memory resolver (which does **not** scale) |
 
-Not done and therefore not claimed: held-out agent experiments, Windows/macOS measurements,
+Not done and therefore not claimed: held-out agent experiments, Windows/macOS benchmark measurements (tests do run there in CI),
 multi-platform corpus cases, pyisolate comparison, impact-analysis latency on real
 projects, repetition-based confidence intervals for timing suites.
 

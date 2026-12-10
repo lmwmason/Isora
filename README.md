@@ -101,7 +101,7 @@ you do not need Isora.
   in-memory test resolver does not scale, and in the one matrix workload measured tox and nox re-run
   warm cells 3-6x faster than `isora matrix` (Isora's result cache makes an unchanged rerun
   fast, but tox has no equivalent).
-* **Not measured yet**: coding-agent effectiveness (harness exists, no runs), Windows and macOS,
+* **Not measured yet**: coding-agent effectiveness (harness exists, no runs), benchmarks on Windows and macOS,
   pyisolate comparison, impact analysis on real projects.
 
 ## Limits you should know
@@ -111,9 +111,9 @@ you do not need Isora.
   `find-links` with `--offline`). Sdist-only dependencies are not evaluated by the corpus
   protocol; the library itself refuses source builds unless you allow them.
 * Tested on Linux with Python 3.13 (and 3.12 for the NumPy demonstration). Python 3.10 to 3.14,
-  macOS and Windows are targeted; `.github/workflows/ci.yml` exists but has never run, so
-  those platforms are **unverified**. File locking on Windows and shared memory on macOS are
-  untested.
+  macOS and Windows: the test suite passes on Ubuntu, macOS and Windows with Python 3.10-3.14
+  in CI (private repo, default selection; no network tests or benchmarks there). Shared memory is
+  not used on Windows.
 * Real-world conflicts in the corpus were pairwise; higher-order conflict handling is validated
   on synthetic cases only.
 

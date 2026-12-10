@@ -28,8 +28,11 @@ isolate, run, env, cache, doctor), JSON schemas, `[tool.isora]` config, docs, ag
 
 1. **Agent experiments (conditions A, B, C)**: harness only; no runs. Needs an owner-approved
    model budget; C is blocked until the package is public.
-2. **Windows and macOS**: nothing was run there; `msvcrt` locking and shm are untested. The CI
-   workflow has never executed; Python 3.10, 3.11 and 3.14 test runs are also unexecuted.
+2. **Platforms**: the GitHub Actions matrix (Ubuntu, macOS, Windows x Python 3.10-3.14, 15 jobs
+   plus build) passed twice in a row on 2026-12-10 (private repository). That covers the default
+   test selection only: no network test, no benchmarks, no real-package installs on Windows or
+   macOS. Shared memory is skipped on Windows by design (pipe fallback). Windows testing found
+   and fixed a real bug (commands in `verify`/`run` were resolved against the parent PATH).
 3. **Corpus limits**: 168 pip-conflict reports only (no other problem categories such as ABI
    or runtime API breakage); only about a third reproduce under a build-free protocol; no
    ground-truth repairs; no higher-order real conflicts observed.

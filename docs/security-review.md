@@ -21,7 +21,7 @@ third-party build code, and `verify`/`matrix`/`run`/`Session` execute code with 
 
 ## Not verified
 
-* Windows file locking (`msvcrt`) and macOS behaviour of shared memory were not run.
+* Windows locking and macOS behaviour are exercised only by the default test suite in CI (e.g. concurrent environment creation passed on Windows); no stress testing on either.
 * No fuzzing of `read_frame`/`Codec.decode` beyond unit tests.
 * No review of pip's/uv's own behaviour.
 
