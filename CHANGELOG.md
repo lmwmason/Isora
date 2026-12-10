@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 (2026-12-11)
 
 - `resolve_forks`, `marker_environment` and `WheelhouseResolver(environment=...)`: resolve for
   several Python versions and platforms and group environments with equal pins.
