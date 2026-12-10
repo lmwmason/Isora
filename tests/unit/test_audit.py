@@ -1,6 +1,7 @@
 """Correctness audit: Isora's algorithms against independent brute-force references."""
 
 import itertools
+import os
 
 import pytest
 from hypothesis import HealthCheck, given, settings
@@ -340,7 +341,7 @@ def test_resolve_command_uses_child_path_not_parent_path(tmp_path):
     tool.write_text("")
     tool.chmod(tool.stat().st_mode | stat.S_IXUSR)
     out = resolve_command(["isora-probe-tool", "--x"], {"PATH": str(tmp_path)})
-    assert out[1:] == ["--x"] and out[0] == str(tool)
+    assert out[1:] == ["--x"] and os.path.samefile(out[0], tool)
     assert (
         resolve_command(["definitely-missing-tool"], {"PATH": str(tmp_path)})[0]
         == "definitely-missing-tool"
