@@ -100,6 +100,7 @@ fn scan(path: &PathBuf) -> Result<Value> {
     let mut archive = zip::ZipArchive::new(Cursor::new(contents.as_slice()))?;
     let mut dist_info = None;
     for name in archive.file_names() {
+        let name = name?;
         if let Some(prefix) = name.strip_suffix(".dist-info/METADATA") {
             if prefix.contains('/') || dist_info.replace(prefix.to_owned()).is_some() {
                 return fail("expected one top-level METADATA file");
