@@ -5,7 +5,7 @@ from __future__ import annotations
 from packaging.specifiers import InvalidSpecifier, SpecifierSet
 from packaging.version import Version
 
-from ..graph.model import DependencyGraph
+from ..graph.model import find_cycles
 from ..metadata import normalize_name, parse_requirement
 from ..reporting import Finding
 from ..resolver.base import Resolution
@@ -21,6 +21,7 @@ def check_resolution(res: Resolution, python_version: str | None = None) -> list
     not about whether the code runs.
     """
     pins = {p.name: p for p in res.packages}
+    adjacency: dict[str, set[str]] = {name: set() for name in pins}
     py = python_version or res.marker_environment.get("python_full_version")
     out: list[Finding] = []
     for pkg in res.packages:
@@ -41,7 +42,9 @@ def check_resolution(res: Resolution, python_version: str | None = None) -> list
                             "missing", child, f"{pkg.pin} requires {text} but it is not present"
                         )
                     )
-                elif not req.specifier.contains(have.version, prereleases=True):
+                    continue
+                adjacency[pkg.name].add(child)
+                if not req.specifier.contains(have.version, prereleases=True):
                     out.append(
                         Finding(
                             "conflict",
@@ -70,7 +73,9 @@ def check_resolution(res: Resolution, python_version: str | None = None) -> list
                         f"{pkg.pin} requires Python {pkg.requires_python} but target is {py}",
                     )
                 )
-    for cyc in DependencyGraph.from_resolution(res).cycles():
+    for text in res.requirements:
+        parse_requirement(text)
+    for cyc in find_cycles(adjacency):
         out.append(
             Finding("cycle", cyc[0], "circular dependency: " + " <-> ".join(cyc), "inferred")
         )

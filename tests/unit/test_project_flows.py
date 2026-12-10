@@ -25,6 +25,24 @@ def test_circular_dependency_detected():
     assert [f.kind for f in check_resolution(res)] == ["cycle"]
 
 
+def test_check_and_graph_handle_deep_cycles():
+    from isora.graph.model import DependencyGraph
+    from isora.resolver.base import Resolution, ResolvedPackage
+
+    names = [f"pkg-{i:04d}" for i in range(1500)]
+    dependencies = [*names[1:], names[-2]]
+    res = Resolution(
+        (),
+        tuple(
+            ResolvedPackage(name, "1", (dependency,))
+            for name, dependency in zip(names, dependencies, strict=True)
+        ),
+        {},
+    )
+    assert DependencyGraph.from_resolution(res).cycles() == [names[-2:]]
+    assert [(f.kind, f.package) for f in check_resolution(res)] == [("cycle", names[-2])]
+
+
 def test_check_reports_conflict_with_core(make_project, rich):
     rep = make_project(["app-lib<2", "other", "extra-user"], rich).check("resolve")
     assert not rep.has_conflicts

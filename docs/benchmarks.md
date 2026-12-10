@@ -200,6 +200,53 @@ over 12 fixtures. The suite scores the overall health verdict. It does not score
 diagnostic detail, active extras, conflicting duplicate distributions, or
 metadata corruption. [Raw results and first-run output](../benchmarks/results/competitive_installed_checks.json).
 
+### Paired installed-check optimization
+
+The check now reads installed metadata once per distribution, builds the active
+dependency adjacency during its consistency pass, and uses an iterative
+strongly connected component traversal for cycles. Project operations outside
+the check path load their implementation when called.
+
+On a paired rerun using the same 12 fixtures, Isora's median CLI wall time went
+from **85.4 ms to 76.9 ms**, about **10% lower**. All 60 paired JSON reports and exit
+codes matched. The paired controls were uv **8.5 ms**, pipdeptree **53.6 ms** and
+pip **130.9 ms**. The original unpaired run is reported above.
+
+![Median installed-check times start at zero. Isora improves from 85.4 ms to 76.9 ms, while uv and pipdeptree are faster.](charts/installed_check_comparison.png)
+
+The benchmark accepts `--baseline-wheels` alongside `--support-wheels`. For the
+baseline, build Isora's wheel at commit `41c823a` and place it in a separate directory
+with the same pip and packaging wheels. Use the optimized source for the other
+Isora wheel. [Paired raw timings and report comparisons](../benchmarks/results/competitive_installed_checks_optimized.json).
+
+### Verified repair of a Boto3/Botocore conflict
+
+A project pinned `boto3==1.34.0` and `botocore==1.36.26`. Isora identified both
+pins in the conflicting core, relaxed the Boto3 pin, installed the resulting
+resolution in a fresh environment, imported both packages and exercised local
+S3 region metadata. This selected Boto3 1.36.0 with Botocore 1.36.26. Isora then
+applied the change to the temporary project and reran the dependency check.
+
+The offline workflow took **4.59 s** in one run. Diagnosis took **1.96 s**,
+finding the repair **1.35 s**, and isolated installation and testing **1.28 s**.
+The apply and recheck stage reused the resolution cache and took under **0.01 s**.
+This is one deliberately constructed project using public package metadata and
+wheels. The test reads bundled metadata and makes no AWS requests.
+
+![Separate timing bars for diagnosing, finding a repair, installing and testing, then applying and rechecking the Boto3 repair.](charts/verified_repair_boto3.png)
+
+Use the runtime wheelhouse described below. Matplotlib 3.11.2 generated both
+figures from the raw JSON.
+
+```bash
+python benchmarks/competitive/verified_repair.py --wheelhouse "$bench_dir/runtime-wheels" \
+  --out benchmarks/results/verified_repair_boto3.json
+python -m pip install matplotlib==3.11.2
+python benchmarks/plot_competitive.py
+```
+
+[Raw repair timings and verification record](../benchmarks/results/verified_repair_boto3.json).
+
 ## Version isolation against Depfix
 
 Each tool ran each workload in a fresh CPython 3.12.14 host process, using

@@ -136,4 +136,5 @@ def load_config(pyproject_text: str | None) -> Config:
         data = tomllib.loads(pyproject_text)
     except tomllib.TOMLDecodeError:
         return Config()
-    return parse_config(data.get("tool", {}).get("isora", {}))
+    table = data.get("tool", {}).get("isora", {})
+    return Config() if table == {} else parse_config(table)

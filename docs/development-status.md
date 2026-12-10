@@ -4,6 +4,10 @@ Last updated: 2026-12-10. Resume here.
 
 ## Verified locally (Linux x86_64, CPython 3.13 dev venv; NumPy demo on CPython 3.12)
 
+* 2026-12-10 check optimization: paired CLI median 85.4 ms to 76.9 ms with
+  all 60 JSON reports and exit codes unchanged. Iterative cycle detection covers
+  deep graphs. The separate Boto3/Botocore repair was installed and test-verified
+  offline in 4.59 s end to end. [Matplotlib charts and protocol](benchmarks.md#paired-installed-check-optimization).
 * 2026-12-10 competitive benchmarks: installed-health checks across 12 labeled
   environments for Isora, pip, uv and pipdeptree, plus version-isolation checks
   against Depfix using generated wheels, Boto3/Botocore and native NumPy.

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from collections import deque
-from collections.abc import Iterable, Mapping
+from collections.abc import Collection, Iterable, Mapping
 from dataclasses import dataclass
 from typing import Any
 
@@ -121,39 +121,7 @@ class DependencyGraph:
 
     def cycles(self) -> list[list[str]]:
         """Dependency cycles, each as a sorted list of package names (strongly connected sets)."""
-        index: dict[str, int] = {}
-        low: dict[str, int] = {}
-        stack: list[str] = []
-        on: set[str] = set()
-        out: list[list[str]] = []
-        counter = [0]
-
-        def visit(v: str) -> None:
-            index[v] = low[v] = counter[0]
-            counter[0] += 1
-            stack.append(v)
-            on.add(v)
-            for w in self.dependencies_of(v):
-                if w not in index:
-                    visit(w)
-                    low[v] = min(low[v], low[w])
-                elif w in on:
-                    low[v] = min(low[v], index[w])
-            if low[v] == index[v]:
-                comp = []
-                while True:
-                    w = stack.pop()
-                    on.discard(w)
-                    comp.append(w)
-                    if w == v:
-                        break
-                if len(comp) > 1 or v in self.dependencies_of(v):
-                    out.append(sorted(comp))
-
-        for n in sorted(self.nodes):
-            if n not in index:
-                visit(n)
-        return sorted(out)
+        return find_cycles({name: self.dependencies_of(name) for name in self.nodes})
 
     def explain(self, name: str) -> str:
         """Why ``name`` is present: version, provenance, requirers and dependencies."""
@@ -250,6 +218,49 @@ class DependencyGraph:
     def to_json(self) -> str:
         """Deterministic JSON text."""
         return json.dumps(self.to_dict(), sort_keys=True, indent=2)
+
+
+def find_cycles(adjacency: Mapping[str, Collection[str]]) -> list[list[str]]:
+    """Find strongly connected sets using an iterative Tarjan traversal."""
+    indices: dict[str, int] = {}
+    low: dict[str, int] = {}
+    active: set[str] = set()
+    component_stack: list[str] = []
+    cycles = []
+    for root in adjacency:
+        if root in indices:
+            continue
+        indices[root] = low[root] = len(indices)
+        active.add(root)
+        component_stack.append(root)
+        frames = [(root, iter(adjacency[root]))]
+        while frames:
+            node, children = frames[-1]
+            child = next(children, None)
+            if child is not None:
+                if child not in indices:
+                    indices[child] = low[child] = len(indices)
+                    active.add(child)
+                    component_stack.append(child)
+                    frames.append((child, iter(adjacency.get(child, ()))))
+                elif child in active:
+                    low[node] = min(low[node], indices[child])
+                continue
+            frames.pop()
+            if frames:
+                parent, _ = frames[-1]
+                low[parent] = min(low[parent], low[node])
+            if low[node] == indices[node]:
+                component = []
+                while True:
+                    member = component_stack.pop()
+                    active.remove(member)
+                    component.append(member)
+                    if member == node:
+                        break
+                if len(component) > 1 or node in adjacency.get(node, ()):
+                    cycles.append(sorted(component))
+    return sorted(cycles)
 
 
 def _edge(parent: str, req: object) -> Edge:

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import platform
@@ -65,7 +66,20 @@ def measure(command: list[str], root: Path, env: dict[str, str]) -> dict:
     return {"verdict": verdict, "seconds": seconds, "exit_code": proc.returncode, "output": output}
 
 
-def run_suite(root: Path, support: Path, reps: int) -> dict:
+def prepare_python(
+    target: Path, uv: str, support: Path, fixtures: list[Path], env: dict[str, str]
+) -> str:
+    venv.EnvBuilder(with_pip=False).create(target)
+    python = str(target / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
+    command = [
+        uv, "pip", "install", "--python", python, "--no-index", "--no-deps",
+        *map(str, sorted(support.glob("*.whl"))), *map(str, fixtures),
+    ]  # fmt: skip
+    subprocess.run(command, check=True, capture_output=True, env=env)
+    return python
+
+
+def run_suite(root: Path, support: Path, reps: int, baseline: Path | None = None) -> dict:
     wheels = {key: build_wheel(root / "wheels", *args) for key, args in FIXTURES.items()}
     py = Path(sys.executable).parent
     uv = str(py / "uv")
@@ -86,28 +100,32 @@ def run_suite(root: Path, support: Path, reps: int) -> dict:
     cases = []
     for name, (packages, expected) in CASES.items():
         work = root / name
-        target = work / "venv"
-        venv.EnvBuilder(with_pip=False).create(target)
-        python = str(target / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
+        fixtures = [wheels[p] for p in packages]
+        python = prepare_python(work / "venv", uv, support, fixtures, env)
         (work / "pyproject.toml").write_text(
             '[project]\nname = "check-bench"\nversion = "0"\n', encoding="utf-8"
         )
-        install = [
-            uv, "pip", "install", "--python", python, "--no-index", "--no-deps",
-            *map(str, sorted(support.glob("*.whl"))), *(str(wheels[p]) for p in packages),
-        ]  # fmt: skip
-        subprocess.run(install, check=True, capture_output=True, env=env)
         commands = {
             "isora": [python, "-m", "isora", "check", "--source", "installed", "--json"],
             "pip": [python, "-m", "pip", "check"],
             "uv": [uv, "pip", "check", "--python", python],
             "pipdeptree": [pipdeptree, "--python", python, "--warn", "fail", "--output", "text"],
         }
+        if baseline is not None:
+            base_python = prepare_python(work / "baseline", uv, baseline, fixtures, env)
+            commands["isora_baseline"] = [base_python, *commands["isora"][1:]]
         runs = []
         for rep in range(reps):
             order = list(commands)
             rand.shuffle(order)
             run = {tool: measure(commands[tool], work, env) for tool in order}
+            if baseline is not None:
+                current = run["isora"]
+                before = run["isora_baseline"]
+                current["matches_baseline_report"] = all(
+                    current.get(key) == before.get(key) and key in current
+                    for key in ("exit_code", "output")
+                )
             if rep > 0:
                 for result in run.values():
                     if result["verdict"] == expected:
@@ -122,6 +140,11 @@ def run_suite(root: Path, support: Path, reps: int) -> dict:
         "repetitions": reps,
         "order_seed": 1234,
         "cases": cases,
+        "isora_wheel_sha256": {
+            label: hashlib.sha256(next(folder.glob("isora-*.whl")).read_bytes()).hexdigest()
+            for label, folder in (("isora", support), ("isora_baseline", baseline))
+            if folder is not None
+        },
     }
 
 
@@ -130,16 +153,22 @@ def main() -> None:
     parser.add_argument(
         "--support-wheels", required=True, type=Path, help="Isora, packaging and pip wheels"
     )
+    parser.add_argument("--baseline-wheels", type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--reps", type=int, default=5)
     args = parser.parse_args()
     support = args.support_wheels.resolve()
-    if any(not list(support.glob(f"{name}-*.whl")) for name in ("isora", "packaging", "pip")):
-        parser.error("--support-wheels must contain Isora, packaging and pip wheels")
+    baseline = args.baseline_wheels.resolve() if args.baseline_wheels else None
+    for directory in (support, baseline):
+        if directory is not None and any(
+            len(list(directory.glob(f"{name}-*.whl"))) != 1
+            for name in ("isora", "packaging", "pip")
+        ):
+            parser.error(f"{directory} must contain one wheel each for Isora, packaging and pip")
     if args.reps < 1:
         parser.error("--reps must be positive")
     with tempfile.TemporaryDirectory(prefix="isora-checks-") as tmp:
-        result = run_suite(Path(tmp), support, args.reps)
+        result = run_suite(Path(tmp), support, args.reps, baseline)
     args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 
 

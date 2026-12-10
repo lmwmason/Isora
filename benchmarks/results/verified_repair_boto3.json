@@ -1,0 +1,87 @@
+{
+  "isora": "0.1.0.dev0",
+  "python": "3.12.14",
+  "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+  "roots": [
+    "boto3==1.34.0",
+    "botocore==1.36.26"
+  ],
+  "conflict_core": [
+    "boto3==1.34.0",
+    "botocore==1.36.26"
+  ],
+  "applied_requirements": [
+    "boto3",
+    "botocore==1.36.26"
+  ],
+  "seconds": {
+    "diagnose": 1.9580495090049226,
+    "plan": 1.3470546530006686,
+    "verify": 1.2761203619957087,
+    "apply_and_recheck": 0.004426660998433363
+  },
+  "wall_seconds": 4.59386355800234,
+  "evidence": {
+    "schema": "isora.verify/1",
+    "isora": "0.1.0.dev0",
+    "started": "2026-12-10T08:17:59Z",
+    "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "python": "3.12.14",
+    "target_requirements": [
+      "boto3",
+      "botocore==1.36.26"
+    ],
+    "plan_kind": "constraint-change",
+    "evidence": "test-verified",
+    "options": {
+      "imports": [
+        "boto3",
+        "botocore"
+      ],
+      "test_command": "python -c 'import boto3, botocore; assert '\"'\"'us-east-1'\"'\"' in boto3.Session().get_available_regions('\"'\"'s3'\"'\"'); print(boto3.__version__, botocore.__version__)'",
+      "authorize_install": true,
+      "authorize_tests": true,
+      "timeout": 300.0,
+      "extra_requirements": [],
+      "backend": "auto",
+      "memory_mb": null
+    },
+    "environments": [
+      {
+        "name": "plan",
+        "roots": [
+          "boto3",
+          "botocore==1.36.26"
+        ],
+        "fingerprint": "3b3aa5ad45e24e4e3caf78ea77f2137dd5e6fe587f593d14c4966f881938d9f2",
+        "evidence": "test-verified",
+        "resolution": "metadata-validated",
+        "installation": "ok",
+        "consistency": "ok",
+        "imports": "ok",
+        "tests": "passed",
+        "infrastructure_failure": null,
+        "details": {
+          "test": {
+            "command": [
+              "python",
+              "-c",
+              "import boto3, botocore; assert 'us-east-1' in boto3.Session().get_available_regions('s3'); print(boto3.__version__, botocore.__version__)"
+            ],
+            "returncode": 0,
+            "counts": {},
+            "output_tail": "1.36.0 1.36.26\n\n"
+          }
+        },
+        "seconds": {
+          "install": 0.922,
+          "inspect": 0.048,
+          "import:boto3": 0.109,
+          "import:botocore": 0.024,
+          "tests": 0.15
+        }
+      }
+    ],
+    "note": "virtual environments are not security sandboxes"
+  }
+}

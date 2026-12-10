@@ -335,15 +335,20 @@ def read_installed() -> Manifest:
     man = Manifest("installed")
     pkgs: dict[str, ResolvedPackage] = {}
     for dist in importlib_metadata.distributions():
-        name = dist.metadata["Name"]
+        metadata = dist.metadata
+        name = metadata["Name"]
         if not name:
             man.diagnostics.append("installed: distribution without a name skipped")
             continue
         key = normalize_name(name)
         if key in pkgs:
             continue
+        requires = metadata.get_all("Requires-Dist")
+        if requires is None:
+            # Legacy egg-info may store dependencies in requires.txt.
+            requires = dist.requires
         pkgs[key] = ResolvedPackage(
-            key, dist.version, tuple(dist.requires or ()), dist.metadata["Requires-Python"]
+            key, metadata["Version"], tuple(requires or ()), metadata["Requires-Python"]
         )
     man.resolution = Resolution((), tuple(pkgs.values()), _env())
     return man

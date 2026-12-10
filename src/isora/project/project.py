@@ -8,16 +8,10 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from ..analysis.check import check_resolution
-from ..analysis.conflict import ConflictExplanation, explain_conflict
 from ..config import Config, load_config
-from ..diff.diff import DependencyDiff, diff_manifests
 from ..exceptions import IsoraError, ResolutionError, ResolutionImpossible
 from ..graph.model import DependencyGraph
-from ..impact.impact import Change, ImpactReport, analyze_impact, parse_change
-from ..partitioning.partitioner import partition
-from ..partitioning.plan import Plan
 from ..paths import cache_dir
-from ..repair.engine import STRATEGIES, RepairPlan, repair_roots
 from ..reporting import Finding, schema_id
 from ..resolver.base import IndexConfig, Resolution, Resolver
 from ..resolver.cache import CachedResolver
@@ -26,6 +20,11 @@ from .loader import fs_reader, git_reader, load_manifest
 from .manifests import Manifest, read_installed
 
 if TYPE_CHECKING:
+    from ..analysis.conflict import ConflictExplanation
+    from ..diff.diff import DependencyDiff
+    from ..impact.impact import Change, ImpactReport
+    from ..partitioning.plan import Plan
+    from ..repair.engine import RepairPlan
     from ..verification.verify import VerificationRecord
 
 __all__ = ["CheckReport", "Project"]
@@ -189,6 +188,8 @@ class Project:
         try:
             res, origin = self.snapshot(source)
         except ResolutionImpossible as exc:
+            from ..analysis.conflict import explain_conflict
+
             expl = explain_conflict(self.resolver, self.declared())
             msg = expl.message if expl else str(exc)
             return CheckReport(
@@ -208,6 +209,8 @@ class Project:
         ``baseline`` is ``"resolve"`` (declared requirements resolved now) or
         ``"lock"`` (pins from the lockfile).
         """
+        from ..impact.impact import Change, analyze_impact, parse_change
+
         parsed = [c if isinstance(c, Change) else parse_change(c) for c in changes]
         base = None
         if baseline == "lock":
@@ -222,6 +225,8 @@ class Project:
 
     def repair(self, strategy: str | None = None, **options: Any) -> list[RepairPlan]:
         """Generate validated repair candidates for the declared requirements (never applied)."""
+        from ..repair.engine import STRATEGIES, repair_roots
+
         strategy = strategy or self.config.strategy
         if strategy not in STRATEGIES:
             raise IsoraError(f"unknown strategy {strategy!r}; choose from {sorted(STRATEGIES)}")
@@ -318,6 +323,8 @@ class Project:
         apart: Sequence[Sequence[str]] = (),
     ) -> Plan:
         """Partition the declared requirements into consistent environments."""
+        from ..partitioning.partitioner import partition
+
         return partition(
             self.declared(),
             self.resolver,
@@ -339,6 +346,8 @@ class Project:
         With ``resolve=True`` both sides' declared requirements are resolved when
         no lockfile pins exist (network unless offline find-links are configured).
         """
+        from ..diff.diff import diff_manifests
+
         a, la = self._state(old)
         b, lb = self._state(new)
         if resolve:
