@@ -218,6 +218,7 @@ NumPy array round trip (copy to worker and back), MiB/s each way:
 
 | tool | cold | warm (envs reused) | warm (envs + results cached) |
 |---|---|---|---|
-| isora matrix | 2.28 s | 1.12 s | 0.14 s |
-| tox | 2.20 s | 0.35 s | nan s |
-| manual venv+pip loop | 0.97 s | nan s | nan s |
+| isora matrix | 2.12 s | 1.02 s | 0.14 s |
+| tox | 2.22 s | 0.31 s | nan s |
+| nox | 4.80 s | 0.16 s | nan s |
+| manual venv+pip loop | 0.99 s | nan s | nan s |

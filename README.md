@@ -98,11 +98,11 @@ you do not need Isora.
   force; limits are stated (greedy is a heuristic; repair search is complete only up to 2 changes).
 * **Unfavorable or negative findings are recorded too**: per-call runtime overhead is several
   times a hand-rolled RPC, shared memory showed no consistent speedup (so it is opt-in), the
-  in-memory test resolver does not scale, and in the one matrix workload measured tox re-runs
-  warm cells about 3x faster than `isora matrix` (Isora's result cache makes an unchanged rerun
+  in-memory test resolver does not scale, and in the one matrix workload measured tox and nox re-run
+  warm cells 3-6x faster than `isora matrix` (Isora's result cache makes an unchanged rerun
   fast, but tox has no equivalent).
 * **Not measured yet**: coding-agent effectiveness (harness exists, no runs), Windows and macOS,
-  pyisolate and nox comparisons, impact analysis on real projects.
+  pyisolate comparison, impact analysis on real projects.
 
 ## Limits you should know
 

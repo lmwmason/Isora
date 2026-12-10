@@ -33,7 +33,7 @@ isolate, run, env, cache, doctor), JSON schemas, `[tool.isora]` config, docs, ag
 3. **Corpus limits**: 168 pip-conflict reports only (no other problem categories such as ABI
    or runtime API breakage); only about a third reproduce under a build-free protocol; no
    ground-truth repairs; no higher-order real conflicts observed.
-4. **Comparisons**: pyisolate and nox not benchmarked; impact analysis not benchmarked on real
+4. **Comparisons**: pyisolate not benchmarked; impact analysis not benchmarked on real
    projects; competitor verdict comparison covers the corpus subset described in benchmarks.md.
 5. Timing suites ran on a shared machine; one repetition set each; no confidence intervals.
 6. `IndexResolver` (test substrate) does not scale; repair search is complete only to 2 changes.
@@ -45,8 +45,8 @@ isolate, run, env, cache, doctor), JSON schemas, `[tool.isora]` config, docs, ag
 
 1. Run CI on the full OS/Python matrix once Actions is enabled; fix what breaks.
 2. Agent experiments with an approved budget (`evals/agent_discovery/README.md`).
-3. Corpus: extract maintainers' fixes for ground truth; add ABI/runtime categories; pyisolate/nox.
-4. Reduce import time of heavy commands (`doctor`/`check` ~120-160 ms) with lazier imports.
+3. Corpus: extract maintainers' fixes for ground truth; add ABI/runtime categories; pyisolate.
+4. Import time of `check`/`doctor` (~120-160 ms) was profiled: about 25 ms is the mandatory `packaging` dependency; little is left to gain from lazier imports.
 
 ## Owner actions pending
 

@@ -33,7 +33,7 @@ Isora's own resolution cache was cold for every case.
 | 10 | Scalability | **Run** for Isora's analysis (10 to 10,000 packages, with an optimization loop) and for the in-memory resolver (which does **not** scale) |
 
 Not done and therefore not claimed: held-out agent experiments, Windows/macOS measurements,
-multi-platform corpus cases, pyisolate and nox comparisons, impact-analysis latency on real
+multi-platform corpus cases, pyisolate comparison, impact-analysis latency on real
 projects, repetition-based confidence intervals for timing suites.
 
 ## Suite 1, 3, 4 on real cases: the corpus
@@ -156,7 +156,7 @@ not measured.
 CLI startup compares process launch cost only (the tools do different work). Isora's import cost
 is visible in `isora doctor`/`check`, which load the resolver stack. The matrix comparison with
 tox covers only the overlap (create environment per cell, install pins, run a command); tox is a
-far more general tool. nox was not benchmarked.
+far more general tool. nox was benchmarked on the same two-cell workload (one parametrized `venv` session; `-R` for the warm run).
 
 ## Competitive verdict comparison
 

@@ -99,10 +99,26 @@ def main() -> None:
             results["isora matrix"]["warm_envs_and_results"].append(cached)
             # tox
             c, rc2 = timed([str(tools / "tox"), "-q"], proj, env)
+            assert rc2 == 0 and rc == 0, (
+                f"isora/tox failed (exit {rc}/{rc2}); timing would be invalid"
+            )
             w, _ = timed([str(tools / "tox"), "-q"], proj, env)
             results.setdefault("tox", {"cold": [], "warm_envs": []})
             results["tox"]["cold"].append(c)
             results["tox"]["warm_envs"].append(w)
+            # nox (same two cells; -R reuses venvs on the warm run)
+            (proj / "noxfile.py").write_text(
+                "import nox\n\n@nox.session(venv_backend='venv')\n"
+                "@nox.parametrize('v', ['1.0', '2.0'])\ndef t(session, v):\n"
+                "    session.install(f'lib-x=={v}')\n    session.run('python', '-c', 'import lib_x')\n"
+            )
+            nox_cmd = [str(tools / "nox"), "-s", "t", "-f", str(proj / "noxfile.py")]
+            c, rc3 = timed(nox_cmd, proj, env)
+            w, rc4 = timed([*nox_cmd, "-R"], proj, env)
+            assert rc3 == 0 and rc4 == 0, f"nox failed (exit {rc3}/{rc4}); timing would be invalid"
+            results.setdefault("nox", {"cold": [], "warm_envs": []})
+            results["nox"]["cold"].append(c)
+            results["nox"]["warm_envs"].append(w)
             # manual venv loop (what a script author would write)
             t0 = time.perf_counter()
             for v in ("1.0", "2.0"):
@@ -143,7 +159,7 @@ def main() -> None:
     }
     meta = {"python": sys.version.split()[0], "platform": platform.platform(), "reps": args.reps,
             "tox": subprocess.run([str(tools / "tox"), "--version"], capture_output=True, text=True).stdout.split()[0],
-            "note": "nox was not benchmarked (no equivalent harness written); only tox and a manual loop"}  # fmt: skip
+            "note": "nox sessions use venv_backend=venv, one parametrized session per cell"}  # fmt: skip
     path = Path(__file__).parent / "results" / f"{args.label}.json"
     path.write_text(json.dumps({"meta": meta, "raw": results, "summary": summary}, indent=1))
     print(json.dumps(summary, indent=1))

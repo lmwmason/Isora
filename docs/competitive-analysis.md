@@ -46,8 +46,9 @@ Details, protocol and caveats: [benchmarks.md](benchmarks.md); numbers:
 * **Startup**: `isora --version` is cheap; `isora doctor`/`check` pay for importing the resolver
   stack (about 120-160 ms in the measured run), more than pip or pipdeptree `--version` and less
   than pip-compile, Poetry or tox `--version`. Not a capability comparison.
-* **Matrix vs tox**: cold parity on one two-cell workload; tox is faster when environments are
-  reused and tests re-run; Isora's result cache is a different feature.
+* **Matrix vs tox and nox** (one two-cell workload): cold Isora 2.1 s, tox 2.2 s, nox 4.8 s; with
+  environments reused and tests re-run, nox 0.16 s and tox 0.31 s are faster than Isora's 1.0 s.
+  Isora's result cache (0.14 s for an unchanged rerun) is a different feature.
 * **Runtime vs a hand-rolled subprocess RPC**: Isora is several times slower per call.
-* **Not compared**: pyisolate (needs a different harness), nox, depfix, comfy-env, Dependabot,
+* **Not compared**: pyisolate (needs a different harness), depfix, comfy-env, Dependabot,
   Renovate; these remain documentation-level statements only.
