@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "isora"
 dynamic = ["version"]
-description = "Explain Python dependency conflicts, plan minimal-change repairs, and partition incompatible requirements into consistent environments."
+description = "Python dependency resolution that does not stop at the error: a fast resolver that explains conflicts, repairs them with verified minimal changes, and runs incompatible versions side by side."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"

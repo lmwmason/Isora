@@ -6,9 +6,9 @@ uv and pip report a conflict and stop. Isora also finds the smallest change that
 re-checks the result. The speed claim covers eleven live-PyPI root sets, cold and warm cache,
 with the optional native resolver and identical pins ([evidence](#benchmarks)).
 
-**Change dependencies with confidence.** Isora explains why Python requirements conflict, plans
-the smallest validated repair, verifies it in a separate environment, and, when no single
-environment can satisfy everything, partitions the requirements into the fewest consistent
+**Dependency resolution that does not stop at the error.** Isora explains why Python requirements
+conflict, plans the smallest validated repair, verifies it in a separate environment, and, when no
+single environment can satisfy everything, partitions the requirements into the fewest consistent
 environments and lets you run them side by side.
 
 > Status: alpha (`0.1.0a1`). Everything marked
