@@ -14,8 +14,6 @@ from ..graph.model import DependencyGraph
 from ..paths import cache_dir
 from ..reporting import Finding, schema_id
 from ..resolver.base import IndexConfig, Resolution, Resolver
-from ..resolver.cache import CachedResolver
-from ..resolver.pip import PipResolver
 from .loader import fs_reader, git_reader, load_manifest
 from .manifests import Manifest, read_installed
 
@@ -141,6 +139,9 @@ class Project:
     def resolver(self) -> Resolver:
         """The resolver used for every operation of this project."""
         if self._resolver is None:
+            from ..resolver.cache import CachedResolver
+            from ..resolver.pip import PipResolver
+
             c = self.config
             index = IndexConfig(
                 c.index_url, c.extra_index_urls, c.find_links, no_index=self.offline
@@ -269,14 +270,21 @@ class Project:
         ``authorize_install`` / ``authorize_tests`` (see :mod:`isora.verification`).
         """
         from ..environment.manager import EnvironmentManager
+        from ..resolver import WheelhouseResolver
         from ..verification.verify import spec_from_resolution, verify_specs
 
+        resolver = self.resolver
+        wheelhouse = resolver.directory if isinstance(resolver, WheelhouseResolver) else None
         c = self.config.verify
         index = IndexConfig(
             self.config.index_url, self.config.extra_index_urls, self.config.find_links,
             no_index=self.offline,
         )  # fmt: skip
-        manager = EnvironmentManager(index=index, backend=backend, python=self.python)
+        if wheelhouse is not None:
+            index = IndexConfig(no_index=True, find_links=(str(wheelhouse),))
+        manager = EnvironmentManager(
+            index=index, backend=backend, python=self.python, wheelhouse=wheelhouse
+        )
         if plan is None:
             res, _ = self.snapshot("resolve")
             specs = [spec_from_resolution("current", self.declared(), res, self.python)]
@@ -290,7 +298,7 @@ class Project:
             kind = plan.kind
         cmd = list(test) if test is not None else list(c.command)
         return verify_specs(
-            specs, manager, plan_kind=kind, resolver=self.resolver,
+            specs, manager, plan_kind=kind, resolver=resolver,
             imports=list(imports) if imports is not None else list(c.imports),
             test_command=cmd or None, authorize_install=authorize_install,
             authorize_tests=authorize_tests, timeout=timeout or c.timeout,

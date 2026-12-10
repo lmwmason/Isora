@@ -330,25 +330,68 @@ def read_poetry_lock(
     return man
 
 
+def _simple_installed_metadata(
+    dist: importlib_metadata.Distribution,
+) -> tuple[str, str, tuple[str, ...], str | None] | None:
+    if type(dist) is not importlib_metadata.PathDistribution:
+        return None
+    contents = dist.read_text("METADATA")
+    if not contents:
+        return None
+    headers = contents.partition("\n\n")[0]
+    if not headers.isascii() or "=?" in headers:
+        return None
+    fields: dict[str, str] = {}
+    requirements = []
+    for line in headers.rstrip("\n").split("\n"):
+        header, separator, value = line.partition(":")
+        if not separator or not header or not header.isprintable() or " " in header:
+            # Folded or malformed headers use the standard metadata parser.
+            return None
+        value = value.lstrip(" \t")
+        if value and not value.isprintable():
+            return None
+        key = header.lower()
+        if key == "requires-dist":
+            requirements.append(value)
+        elif key in ("name", "version", "requires-python"):
+            fields.setdefault(key, value)
+    name, version = fields.get("name"), fields.get("version")
+    if not name or version is None:
+        return None
+    if not requirements and dist.read_text("requires.txt"):
+        return None
+    return name, version, tuple(requirements), fields.get("requires-python")
+
+
 def read_installed() -> Manifest:
     """Describe the packages installed in the *running* interpreter's environment."""
     man = Manifest("installed")
     pkgs: dict[str, ResolvedPackage] = {}
     for dist in importlib_metadata.distributions():
+        simple = _simple_installed_metadata(dist)
+        if simple is not None:
+            name, version, requirements, python_constraint = simple
+            key = normalize_name(name)
+            if key not in pkgs:
+                pkgs[key] = ResolvedPackage(key, version, requirements, python_constraint)
+            continue
         metadata = dist.metadata
-        name = metadata["Name"]
-        if not name:
+        if "Name" not in metadata or not (name := metadata["Name"]):
             man.diagnostics.append("installed: distribution without a name skipped")
             continue
         key = normalize_name(name)
         if key in pkgs:
             continue
         requires = metadata.get_all("Requires-Dist")
-        if requires is None:
+        if requires is None and (
+            type(dist) is not importlib_metadata.PathDistribution or dist.read_text("requires.txt")
+        ):
             # Legacy egg-info may store dependencies in requires.txt.
             requires = dist.requires
+        requires_python = metadata.get_all("Requires-Python")
         pkgs[key] = ResolvedPackage(
-            key, metadata["Version"], tuple(requires or ()), metadata["Requires-Python"]
+            key, metadata["Version"], tuple(requires or ()), next(iter(requires_python or ()), None)
         )
     man.resolution = Resolution((), tuple(pkgs.values()), _env())
     return man

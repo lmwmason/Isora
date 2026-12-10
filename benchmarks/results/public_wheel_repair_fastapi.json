@@ -1,0 +1,628 @@
+{
+  "case": "fastapi",
+  "python": "3.12.14",
+  "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+  "uv": "uv 0.12.19 (x86_64-unknown-linux-gnu)",
+  "roots": [
+    "fastapi==0.99.1",
+    "httpx==0.28.1",
+    "pydantic==2.0.3"
+  ],
+  "protected": [
+    "pydantic"
+  ],
+  "pins": [
+    "annotated-types==0.8.0",
+    "anyio==4.16.0",
+    "certifi==2026.11.20",
+    "fastapi==0.100.0",
+    "h11==0.16.0",
+    "httpcore==1.0.9",
+    "httpx==0.28.1",
+    "idna==3.21",
+    "pydantic==2.0.3",
+    "pydantic-core==2.3.0",
+    "starlette==0.27.0",
+    "typing-extensions==4.16.0"
+  ],
+  "edited_roots": [
+    "fastapi"
+  ],
+  "application_probe": "0.100.0 2.0.3 0.28.1",
+  "wheel_sha256": {
+    "annotated_types-0.8.0-py3-none-any.whl": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+    "anyio-4.16.0-py3-none-any.whl": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+    "certifi-2026.11.20-py3-none-any.whl": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+    "fastapi-0.100.0-py3-none-any.whl": "271662daf986da8fa98dc2b7c7f61c4abdfdccfb4786d79ed8b2878f172c6d5f",
+    "fastapi-0.99.1-py3-none-any.whl": "976df7bab51ac7beda9f68c4513b8c4490b5c1135c72aafd0a5ee4023ec5282e",
+    "h11-0.16.0-py3-none-any.whl": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+    "httpcore-1.0.9-py3-none-any.whl": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+    "httpx-0.28.1-py3-none-any.whl": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad",
+    "idna-3.21-py3-none-any.whl": "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7",
+    "pydantic-1.10.24-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": "4a9e92b9c78d7f3cfa085c21c110e7000894446e24a836d006aabfc6ae3f1813",
+    "pydantic-2.0.3-py3-none-any.whl": "614eb3321eb600c81899a88fa9858b008e3c79e0d4f1b49ab1f516b4b0c27cfb",
+    "pydantic_core-2.3.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": "1aefebb506bc1fe355d91d25f12bcdea7f4d7c2d9f0f6716dd025543777c99a5",
+    "starlette-0.27.0-py3-none-any.whl": "918416370e846586541235ccd38a474c08b80443ed31c578a418e2209b3eef91",
+    "typing_extensions-4.16.0-py3-none-any.whl": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+  },
+  "median_ms": {
+    "isora_wheelhouse": 8.220477000577375,
+    "isora": 321.88033599959454,
+    "uv_relax_once": 30.68021099898033
+  },
+  "samples": {
+    "isora_wheelhouse": [
+      {
+        "seconds": 0.012099842002498917,
+        "calls": 3,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      },
+      {
+        "seconds": 0.008538273999874946,
+        "calls": 3,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      },
+      {
+        "seconds": 0.008067168993875384,
+        "calls": 3,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      },
+      {
+        "seconds": 0.008220477000577375,
+        "calls": 3,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      },
+      {
+        "seconds": 0.008039553002163302,
+        "calls": 3,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      },
+      {
+        "seconds": 0.008383213993511163,
+        "calls": 3,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      },
+      {
+        "seconds": 0.00793486899783602,
+        "calls": 3,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      },
+      {
+        "seconds": 0.007951480998599436,
+        "calls": 3,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      },
+      {
+        "seconds": 0.008246292003605049,
+        "calls": 3,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      }
+    ],
+    "isora": [
+      {
+        "seconds": 0.3069834829948377,
+        "calls": 2,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      },
+      {
+        "seconds": 0.34023101499769837,
+        "calls": 2,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      },
+      {
+        "seconds": 0.32188033599959454,
+        "calls": 2,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      },
+      {
+        "seconds": 0.31221861799713224,
+        "calls": 2,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      },
+      {
+        "seconds": 0.35120748100598576,
+        "calls": 2,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      },
+      {
+        "seconds": 0.3183865019964287,
+        "calls": 2,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      },
+      {
+        "seconds": 0.3057922999942093,
+        "calls": 2,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      },
+      {
+        "seconds": 0.34170509899558965,
+        "calls": 2,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      },
+      {
+        "seconds": 0.35061385400331346,
+        "calls": 2,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      }
+    ],
+    "uv_relax_once": [
+      {
+        "seconds": 0.03478048400575062,
+        "calls": 3,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      },
+      {
+        "seconds": 0.03068021099898033,
+        "calls": 3,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      },
+      {
+        "seconds": 0.029688718997931574,
+        "calls": 3,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      },
+      {
+        "seconds": 0.03155765699921176,
+        "calls": 3,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      },
+      {
+        "seconds": 0.031028771001729183,
+        "calls": 3,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      },
+      {
+        "seconds": 0.0290852010002709,
+        "calls": 3,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      },
+      {
+        "seconds": 0.03019065300031798,
+        "calls": 3,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      },
+      {
+        "seconds": 0.030362663994310424,
+        "calls": 3,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      },
+      {
+        "seconds": 0.03155834000062896,
+        "calls": 3,
+        "changes": [
+          "fastapi"
+        ],
+        "pins": [
+          "annotated-types==0.8.0",
+          "anyio==4.16.0",
+          "certifi==2026.11.20",
+          "fastapi==0.100.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.21",
+          "pydantic==2.0.3",
+          "pydantic-core==2.3.0",
+          "starlette==0.27.0",
+          "typing-extensions==4.16.0"
+        ]
+      }
+    ]
+  }
+}

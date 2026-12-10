@@ -61,6 +61,11 @@ default `minimal-change` strategy, the shortcut relaxes editable constraints,
 restores those satisfied by the selected versions, and validates the final set.
 With a local wheelhouse, it can reuse pip's complete solution when the only
 restored active constraints are exact pins on the selected stable versions.
-Other changed requirement sets are resolved again. Successful shortcut runs return one plan and skip candidate ranking.
-If the shortcut cannot produce a plan within the limit, the regular search
-runs. Pass the same search flags to `verify --plan 1` when regenerating a plan.
+Other changed requirement sets are resolved again. If the shortcut fails, the
+guided search stops as soon as it finds a valid plan within the change limit.
+Pass the same search flags to `verify --plan 1` when regenerating a plan.
+On either command, `--wheelhouse DIR` selects offline, in-process resolution
+of stable wheels compatible with the running interpreter. Project constraints
+still apply. With installation authorization, verification installs the
+selected artifacts from the same directory and checks their SHA-256 hashes. Human-readable
+repair output shows the selected pin next to each applicable constraint edit.

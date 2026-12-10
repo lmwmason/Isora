@@ -75,6 +75,25 @@ def test_check_python_requires():
     assert check_resolution(res)[0].kind == "python"
 
 
+def test_check_reuses_edge_checks_without_merging_consumer_findings():
+    from isora.resolver.base import Resolution, ResolvedPackage
+
+    dependency = 'shared>=2; extra == "feature"'
+    packages = (
+        ResolvedPackage("a", "1", (dependency,)),
+        ResolvedPackage("b", "1", (dependency,), extras=("feature",)),
+        ResolvedPackage("c", "1", (dependency,), extras=("feature",)),
+        ResolvedPackage("shared", "1"),
+    )
+    findings = check_resolution(Resolution((), packages, {}))
+
+    assert [(finding.kind, finding.package) for finding in findings] == [
+        ("conflict", "shared"),
+        ("conflict", "shared"),
+    ]
+    assert [finding.message.split()[0] for finding in findings] == ["b==1", "c==1"]
+
+
 def test_impact_upgrade_downgrade_added_removed(make_project, rich):
     p = make_project(["numpy==1.26.4", "other"], rich)
     r = p.impact("numpy==2.2.0")
@@ -218,3 +237,27 @@ def test_impact_when_baseline_already_conflicts(make_project, rich):
     assert r.resolvable and not r.changes
     assert [f.kind for f in r.resolved_conflicts] == ["conflict"]
     assert any(f.kind == "baseline" for f in r.findings)
+
+
+def test_check_uses_all_selected_extras_and_reports_findings_once():
+    from isora.resolver import Resolution, ResolvedPackage
+
+    app = ResolvedPackage(
+        "app",
+        "1",
+        (
+            "missing",
+            'shared; extra == "first" or extra == "second"',
+            'later; extra == "second"',
+            'ignored; extra == "unselected"',
+        ),
+        extras=("first", "second"),
+    )
+
+    findings = check_resolution(Resolution((), (app,), {}))
+
+    assert [(finding.kind, finding.package) for finding in findings] == [
+        ("missing", "later"),
+        ("missing", "missing"),
+        ("missing", "shared"),
+    ]

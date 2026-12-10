@@ -1,18 +1,19 @@
 # Isora
 
-> Python dependency conflict diagnosis, minimal-change repair planning and environment partitioning. Local-only, no network service, no API key. Not yet published on PyPI.
+> Python dependency conflict diagnosis, minimal-change repair planning and environment partitioning. Runs locally with no API key. Remote package indexes can be used for ordinary resolution. Not yet published on PyPI.
 
-Use Isora when `pip install` fails with ResolutionImpossible / "conflicting dependencies", when you must know what an upgrade would change before making it, or when requirements cannot share one environment. Use pip/uv directly when loosening one pin fixes the problem.
+Use Isora when `pip install` fails with ResolutionImpossible / "conflicting dependencies", when you must know what an upgrade would change before making it, or when requirements cannot share one environment. Use pip or uv for ordinary installation. Use Isora to explain conflicts, propose changes that respect protected pins, or split incompatible roots across environments.
 
 ## Commands (exit codes: 0 ok, 1 conflict/policy failure, 2 usage, 3 unresolvable, 4 environment error, 5 invalid input)
 - `isora explain --json` : why the declared requirements conflict (minimal conflicting set + causal chains). Read-only.
 - `isora repair --dry-run --json` : ranked, resolver-validated fix candidates. Read-only. Writing requires `--apply N --yes` (creates a .isora-bak backup).
+- `isora repair --wheelhouse DIR --first-valid --json` : find a validated repair offline from stable wheels compatible with the running interpreter, including declared extras.
 - `isora partition --json` : split incompatible requirements into the fewest consistent environments (`--exact` = proven minimum, small inputs).
 - `isora impact "pkg==X" --json` : read-only prediction of changes and conflicts. Runtime behaviour is always reported "unknown".
 - `isora check`, `isora tree`, `isora diff REV [REV]`, `isora doctor`.
 
 ## Authorization boundaries
-Analysis commands never modify files or installed packages. Only `repair --apply N --yes` edits `pyproject.toml`/`requirements.txt`. Isora does not run project code or tests.
+Analysis commands never modify files or installed packages. Only `repair --apply N --yes` edits `pyproject.toml`/`requirements.txt`. Verification requires `--allow-install` for installation and `--allow-tests` before executing project tests. Report the evidence level actually obtained.
 
 ## Docs
 - [Troubleshooting index](docs/troubleshooting/README.md)

@@ -41,10 +41,10 @@ def chart(
             "ytick.color": "#172538",
         }
     ):
-        height = 3.85 if len(rows) <= 6 else 5.0
+        height = 3.85 if len(rows) <= 6 else 5.0 if len(rows) <= 12 else 7.6
         fig = Figure(figsize=(8.3, height), facecolor="white")
         FigureCanvasAgg(fig)
-        left = 0.245 if len(rows) <= 6 else 0.31
+        left = 0.245 if len(rows) <= 6 else 0.31 if len(rows) <= 12 else 0.4
         ax = fig.add_axes((left, 0.23, 0.915 - left, 0.59))
         labels, values, colors = zip(*rows, strict=True)
         bars = ax.barh(labels, values, color=colors, height=0.58, zorder=3)
@@ -243,6 +243,67 @@ def plot_first_valid_latency(data: dict) -> None:
     )
 
 
+def plot_remote(warm: bool) -> None:
+    data = json.loads((RESULTS / f"remote_resolution{'_warm' if warm else ''}.json").read_text())
+    tools = (("uv", "uv", GRAY), ("Isora native", "Isora native", TEAL))
+    rows = [
+        (f"{case} / {label}", values["median_ms"][key], color)
+        for case, values in data.items()
+        for key, label, color in tools
+    ]
+    state = "warm" if warm else "cold"
+    chart(
+        f"remote_resolution_{state}",
+        f"Live PyPI resolution, {state} cache",
+        "Median of 15 runs, identical pins in every run. Resolution only, no install.",
+        "Median resolution time (ms)",
+        rows,
+        0,
+    )
+
+
+def plot_wheelhouse_scan() -> None:
+    data = json.loads((RESULTS / "wheelhouse_native_scan.json").read_text())
+    tools = (("uv", "uv", GRAY), ("Isora Python", "Isora, default reader", BLUE),
+             ("Isora native", "Isora, native reader", TEAL))  # fmt: skip
+    rows = [
+        (f"{count} wheels / {label}", values[key], color)
+        for count, values in data.items()
+        for key, label, color in tools
+    ]
+    chart(
+        "wheelhouse_first_read",
+        "First resolution of a local wheelhouse",
+        "Median of 31 runs. The native reader is opt-in and ties uv at 960 wheels.",
+        "Median time (ms)",
+        rows,
+        1,
+    )
+
+
+def plot_native_installed() -> None:
+    data = json.loads((RESULTS / "native_installed_checks_wheel.json").read_text())
+    names = {"health_fixtures": "12 environments", "dense": "500 shared packages"}
+    tools = (
+        ("uv", "uv", GRAY),
+        ("isora", "Isora, Python", BLUE),
+        ("native", "Isora, native", TEAL),
+    )
+    rows = [
+        (f"{name} / {label}", data["median_ms"][case][key], color)
+        for case, name in names.items()
+        for key, label, color in tools
+    ]
+    chart(
+        "native_installed_check",
+        "Checking an installed environment",
+        "Median of 11 runs, Linux x86-64 native wheel. JSON and exit codes matched.",
+        "Median CLI time (ms)",
+        rows,
+        1,
+    )
+
+
 def main() -> None:
     CHARTS.mkdir(parents=True, exist_ok=True)
     checks = json.loads((RESULTS / "competitive_installed_checks_optimized.json").read_text())
@@ -338,6 +399,15 @@ def main() -> None:
             installs,
             2,
         )
+
+    for filename, plotter in (
+        ("remote_resolution.json", lambda _: plot_remote(False)),
+        ("remote_resolution_warm.json", lambda _: plot_remote(True)),
+        ("wheelhouse_native_scan.json", lambda _: plot_wheelhouse_scan()),
+        ("native_installed_checks_wheel.json", lambda _: plot_native_installed()),
+    ):
+        if (RESULTS / filename).is_file():
+            plotter(None)
 
     for filename, plot in (
         ("installed_repair_comparison.json", plot_installed_repair),

@@ -6,8 +6,9 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from isora import partition
-from isora.exceptions import PartitionError
+from isora.exceptions import PartitionError, ResolutionImpossible
 from isora.resolver import IndexResolver
+from tests.reference import set_partitions
 
 
 def test_single_environment_when_compatible(resolver):
@@ -95,5 +96,41 @@ def test_greedy_valid_and_close_to_exact(case):
     plan_e.validate(IndexResolver(idx))
     assert len(plan_e.environments) <= len(plan_g.environments)
     assert plan_e.objective <= plan_g.objective
+    reference = IndexResolver(idx)
+    objectives = []
+    for groups in set_partitions(list(range(len(roots)))):
+        try:
+            packages = sum(
+                len(reference.resolve([roots[i] for i in group]).packages) for group in groups
+            )
+        except ResolutionImpossible:
+            continue
+        objectives.append((len(groups), packages))
+    assert plan_e.objective == min(objectives)
     # every partition is a cover and each env resolves together
     assert sorted(r for e in plan_g.environments for r in e.roots) == sorted(roots)
+
+
+@pytest.mark.parametrize("strategy", ["greedy", "exact"])
+def test_compatible_partition_resolves_once(strategy):
+    roots = [f"p{i}" for i in range(16)]
+    resolver = IndexResolver({name: {"1": []} for name in roots})
+
+    plan = partition(roots, resolver, strategy=strategy)
+
+    assert plan.objective == (1, 16)
+    assert resolver.calls == 1
+
+
+def test_exact_partitions_sixteen_units_with_higher_order_conflict(resolver):
+    independent = {f"p{i}": {"1": []} for i in range(13)}
+    index = IndexResolver({**resolver._index, **independent})
+    roots = ["x", "y", "z", *independent]
+    # Keep the independent roots apart so they cannot join either conflict group.
+    apart = [list(independent), *([name, root] for name in independent for root in roots[:3])]
+
+    plan = partition(roots, index, strategy="exact", apart=apart)
+
+    assert plan.objective == (15, 18)
+    assert any(separation.higher_order for separation in plan.separations)
+    plan.validate(index)

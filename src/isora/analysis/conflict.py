@@ -87,12 +87,29 @@ def _conflicts(resolver: Resolver, roots: Sequence[str]) -> bool:
 
 def _deletion_core(probe: _Probe, roots: Sequence[str]) -> list[str]:
     core = sorted(roots)
-    if 2 <= len(core) <= 4 and len(set(core)) == len(core):
+    unique = len(set(core)) == len(core)
+    if 2 <= len(core) <= 4 and unique:
         probe.prefetch([[req for req in core if req != root] for root in core])
-    for r in sorted(roots):
-        rest = [x for x in core if x != r]
+    if len(core) < 8 or not unique:
+        for root in sorted(roots):
+            rest = [req for req in core if req != root]
+            if rest and probe.unsat(rest):
+                core = rest
+        return core
+
+    start, width = 0, 1
+    while start < len(core):
+        end = min(start + width, len(core))
+        rest = core[:start] + core[end:]
         if rest and probe.unsat(rest):
+            # An unsatisfiable remainder also witnesses the intermediate
+            # deletions, so the whole block can be treated as removed in order.
             core = rest
+            width *= 2
+        elif width > 1:
+            width //= 2
+        else:
+            start += 1
     return core
 
 

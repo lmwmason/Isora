@@ -38,10 +38,12 @@ Boundaries: analysis and planning are read-only. Only `environment`, `verify`,
 
 ## Partitioning
 
-See the module docstring of `isora/partition/partitioner.py` for the formal
+See the module docstring of `isora/partitioning/partitioner.py` for the formal
 statement. Feasibility is monotone; every group is verified by a full resolver
-call; `exact` is branch-and-bound limited to 12 units; `greedy` is a heuristic
-and is never presented as optimal.
+call. A successful full-set resolution returns a single environment immediately.
+The `exact` strategy uses branch-and-bound for up to 16 units. It
+minimizes the number of environments first and the total number of pinned packages
+second. The `greedy` strategy uses deterministic heuristics.
 
 ## Runtime
 

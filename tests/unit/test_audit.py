@@ -388,7 +388,108 @@ def test_first_valid_falls_back_when_broad_relaxation_would_exceed_limit():
         "unrelated": {"1": [], "2": []},
     }
     roots = ["a==1", "b==1", "unrelated==1"]
+    quick_resolver = IndexResolver(index)
     plans = repair_roots(
-        IndexResolver(index), roots, first_valid=True, max_changes=1, include_partition=False
+        quick_resolver, roots, first_valid=True, max_changes=1, include_partition=False
     )
-    assert plans and all(len(p.changes) == 1 and p.changes[0].package == "a" for p in plans)
+    ranked_resolver = IndexResolver(index)
+    ranked = repair_roots(ranked_resolver, roots, max_changes=1, include_partition=False)
+
+    assert len(plans) == 1
+    assert len(plans[0].changes) == 1 and plans[0].changes[0].package == "a"
+    assert plans[0].notes == ("first validated repair",)
+    assert len(ranked) > 1
+    assert quick_resolver.calls < ranked_resolver.calls
+
+
+def test_first_valid_falls_back_to_guided_multi_edit_search():
+    from isora.repair import repair_roots
+
+    index = {
+        "a": {"1": ["shared==1"], "2": ["shared==2"]},
+        "b": {"1": ["shared==2"]},
+        "c": {"1": ["other==1"], "2": ["other==2"]},
+        "d": {"1": ["other==2"]},
+        "shared": {"1": [], "2": []},
+        "other": {"1": [], "2": []},
+        "unrelated": {"1": [], "2": []},
+    }
+    roots = ["a==1", "b", "c==1", "d", "unrelated==1"]
+    resolver = IndexResolver(index)
+    plans = repair_roots(resolver, roots, first_valid=True, max_changes=2, include_partition=False)
+    ranked_resolver = IndexResolver(index)
+    ranked = repair_roots(ranked_resolver, roots, max_changes=2, include_partition=False)
+
+    assert len(plans) == 1 and len(ranked) > 1
+    assert {change.package for change in plans[0].changes} == {"a", "c"}
+    assert plans[0].notes == ("first validated repair",)
+    assert resolver.calls < ranked_resolver.calls
+    assert resolver.resolve(plans[0].requirements) == plans[0].resolution
+
+
+def test_ranked_repair_reuses_confirmed_cores_across_branches():
+    from itertools import product
+
+    from isora.repair import repair_roots
+    from isora.resolver import CachedResolver
+
+    index = {}
+    roots = []
+    protected = []
+    choices = []
+    for i in range(3):
+        a, b, shared = (f"group-{i}-{suffix}" for suffix in ("a", "b", "shared"))
+        index[a] = {"1": [f"{shared}==1"], "2": [f"{shared}==2"]}
+        index[b] = {"1": [f"{shared}==2"]}
+        index[shared] = {"1": [], "2": []}
+        roots.extend((f"{a}==1", f"{b}==1"))
+        protected.append(b)
+        choices.append((a, f"{a}==2"))
+
+    backend = IndexResolver(index)
+    plans = repair_roots(
+        CachedResolver(backend),
+        roots,
+        protected=protected,
+        max_changes=3,
+        limit=8,
+        include_partition=False,
+    )
+
+    assert backend.calls <= 40  # The previous search used 49 actual resolver calls.
+    assert {plan.requirements for plan in plans} == {
+        tuple(sorted((*changed, *(f"{name}==1" for name in protected))))
+        for changed in product(*choices)
+    }
+    for plan in plans:
+        assert len(plan.changes) == 3
+        assert backend.resolve(plan.requirements) == plan.resolution
+
+
+def test_core_trimming_skips_irrelevant_roots_without_changing_core_order():
+    # There are two disjoint conflicts. Sorted deletion should keep the later pair.
+    index = {
+        "a-left": {"1": ["early==1"]},
+        "b-right": {"1": ["early==2"]},
+        "early": {"1": [], "2": []},
+        "y-left": {"1": ["late==1"]},
+        "z-right": {"1": ["late==2"]},
+        "late": {"1": [], "2": []},
+    }
+    unrelated = [f"neutral-{i:03}" for i in range(96)]
+    index.update({name: {"1": []} for name in unrelated})
+    roots = ["z-right", "b-right", *reversed(unrelated), "a-left", "y-left"]
+    resolver = IndexResolver(index)
+
+    assert minimal_core(resolver, roots) == ["y-left", "z-right"]
+    assert resolver.calls < 24
+
+
+def test_core_trimming_keeps_every_member_of_dense_higher_order_conflict():
+    roots = [f"plugin-{i:02}" for i in range(1, 13)]
+    index = {name: {"1": [f"shared!={i}"]} for i, name in enumerate(roots, 1)}
+    index["shared"] = {str(i): [] for i in range(1, 13)}
+    resolver = IndexResolver(index)
+
+    assert minimal_core(resolver, roots) == roots
+    assert resolver.calls == len(roots)

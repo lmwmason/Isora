@@ -13,9 +13,8 @@ packages summed over blocks (redundant installations).
 
 Minimizing the block count is NP-hard in general (it contains graph colouring
 when feasibility is pairwise). ``greedy`` is a heuristic (best of three deterministic
-orderings) with no optimality guarantee; ``exact`` is a branch-and-bound over
-restricted-growth partitions whose worst case is the Bell number ``B(n)``, so it is
-limited to small ``n``.
+orderings) with no optimality guarantee; ``exact`` uses branch-and-bound over restricted-growth
+partitions, so it is limited to small ``n``.
 
 Every block is verified by a complete resolver call; pairwise tests are only
 used to prune, never to accept.
@@ -34,7 +33,7 @@ from .plan import EnvironmentSpec, Plan, Separation
 
 __all__ = ["EXACT_LIMIT", "partition"]
 
-EXACT_LIMIT = 12
+EXACT_LIMIT = 16
 
 
 class _Oracle:
@@ -128,30 +127,31 @@ def _improve(oracle: _Oracle, groups: list[frozenset[int]]) -> list[frozenset[in
 
 
 def _exact(oracle: _Oracle, order: list[int]) -> list[frozenset[int]]:
-    best: list[list[frozenset[int]]] = []
-    best_key: list[tuple[int, int]] = [(len(order) + 1, 0)]
+    best = [frozenset({unit}) for unit in order]
+    best_key = len(best), sum(oracle.cost(group) for group in best)
+    groups: list[frozenset[int]] = []
 
-    def leaf(groups: list[frozenset[int]]) -> None:
-        key = (len(groups), sum(oracle.cost(g) for g in groups))
-        if key < best_key[0]:
-            best_key[0] = key
-            best[:] = [list(groups)]
-
-    def rec(k: int, groups: list[frozenset[int]]) -> None:
-        if len(groups) > best_key[0][0]:
-            return
+    def search(k: int) -> None:
+        nonlocal best, best_key
         if k == len(order):
-            leaf(groups)
+            key = len(groups), sum(oracle.cost(group) for group in groups)
+            if key < best_key:
+                best, best_key = groups.copy(), key
             return
-        u = order[k]
-        for gi in range(len(groups)):
-            cand = groups[gi] | {u}
-            if oracle.feasible(cand):
-                rec(k + 1, [*groups[:gi], cand, *groups[gi + 1 :]])
-        rec(k + 1, [*groups, frozenset({u})])
+        unit = order[k]
+        for i, group in enumerate(groups):
+            extended = group | {unit}
+            if oracle.feasible(extended):
+                groups[i] = extended
+                search(k + 1)
+                groups[i] = group
+        if len(groups) < best_key[0]:
+            groups.append(frozenset({unit}))
+            search(k + 1)
+            groups.pop()
 
-    rec(0, [])
-    return best[0]
+    search(0)
+    return best
 
 
 def _core(oracle: _Oracle, group: frozenset[int]) -> frozenset[int]:
@@ -276,29 +276,34 @@ def partition(
         apart_pairs.update(frozenset(p) for p in itertools.combinations(idx, 2))
     oracle = _Oracle(resolver, units, apart_pairs)
 
-    solo = {}
-    for i, unit in enumerate(units):
-        res = oracle.resolution(frozenset({i}))
-        if res is None:
-            if len(unit) == 1:
-                raise ResolutionImpossible(
-                    f"{unit[0]} cannot be satisfied on its own; partitioning cannot help", unit
-                )
-            raise PartitionError(
-                f"requirements {list(unit)} cannot be installed together although they were "
-                "marked 'together'"
-            )
-        solo[i] = res
-    order = sorted(range(len(units)), key=lambda i: (-len(solo[i].packages), units[i]))
+    if strategy == "exact" and len(units) > EXACT_LIMIT:
+        raise PartitionError(f"'exact' supports at most {EXACT_LIMIT} units, got {len(units)}")
 
-    if strategy == "exact":
-        if len(units) > EXACT_LIMIT:
-            raise PartitionError(f"'exact' supports at most {EXACT_LIMIT} units, got {len(units)}")
-        groups = _exact(oracle, order)
+    full = frozenset(range(len(units)))
+    if oracle.feasible(full):
+        groups = [full]
     else:
-        orders = [order, order[::-1], sorted(order, key=lambda i: units[i])][: max(1, restarts)]
-        candidates = [_greedy(oracle, list(o)) for o in dict.fromkeys(map(tuple, orders))]
-        groups = min(candidates, key=lambda gs: (len(gs), sum(oracle.cost(g) for g in gs)))
+        solo = {}
+        for i, unit in enumerate(units):
+            res = oracle.resolution(frozenset({i}))
+            if res is None:
+                if len(unit) == 1:
+                    raise ResolutionImpossible(
+                        f"{unit[0]} cannot be satisfied on its own; partitioning cannot help", unit
+                    )
+                raise PartitionError(
+                    f"requirements {list(unit)} cannot be installed together although they were "
+                    "marked 'together'"
+                )
+            solo[i] = res
+        order = sorted(range(len(units)), key=lambda i: (-len(solo[i].packages), units[i]))
+
+        if strategy == "exact":
+            groups = _exact(oracle, order)
+        else:
+            orders = [order, order[::-1], sorted(order, key=lambda i: units[i])][: max(1, restarts)]
+            candidates = [_greedy(oracle, list(o)) for o in dict.fromkeys(map(tuple, orders))]
+            groups = min(candidates, key=lambda gs: (len(gs), sum(oracle.cost(g) for g in gs)))
     groups.sort(key=lambda g: min(oracle.roots(g)))
 
     info = interpreter_info(python)

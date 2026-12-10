@@ -140,3 +140,53 @@ def test_config_validation():
         parse_config({"strategy": "nope"})
     with pytest.raises(ConfigError):
         parse_config({"verify": {"timeout": -1}})
+
+
+def test_installed_metadata_preserves_legacy_dependencies(tmp_path, monkeypatch):
+    from importlib import metadata
+
+    from isora.project import read_installed
+
+    wheel = tmp_path / "wheel_demo-1.0.dist-info"
+    wheel.mkdir()
+    (wheel / "METADATA").write_text("Name: wheel-demo\nVersion: 1.0\n")
+    egg = tmp_path / "legacy_demo-1.0.egg-info"
+    egg.mkdir()
+    (egg / "PKG-INFO").write_text("Name: legacy-demo\nVersion: 1.0\n")
+    (egg / "requires.txt").write_text("wheel-demo>=1\n")
+    monkeypatch.setattr(
+        metadata, "distributions", lambda: metadata.Distribution.discover(path=[str(tmp_path)])
+    )
+
+    resolution = read_installed().resolution
+
+    assert resolution is not None
+    assert resolution.get("wheel-demo").requires == ()
+    assert resolution.get("legacy-demo").requires == ("wheel-demo>=1",)
+
+
+@pytest.mark.parametrize("summary", ["Plain summary", "A résumé", "A folded\n summary"])
+def test_installed_metadata_matches_standard_parser(tmp_path, monkeypatch, summary):
+    from importlib import metadata
+
+    from isora.project import read_installed
+
+    info = tmp_path / "sample-1.dist-info"
+    info.mkdir()
+    (info / "METADATA").write_text(
+        "Metadata-Version: 2.1\nnAmE: sample\nVersion: 1\n"
+        f"Summary: {summary}\n"
+        'Requires-Dist: shared>=1; python_version >= "3.10"\n'
+        "Requires-Dist: second\nRequires-Python: >=3.10\n\n"
+        "Requires-Dist: description-text\n",
+        encoding="utf-8",
+    )
+    dist = next(metadata.Distribution.discover(path=[str(tmp_path)]))
+    monkeypatch.setattr(metadata, "distributions", lambda: iter((dist,)))
+
+    resolution = read_installed().resolution
+    assert resolution is not None
+    package = resolution.get("sample")
+    assert package.version == dist.version
+    assert package.requires == tuple(dist.requires or ())
+    assert package.requires_python == dist.metadata["Requires-Python"]

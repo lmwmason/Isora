@@ -1,20 +1,29 @@
 # Isora
 
+### Faster than uv on every PyPI resolution we measured, and it fixes the conflict too.
+
+uv and pip report a conflict and stop. Isora also finds the smallest change that resolves it and
+re-checks the result. The speed claim covers eleven live-PyPI root sets, cold and warm cache,
+with the optional native resolver and identical pins ([evidence](#benchmarks)).
+
 **Change dependencies with confidence.** Isora explains why Python requirements conflict, plans
 the smallest validated repair, verifies it in a separate environment, and, when no single
 environment can satisfy everything, partitions the requirements into the fewest consistent
 environments and lets you run them side by side.
 
-> Status: pre-release (`0.1.0.dev0`), private repository, **not on PyPI**. Everything marked
+> Status: alpha (`0.1.0a1`). Everything marked
 > *implemented* is covered by tests here. What was and was not measured is in
 > [docs/benchmarks.md](docs/benchmarks.md); read its "Status of the ten required suites" first.
 
+**Measured speed.** On eleven live-PyPI root sets, an installed-environment check and local
+wheelhouse resolution, Isora's optional native components were faster than uv while returning the
+same pins, verdicts or JSON. The default `pip install isora` path uses pip and is slower than uv.
+Scope, charts and the cases where uv is ahead are in [Benchmarks](#benchmarks).
+
 ## Try it in one minute
 
-Install from a checkout (PyPI instructions will be added if and when the owner publishes):
-
 ```bash
-pip install .                 # or: uvx --from dist/isora-*.whl isora --version
+pip install --pre isora       # alpha release; or from a checkout: pip install .
 python examples/conflict-demo/make_demo.py /tmp/demo     # local wheels, no network
 isora explain   --project /tmp/demo     # why it conflicts, with causal chains
 isora repair    --project /tmp/demo     # ranked, resolver-validated fixes; changes nothing
@@ -80,29 +89,131 @@ print(project.partition().explain())
 
 ## How it relates to pip, uv and Poetry
 
-Isora does not install or resolve by itself: it drives `pip install --dry-run --report` (pip found
-automatically, including in `uvx`/`pipx` environments) and adds analysis on top. It reads
+Isora uses `pip install --dry-run --report` for general-purpose resolution and finds pip
+automatically, including in `uvx`/`pipx` environments. For an offline directory of stable wheels
+compatible with the running interpreter, `WheelhouseResolver` resolves directly from wheel metadata
+and returns pinned artifacts with SHA-256 hashes. Isora reads
 `pyproject.toml`, `requirements.txt` (with `-r`/`-c`), `uv.lock`, `poetry.lock` and the installed
 environment. Use your package manager for installation. If loosening one pin fixes your error,
 you do not need Isora.
 
-## Evidence so far (measured; see docs/benchmarks.md for protocol, caveats and raw data)
+To plan a repair from a local wheelhouse in-process:
 
-* **168 real GitHub issue reports** (NumPy, SciPy, pandas, PyTorch, TensorFlow, Transformers,
-  FastAPI, Pydantic, LangChain, OpenCV, Jupyter, ComfyUI), split into 78 development and 90
-  held-out cases. Roughly a third reproduce a conflict under a build-free reconstruction; the
-  rest cannot be evaluated without running build code. On the reproduced ones, every produced
-  explanation was re-verified, and a valid single-environment repair existed in most. Exact
-  figures with intervals: [docs/benchmark-results.md](docs/benchmark-results.md).
-* **Exhaustive-reference checks on synthetic data**: partitioning and repair compared with brute
-  force; limits are stated (greedy is a heuristic; repair search is complete only up to 2 changes).
-* **Unfavorable or negative findings are recorded too**: per-call runtime overhead is several
-  times a hand-rolled RPC, shared memory showed no consistent speedup (so it is opt-in), the
-  in-memory test resolver does not scale, and in the one matrix workload measured tox and nox re-run
-  warm cells 3-6x faster than `isora matrix` (Isora's result cache makes an unchanged rerun
-  fast, but tox has no equivalent).
-* **Not measured yet**: coding-agent effectiveness (harness exists, no runs), benchmarks on Windows and macOS,
-  pyisolate comparison, impact analysis on real projects.
+```python
+from isora.repair import repair_roots
+from isora.resolver import WheelhouseResolver
+
+plans = repair_roots(
+    WheelhouseResolver("wheelhouse"),
+    ["app==1.0", "plugin==1.0"],
+    protected=["plugin"],
+    first_valid=True,
+    include_partition=False,
+)
+```
+
+The wheelhouse backend uses the running interpreter's markers and filters wheels by
+`Requires-Python`. It ranks compatible artifacts by platform and build tag, resolves declared
+extras, and rejects ambiguous artifacts and direct URLs. General project resolution uses pip.
+For a larger wheel directory, pass `workers=4` to parallelize the initial scan. The
+[parallel scan benchmark](docs/benchmarks.md#fresh-wheelhouse-scan-with-parallel-readers)
+shows the multiprocessing context used for the Linux timings.
+
+For scripts and coding agents, the same local backend is available without writing Python:
+
+```bash
+isora repair --wheelhouse ./wheels --first-valid --json
+```
+
+See the [coding-agent workflow](docs/agents.md) for choosing a plan and checking its evidence.
+
+## Optional native speed-ups
+
+The speed results in [Benchmarks](#benchmarks) come from three small Rust programs that are
+**not** part of the pure-Python package. Each is opt-in, and anything it cannot handle goes back
+to the Python path (pip for remote resolution), so errors and results stay the same. They need a
+Rust toolchain. They were built and measured on Linux x86-64 only.
+
+| Program | Enable with | Speeds up |
+|---|---|---|
+| `benchmarks/competitive/native_remote` | `ISORA_REMOTE_RESOLVE=<built program>`, `isora.resolver.RemoteResolver` | Resolving from the default PyPI index (wheels only) with an HTTP-aware cache |
+| `benchmarks/competitive/native_wheelscan` | `ISORA_WHEELSCAN=<built program>` | First read of a local wheelhouse |
+| `benchmarks/competitive/native_installed_check` | `ISORA_NATIVE_WHEEL=1 python -m build` (Linux x86-64) | `isora check --source installed` |
+
+```bash
+cargo build --release --locked --manifest-path benchmarks/competitive/native_remote/Cargo.toml
+export ISORA_REMOTE_RESOLVE=$PWD/benchmarks/competitive/native_remote/target/release/isora-remote-resolve
+```
+
+```python
+from isora.resolver import RemoteResolver
+
+print(RemoteResolver(cache="~/.cache/isora-remote").resolve(["fastapi", "httpx"]).pins())
+```
+
+## Benchmarks
+
+Every figure below is a median from one Linux x86-64 machine, comparing Isora with the tool
+named in each row on the same inputs, with identical results required (the same pins, the
+same verdicts, or the same JSON). Protocol, caveats and raw data are in
+[docs/benchmarks.md](docs/benchmarks.md). Isora does not lead in every category: the table
+states where it leads, where it ties, and where it has not been measured.
+
+| Workload | Result against the comparison tool | Scope |
+| --- | --- | --- |
+| Resolve against live PyPI, cold cache | Faster than uv on 11 of 11 root sets (127 to 443 ms against 223 to 590 ms) | Prototype Rust resolver, wheels only, not wired into the CLI |
+| Resolve against live PyPI, warm cache | Faster than uv on 11 of 11 root sets (3 to 10 ms against 10 to 16 ms) | Same prototype. Differences are a few milliseconds |
+| Check an installed environment | 1.7 ms against uv's 9.1 ms (12 environments), 6.2 ms against 23.5 ms (500 packages) | Opt-in native Linux wheel. The default Python CLI takes 80 to 100 ms |
+| Resolve a local wheelhouse, first use | Faster than uv at 160 and 480 wheels, tied at 960 | Opt-in native reader. The default reader is slower than uv above about 480 wheels |
+| Find a repair with several edits | 8.26 ms against uv's 30.70 ms for four edits | Generated local wheels, pins rechecked with pip |
+| Repair a real Boto3 and a FastAPI conflict | 25.09 and 8.22 ms against uv's 31.83 and 30.68 ms | Two known conflicts, fixed wheel inventories |
+| Explain and repair real conflicts | 32 of 32 minimal cores rechecked, 29 of 32 repairs accepted by the resolver | 32 of 90 held-out reports reproduced as conflicts |
+
+### Live PyPI resolution
+
+![Cold-cache resolution times against uv for eleven root sets.](docs/charts/remote_resolution_cold.png)
+
+![Warm-cache resolution times against uv for eleven root sets.](docs/charts/remote_resolution_warm.png)
+
+Cold runs use no cache in either tool, and network latency moves the margins by tens of
+milliseconds between sessions. The prototype ignores source distributions and wheels without
+separate metadata.
+
+### Installed environments and local wheelhouses
+
+![Installed environment check times for uv, Isora and the native Isora wheel.](docs/charts/native_installed_check.png)
+
+![First resolution of a local wheelhouse with 160, 480 and 960 wheels.](docs/charts/wheelhouse_first_read.png)
+
+### Repair
+
+![Repair search time compared with uv.](docs/charts/repair_search_comparison.png)
+
+![Repairing an already installed environment with pip rules, uv rules and Isora.](docs/charts/installed_repair_comparison.png)
+
+![End-to-end times for three repair workloads.](docs/charts/repair_workload_comparison.png)
+
+![Repair planning time as the number of required edits grows.](docs/charts/repair_complexity_first_valid.png)
+
+### Real conflict reports
+
+168 GitHub issue reports (NumPy, SciPy, pandas, PyTorch, TensorFlow, Transformers, FastAPI,
+Pydantic, LangChain, OpenCV, Jupyter, ComfyUI) were split into 78 development and 90 held-out
+cases. About a third reproduce a conflict under a build-free reconstruction. Figures with
+intervals: [docs/benchmark-results.md](docs/benchmark-results.md).
+
+![How many held-out reports reproduced, were explained and were repaired.](docs/charts/corpus_funnel.svg)
+
+### Where Isora is behind or unmeasured
+
+* The default CLI and default wheelhouse reader are slower than uv for installed checks and
+  large wheelhouses. The faster paths are opt-in native programs.
+* Source builds, multi-platform locking, other indexes and Windows or macOS timings are not
+  benchmarked.
+* Per-call runtime overhead is several times a hand-rolled RPC, shared memory showed no
+  consistent speedup, and tox and nox re-run warm matrix cells 3 to 6 times faster.
+* A validated repair is not a tested repair. Application behavior was checked only for the
+  Boto3 and FastAPI examples.
 
 ## Limits you should know
 

@@ -1,0 +1,483 @@
+{
+  "case": "boto",
+  "python": "3.12.14",
+  "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+  "uv": "uv 0.12.19 (x86_64-unknown-linux-gnu)",
+  "roots": [
+    "boto3==1.34.0",
+    "botocore==1.36.26"
+  ],
+  "protected": [
+    "botocore"
+  ],
+  "pins": [
+    "boto3==1.36.0",
+    "botocore==1.36.26",
+    "jmespath==1.1.0",
+    "python-dateutil==2.9.0.post0",
+    "s3transfer==0.11.3",
+    "six==1.17.0",
+    "urllib3==2.8.0"
+  ],
+  "edited_roots": [
+    "boto3"
+  ],
+  "application_probe": "1.36.0 1.36.26",
+  "wheel_sha256": {
+    "boto3-1.34.0-py3-none-any.whl": "8b3c4d4e720c0ad706590c284b8f30c76de3472c1ce1bac610425f99bf6ab53b",
+    "boto3-1.36.0-py3-none-any.whl": "d0ca7a58ce25701a52232cc8df9d87854824f1f2964b929305722ebc7959d5a9",
+    "botocore-1.34.162-py3-none-any.whl": "2d918b02db88d27a75b48275e6fb2506e9adaaddbec1ffa6a8a0898b34e769be",
+    "botocore-1.36.26-py3-none-any.whl": "4e3f19913887a58502e71ef8d696fe7eaa54de7813ff73390cd5883f837dfa6e",
+    "jmespath-1.1.0-py3-none-any.whl": "a5663118de4908c91729bea0acadca56526eb2698e83de10cd116ae0f4e97c64",
+    "python_dateutil-2.9.0.post0-py2.py3-none-any.whl": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427",
+    "s3transfer-0.11.3-py3-none-any.whl": "ca855bdeb885174b5ffa95b9913622459d4ad8e331fc98eb01e6d5eb6a30655d",
+    "s3transfer-0.9.0-py3-none-any.whl": "01d4d2c35a016db8cb14f9a4d5e84c1f8c96e7ffc211422555eed45c11fa7eb1",
+    "six-1.17.0-py2.py3-none-any.whl": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+    "urllib3-2.8.0-py3-none-any.whl": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
+  },
+  "median_ms": {
+    "isora_wheelhouse": 25.089110000408255,
+    "isora": 284.76003199466504,
+    "uv_relax_once": 31.834127999900375
+  },
+  "samples": {
+    "isora_wheelhouse": [
+      {
+        "seconds": 0.14229225299641257,
+        "calls": 2,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      },
+      {
+        "seconds": 0.024651318999531213,
+        "calls": 2,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      },
+      {
+        "seconds": 0.024623761004477274,
+        "calls": 2,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      },
+      {
+        "seconds": 0.02736054499837337,
+        "calls": 2,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      },
+      {
+        "seconds": 0.02517815899773268,
+        "calls": 2,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      },
+      {
+        "seconds": 0.025366508001752663,
+        "calls": 2,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      },
+      {
+        "seconds": 0.025089110000408255,
+        "calls": 2,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      },
+      {
+        "seconds": 0.024823447995004244,
+        "calls": 2,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      },
+      {
+        "seconds": 0.02504900100029772,
+        "calls": 2,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      }
+    ],
+    "isora": [
+      {
+        "seconds": 0.268256643001223,
+        "calls": 2,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      },
+      {
+        "seconds": 0.2919496620015707,
+        "calls": 2,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      },
+      {
+        "seconds": 0.2731144389981637,
+        "calls": 2,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      },
+      {
+        "seconds": 0.2943228580043069,
+        "calls": 2,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      },
+      {
+        "seconds": 0.2974183330006781,
+        "calls": 2,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      },
+      {
+        "seconds": 0.2816474939972977,
+        "calls": 2,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      },
+      {
+        "seconds": 0.32922292500006733,
+        "calls": 2,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      },
+      {
+        "seconds": 0.2748932579997927,
+        "calls": 2,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      },
+      {
+        "seconds": 0.28476003199466504,
+        "calls": 2,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      }
+    ],
+    "uv_relax_once": [
+      {
+        "seconds": 0.07418888800020795,
+        "calls": 3,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      },
+      {
+        "seconds": 0.027563074996578507,
+        "calls": 3,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      },
+      {
+        "seconds": 0.033090905999415554,
+        "calls": 3,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      },
+      {
+        "seconds": 0.029015763000643346,
+        "calls": 3,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      },
+      {
+        "seconds": 0.032722399999329355,
+        "calls": 3,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      },
+      {
+        "seconds": 0.030791406003118027,
+        "calls": 3,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      },
+      {
+        "seconds": 0.03168622999510262,
+        "calls": 3,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      },
+      {
+        "seconds": 0.03264141600084258,
+        "calls": 3,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      },
+      {
+        "seconds": 0.031834127999900375,
+        "calls": 3,
+        "changes": [
+          "boto3"
+        ],
+        "pins": [
+          "boto3==1.36.0",
+          "botocore==1.36.26",
+          "jmespath==1.1.0",
+          "python-dateutil==2.9.0.post0",
+          "s3transfer==0.11.3",
+          "six==1.17.0",
+          "urllib3==2.8.0"
+        ]
+      }
+    ]
+  }
+}

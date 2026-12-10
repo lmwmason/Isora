@@ -55,8 +55,12 @@ path = "src/isora/__init__.py"
 [tool.hatch.build.targets.wheel]
 packages = ["src/isora"]
 
+[tool.hatch.build.targets.wheel.hooks.custom]
+path = "hatch_build.py"
+
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "docs", "examples", "evals", "benchmarks", "README.md", "LICENSE", "CHANGELOG.md", "pyproject.toml"]
+include = ["src", "tests", "docs", "examples", "evals", "benchmarks", "README.md", "LICENSE", "CHANGELOG.md", "pyproject.toml", "hatch_build.py"]
+exclude = ["**/target", "**/__pycache__"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,24 +1,40 @@
 # Using Isora from coding agents and CI
 
-No MCP server, skill, account, API key or configuration file is required.
+Use Isora when a project has conflicting Python constraints, needs a proposed
+upgrade checked against protected pins, or needs incompatible requirements
+partitioned into separate environments. Use pip or uv for ordinary installs.
+
+From an Isora checkout or wheel, the tool can be run without a service or an
+API key:
 
 ```bash
-uvx --from <wheel-or-path> isora explain --json     # isolated run; works without pip in the tool env
-isora repair --dry-run --json                        # read-only
+uvx --from <wheel-or-checkout> isora explain --project . --json
+isora repair --project . --dry-run --json
 ```
 
-(After publication: `uvx isora explain --json`.)
+Use the offline resolver for a local directory of stable wheels compatible with the running interpreter:
 
-## Decision guide
-1. Run the conventional fix first (loosen/upgrade one pin). If installation then succeeds, stop.
-2. Otherwise `isora explain --json`: read `explanation.core` and `explanation.evidence`.
-3. `isora repair --dry-run --json`: choose the lowest-cost plan of kind `constraint-change` that does not set `relaxes: true` unless the user agreed to relax. `partition` plans mean no single environment exists.
-4. Authorization: do not run `--apply N --yes` unless the user approved editing the manifest. Always run the project's tests afterward; a plan is validated by the resolver only.
+```bash
+isora repair --project . --wheelhouse ./wheels --first-valid --json
+```
 
-## Reading results
-- `level`: `metadata-conflict` (proven by package metadata), `inferred`, `unknown`. Never `verified` today, since Isora does not run tests yet.
-- Output is deterministic for identical inputs and index state.
-- Schemas: `isora.schemas.load("check" | "impact" | "repair-plan" | "diff" | "partition")`.
+## From conflict to verified plan
 
-## CI
-`isora check --ci`, `isora diff origin/main HEAD --ci --json`; exit 1 means a configured policy failed. See `docs/cli.md`.
+1. Read the JSON explanation's `core` and `evidence` to locate the conflicting
+   requirements. Treat `minimum_cardinality` as the flag for a proven smallest core.
+2. Read each plan's `kind`, `changes`, `pins`, and `evidence`. Check that the
+   proposed pin changes meet the project's goals before applying anything.
+   A partition plan gives a validated way to run the roots in separate
+   environments.
+3. When installation is authorized, run `isora verify --plan N --allow-install
+   --json` with the same search arguments, including `--wheelhouse` if used.
+   Add `--allow-tests` only to execute authorized tests. Use the returned
+   evidence level to distinguish metadata checks from installation, import,
+   or test verification.
+4. Apply a constraint-change plan with `isora repair --apply N --yes` only
+   after the manifest edit is authorized. Repeat the planning flags so plan
+   numbering is consistent.
+
+Schemas are versioned and available through `isora.schemas.load(name)`.
+`isora check --ci` and `isora diff origin/main HEAD --ci --json` return
+exit status 1 on a configured policy failure. See [CLI reference](cli.md).

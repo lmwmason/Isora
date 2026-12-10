@@ -67,9 +67,15 @@ def measure(command: list[str], root: Path, env: dict[str, str]) -> dict:
 
 
 def prepare_python(
-    target: Path, uv: str, support: Path, fixtures: list[Path], env: dict[str, str]
+    target: Path,
+    uv: str,
+    support: Path,
+    fixtures: list[Path],
+    env: dict[str, str],
+    *,
+    symlinks: bool = False,
 ) -> str:
-    venv.EnvBuilder(with_pip=False).create(target)
+    venv.EnvBuilder(with_pip=False, symlinks=symlinks).create(target)
     python = str(target / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
     command = [
         uv, "pip", "install", "--python", python, "--no-index", "--no-deps",

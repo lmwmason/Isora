@@ -129,3 +129,51 @@ def test_first_valid_only_reuses_pip_solution_for_safe_exact_pins(
     assert plans[0].requirements == ("neutral==1.0" if expected_calls == 2 else neutral,
                                       "new-app==1.0", "old-app")  # fmt: skip
     assert plans[0].resolution == actual_resolve(plans[0].requirements)
+
+
+def test_repair_batches_local_baseline_and_preserves_cost(pip, monkeypatch):
+    from isora.repair import repair_roots
+    from isora.resolver import CachedResolver
+
+    roots = ["new-app==1.0", "old-app==1.0", "neutral==1.0"]
+    expected = repair_roots(pip, roots, first_valid=True, include_partition=False)
+    resolver = CachedResolver(pip)
+    actual_batch = resolver.resolve_local_batch
+    batches = []
+
+    def capture(sets):
+        batches.append([tuple(reqs) for reqs in sets])
+        return actual_batch(sets)
+
+    monkeypatch.setattr(resolver, "resolve_local_batch", capture)
+    plans = repair_roots(resolver, roots, first_valid=True, include_partition=False)
+
+    assert plans == expected
+    assert [(root,) for root in sorted(roots)] in batches
+
+
+def test_repair_skips_baseline_when_no_candidate_needs_scoring(pip, monkeypatch):
+    from isora.repair import repair_roots
+    from isora.resolver import CachedResolver
+
+    roots = ["new-app==1.0", "old-app==1.0", "neutral==1.0"]
+    resolver = CachedResolver(pip)
+    actual_resolve = pip.resolve
+    calls = []
+
+    def capture(requirements):
+        calls.append(tuple(requirements))
+        return actual_resolve(requirements)
+
+    monkeypatch.setattr(pip, "resolve", capture)
+    plans = repair_roots(
+        resolver,
+        roots,
+        core=roots[:2],
+        protected=["old-app", "new-app", "neutral"],
+        first_valid=True,
+        include_partition=False,
+    )
+
+    assert plans == []
+    assert calls == [tuple(sorted(roots))]

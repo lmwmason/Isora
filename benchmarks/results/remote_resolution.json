@@ -1,0 +1,90 @@
+{
+  "requests": {
+    "median_ms": {
+      "Isora (pip)": 392.41894199949456,
+      "uv": 228.8492049992783,
+      "Isora native": 176.59801200352376
+    },
+    "same_pins": true
+  },
+  "flask": {
+    "median_ms": {
+      "Isora (pip)": 304.1309049949632,
+      "uv": 205.21218700014288,
+      "Isora native": 187.10889799694996
+    },
+    "same_pins": true
+  },
+  "fastapi+httpx": {
+    "median_ms": {
+      "Isora (pip)": 863.9013810025062,
+      "uv": 365.7466530057718,
+      "Isora native": 342.1948870018241
+    },
+    "same_pins": true
+  },
+  "boto3": {
+    "median_ms": {
+      "Isora (pip)": 574.4746319978731,
+      "uv": 380.20703599613626,
+      "Isora native": 278.0807390008704
+    },
+    "same_pins": true
+  },
+  "pandas+scikit-learn": {
+    "median_ms": {
+      "Isora (pip)": 621.7265159939416,
+      "uv": 347.9013219985063,
+      "Isora native": 282.26363199792104
+    },
+    "same_pins": true
+  },
+  "uvicorn[standard]": {
+    "median_ms": {
+      "Isora (pip)": 506.30421100504464,
+      "uv": 284.73910500179045,
+      "Isora native": 258.15834300010465
+    },
+    "same_pins": true
+  },
+  "django+drf": {
+    "median_ms": {
+      "Isora (pip)": 318.1226270025945,
+      "uv": 181.4120080016437,
+      "Isora native": 127.87944400042761
+    },
+    "same_pins": true
+  },
+  "jupyterlab": {
+    "median_ms": {
+      "Isora (pip)": 1582.0282300046529,
+      "uv": 493.7490509983036,
+      "Isora native": 446.1262659970089
+    },
+    "same_pins": true
+  },
+  "tensorflow": {
+    "median_ms": {
+      "Isora (pip)": 1339.7207309972146,
+      "uv": 521.8608329960261,
+      "Isora native": 418.2675960037159
+    },
+    "same_pins": true
+  },
+  "sqlalchemy+alembic": {
+    "median_ms": {
+      "Isora (pip)": 505.6881729979068,
+      "uv": 302.8466190007748,
+      "Isora native": 262.54926600086037
+    },
+    "same_pins": true
+  },
+  "pytest-plugins": {
+    "median_ms": {
+      "Isora (pip)": 933.2166430031066,
+      "uv": 288.11114099517,
+      "Isora native": 269.0233530011028
+    },
+    "same_pins": true
+  }
+}

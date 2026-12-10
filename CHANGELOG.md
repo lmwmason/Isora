@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Optional native components (not in the PyPI wheel; build from `benchmarks/competitive/`):
+  `isora-remote-resolve` (live-PyPI resolution with an HTTP-aware cache, used through
+  `isora.resolver.RemoteResolver` and `ISORA_REMOTE_RESOLVE`, with pip as the fallback),
+  `isora-wheelscan` (parallel cold reads of local wheelhouses via `ISORA_WHEELSCAN`), and the
+  Linux launcher for `isora check --source installed` (`ISORA_NATIVE_WHEEL=1` wheel build).
+- `WheelhouseResolver` and installed checks: faster small-wheel reads and metadata parsing.
+- Benchmarks against uv now cover live PyPI, installed-environment checks, local wheelhouses and
+  public-wheel repairs, with new charts. See `docs/benchmarks.md` for scope and the cases where
+  uv is ahead.
+- The sdist excludes build output (`target/`).
 - Dependency intelligence: `Project`, manifest adapters (pyproject, requirements with includes and
   constraints, uv.lock, poetry.lock, installed environment), indexed dependency graph, provenance.
 - `explain`: inclusion-minimal cores, bounded minimum-cardinality search, higher-order detection,

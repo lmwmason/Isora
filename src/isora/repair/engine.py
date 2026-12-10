@@ -25,7 +25,7 @@ the versions each root resolves to on its own.
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import asdict, dataclass, field, replace
 from typing import Any
 
@@ -152,17 +152,32 @@ def _descend(
     resolver: Resolver,
     roots: list[str],
     core: Sequence[str],
-    candidates: Any,
-    evaluate: Any,
+    candidates: Callable[[str], list[tuple[str, ConstraintChange, int]]],
+    evaluate: Callable[[list[str], list[ConstraintChange], Resolution], bool],
+    singles: Mapping[tuple[str, ...], Resolution | ResolutionError],
     max_changes: int,
     protected: set[str],
+    stop_at_first: bool,
 ) -> None:
     """Visit each conflicting set of rewritten requirements once."""
-    from ..analysis.conflict import minimal_core
+    from ..analysis.conflict import _deletion_core, _Probe
 
     visited: set[tuple[str, ...]] = set()
+    probe = _Probe(resolver)
+    learned: dict[frozenset[str], tuple[str, ...]] = {}
 
-    def visit(current: list[str], changes: list[ConstraintChange], conflict: Sequence[str]) -> None:
+    def next_core(requirements: tuple[str, ...]) -> tuple[str, ...]:
+        # The caller has already validated that this candidate fails. A known
+        # conflict still present in it can guide the next edit.
+        present = frozenset(requirements)
+        for members, conflict in learned.items():
+            if members <= present:
+                return conflict
+        conflict = tuple(_deletion_core(probe, requirements))
+        learned[frozenset(conflict)] = conflict
+        return conflict
+
+    def visit(current: list[str], changes: list[ConstraintChange], conflict: Sequence[str]) -> bool:
         changed = {change.package for change in changes}
         for root in conflict:
             name = normalize_name(parse_requirement(root).name)
@@ -176,14 +191,21 @@ def _descend(
                 visited.add(key)
                 next_changes = [*changes, change]
                 try:
-                    resolved = resolver.resolve(updated)
+                    previous = singles.get(key)
+                    if isinstance(previous, ResolutionError):
+                        raise previous
+                    resolved = previous if previous is not None else resolver.resolve(updated)
                 except ResolutionImpossible:
-                    if len(next_changes) < max_changes:
-                        visit(updated, next_changes, minimal_core(resolver, updated))
+                    if len(next_changes) < max_changes and visit(
+                        updated, next_changes, next_core(key)
+                    ):
+                        return True
                 except ResolutionError:
                     continue
                 else:
-                    evaluate(updated, next_changes, resolved)
+                    if evaluate(updated, next_changes, resolved) and stop_at_first:
+                        return True
+        return False
 
     visit(roots, [], core)
 
@@ -271,14 +293,25 @@ def _reference(
 ) -> dict[str, str]:
     if current is not None:
         return {p.name: p.version for p in current.packages}
+
+    def resolutions() -> Iterator[Resolution]:
+        if isinstance(resolver, CachedResolver) and resolver.batches_local_pip:
+            for result in resolver.resolve_local_batch([(root,) for root in roots]):
+                if isinstance(result, Resolution):
+                    yield result
+            return
+        for root in roots:
+            try:
+                yield resolver.resolve([root])
+            except ResolutionError:
+                continue
+
     ref: dict[str, str] = {}
-    for r in roots:
-        try:
-            for p in resolver.resolve([r]).packages:
-                if p.name not in ref or Version(p.version) > Version(ref[p.name]):
-                    ref[p.name] = p.version
-        except ResolutionError:
-            continue
+    for resolution in resolutions():
+        for package in resolution.packages:
+            previous = ref.get(package.name)
+            if previous is None or Version(package.version) > Version(previous):
+                ref[package.name] = package.version
     return ref
 
 
@@ -343,7 +376,7 @@ def repair_roots(
             its members are rewritten next, which is complete up to ``max_changes`` within the
             tried version sets. Larger values cost many more resolver calls.
         first_valid: Try a validated, bounded relaxation before ranking candidates. If it
-            succeeds, return that plan. Otherwise use the regular guided search.
+            succeeds, return that plan. Otherwise stop the guided search at its first valid plan.
         max_resolves: Stop generating candidates after this many resolver calls; the
             result then carries a note that the candidate set is incomplete.
 
@@ -385,8 +418,15 @@ def repair_roots(
             return []
         except ResolutionImpossible:
             pass
-    ref = _reference(resolver, roots, current)
     resolver = _Budgeted(resolver, max_resolves)
+    ref: dict[str, str] | None = None
+
+    def reference() -> dict[str, str]:
+        nonlocal ref
+        if ref is None:
+            ref = _reference(resolver.inner, roots, current)
+        return ref
+
     list_versions = getattr(resolver, "versions", None)
     notes: list[str] = []
     seen: set[tuple[str, ...]] = set()
@@ -397,30 +437,25 @@ def repair_roots(
     def evaluate(
         new_roots: list[str],
         changes: list[ConstraintChange],
-        result: Resolution | ResolutionError | None = None,
-    ) -> None:
+        res: Resolution,
+    ) -> bool:
         key = tuple(sorted(new_roots))
         if key in seen:
-            return
+            return False
         seen.add(key)
-        try:
-            if isinstance(result, ResolutionError):
-                return
-            res = result if result is not None else resolver.resolve(new_roots)
-        except ResolutionError:
-            return
         root_names = {normalize_name(parse_requirement(r).name) for r in new_roots}
+        ref = reference()
         changed = {
             p.name: (ref[p.name], p.version)
             for p in res.packages
             if p.name in ref and ref[p.name] != p.version
         }
         if prot & set(changed) or any(c.package in prot for c in changes):
-            return
+            return False
         if strat.direction == "up" and any(Version(b) < Version(a) for a, b in changed.values()):
-            return
+            return False
         if strat.direction == "down" and any(Version(b) > Version(a) for a, b in changed.values()):
-            return
+            return False
         comp = {
             "constraints": float(len(changes)),
             "relaxed": float(sum(c.relaxes for c in changes)),
@@ -434,6 +469,7 @@ def repair_roots(
         plans.append(
             RepairPlan(strategy, "constraint-change", tuple(changes), tuple(key), cost, comp, res)
         )
+        return True
 
     def candidates(root: str) -> list[tuple[str, ConstraintChange, int]]:
         name = normalize_name(parse_requirement(root).name)
@@ -476,10 +512,8 @@ def repair_roots(
                 quick = _relaxed_candidate(
                     resolver, roots, relaxed, max_changes, prefetched, reuse_exact_pins
                 )
-                if quick is not None:
-                    evaluate(*quick)
-                    if plans:
-                        return [replace(plans[0], notes=("first validated repair",))]
+                if quick is not None and evaluate(*quick):
+                    return [replace(plans[0], notes=("first validated repair",))]
             core = list(core) if core is not None else minimal_core(resolver.inner, roots)
             singles = {r: candidates(r) for r in core}
             singles_to_check = [
@@ -488,19 +522,33 @@ def repair_roots(
                 for new_req, change, _ in proposals
             ]
             inner = resolver.inner
+            results = None
             if (
-                max_resolves is None
+                not fast
+                and max_resolves is None
                 and isinstance(inner, CachedResolver)
                 and inner.batches_local_pip
             ):
-                results = inner.resolve_local_batch([reqs for reqs, _ in singles_to_check])
-                for (reqs, change), result in zip(singles_to_check, results, strict=True):
-                    evaluate(reqs, [change], result)
-            else:
-                for reqs, change in singles_to_check:
-                    evaluate(reqs, [change])
+                results = iter(inner.resolve_local_batch([reqs for reqs, _ in singles_to_check]))
+            checked: dict[tuple[str, ...], Resolution | ResolutionError] = {}
+            for reqs, change in singles_to_check:
+                key = tuple(sorted(reqs))
+                if results is not None:
+                    result = next(results)
+                else:
+                    try:
+                        result = resolver.resolve(reqs)
+                    except ResolutionError as exc:
+                        result = exc
+                checked[key] = result
+                if isinstance(result, Resolution) and evaluate(reqs, [change], result) and fast:
+                    return [replace(plans[0], notes=("first validated repair",))]
             if not plans and max_changes >= 2:
-                _descend(resolver, roots, core, candidates, evaluate, max_changes, prot)
+                _descend(
+                    resolver, roots, core, candidates, evaluate, checked, max_changes, prot, fast
+                )
+                if fast and plans:
+                    return [replace(plans[0], notes=("first validated repair",))]
         except _BudgetExhausted:
             notes.append(
                 f"resolver-call budget ({max_resolves}) exhausted: candidate set is incomplete"
@@ -511,11 +559,12 @@ def repair_roots(
         except (PartitionError, ResolutionError) as exc:
             notes.append(f"partition candidate unavailable: {exc}")
         else:
+            partition_ref = reference() if prot else {}
             changed_by_env = {
                 p.name
                 for e in pplan.environments
                 for p in e.resolution.packages
-                if p.name in ref and ref[p.name] != p.version
+                if p.name in partition_ref and partition_ref[p.name] != p.version
             }
             if not (prot & changed_by_env):
                 n = len(pplan.environments)

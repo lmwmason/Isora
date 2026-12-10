@@ -17,6 +17,10 @@ def build_wheel(
     module: str | None = None,
     body: str = "",
     requires_python: str | None = None,
+    *,
+    tag: str = "py3-none-any",
+    build: str | None = None,
+    purelib: bool = True,
 ) -> Path:
     """Write ``name-version-py3-none-any.whl`` into ``out`` and return its path."""
     module = module or name.replace("-", "_")
@@ -38,11 +42,12 @@ def build_wheel(
         f"{module}/__init__.py": f"__version__ = {version!r}\n{body}",
         f"{dist}.dist-info/METADATA": meta,
         f"{dist}.dist-info/WHEEL": "Wheel-Version: 1.0\nGenerator: isora-tests\n"
-        "Root-Is-Purelib: true\nTag: py3-none-any\n",
+        f"Root-Is-Purelib: {str(purelib).lower()}\nTag: {tag}\n",
         f"{dist}.dist-info/top_level.txt": module + "\n",
     }
     record = []
-    path = out / f"{dist}-py3-none-any.whl"
+    filename = f"{dist}-{build}-{tag}.whl" if build else f"{dist}-{tag}.whl"
+    path = out / filename
     out.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(path, "w") as zf:
         for fname, text in files.items():

@@ -43,14 +43,31 @@ __all__ = [
 def _project(args: argparse.Namespace) -> Project:
     from ..project import Project
 
-    return Project(args.project, offline=True if getattr(args, "offline", False) else None)
+    project = Project(args.project, offline=True if getattr(args, "offline", False) else None)
+    wheelhouse = getattr(args, "wheelhouse", None)
+    if wheelhouse is None:
+        return project
+
+    from dataclasses import replace
+
+    from ..resolver import WheelhouseResolver
+
+    directory = Path(wheelhouse).resolve()
+    config = replace(
+        project.config, index_url=None, extra_index_urls=(), find_links=(str(directory),)
+    )
+    resolver = WheelhouseResolver(directory, constraints=project.manifest.constraints)
+    return Project(project.root, config=config, resolver=resolver, offline=True)
 
 
 def check(args: argparse.Namespace, out: Out) -> int:
     """``isora check``."""
     proj = _project(args)
     rep = proj.check(args.source)
-    out.emit(rep.to_dict(), rep.render())
+    if out.json:
+        out.emit(rep.to_dict(), "")
+    elif not out.quiet:
+        out.emit(None, rep.render())
     if args.ci:
         ci = proj.config.ci
         bad = [
@@ -157,13 +174,23 @@ def repair(args: argparse.Namespace, out: Out) -> int:
             {"applied": args.yes, "changes": lines}, "\n".join([head, *[f"  {x}" for x in lines]])
         )
         return EXIT_OK
-    data = {"conflict": True, "check": rep.to_dict(), "plans": [p.to_dict() for p in plans]}
+    status = EXIT_OK if plans else EXIT_UNRESOLVABLE
+    if out.json:
+        out.emit(
+            {"conflict": True, "check": rep.to_dict(), "plans": [p.to_dict() for p in plans]}, ""
+        )
+        return status
+    if out.quiet:
+        return status
+
     lines = [rep.render(), ""]
     for i, p in enumerate(plans, 1):
         lines.append(f"[{i}] {p.kind} (cost {p.cost:.2f}, {p.strategy}) - validated by resolver")
         for c in p.changes:
             flag = "  [relaxes your constraint]" if c.relaxes else ""
-            lines.append(f"      {c.package}: {c.old or '(any)'} -> {c.new or '(any)'}{flag}")
+            selected = p.resolution.get(c.package) if p.resolution else None
+            pin = f" (selects {selected.pin})" if selected is not None else ""
+            lines.append(f"      {c.package}: {c.old or '(any)'} -> {c.new or '(any)'}{flag}{pin}")
         if p.partition:
             lines.append("      " + p.partition.explain().replace("\n", "\n      "))
         lines.extend(f"      note: {n}" for n in p.notes)
@@ -172,8 +199,8 @@ def repair(args: argparse.Namespace, out: Out) -> int:
             "\nNothing was changed. Candidates are metadata-validated, not tested; "
             "run your tests against the chosen one."
         )
-    out.emit(data, "\n".join(lines))
-    return EXIT_OK if plans else EXIT_UNRESOLVABLE
+    out.emit(None, "\n".join(lines))
+    return status
 
 
 def diff(args: argparse.Namespace, out: Out) -> int:

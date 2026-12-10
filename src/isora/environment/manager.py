@@ -13,6 +13,7 @@ therefore requires ``authorize_install=True``.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -26,6 +27,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from packaging.requirements import Requirement
+from packaging.utils import parse_wheel_filename
+from packaging.version import Version
 
 from .. import __version__
 from ..exceptions import EnvironmentCreationError, EnvironmentNotFound, IsoraError
@@ -103,7 +106,9 @@ def _run(cmd: list[str], what: str, timeout: float) -> subprocess.CompletedProce
     return proc
 
 
-def requirements_lines(packages: tuple[ResolvedPackage, ...]) -> tuple[list[str], bool]:
+def requirements_lines(
+    packages: tuple[ResolvedPackage, ...], *, wheelhouse: Path | None = None
+) -> tuple[list[str], bool]:
     """Validated ``name==version [--hash=...]`` lines; second item says whether hashes are used.
 
     Names, versions and hashes come from untrusted package metadata, so each is checked
@@ -118,7 +123,21 @@ def requirements_lines(packages: tuple[ResolvedPackage, ...]) -> tuple[list[str]
         hashes = [h for h in p.hashes if h.startswith("sha256:")]
         if not hashes or not all(_HASH.match(h) for h in hashes):
             all_hashed = False
-        lines.append(f"{p.name}=={p.version}")
+        if wheelhouse is None:
+            lines.append(f"{p.name}=={p.version}")
+            continue
+        source = p.source
+        if source is None or Path(source).name != source:
+            raise EnvironmentCreationError(f"missing wheel filename for {p.pin}")
+        try:
+            wheel_name, wheel_version, _, _ = parse_wheel_filename(source)
+            if wheel_name != _norm(p.name) or wheel_version != Version(p.version):
+                raise ValueError("filename disagrees with the resolution")
+        except ValueError as exc:
+            raise EnvironmentCreationError(f"invalid wheel filename for {p.pin}: {source}") from exc
+        lines.append(f"{p.name} @ {(wheelhouse / source).as_uri()}")
+    if wheelhouse is not None and packages and not all_hashed:
+        raise EnvironmentCreationError("local wheel installation requires SHA-256 for all packages")
     if all_hashed:
         lines = [
             f"{ln} " + " ".join(f"--hash={h}" for h in sorted(p.hashes) if h.startswith("sha256:"))
@@ -146,6 +165,8 @@ class EnvironmentManager:
         python: str | None = None,
         allow_sdist: bool = False,
         timeout: float = 1800.0,
+        *,
+        wheelhouse: Path | None = None,
     ) -> None:
         if backend not in ("auto", "pip", "uv"):
             raise IsoraError(f"unknown backend {backend!r}; use auto, pip or uv")
@@ -155,6 +176,7 @@ class EnvironmentManager:
         self.python = python or sys.executable
         self.allow_sdist = allow_sdist
         self.timeout = timeout
+        self.wheelhouse = wheelhouse.resolve() if wheelhouse is not None else None
 
     def _backend(self) -> str:
         if self.backend != "auto":
@@ -215,6 +237,11 @@ class EnvironmentManager:
         self, res: Resolution, fingerprint: str, *, authorize_install: bool = False
     ) -> Environment:
         """Like :meth:`ensure` for a bare resolution."""
+        if self.wheelhouse is not None:
+            # A name/version pair may identify different builds of a local wheel.
+            artifacts = [(p.name, p.source, sorted(p.hashes)) for p in res.packages]
+            identity = json.dumps([fingerprint, artifacts], separators=(",", ":"))
+            fingerprint = hashlib.sha256(identity.encode("utf-8")).hexdigest()
         d = self._dir(fingerprint)
         existing = self._load(d)
         if existing is not None:
@@ -254,7 +281,7 @@ class EnvironmentManager:
                 self.timeout,
             )
         py = _venv_python(venv)
-        lines, hashed = requirements_lines(res.packages)
+        lines, hashed = requirements_lines(res.packages, wheelhouse=self.wheelhouse)
         if lines:
             fd, req_path = tempfile.mkstemp(dir=d, suffix=".txt")
             with os.fdopen(fd, "w", encoding="utf-8") as fh:

@@ -15,8 +15,6 @@ import time
 import venv
 from pathlib import Path
 from statistics import median
-from threading import Lock
-from unittest.mock import patch
 
 from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name
@@ -110,7 +108,7 @@ def trial(
     target: str | None = None,
 ) -> dict:
     index = IndexConfig(no_index=True, find_links=(str(wheels),))
-    if label == "isora":
+    if label in {"isora", "isora_wheelhouse"}:
         # Direct roots are already known; protected roots in these fixtures have no alternatives.
         # Supply their pinned versions as the starting reference, as the installed workflow does.
         current = Resolution(
@@ -119,24 +117,17 @@ def trial(
                   for r in map(Requirement, roots)),
             {},
         )  # fmt: skip
-        backend = PipResolver(index)
-        calls = 0
-        lock = Lock()
-        original = PipResolver.resolve
+        if label == "isora_wheelhouse":
+            from isora.resolver import WheelhouseResolver
 
-        def count_resolve(self, requirements):
-            nonlocal calls
-            with lock:
-                calls += 1
-            return original(self, requirements)
-
-        with patch.object(PipResolver, "resolve", count_resolve):
-            start = time.perf_counter()
-            plans = repair_roots(
-                CachedResolver(backend), roots, current=current, protected=protected,
-                include_partition=False, max_changes=edits, first_valid=True,
-            )  # fmt: skip
-            elapsed = time.perf_counter() - start
+        start = time.perf_counter()
+        backend = WheelhouseResolver(wheels) if label == "isora_wheelhouse" else PipResolver(index)
+        cached = CachedResolver(backend)
+        plans = repair_roots(
+            cached, roots, current=current, protected=protected,
+            include_partition=False, max_changes=edits, first_valid=True,
+        )  # fmt: skip
+        elapsed, calls = time.perf_counter() - start, cached.misses
         if not plans:
             raise RuntimeError("Isora did not find the fixture repair")
         result = list(plans[0].requirements)
@@ -148,7 +139,7 @@ def trial(
         result, uv_pins = uv_search(
             resolver, roots, protected, edits, shared=label == "uv_relax_once"
         )
-        pins = sorted(f"{name}=={version}" for name, version in uv_pins.items())
+        pins = [f"{name}=={version}" for name, version in sorted(uv_pins.items())]
         elapsed, calls = time.perf_counter() - start, resolver.calls
     after = {canonicalize_name(r.name): str(r.specifier) for r in map(Requirement, result)}
     changed = [r.name for r in map(Requirement, roots) if after[r.name] != str(r.specifier)]
@@ -156,11 +147,16 @@ def trial(
         raise RuntimeError(f"invalid edit count or protected change: {changed}")
     data = {"seconds": elapsed, "calls": calls, "changes": changed, "pins": pins}
     if target is None:
-        if PipResolver(index).resolve(result).pins() != pins:
-            raise RuntimeError("independent pip check found different pins")
+        reference_pins = PipResolver(index).resolve(result).pins()
+        if reference_pins != pins:
+            raise RuntimeError(
+                f"{label} and pip selected different pins: "
+                f"only {label}={sorted(set(pins) - set(reference_pins))}; "
+                f"only pip={sorted(set(reference_pins) - set(pins))}"
+            )
     else:
         start = time.perf_counter()
-        install("pip" if label == "isora" else "uv", target, wheels, pins, no_deps=True)
+        install("pip" if label.startswith("isora") else "uv", target, wheels, pins, no_deps=True)
         checked(execute([*pip_cmd(target), "check"]))
         code = (
             "from importlib import import_module; "
@@ -183,21 +179,35 @@ def main() -> None:
     parser.add_argument(
         "--pip-wheel", type=Path, help="also run the hard workload with preinstalled packages"
     )
+    parser.add_argument(
+        "--wheelhouse-resolver", action="store_true", help="also time the in-process wheelhouse"
+    )
+    parser.add_argument(
+        "--wheelhouse-only",
+        action="store_true",
+        help="compare in-process Isora with the same uv strategy through 16 edits",
+    )
     args = parser.parse_args()
     uv = shutil.which("uv")
     if not uv or args.reps < 1:
         parser.error("uv and at least one repetition are required")
+    workloads = ((1, 0), (3, 4), (4, 6))
+    labels = ("isora", "uv_enumeration", "uv_relax_once")
+    if args.wheelhouse_only:
+        workloads += ((8, 8), (16, 8))
+        labels = ("isora_wheelhouse", "uv_relax_once")
+    elif args.wheelhouse_resolver:
+        labels += ("isora_wheelhouse",)
     cases = {}
     with tempfile.TemporaryDirectory(prefix="isora-search-") as tmp:
         if args.pip_wheel is not None:
             args.pip_wheel = args.pip_wheel.resolve()
-        for edits, neutral in ((1, 0), (3, 4), (4, 6)):
+        for edits, neutral in workloads:
             name = f"{edits}-edits-{neutral}-unrelated"
             wheels = Path(tmp) / name
             roots, protected = fixtures(wheels, edits, neutral)
             runs = []
             for repetition in range(args.reps):
-                labels = ("isora", "uv_enumeration", "uv_relax_once")
                 offset = repetition % len(labels)
                 order = labels[offset:] + labels[:offset]
                 row = {}
@@ -214,7 +224,7 @@ def main() -> None:
                         shared = [f"group-{i:02}-shared==2" for i in range(1, edits + 1)]
                         install("uv", target, wheels, [*roots, *shared], no_deps=True)
                     row[label] = trial(label, uv, wheels, roots, protected, edits, target)
-                if any(row[label]["pins"] != row["isora"]["pins"] for label in labels):
+                if any(row[label]["pins"] != row[labels[0]]["pins"] for label in labels):
                     raise RuntimeError("competitors did not obtain the same verified pins")
                 runs.append(row)
             cases[name] = {

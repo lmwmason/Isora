@@ -4,6 +4,11 @@ Measures whether a coding agent independently discovers and selects Isora for a 
 task, and separately whether it fixes the problem. The repository contains
 scripted smoke tests. Actual model evaluations are pending.
 
+Discovery and selection measure adoption. Use them to improve how easily
+people and agents can find and start using Isora. Dependency-tool rankings
+use controlled technical comparisons, as described in the
+[benchmark methodology](../../docs/benchmarks.md#evidence-for-competitive-claims).
+
 Discovery cannot be measured honestly until Isora is public and findable: run the
 `unbiased` condition only after the owner publishes. Before that, `preinstalled` measures
 selection and `hinted` measures resolution ability with Isora named.

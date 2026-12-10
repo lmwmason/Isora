@@ -60,6 +60,11 @@ def _common(p: argparse.ArgumentParser, *, offline: bool = True) -> None:
 
 def _repair_search_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
+        "--wheelhouse",
+        metavar="DIR",
+        help="resolve offline against stable wheels compatible with the running interpreter in DIR",
+    )
+    parser.add_argument(
         "--first-valid",
         action="store_true",
         help="with minimal-change, try a fast validated repair before ranking candidates",

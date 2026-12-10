@@ -237,6 +237,7 @@ def verify_specs(
         t0 = time.perf_counter()
         try:
             env = manager.ensure_resolution(res, fp, authorize_install=authorize_install)
+            res_v.fingerprint = env.fingerprint
             res_v.installation = "ok"
             res_v.details["backend"] = env.backend
         except AuthorizationRequired as exc:

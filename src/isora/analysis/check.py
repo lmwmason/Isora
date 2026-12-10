@@ -2,15 +2,20 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
+from packaging.requirements import Requirement
 from packaging.specifiers import InvalidSpecifier, SpecifierSet
 from packaging.version import Version
 
 from ..graph.model import find_cycles
 from ..metadata import normalize_name, parse_requirement
 from ..reporting import Finding
-from ..resolver.base import Resolution
+from ..resolver.base import Resolution, ResolvedPackage
 
 __all__ = ["check_resolution"]
+
+_Edge = tuple[Requirement, str, ResolvedPackage | None, bool] | Literal[False]
 
 
 def check_resolution(res: Resolution, python_version: str | None = None) -> list[Finding]:
@@ -21,37 +26,53 @@ def check_resolution(res: Resolution, python_version: str | None = None) -> list
     not about whether the code runs.
     """
     pins = {p.name: p for p in res.packages}
-    adjacency: dict[str, set[str]] = {name: set() for name in pins}
+    adjacency: dict[str, set[str]] = {}
+    edges: dict[str | tuple[str, tuple[str, ...]], _Edge] = {}
     py = python_version or res.marker_environment.get("python_full_version")
     out: list[Finding] = []
+    base_environment = {**res.marker_environment, "extra": ""}
+
+    def check_edge(text: str, extras: tuple[str, ...]) -> _Edge:
+        req = parse_requirement(text)
+        marker = req.marker
+        if (
+            marker is not None
+            and not marker.evaluate(base_environment)
+            and not (
+                extras
+                and "extra" in str(marker)
+                and any(marker.evaluate({**base_environment, "extra": extra}) for extra in extras)
+            )
+        ):
+            return False
+        child = normalize_name(req.name)
+        have = pins.get(child)
+        matches = have is not None and req.specifier.contains(have.version, prereleases=True)
+        return req, child, have, matches
+
     for pkg in res.packages:
-        for extra in ("", *pkg.extras):
-            for text in pkg.requires:
-                req = parse_requirement(text)
-                if req.marker is not None and not req.marker.evaluate(
-                    {**res.marker_environment, "extra": extra}
-                ):
-                    continue
-                if extra and not (req.marker and "extra" in str(req.marker)):
-                    continue
-                child = normalize_name(req.name)
-                have = pins.get(child)
-                if have is None:
-                    out.append(
-                        Finding(
-                            "missing", child, f"{pkg.pin} requires {text} but it is not present"
-                        )
+        for text in pkg.requires:
+            key = (text, pkg.extras) if pkg.extras else text
+            edge = edges.get(key)
+            if edge is None:
+                edge = edges[key] = check_edge(text, pkg.extras)
+            if edge is False:
+                continue
+            req, child, have, matches = edge
+            if have is None:
+                out.append(
+                    Finding("missing", child, f"{pkg.pin} requires {text} but it is not present")
+                )
+                continue
+            adjacency.setdefault(pkg.name, set()).add(child)
+            if not matches:
+                out.append(
+                    Finding(
+                        "conflict",
+                        child,
+                        f"{pkg.pin} requires {child}{req.specifier} but {have.pin} is present",
                     )
-                    continue
-                adjacency[pkg.name].add(child)
-                if not req.specifier.contains(have.version, prereleases=True):
-                    out.append(
-                        Finding(
-                            "conflict",
-                            child,
-                            f"{pkg.pin} requires {child}{req.specifier} but {have.pin} is present",
-                        )
-                    )
+                )
         if pkg.requires_python and py:
             try:
                 ok = SpecifierSet(pkg.requires_python).contains(Version(py), prereleases=True)
