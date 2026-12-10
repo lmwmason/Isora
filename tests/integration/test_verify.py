@@ -24,7 +24,7 @@ def proj(tmp_path):
     root.mkdir()
     (root / "pyproject.toml").write_text(
         '[project]\nname="p"\nversion="0"\ndependencies=["old-app<2","new-app"]\n'
-        f'[tool.isora]\noffline=true\nfind-links=["{w}"]\n'
+        f'[tool.isora]\noffline=true\nfind-links=["{w.as_posix()}"]\n'
     )
     (root / "test_ok.py").write_text("def test_a():\n    import old_app\n    assert old_app\n")
     return root

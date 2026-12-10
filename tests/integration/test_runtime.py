@@ -132,6 +132,13 @@ def test_crash_detection_and_cleanup(session):
 
 
 def _alive(pid):
+    if sys.platform == "win32":  # os.kill(pid, 0) is not a probe on Windows
+        import subprocess
+
+        out = subprocess.run(
+            ["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True
+        )
+        return str(pid) in out.stdout
     try:
         os.kill(pid, 0)
     except OSError:

@@ -23,7 +23,7 @@ def proj(tmp_path, monkeypatch):
     root.mkdir()
     (root / "pyproject.toml").write_text(
         '[project]\nname="p"\nversion="0"\ndependencies=["lib-x","needs-old"]\n'
-        f'[tool.isora]\noffline=true\nfind-links=["{w}"]\n'
+        f'[tool.isora]\noffline=true\nfind-links=["{w.as_posix()}"]\n'
     )
     return root
 

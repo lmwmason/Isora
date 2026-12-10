@@ -61,7 +61,7 @@ def main() -> None:
             proj = root / f"p{rep}"
             proj.mkdir()
             (proj / "pyproject.toml").write_text(
-                f'[project]\nname="p"\nversion="0"\ndependencies=["lib-x"]\n[tool.isora]\noffline=true\nfind-links=["{wheels}"]\n'
+                f'[project]\nname="p"\nversion="0"\ndependencies=["lib-x"]\n[tool.isora]\noffline=true\nfind-links=["{wheels.as_posix()}"]\n'
             )
             (proj / "tox.ini").write_text(
                 "[tox]\nskipsdist=true\nenvlist=lx1,lx2\n[testenv]\nskip_install=true\ndeps=\n    lx1: lib-x==1.0\n    lx2: lib-x==2.0\n"
