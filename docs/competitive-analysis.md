@@ -50,5 +50,7 @@ Details, protocol and caveats: [benchmarks.md](benchmarks.md); numbers:
   environments reused and tests re-run, nox 0.16 s and tox 0.31 s are faster than Isora's 1.0 s.
   Isora's result cache (0.14 s for an unchanged rerun) is a different feature.
 * **Runtime vs a hand-rolled subprocess RPC**: Isora is several times slower per call.
-* **Not compared**: pyisolate (needs a different harness), depfix, comfy-env, Dependabot,
+* **pyisolate**: warm scalar RPC measured on an offline two-version workload. See
+  [the runtime comparison](benchmarks.md#warm-scalar-rpc-against-pyisolate).
+* **Not compared**: depfix, comfy-env, Dependabot,
   Renovate; these remain documentation-level statements only.

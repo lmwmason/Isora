@@ -1,10 +1,17 @@
 # Development status
 
-Last updated: 2026-11-30. Resume here.
+Last updated: 2026-12-10. Resume here.
 
 ## Verified locally (Linux x86_64, CPython 3.13 dev venv; NumPy demo on CPython 3.12)
 
-* Final run (2026-11-30): `pytest` 144 passed (network test deselected), `pytest -m network`
+* 2026-12-10 audit follow-up: fixed CI protection for names ending in digits, matrix
+  timeout caching and memory-limit scheduling, 16-character environment removal, and cutoff
+  version listing through the configured index. Documented unsigned verification evidence
+  and included `evals/` in the sdist. Kept the unreferenced public helpers for API compatibility.
+  Linux tests: 150 passed in the default suite, plus the separate two-NumPy-version
+  network test on CPython 3.12. The cutoff was checked against a local JSON Simple API, the extracted sdist passed all four harness tests, and both
+  distributions passed Twine checks.
+* 2026-11-30: `pytest` 144 passed (network test deselected), `pytest -m network`
   1 passed (real NumPy 1.26.4 vs 2.2.0 on CPython 3.12), `ruff check` and `ruff format --check`
   clean, `mypy --strict` on `src` clean (57 files).
 * `python -m build` + `twine check` pass; a fresh-venv wheel install is tested
@@ -26,7 +33,7 @@ isolate, run, env, cache, doctor), JSON schemas, `[tool.isora]` config, docs, ag
 
 ## Not done / not verified (do not advertise)
 
-1. **Agent experiments (conditions A, B, C)**: harness only; no runs. Needs an owner-approved
+1. **Agent experiments (conditions A, B, C)**: harness smoke-tested with a scripted stub. Real runs need an owner-approved
    model budget; C is blocked until the package is public.
 2. **Platforms**: the GitHub Actions matrix (Ubuntu, macOS, Windows x Python 3.10-3.14, 15 jobs
    plus build) passed twice in a row on 2026-12-10 (private repository). That covers the default
@@ -36,9 +43,10 @@ isolate, run, env, cache, doctor), JSON schemas, `[tool.isora]` config, docs, ag
 3. **Corpus limits**: 168 pip-conflict reports only (no other problem categories such as ABI
    or runtime API breakage); only about a third reproduce under a build-free protocol; no
    ground-truth repairs; no higher-order real conflicts observed.
-4. **Comparisons**: pyisolate not benchmarked; impact analysis not benchmarked on real
-   projects; competitor verdict comparison covers the corpus subset described in benchmarks.md.
-5. Timing suites ran on a shared machine; one repetition set each; no confidence intervals.
+4. **Comparisons**: pyisolate was measured for warm scalar RPC on Linux. Other runtime
+   modes and impact analysis on real projects remain unmeasured. The competitor verdict
+   comparison covers the corpus subset described in benchmarks.md.
+5. Timing suites ran on a shared machine with no confidence intervals. The pyisolate comparison ran five repetitions.
 6. `IndexResolver` (test substrate) does not scale; repair search is complete only to 2 changes.
 7. Dependency license review of runtime deps (`packaging`; `tomli` on 3.10) is limited to the
    declared licenses noted in research.md; no scan was run.
@@ -46,9 +54,9 @@ isolate, run, env, cache, doctor), JSON schemas, `[tool.isora]` config, docs, ag
 
 ## Next concrete tasks
 
-1. Run CI on the full OS/Python matrix once Actions is enabled; fix what breaks.
+1. Rerun the full OS/Python CI matrix for the audit fixes.
 2. Agent experiments with an approved budget (`evals/agent_discovery/README.md`).
-3. Corpus: extract maintainers' fixes for ground truth; add ABI/runtime categories; pyisolate.
+3. Corpus: extract maintainers' fixes for ground truth; add ABI/runtime categories.
 4. Import time of `check`/`doctor` (~120-160 ms) was profiled: about 25 ms is the mandatory `packaging` dependency; little is left to gain from lazier imports.
 
 ## Owner actions pending

@@ -27,13 +27,13 @@ Isora's own resolution cache was cold for every case.
 | 4 | Partitioning | **Run**: greedy vs exhaustive on 800 synthetic instances; real corpus |
 | 5 | Environment creation and caching | **Run** (local wheels; pip and uv backends vs a manual venv+pip loop). Not run with large real packages |
 | 6 | Verification and matrix | **Run** matrix vs tox on a 2-cell workload with local wheels. Verification timing is inside the same runs; no separate suite |
-| 7 | Isolation runtime | **Run**: call latency and array throughput vs hand-rolled baselines. **pyisolate was not benchmarked** (see below) |
+| 7 | Isolation runtime | **Run**: call latency and array throughput vs hand-rolled baselines. Warm scalar RPC compared with pyisolate (see below) |
 | 8 | Coding-agent effectiveness | **Pending, not run**: harness only (`evals/agent_discovery`). Needs an owner-approved model budget; condition C is blocked until Isora is public |
 | 9 | CLI startup and resources | **Run** (interleaved sampling, vs pip, uv, pipdeptree, pip-compile, Poetry, tox, nox) |
 | 10 | Scalability | **Run** for Isora's analysis (10 to 10,000 packages, with an optimization loop) and for the in-memory resolver (which does **not** scale) |
 
 Not done and therefore not claimed: held-out agent experiments, Windows/macOS benchmark measurements (tests do run there in CI),
-multi-platform corpus cases, pyisolate comparison, impact-analysis latency on real
+multi-platform corpus cases, impact-analysis latency on real
 projects, repetition-based confidence intervals for timing suites.
 
 ## Suite 1, 3, 4 on real cases: the corpus
@@ -146,10 +146,37 @@ not measured.
 * Environment creation: the first measurement showed pip-backend creation up to 3.9x slower than
   a manual venv+pip loop; discovering pip once per creating interpreter reduced that. The uv
   backend is faster than the manual loop. Cache reuse is sub-millisecond.
-* **pyisolate** requires uv, per-extension configuration and an async extension API; an
-  equivalent benchmark harness was not written, so there is no measured comparison. The
-  qualitative difference (Isora assigns requirements to environments automatically) is from
-  documentation, not measurement.
+### Warm scalar RPC against pyisolate
+
+Both tools loaded two incompatible versions of a generated package from the same
+local wheelhouse. Each call sent one integer and returned its absolute value plus the
+package version. Calls alternated between the two workers, and the harness checked both
+returned values. Isora used `Session` with the uv installation backend. pyisolate 0.10.2
+used `SealedNodeExtension.execute_node` with an async node, tensor sharing disabled,
+and sandboxing disabled for the generated fixture.
+
+On Linux x86-64 with CPython 3.13.15 and uv 0.13.13, the median of five run medians was
+**62.8 µs** for Isora and **597.0 µs** for pyisolate. Run medians ranged from
+56.1 to 68.3 µs and 565.4 to 617.5 µs respectively. Each run recorded 2,000 calls per
+tool after 100 warm-up calls and alternated tool order between repetitions. The timings
+include each public API's dispatch and transport costs, including pyisolate's node
+dispatch. They cover warm scalar RPC on one machine. Environment setup, automatic
+partitioning, arrays, GPU transport and other runtime modes are outside this measurement.
+See the [per-run medians and p99s](../benchmarks/results/pyisolate_scalar_rpc.json).
+
+Reproduce from the repository root with a temporary environment and a local seed
+wheelhouse. Downloads occur during setup. The measured workload uses local wheels.
+
+```bash
+bench_dir=$(mktemp -d)
+uv venv --python 3.13 "$bench_dir/venv"
+source "$bench_dir/venv/bin/activate"
+uv pip install -e . pip==26.3 pyisolate==0.10.2 packaging==26.4 uv==0.13.13
+python -m pip download --only-binary=:all: -d "$bench_dir/wheels" \
+  pip==26.3 pyisolate==0.10.2 packaging==26.4 uv==0.13.13
+python benchmarks/bench_pyisolate.py --seed-wheels "$bench_dir/wheels" \
+  --out "$bench_dir/pyisolate_scalar_rpc.json"
+```
 
 ## Suite 9 and 6: CLI and matrix
 
