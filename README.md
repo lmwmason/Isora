@@ -13,7 +13,7 @@ environments and lets you run them side by side.
 
 > Status: alpha (`0.1.0a1`). Everything marked
 > *implemented* is covered by tests here. What was and was not measured is in
-> [docs/benchmarks.md](docs/benchmarks.md); read its "Status of the ten required suites" first.
+> [docs/benchmarks.md](https://github.com/lmwmason/Isora/blob/main/docs/benchmarks.md); read its "Status of the ten required suites" first.
 
 **Measured speed.** On eleven live-PyPI root sets, an installed-environment check and local
 wheelhouse resolution, Isora's optional native components were faster than uv while returning the
@@ -56,8 +56,8 @@ Output of `isora explain` on that demo:
 
 Every analysis command is read-only and supports `--json` with versioned schemas
 (`src/isora/schemas`). Anything that installs packages or runs code needs an explicit flag
-(`--allow-install`, `--allow-tests`, `--yes`). See [docs/cli.md](docs/cli.md) and
-[docs/troubleshooting](docs/troubleshooting/README.md).
+(`--allow-install`, `--allow-tests`, `--yes`). See [docs/cli.md](https://github.com/lmwmason/Isora/blob/main/docs/cli.md) and
+[docs/troubleshooting](https://github.com/lmwmason/Isora/blob/main/docs/troubleshooting/README.md).
 
 Two NumPy majors in one program (verified locally on CPython 3.12; needs network once):
 
@@ -116,7 +116,7 @@ The wheelhouse backend uses the running interpreter's markers and filters wheels
 `Requires-Python`. It ranks compatible artifacts by platform and build tag, resolves declared
 extras, and rejects ambiguous artifacts and direct URLs. General project resolution uses pip.
 For a larger wheel directory, pass `workers=4` to parallelize the initial scan. The
-[parallel scan benchmark](docs/benchmarks.md#fresh-wheelhouse-scan-with-parallel-readers)
+[parallel scan benchmark](https://github.com/lmwmason/Isora/blob/main/docs/benchmarks.md#fresh-wheelhouse-scan-with-parallel-readers)
 shows the multiprocessing context used for the Linux timings.
 
 For scripts and coding agents, the same local backend is available without writing Python:
@@ -125,7 +125,7 @@ For scripts and coding agents, the same local backend is available without writi
 isora repair --wheelhouse ./wheels --first-valid --json
 ```
 
-See the [coding-agent workflow](docs/agents.md) for choosing a plan and checking its evidence.
+See the [coding-agent workflow](https://github.com/lmwmason/Isora/blob/main/docs/agents.md) for choosing a plan and checking its evidence.
 
 ## Optional native speed-ups
 
@@ -156,7 +156,7 @@ print(RemoteResolver(cache="~/.cache/isora-remote").resolve(["fastapi", "httpx"]
 Every figure below is a median from one Linux x86-64 machine, comparing Isora with the tool
 named in each row on the same inputs, with identical results required (the same pins, the
 same verdicts, or the same JSON). Protocol, caveats and raw data are in
-[docs/benchmarks.md](docs/benchmarks.md). Isora does not lead in every category: the table
+[docs/benchmarks.md](https://github.com/lmwmason/Isora/blob/main/docs/benchmarks.md). Isora does not lead in every category: the table
 states where it leads, where it ties, and where it has not been measured.
 
 | Workload | Result against the comparison tool | Scope |
@@ -171,9 +171,9 @@ states where it leads, where it ties, and where it has not been measured.
 
 ### Live PyPI resolution
 
-![Cold-cache resolution times against uv for eleven root sets.](docs/charts/remote_resolution_cold.png)
+![Cold-cache resolution times against uv for eleven root sets.](https://raw.githubusercontent.com/lmwmason/Isora/main/docs/charts/remote_resolution_cold.png)
 
-![Warm-cache resolution times against uv for eleven root sets.](docs/charts/remote_resolution_warm.png)
+![Warm-cache resolution times against uv for eleven root sets.](https://raw.githubusercontent.com/lmwmason/Isora/main/docs/charts/remote_resolution_warm.png)
 
 Cold runs use no cache in either tool, and network latency moves the margins by tens of
 milliseconds between sessions. The prototype ignores source distributions and wheels without
@@ -181,28 +181,28 @@ separate metadata.
 
 ### Installed environments and local wheelhouses
 
-![Installed environment check times for uv, Isora and the native Isora wheel.](docs/charts/native_installed_check.png)
+![Installed environment check times for uv, Isora and the native Isora wheel.](https://raw.githubusercontent.com/lmwmason/Isora/main/docs/charts/native_installed_check.png)
 
-![First resolution of a local wheelhouse with 160, 480 and 960 wheels.](docs/charts/wheelhouse_first_read.png)
+![First resolution of a local wheelhouse with 160, 480 and 960 wheels.](https://raw.githubusercontent.com/lmwmason/Isora/main/docs/charts/wheelhouse_first_read.png)
 
 ### Repair
 
-![Repair search time compared with uv.](docs/charts/repair_search_comparison.png)
+![Repair search time compared with uv.](https://raw.githubusercontent.com/lmwmason/Isora/main/docs/charts/repair_search_comparison.png)
 
-![Repairing an already installed environment with pip rules, uv rules and Isora.](docs/charts/installed_repair_comparison.png)
+![Repairing an already installed environment with pip rules, uv rules and Isora.](https://raw.githubusercontent.com/lmwmason/Isora/main/docs/charts/installed_repair_comparison.png)
 
-![End-to-end times for three repair workloads.](docs/charts/repair_workload_comparison.png)
+![End-to-end times for three repair workloads.](https://raw.githubusercontent.com/lmwmason/Isora/main/docs/charts/repair_workload_comparison.png)
 
-![Repair planning time as the number of required edits grows.](docs/charts/repair_complexity_first_valid.png)
+![Repair planning time as the number of required edits grows.](https://raw.githubusercontent.com/lmwmason/Isora/main/docs/charts/repair_complexity_first_valid.png)
 
 ### Real conflict reports
 
 168 GitHub issue reports (NumPy, SciPy, pandas, PyTorch, TensorFlow, Transformers, FastAPI,
 Pydantic, LangChain, OpenCV, Jupyter, ComfyUI) were split into 78 development and 90 held-out
 cases. About a third reproduce a conflict under a build-free reconstruction. Figures with
-intervals: [docs/benchmark-results.md](docs/benchmark-results.md).
+intervals: [docs/benchmark-results.md](https://github.com/lmwmason/Isora/blob/main/docs/benchmark-results.md).
 
-![How many held-out reports reproduced, were explained and were repaired.](docs/charts/corpus_funnel.svg)
+![How many held-out reports reproduced, were explained and were repaired.](https://raw.githubusercontent.com/lmwmason/Isora/main/docs/charts/corpus_funnel.svg)
 
 ### Where Isora is behind or unmeasured
 
@@ -236,10 +236,10 @@ pytest                       # network tests (-m network) are deselected by defa
 ruff check . && ruff format --check . && mypy
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), [docs/architecture.md](docs/architecture.md),
-[docs/security-review.md](docs/security-review.md), [docs/development-status.md](docs/development-status.md)
-and [ROADMAP.md](ROADMAP.md).
+See [CONTRIBUTING.md](https://github.com/lmwmason/Isora/blob/main/CONTRIBUTING.md), [docs/architecture.md](https://github.com/lmwmason/Isora/blob/main/docs/architecture.md),
+[docs/security-review.md](https://github.com/lmwmason/Isora/blob/main/docs/security-review.md), [docs/development-status.md](https://github.com/lmwmason/Isora/blob/main/docs/development-status.md)
+and [ROADMAP.md](https://github.com/lmwmason/Isora/blob/main/ROADMAP.md).
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Isora is a dependency tool, not a security sandbox.
+MIT. See [LICENSE](https://github.com/lmwmason/Isora/blob/main/LICENSE). Isora is a dependency tool, not a security sandbox.
