@@ -184,7 +184,11 @@ def test_deterministic_across_hash_seeds(tmp_path):
             capture_output=True,
             text=True,
             check=True,
-            env={"PYTHONHASHSEED": seed, "PATH": ""},
+            env={
+                **{k: v for k, v in os.environ.items() if k in ("SYSTEMROOT", "TEMP", "TMP")},
+                "PYTHONHASHSEED": seed,
+                "PATH": "",
+            },
         ).stdout
         for seed in ("0", "1", "42", "random")
     }
