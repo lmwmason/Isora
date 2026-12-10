@@ -55,6 +55,9 @@ def test_isolate_run_env_cache_lifecycle(demo, capsys):
     assert json.loads(capsys.readouterr().out)["environments"] == 2
     assert main(["cache", "clean", *base]) == 4  # needs --yes when not interactive
     capsys.readouterr()
-    assert main(["env", "remove", fp, *base]) == 0
+    assert main(["env", "list", "--project", str(demo)]) == 0
+    listed = {line.split()[0] for line in capsys.readouterr().out.splitlines()}
+    assert fp[:16] in listed
+    assert main(["env", "remove", fp[:16], *base]) == 0
     assert main(["cache", "clean", "--yes", *base]) == 0
     assert json.loads(capsys.readouterr().out.splitlines()[-1] if False else "{}") == {}

@@ -154,7 +154,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--jobs", type=int, default=1)
     p.add_argument("--max-envs", type=int, default=20, help="refuse to run more cells than this")
     p.add_argument("--timeout", type=float, default=300.0)
-    p.add_argument("--memory-mb", type=int)
+    p.add_argument("--memory-mb", type=int, help="address-space limit for tests (POSIX, --jobs 1)")
     p.add_argument("--no-cache", action="store_true", help="ignore cached cell results")
     p.add_argument("--backend", default="auto", choices=["auto", "pip", "uv"])
     p.add_argument("--allow-install", action="store_true", help="authorize creating environments")

@@ -67,3 +67,34 @@ def test_pip_resolver_passes_extra_args_and_date_cutoff():
     for flag in ("--python-version", "3.12", "--only-binary=:all:", "--uploaded-prior-to"):
         assert flag in cmd
     assert cmd[cmd.index("--uploaded-prior-to") + 1] == "2023-10-26T14:25:58Z"
+
+
+def test_pip_lists_cutoff_versions_from_configured_index(monkeypatch):
+    import subprocess
+
+    from isora.resolver import IndexConfig, PipResolver
+
+    index = IndexConfig(index_url="https://packages.example.org/simple")
+    cutoff = "2023-10-26T14:25:58Z"
+    calls = []
+
+    def pip_index(cmd, **kwargs):
+        calls.append(cmd)
+        return subprocess.CompletedProcess(cmd, 0, "Available versions: 2, 1\n", "")
+
+    monkeypatch.setattr("isora.resolver.pip.pip_base_command", lambda python: ("pip",))
+    monkeypatch.setattr("isora.resolver.pip.subprocess.run", pip_index)
+    assert PipResolver(index, uploaded_prior_to=cutoff).versions("demo") == ["2", "1"]
+    assert calls == [
+        [
+            "pip",
+            "index",
+            "versions",
+            "demo",
+            "--disable-pip-version-check",
+            "--index-url",
+            index.index_url,
+            "--uploaded-prior-to",
+            cutoff,
+        ]
+    ]

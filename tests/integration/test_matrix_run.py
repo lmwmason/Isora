@@ -89,3 +89,48 @@ def test_tests_run_only_when_authorized(proj, capsys):
     main([*base, "--allow-tests", "--no-cache"])
     ok = json.loads(capsys.readouterr().out)["cells"][0]
     assert ok["status"] == "test-verified"
+
+
+def test_timeout_is_not_cached_and_retry_uses_new_limit(proj, capsys):
+    base = [
+        "matrix",
+        "--project",
+        str(proj),
+        "--python",
+        PY,
+        "--allow-install",
+        "--json",
+        "--vary",
+        "lib-x==1.0",
+        "--test",
+        "python -c 'import time; time.sleep(0.6)'",
+        "--allow-tests",
+    ]
+    for _ in range(2):
+        assert main([*base, "--timeout", "0.2"]) == 1
+        cell = json.loads(capsys.readouterr().out)["cells"][0]
+        assert cell["detail"]["tests"] == "timeout" and not cell["cached"]
+    assert main([*base, "--timeout", "10"]) == 0
+    cell = json.loads(capsys.readouterr().out)["cells"][0]
+    assert cell["status"] == "test-verified" and not cell["cached"]
+    assert main([*base, "--timeout", "0.2"]) == 1
+    cell = json.loads(capsys.readouterr().out)["cells"][0]
+    assert cell["detail"]["tests"] == "timeout" and not cell["cached"]
+
+
+def test_parallel_jobs_reject_memory_limit(proj, capsys):
+    args = [
+        "matrix",
+        "--project",
+        str(proj),
+        "--python",
+        PY,
+        "--allow-install",
+        "--jobs",
+        "2",
+        "--memory-mb",
+        "256",
+        "--json",
+    ]
+    assert main(args) == 4
+    assert "--memory-mb requires --jobs 1" in capsys.readouterr().out

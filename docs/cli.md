@@ -44,10 +44,10 @@ These need explicit authorization flags. Virtual environments are **not** securi
 | Command | Authorization | Notes |
 |---|---|---|
 | `isora verify [--plan N] [--import M] [--test CMD --allow-tests] [--with REQ] --allow-install` | install: `--allow-install`; tests: `--allow-tests` | record `isora.verify/1` with evidence `metadata-validated < installed < import-verified < test-verified` or `failed` |
-| `isora matrix --python 3.11,3.12 --vary "pkg==1,2" [--strategy full\|pairwise\|boundary] --allow-install` | same | without `--allow-install` it only prints the plan; `--max-envs`, `--jobs`, `--timeout`, `--memory-mb` limit work; Pythons are never downloaded |
+| `isora matrix --python 3.11,3.12 --vary "pkg==1,2" [--strategy full\|pairwise\|boundary] --allow-install` | same | without `--allow-install` it only prints the plan; `--max-envs`, `--jobs`, `--timeout`, `--memory-mb` limit work; `--memory-mb` requires `--jobs 1`; Pythons are never downloaded |
 | `isora isolate [REQ...] --allow-install` | install | partitions, then creates/reuses one environment per partition |
 | `isora run (--env FP \| --requirement REQ) -- CMD...` | creation needs `--allow-install` | runs CMD with the environment first on PATH; exit status is CMD's |
 | `isora env list\|remove FP`, `isora cache info\|clean [--yes]` | `clean` needs `--yes` when non-interactive | |
-| `repair --apply N --yes [--evidence FILE --min-evidence import-verified]` | explicit | refuses unless the verification record matches the plan and reaches the level |
+| `repair --apply N --yes [--evidence FILE --min-evidence import-verified]` | explicit | requires an unsigned local verification record matching the plan and reaching the requested level |
 
 Python API: `isora.Session(authorize_install=True)`; `session.load("numpy==1.26.4", module="numpy")`.

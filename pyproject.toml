@@ -56,7 +56,7 @@ path = "src/isora/__init__.py"
 packages = ["src/isora"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "docs", "examples", "benchmarks", "README.md", "LICENSE", "CHANGELOG.md", "pyproject.toml"]
+include = ["src", "tests", "docs", "examples", "evals", "benchmarks", "README.md", "LICENSE", "CHANGELOG.md", "pyproject.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,4 +1,5 @@
 import json
+import subprocess
 import sys
 
 import pytest
@@ -92,3 +93,34 @@ def test_errors_map_to_exit_codes(tmp_path, capsys):
 def test_doctor(proj, capsys):
     code, out, _ = run(capsys, "doctor", "--project", str(proj))
     assert "pip" in out and code in (0, 4)
+
+
+@pytest.mark.parametrize("old,new", [("", '"boto3>=1.34"'), ('"boto3>=1.34"', "")])
+def test_diff_ci_protects_names_ending_in_digits(tmp_path, capsys, old, new):
+    manifest = tmp_path / "pyproject.toml"
+    template = (
+        '[project]\nname="d"\nversion="0"\ndependencies=[{}]\n'
+        '[tool.isora]\nprotected=["boto3"]\n'
+        "[tool.isora.ci]\nfail-on-protected-change=true\n"
+    )
+    manifest.write_text(template.format(old), encoding="utf-8")
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "add", "pyproject.toml"], cwd=tmp_path, check=True)
+    subprocess.run(
+        [
+            "git",
+            "-c",
+            "user.name=Test",
+            "-c",
+            "user.email=test@example.org",
+            "commit",
+            "-qm",
+            "initial",
+        ],
+        cwd=tmp_path,
+        check=True,
+    )
+    manifest.write_text(template.format(new), encoding="utf-8")
+    code, out, _ = run(capsys, "diff", "HEAD", "--project", str(tmp_path), "--ci", "--json")
+    assert json.loads(out)["changed"]
+    assert code == cli_main.EXIT_FINDINGS

@@ -342,13 +342,15 @@ class EnvironmentManager:
 
     def remove(self, fingerprint: str) -> bool:
         """Delete one environment; returns whether it existed."""
-        d = self._dir(fingerprint) if re.fullmatch(r"[0-9a-f]{16,64}", fingerprint) else None
+        d = self._dir(fingerprint) if re.fullmatch(r"[0-9a-f]{24,64}", fingerprint) else None
         if d is None:
             env = self.get(fingerprint)
             d = env.path if env else None
-        if d is None or not d.exists():
+        if d is None or not self.root.is_dir():
             return False
         with FileLock(self.root / f".{d.name}.lock"):
+            if not d.exists():
+                return False
             shutil.rmtree(d, ignore_errors=False)
         return True
 

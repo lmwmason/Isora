@@ -112,13 +112,15 @@ def run_matrix(
     """Execute ``plan`` and return a report of schema ``isora.matrix/1``.
 
     Raises:
-        IsoraError: More cells than ``max_envs`` (a guard against accidental explosions).
+        IsoraError: More cells than ``max_envs``, or a memory limit with parallel jobs.
     """
     if len(plan.cells) > max_envs:
         raise IsoraError(
             f"matrix has {len(plan.cells)} runnable cells (> --max-envs {max_envs}); "
             "choose a reduction strategy or raise the limit explicitly"
         )
+    if memory_mb is not None and jobs > 1:
+        raise IsoraError("--memory-mb requires --jobs 1")
     project_digest = tree_digest(project_root) if use_cache else ""
     results_dir = cache_dir() / "matrix-results"
     started = time.perf_counter()
@@ -170,7 +172,10 @@ def run_matrix(
                     list(imports),
                     list(test_command or []),
                     list(extra_requirements),
+                    authorize_install,
                     authorize_tests,
+                    timeout,
+                    memory_mb,
                 ],
                 sort_keys=True,
             ).encode()
@@ -214,7 +219,14 @@ def run_matrix(
             status = rec.evidence
         detail = env.to_dict()
         result = CellResult(cell, status, rec.evidence, detail, time.perf_counter() - t0)
-        if use_cache and status in ("installed", "import-verified", "test-verified", "failed"):
+        timed_out = (
+            env.tests == "timeout" or "timeout" in env.details.get("import_errors", {}).values()
+        )
+        if (
+            use_cache
+            and not timed_out
+            and status in ("installed", "import-verified", "test-verified", "failed")
+        ):
             try:
                 results_dir.mkdir(parents=True, exist_ok=True)
                 cache_file.write_text(
@@ -225,8 +237,11 @@ def run_matrix(
                 pass
         return result
 
-    with ThreadPoolExecutor(max_workers=max(1, jobs)) as pool:
-        results = list(pool.map(one, plan.cells))
+    if jobs <= 1:
+        results = [one(cell) for cell in plan.cells]
+    else:
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            results = list(pool.map(one, plan.cells))
     counts: dict[str, int] = {}
     for r in results:
         counts[r.status] = counts.get(r.status, 0) + 1

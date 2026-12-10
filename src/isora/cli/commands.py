@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from ..exceptions import IsoraError
-from ..metadata import normalize_name
+from ..metadata import normalize_name, parse_requirement
 from .main import EXIT_ENVIRONMENT, EXIT_FINDINGS, EXIT_OK, EXIT_UNRESOLVABLE
 
 if TYPE_CHECKING:
@@ -176,7 +176,7 @@ def diff(args: argparse.Namespace, out: Out) -> int:
     protected = {normalize_name(p) for p in proj.config.protected}
     touched = {c.name for c in d.pin_changes} | {p for p, _, _ in d.constraints_changed}
     for r in (*d.requirements_added, *d.requirements_removed):
-        touched.add(normalize_name(r.split("[")[0].rstrip("<>=!~ ,0123456789.*")))
+        touched.add(normalize_name(parse_requirement(r).name))
     failing = (ci.fail_on_new_conflicts and bool(d.new_conflicts)) or (
         ci.fail_on_protected_change and bool(protected & touched)
     )
