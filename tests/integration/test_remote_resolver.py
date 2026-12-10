@@ -2,6 +2,7 @@
 
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -32,8 +33,8 @@ def test_failing_program_falls_back_to_pip(tmp_path, monkeypatch):
 
 @pytest.fixture(scope="session")
 def program():
-    if shutil.which("cargo") is None:
-        pytest.skip("cargo is not installed")
+    if sys.platform != "linux" or shutil.which("cargo") is None:
+        pytest.skip("needs Linux and cargo")
     crate = Path(__file__).parents[2] / "benchmarks/competitive/native_remote"
     subprocess.run(["cargo", "build", "--release", "--locked"], cwd=crate, check=True)
     return crate / "target/release/isora-remote-resolve"

@@ -349,12 +349,13 @@ def test_verify_installs_selected_artifact_and_keys_cache_by_hash(tmp_path, monk
 def wheelscan():
     import shutil
     import subprocess
+    import sys
     from pathlib import Path
 
-    if shutil.which("cargo") is None:
-        pytest.skip("cargo is not installed")
+    if sys.platform != "linux" or shutil.which("cargo") is None:
+        pytest.skip("needs Linux and cargo")
     crate = Path(__file__).parents[2] / "benchmarks/competitive/native_wheelscan"
-    subprocess.run(["cargo", "build", "--release", "--locked", "--offline"], cwd=crate, check=True)
+    subprocess.run(["cargo", "build", "--release", "--locked"], cwd=crate, check=True)
     return crate / "target/release/isora-wheelscan"
 
 
