@@ -13,3 +13,30 @@ jobs:
       - run: python -m pip install -e . pytest hypothesis jsonschema numpy build tomli
       - run: pytest tests/integration/test_verify.py::test_repair_plan_staged_evidence tests/integration/test_cli_runtime.py -x --tb=long -q -p no:cacheprovider
         continue-on-error: true
+      - name: probe
+        shell: python
+        run: |
+          import tempfile, pathlib, sys
+          sys.path.insert(0, ".")
+          from tests.fixtures.wheels import build_wheel
+          from isora import Project
+          from isora.resolver import PipResolver, IndexConfig
+          td = pathlib.Path(tempfile.mkdtemp())
+          w = td / "wheels"
+          for v in ("1.0", "2.0"):
+              build_wheel(w, "base-lib", v)
+          build_wheel(w, "old-app", "1.0", ["base-lib<2"])
+          build_wheel(w, "old-app", "2.0", ["base-lib>=2"])
+          build_wheel(w, "new-app", "1.0", ["base-lib>=2"])
+          print("find_links:", w)
+          idx = IndexConfig(find_links=(str(w),), no_index=True)
+          r = PipResolver(idx)
+          for reqs in (["old-app<2"], ["new-app"], ["old-app<2", "new-app"]):
+              try:
+                  print(reqs, "->", r.resolve(reqs).pins())
+              except Exception as e:
+                  print(reqs, "->", type(e).__name__, str(e)[:300], "|", getattr(e, "details", "")[:400])
+          try:
+              print("versions:", r.versions("base-lib"))
+          except Exception as e:
+              print("versions err", type(e).__name__, str(e)[:200])
