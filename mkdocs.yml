@@ -24,6 +24,8 @@ nav:
   - Troubleshooting:
       - Overview: troubleshooting/README.md
       - ResolutionImpossible: troubleshooting/resolution-impossible.md
+      - uv No solution found: troubleshooting/uv-no-solution-found.md
+      - langchain and pydantic<2: troubleshooting/langchain-pydantic-conflict.md
       - Finding the cause of a conflict: troubleshooting/dependency-conflicts.md
       - NumPy 1.x and 2.x: troubleshooting/numpy-version-conflicts.md
       - Transitive dependencies: troubleshooting/transitive-dependencies.md
