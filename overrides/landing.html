@@ -25,7 +25,8 @@
       --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Source Serif 4",Georgia,serif;
       --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace; }
     * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
+    html { scroll-behavior:smooth; scrollbar-width:none; }
+    html::-webkit-scrollbar { display:none; }
     body { margin:0; background:var(--paper); color:var(--ink); font:400 1.0625rem/1.65 var(--body); }
     a { color:inherit; text-decoration-color:var(--resolved); text-underline-offset:.18em; }
     a:hover { color:var(--resolved); }
