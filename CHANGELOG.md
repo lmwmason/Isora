@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4 (2026-12-11)
+
+- Package metadata: the `Documentation` project URL now points to the getting-started page.
+
 ## 0.1.3 (2026-12-11)
 
 - Package metadata: the `Homepage` project URL now points to the documentation site (https://lmwmason.github.io/Isora/).
