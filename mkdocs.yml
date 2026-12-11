@@ -1,0 +1,16 @@
+site_name: Isora
+site_description: Explain Python dependency conflicts, plan minimal-change repairs and partition incompatible requirements.
+site_url: https://lmwmason.github.io/Isora/
+repo_url: https://github.com/lmwmason/Isora
+theme:
+  name: material
+nav:
+  - Home: index.md
+  - CLI reference: cli.md
+  - Coding agents: agents.md
+  - Use cases: use-cases.md
+  - Architecture: architecture.md
+  - Benchmarks: benchmarks.md
+  - Competitive analysis: competitive-analysis.md
+  - Development status: development-status.md
+  - Security review: security-review.md
