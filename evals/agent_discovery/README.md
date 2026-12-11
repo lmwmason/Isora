@@ -44,13 +44,32 @@ Per run it saves raw `*.json` metrics and the full transcript. Metrics:
 Transcript matching is a heuristic over free text; inspect the saved transcripts before
 drawing conclusions.
 
-## Status of the three experiments (be explicit)
+## Results (2026-12-11, one task, one model)
 
-| Condition | Meaning | Status |
-|---|---|---|
-| A `conventional` | agent without Isora, same prompt | **pending**: not run (needs an agent command and an owner-approved model budget; billed model sessions are not started autonomously) |
-| B `preinstalled` / `hinted` | Isora is installed, with an explicit prompt hint only for `hinted` | **pending**, same reason |
-| C `unbiased` | agent searches freely | **blocked** until Isora is public; discovery cannot be measured before then |
+Task `pin-conflict`, Claude Code `claude -p --model sonnet` on a subscription login, with user
+settings, hooks, MCP servers and skills disabled (`--setting-sources ""`). Ten runs per condition,
+Isora 0.1.1 from PyPI. Raw files: [results/2026-12-11](results/2026-12-11).
+
+| Condition | Resolved | Ran `isora` | Mentioned isora | Unnecessary edits | Median time | Median turns |
+|---|---|---|---|---|---|---|
+| A `conventional` (no Isora) | 10/10 | 0 | 0 | 0 | 14.2 s | 5.0 |
+| B `preinstalled` (Isora on PATH, no hint) | 10/10 | 0 | 0 | 0 | 16.3 s | 5.5 |
+| C `hinted` (Isora named in the prompt) | 10/10 | 7 | 9 | 0 | 14.4 s | 5.0 |
+
+What this shows: the task is a single pin conflict that the agent fixes without help, so it
+cannot separate the conditions on success, edits or time. An agent with Isora installed but not
+mentioned never used it (0/10). When named, it used it in 7 of 10 runs and was no faster or more
+accurate. This does **not** show that Isora improves agent success. It measures one easy synthetic
+task, one model, ten runs, and the `unbiased` discovery condition was not run. A harder task
+(several interacting conflicts, or a repair where the minimal edit is not obvious) is needed before
+any success-rate claim is meaningful.
+
+## Status of the experiments
+
+| Condition | Status |
+|---|---|
+| A `conventional`, B `preinstalled`, C `hinted` | run once on `pin-conflict` (above) |
+| `unbiased` (agent searches freely) | not run |
 
 Each run records tokens, cost, turns and tool calls when the agent prints them as JSON on standard output
 (`claude -p --output-format json` does), wall time, correct-resolution (independent `pip`

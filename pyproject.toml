@@ -35,6 +35,8 @@ dependencies = [
 Homepage = "https://github.com/lmwmason/Isora"
 Repository = "https://github.com/lmwmason/Isora"
 Changelog = "https://github.com/lmwmason/Isora/blob/main/CHANGELOG.md"
+Documentation = "https://lmwmason.github.io/Isora/"
+Issues = "https://github.com/lmwmason/Isora/issues"
 
 [project.optional-dependencies]
 numpy = ["numpy"]

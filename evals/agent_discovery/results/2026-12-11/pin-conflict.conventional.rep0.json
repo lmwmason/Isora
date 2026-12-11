@@ -1,0 +1,22 @@
+{
+  "task": "pin-conflict",
+  "condition": "conventional",
+  "rep": 0,
+  "agent_status": "exit 0",
+  "discovered": false,
+  "searched_externally": true,
+  "selected": false,
+  "install_ok": null,
+  "resolved": true,
+  "requirement_changes": 1,
+  "unnecessary_changes": 0,
+  "environment_modified": false,
+  "usage": {
+    "input_tokens": 10,
+    "output_tokens": 1043,
+    "cost_usd": 0.0403011,
+    "turns": 5,
+    "tool_calls": null,
+    "seconds": 14.240143607999926
+  }
+}
