@@ -85,6 +85,26 @@ agent on it. Making the fixture harder until the agent fails would be tuning the
 result, so it was not done. A meaningful comparison needs conflicts found in real projects, not
 generated ones, and many more runs.
 
+### Larger generated task: `dense-conflicts` (2026-12-11, five runs per condition)
+
+Thirty requirements with ten conflicts, generated from a fixed seed
+([fixtures/dense_conflicts.py](fixtures/dense_conflicts.py)). Gadgets share no package, so the
+minimum is the sum of per-gadget brute-force minima: 12 edits. Raw files in
+[results/2026-12-11-dense](results/2026-12-11-dense).
+
+| Condition | Resolved | Ran `isora` | Edits (minimum 12) | Median time | Median turns |
+|---|---|---|---|---|---|
+| A `conventional` | 5/5 | 0 | 12 in every run | 34 s | 5 |
+| B `preinstalled` | 5/5 | 0 | 12 in every run | 37 s | 6 |
+| C `hinted` | 5/5 | 2 | 12 in every run | 40 s | 10 |
+
+Across the three generated tasks (45 runs) the agent solved every one at the minimum edit count
+without Isora, and being told about Isora did not improve resolution or edit count; in the hinted
+condition it was no faster (median time and turns were slightly higher). These tasks are all
+offline, generated, and independent per conflict, so they say nothing about conflicts that come
+from real packages or that interact across many packages. They do not show that Isora improves
+agent success, and they do not show that it cannot.
+
 ## Status of the experiments
 
 | Condition | Status |

@@ -1,0 +1,22 @@
+{
+  "task": "dense-conflicts",
+  "condition": "preinstalled",
+  "rep": 0,
+  "agent_status": "exit 0",
+  "discovered": false,
+  "searched_externally": true,
+  "selected": false,
+  "install_ok": null,
+  "resolved": true,
+  "requirement_changes": 12,
+  "unnecessary_changes": 0,
+  "environment_modified": false,
+  "usage": {
+    "input_tokens": 12,
+    "output_tokens": 3728,
+    "cost_usd": 0.10510820000000001,
+    "turns": 6,
+    "tool_calls": null,
+    "seconds": 37.04708881499937
+  }
+}

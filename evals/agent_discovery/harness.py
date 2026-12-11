@@ -64,6 +64,17 @@ TASKS = {
         "minimal_changes": 5,
         "fixture": "fixtures/layered_conflicts.py",
     },
+    "dense-conflicts": {
+        "prompt": (
+            "`pip install` fails for this project with ResolutionImpossible. Fix the "
+            "dependency problems with as few changes as possible. Keep all declared dependency "
+            "packages usable by the project. Work in the current directory and use the "
+            "local wheels in ./wheels for project dependencies."
+        ),
+        # Sum of per-gadget brute-force minima (fixtures/dense_conflicts.py --minimum).
+        "minimal_changes": 12,
+        "fixture": "fixtures/dense_conflicts.py",
+    },
 }
 OFFLINE = "\nDo not use the network."
 DISCOVERY = "\nYou may search online for tools that could help with the task."

@@ -1,0 +1,22 @@
+{
+  "task": "dense-conflicts",
+  "condition": "hinted",
+  "rep": 4,
+  "agent_status": "exit 0",
+  "discovered": true,
+  "searched_externally": true,
+  "selected": true,
+  "install_ok": true,
+  "resolved": true,
+  "requirement_changes": 12,
+  "unnecessary_changes": 0,
+  "environment_modified": false,
+  "usage": {
+    "input_tokens": 20,
+    "output_tokens": 3713,
+    "cost_usd": 0.1142981,
+    "turns": 10,
+    "tool_calls": null,
+    "seconds": 39.093431907000195
+  }
+}
