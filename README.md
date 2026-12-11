@@ -2,11 +2,12 @@
 
 [![PyPI](https://img.shields.io/pypi/v/isora?include_prereleases&cacheSeconds=3600)](https://pypi.org/project/isora/) [![Python](https://img.shields.io/pypi/pyversions/isora?cacheSeconds=3600)](https://pypi.org/project/isora/) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/lmwmason/Isora/blob/main/LICENSE)
 
-### Faster than uv on every PyPI resolution we measured, and it fixes the conflict too.
+### When pip or uv says "no solution", Isora finds the smallest change that makes one, and re-checks it.
 
-uv and pip report a conflict and stop. Isora also finds the smallest change that resolves it and
-re-checks the result. The speed claim covers eleven live-PyPI root sets, cold and warm cache,
-with the optional native resolver and identical pins ([evidence](#benchmarks)).
+uv and pip report a conflict and stop. Isora explains the conflict, ranks minimal repairs that the
+resolver accepts, verifies a chosen one in a separate environment, and can split requirements that
+cannot share an environment. Its optional native resolver was also faster than uv on every PyPI
+resolution we measured: eleven root sets, cold and warm cache, identical pins ([evidence](#benchmarks)).
 
 **Dependency resolution that does not stop at the error.** Isora explains why Python requirements
 conflict, plans the smallest validated repair, verifies it in a separate environment, and, when no
