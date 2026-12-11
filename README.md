@@ -14,7 +14,7 @@ conflict, plans the smallest validated repair, verifies it in a separate environ
 single environment can satisfy everything, partitions the requirements into the fewest consistent
 environments and lets you run them side by side.
 
-> Status: release `0.1.1` (0.x: the API may still change). Everything marked
+> Status: release `0.1.2` (0.x: the API may still change). Everything marked
 > *implemented* is covered by tests here. What was and was not measured is in
 > [docs/benchmarks.md](https://github.com/lmwmason/Isora/blob/main/docs/benchmarks.md); read its "Status of the ten required suites" first.
 

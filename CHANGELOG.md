@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 (2026-12-11)
+
+- Package metadata: `Documentation` (https://lmwmason.github.io/Isora/) and `Issues` project URLs.
+- Documentation site: guides, reference, concepts and reproduced troubleshooting pages.
+
 ## 0.1.1 (2026-12-11)
 
 - `resolve_forks`, `marker_environment` and `WheelhouseResolver(environment=...)`: resolve for
