@@ -32,7 +32,7 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/lmwmason/Isora"
+Homepage = "https://lmwmason.github.io/Isora/"
 Repository = "https://github.com/lmwmason/Isora"
 Changelog = "https://github.com/lmwmason/Isora/blob/main/CHANGELOG.md"
 Documentation = "https://lmwmason.github.io/Isora/"

@@ -6,12 +6,16 @@ repo_name: lmwmason/Isora
 edit_uri: edit/main/docs/
 theme:
   name: material
+  logo: assets/logo.svg
+  favicon: assets/favicon.svg
   custom_dir: overrides
   features:
     - navigation.sections
     - navigation.top
     - content.code.copy
     - search.highlight
+extra_css:
+  - stylesheets/docs-theme.css
 nav:
   - Home: index.md
   - Getting started: getting-started.md

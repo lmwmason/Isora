@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isora: fix Python dependency conflicts</title>
+  <meta name="description" content="{{ page.meta.description }}">
+  <link rel="canonical" href="{{ config.site_url }}">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="google-site-verification" content="odlziQx3lisp35uORaQjOPcr4QS7G7C1U43SmBZ-PBw" />
+  <meta property="og:site_name" content="Isora">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Isora: fix Python dependency conflicts">
+  <meta property="og:description" content="{{ page.meta.description }}">
+  <meta property="og:url" content="{{ config.site_url }}">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Isora","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows","description":"Explain Python dependency conflicts, plan minimal-change repairs and partition incompatible requirements.","url":"https://lmwmason.github.io/Isora/","downloadUrl":"https://pypi.org/project/isora/","codeRepository":"https://github.com/lmwmason/Isora","license":"https://github.com/lmwmason/Isora/blob/main/LICENSE"}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  <style>
+    :root { --night:#0a101c; --panel:#101b2e; --panel2:#152339; --edge:#22344f; --txt:#e8eef6; --mute:#8fa1ba;
+      --ice:#f2f5f7; --paper:#fbfcfd; --ink:#101b2b; --slate:#55627a; --line:#d5dce4; --conflict:#b8321f; --coral:#ff7a66; --resolved:#0e8577; --mint:#2fd6c0;
+      --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Source Serif 4",Georgia,serif;
+      --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:400 1.0625rem/1.65 var(--body); }
+    a { color:inherit; text-decoration-color:var(--resolved); text-underline-offset:.18em; }
+    a:hover { color:var(--resolved); }
+    code, pre { font-family:var(--mono); font-size:.88em; }
+    :not(pre) > code { background:#e3e9ee; padding:.1em .35em; border-radius:3px; }
+    h1, h2, h3 { font-family:var(--display); letter-spacing:-.025em; margin:0; line-height:1.08; text-wrap:balance; }
+    :focus-visible { outline:3px solid var(--mint); outline-offset:2px; }
+    .wrap { max-width:72rem; margin:0 auto; padding:0 1.5rem; }
+    .btn { display:inline-block; font:600 1rem var(--display); padding:.8rem 1.35rem; border-radius:6px; text-decoration:none; transition:background-color .15s, color .15s, transform .12s, border-color .15s; }
+    .btn:active { transform:scale(.97); }
+    .btn.go { background:var(--mint); color:#04211d; }
+    .btn.go:hover { background:#fff; color:#04211d; }
+    .btn.ghost { border:1px solid var(--edge); color:var(--txt); }
+    .btn.ghost:hover { border-color:var(--mint); color:var(--mint); }
+
+    /* top bar + hero (dark) */
+    .night { background:var(--night); color:var(--txt); position:relative; overflow:hidden; }
+    .night::before { content:""; position:absolute; inset:0; background:
+      radial-gradient(60rem 28rem at 78% -6rem, rgba(47,214,192,.20), transparent 60%),
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0/44px 44px,
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0/44px 44px;
+      mask-image:linear-gradient(#000 55%, transparent); pointer-events:none; }
+    .night > * { position:relative; }
+    .top .wrap { display:flex; align-items:center; gap:1.6rem; height:4rem; }
+    .brand { display:flex; align-items:center; gap:.6rem; font:700 1.2rem var(--display); text-decoration:none; color:#fff; margin-right:auto; }
+    .brand img { width:1.8rem; height:1.8rem; }
+    .top nav { display:flex; align-items:center; gap:1.5rem; font:500 .95rem var(--display); }
+    .top nav a { color:#c4d0e0; text-decoration:none; }
+    .top nav a:hover { color:var(--mint); }
+    .top nav .btn { padding:.45rem .9rem; font-size:.9rem; color:#04211d; }
+    .top nav .btn:hover { color:#04211d; }
+    .hero { padding:4.2rem 0 5rem; }
+    .hero h1 { font-size:clamp(2.6rem,7vw,5.2rem); font-weight:700; max-width:15ch; color:#fff; }
+    .hero .lede { font-size:1.28rem; color:#b3c2d6; margin:1.6rem 0 2rem; max-width:40rem; }
+    .hero .lede code { background:rgba(255,255,255,.1); color:#fff; }
+    .actions { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; }
+    .install { display:inline-flex; border:1px solid var(--edge); border-radius:6px; overflow:hidden; background:#0d1626; }
+    .install code { padding:.8rem 1.1rem; font-size:1rem; color:#fff; background:none; }
+    .install button { border:0; border-left:1px solid var(--edge); background:var(--panel2); color:#cfe0f3; padding:0 1.1rem; font:600 .85rem var(--display); cursor:pointer; }
+    .install button:hover { background:var(--mint); color:#04211d; }
+    .trust { margin:1.4rem 0 0; font-size:.95rem; color:var(--mute); max-width:42rem; }
+    .trust a { color:#cfe0f3; }
+
+    .herogrid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:2rem; align-items:center; }
+    .hero h1 { font-size:clamp(2.4rem,5.4vw,4.4rem); }
+    .viz svg { width:100%; height:auto; display:block; overflow:visible; }
+    .v-edge path { fill:none; stroke:#3b5273; stroke-width:2; stroke-dasharray:5 6; animation:flow 1.6s linear infinite; }
+    .v-edge.hot path { stroke:var(--coral); stroke-width:3; }
+    @keyframes flow { to { stroke-dashoffset:-22; } }
+    .v-node rect { fill:#13213a; stroke:#3b5273; stroke-width:1.5; }
+    .v-node text, .core text { font:600 14px var(--mono); fill:#e8eef6; text-anchor:middle; }
+    .coreb { fill:#2a1517; stroke:var(--coral); stroke-width:2.5; animation:pulse 1.8s ease-in-out infinite; }
+    .core .ct { font:700 16px var(--display); }
+    .core .cs { font-size:12px; }
+    .core .bad { fill:var(--coral); } .core .good { fill:var(--mint); opacity:0; }
+    .halo.g { opacity:0; } .halo.r { animation:pulse 1.8s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity:.55; } }
+    .viz.ok .coreb { stroke:var(--mint); fill:#0f2a2a; animation:none; }
+    .viz.ok .bad, .viz.ok .halo.r { opacity:0; animation:none; } .viz.ok .good, .viz.ok .halo.g { opacity:1; }
+    .viz.ok .v-edge.hot path { stroke:var(--mint); }
+    .viz .halo, .viz .core text, .viz .coreb { transition:opacity .6s, fill .6s, stroke .6s; }
+    .marq { border-top:1px solid var(--edge); border-bottom:1px solid var(--edge); background:rgba(255,255,255,.02); overflow:hidden; white-space:nowrap; padding:1rem 0; }
+    .marq .tr { display:inline-block; animation:slide 40s linear infinite; }
+    .marq span { display:inline-block; margin:0 1.4rem; font:600 1rem var(--mono); color:#7e92ad; }
+    .marq span::before { content:"✓ "; color:var(--mint); }
+    .marq b { font:600 .85rem var(--display); color:#c4d0e0; margin-right:1rem; }
+    @keyframes slide { to { transform:translateX(-50%); } }
+    .stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2rem; margin-top:3.4rem; }
+    .stat { border:1px solid var(--edge); border-radius:14px; padding:1.6rem 1.6rem 1.4rem; background:linear-gradient(160deg,rgba(47,214,192,.10),rgba(255,255,255,.02)); }
+    .stat .n { font:700 clamp(2.6rem,5vw,4rem)/1 var(--display); letter-spacing:-.04em; color:var(--mint); margin:0; }
+    .stat code { background:rgba(255,255,255,.12); color:#fff; }
+    .stat p { margin:.6rem 0 0; color:#b3c2d6; font-size:1rem; }
+    .bento { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:1.2rem; }
+    .tile { border-radius:16px; padding:1.6rem; background:#fff; border:1px solid var(--line); display:flex; flex-direction:column; gap:.5rem; overflow:hidden; }
+    .tile h3 { font-size:1.45rem; margin:0; } .tile p { margin:0; font-size:1rem; }
+    .tile.a { grid-column:span 3; background:var(--ink); color:#e8eef6; border-color:var(--ink); } .tile.a p { color:#b3c2d6; } .tile.a a { color:#fff; }
+    .tile.b { grid-column:span 3; background:linear-gradient(150deg,#d8f5ef,#eefaf7); }
+    .tile.c, .tile.d, .tile.e { grid-column:span 2; }
+    .tile.d { background:linear-gradient(150deg,#ffe6e0,#fff4f1); }
+    .tile.e { background:#eaf0f7; }
+    .tile.c { background:#f1ecfb; }
+    .tile .art { height:7rem; margin:-.2rem -.4rem .6rem; }
+    .tile .art svg { width:100%; height:100%; }
+    .term { margin-top:3.2rem; background:var(--panel); border:1px solid var(--edge); border-radius:12px; box-shadow:0 30px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(47,214,192,.08); overflow:hidden; }
+    .term .chrome { display:flex; align-items:center; gap:.5rem; padding:.7rem 1rem; background:var(--panel2); border-bottom:1px solid var(--edge); }
+    .term .chrome i { width:.7rem; height:.7rem; border-radius:50%; background:#ff6b5a; }
+    .term .chrome i:nth-child(2) { background:#f5c451; } .term .chrome i:nth-child(3) { background:#5fd08a; }
+    .term .chrome span { margin-left:.6rem; font:500 .8rem var(--mono); color:var(--mute); }
+    .term .chrome button { margin-left:auto; border:1px solid var(--edge); background:none; color:var(--mute); border-radius:4px; font:600 .75rem var(--display); padding:.2rem .6rem; cursor:pointer; }
+    .term .chrome button:hover { color:var(--mint); border-color:var(--mint); }
+    .term pre { margin:0; padding:1.3rem 1.4rem 1.5rem; min-height:23rem; color:#d8e3f0; font-size:.86rem; line-height:1.6; overflow-x:auto; background:none; }
+    .term pre::before { display:none; }
+    .term .p { color:var(--mint); } .term .dim { color:#6f8299; } .term .bad { color:var(--coral); } .term .ok { color:var(--mint); } .term .hl { color:#fff; }
+    .term .caret { display:inline-block; width:.55em; height:1.05em; background:var(--mint); vertical-align:-.15em; animation:blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity:0; } }
+
+    /* light sections */
+    section.s { padding:5.5rem 0; }
+    section.s.ice { background:var(--ice); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .kicker { max-width:44rem; margin-bottom:2.6rem; }
+    .kicker h2 { font-size:clamp(1.9rem,4.4vw,3rem); font-weight:700; }
+    .kicker p { font-size:1.15rem; color:var(--slate); margin:1rem 0 0; }
+
+    .axis { margin:0; background:#fff; border:2px solid var(--ink); border-radius:12px; padding:1.8rem 2rem 1.6rem; box-shadow:10px 10px 0 var(--ink); }
+    .axis .title { font:700 1.1rem var(--display); margin:0 0 1.2rem; }
+    .scale { position:relative; height:2rem; }
+    .scale .line { position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--ink); }
+    .tick { position:absolute; left:var(--x); bottom:.5rem; transform:translateX(-50%); font:600 .9rem var(--mono); }
+    .tick::after { content:""; position:absolute; left:50%; top:1.4rem; width:2px; height:.5rem; background:var(--ink); transform:translateX(-50%); }
+    .row { margin-top:1.1rem; }
+    .row .label { font-size:1rem; line-height:1.35; margin-bottom:.35rem; }
+    .track { position:relative; height:2rem; }
+    .bar-r { position:absolute; top:0; bottom:0; left:var(--from); width:calc(var(--to) - var(--from)); background:var(--ink); border-radius:3px;
+      transition:left .8s cubic-bezier(.3,.7,.2,1), width .8s cubic-bezier(.3,.7,.2,1); }
+    .bar-r.b { background:var(--slate); }
+    .shared .label { color:var(--slate); }
+    .none { position:absolute; inset:0; display:flex; align-items:center; padding-left:.8rem; border:2px dashed var(--conflict); border-radius:3px; color:var(--conflict); font:700 .95rem var(--display); }
+    .hit { position:absolute; top:0; bottom:0; left:50%; width:50%; background:var(--resolved); color:#fff; border-radius:3px; display:flex; align-items:center; justify-content:center; font:700 .95rem var(--mono); opacity:0; }
+    .axis[data-state="fixed"] .hit { opacity:1; transition:opacity .4s .6s; }
+    .axis[data-state="fixed"] .none { opacity:0; }
+    .axis figcaption { margin-top:1.5rem; display:flex; gap:1rem; align-items:center; flex-wrap:wrap; }
+    .verdict { margin:0; font:700 1.25rem var(--display); color:var(--conflict); flex:1 1 14rem; }
+    .axis[data-state="fixed"] .verdict { color:var(--resolved); }
+    .toggle { font:600 1rem var(--display); padding:.7rem 1.2rem; border:2px solid var(--ink); background:var(--ink); color:#fff; border-radius:6px; cursor:pointer; transition:background-color .15s, transform .12s; }
+    .toggle:hover { background:var(--resolved); border-color:var(--resolved); }
+    .toggle:active { transform:scale(.97); }
+    .change { margin:1rem 0 0; font-size:.95rem; color:var(--slate); }
+    .split { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:3.5rem; align-items:center; }
+
+    .graphs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem; }
+    .graphs figure { margin:0; }
+    .graphs svg { width:100%; height:auto; display:block; background:#fff; border:1px solid var(--line); border-radius:10px; }
+    .graphs figcaption { margin-top:.8rem; font-size:1rem; color:var(--slate); }
+    .g-node { fill:#fff; stroke:var(--ink); stroke-width:1.5; } .g-root { fill:var(--ink); }
+    .g-bad { fill:#fff; stroke:var(--conflict); stroke-width:2.5; }
+    .g-text { font:600 12.5px var(--mono); fill:var(--ink); } .g-text.w { fill:#fff; } .g-text.r { fill:var(--conflict); }
+    .g-edge { stroke:var(--ink); stroke-width:1.5; fill:none; } .g-edge.r { stroke:var(--conflict); stroke-width:2; }
+    .g-env { fill:rgba(14,133,119,.06); stroke:var(--resolved); stroke-width:2; stroke-dasharray:6 5; }
+    .g-lab { font:700 13px var(--display); fill:var(--resolved); } .g-ok { fill:#fff; stroke:var(--resolved); stroke-width:1.5; }
+
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.8rem 2.4rem; }
+    .grid > div { border-top:2px solid var(--ink); padding-top:1.1rem; }
+    .grid h3 { font-size:1.3rem; margin:.8rem 0 .4rem; }
+    .grid p { margin:0; font-size:1rem; }
+    .ico { width:3rem; height:3rem; }
+    .ico * { fill:none; stroke:var(--ink); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; } .ico .acc { stroke:var(--resolved); }
+
+    .speed { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:3rem; align-items:start; }
+    .speed .big { font:700 clamp(3.4rem,8vw,6rem)/1 var(--display); letter-spacing:-.04em; color:var(--resolved); margin:0; }
+    .speed .bigcap { font-size:1.1rem; margin:.6rem 0 1.2rem; max-width:24rem; }
+    .speed p { max-width:30rem; }
+    .bars { margin:0; background:#fff; border:1px solid var(--line); border-radius:10px; padding:1.3rem 1.4rem 1.1rem; }
+    .bars .legend { display:flex; gap:1.1rem; align-items:center; margin:0 0 .9rem; font:600 .85rem var(--display); }
+    .bars .legend i { display:inline-block; width:.8rem; height:.8rem; border-radius:2px; margin-right:.4rem; vertical-align:-1px; }
+    .bars .legend .unit { margin-left:auto; color:var(--slate); font-weight:500; }
+    .bars i.uv { background:var(--slate); } .bars i.is { background:var(--resolved); }
+    .brow { display:grid; grid-template-columns:10.5rem 1fr; column-gap:.8rem; align-items:center; margin:.55rem 0; }
+    .brow .bl { grid-row:1 / span 2; font:600 .78rem var(--mono); text-align:right; }
+    .bb { display:flex; align-items:center; gap:.45rem; height:.7rem; } .bb i { display:block; height:.55rem; border-radius:1px; }
+    .bb b { font:600 .68rem var(--mono); color:var(--slate); }
+    .bars figcaption { margin-top:1rem; font-size:.85rem; color:var(--slate); }
+
+    .limits { margin:0; padding:0; list-style:none; display:grid; gap:1rem; max-width:46rem; }
+    .limits li { padding-left:1.1rem; border-left:3px solid var(--conflict); }
+
+    .final { text-align:left; padding:6rem 0; }
+    .final h2 { font-size:clamp(2.2rem,5.5vw,4rem); color:#fff; max-width:16ch; }
+    .final .actions { margin-top:2rem; }
+    footer { background:var(--night); color:var(--mute); padding:2rem 0 3rem; font-size:.9rem; border-top:1px solid var(--edge); }
+    footer .wrap { display:flex; flex-wrap:wrap; gap:.6rem 1.6rem; } footer a { color:#b3c2d6; }
+
+    @media (max-width:56rem) {
+      .split, .graphs, .grid, .speed, .herogrid, .stats { grid-template-columns:1fr; }
+      .bento { grid-template-columns:1fr; } .tile.a,.tile.b,.tile.c,.tile.d,.tile.e { grid-column:auto; }
+      .viz { max-width:22rem; }
+      .hero { padding-top:2.6rem; }
+      .top nav .hide-sm { display:none; }
+      .axis { box-shadow:6px 6px 0 var(--ink); padding:1.2rem; }
+      .term pre { min-height:26rem; font-size:.74rem; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .bar-r, .hit { transition:none !important; } .term .caret { animation:none; } }
+    .instant .bar-r, .instant .hit { transition:none !important; }
+  </style>
+</head>
+<body>
+  <div class="night">
+    <div class="top"><div class="wrap">
+      <a class="brand" href="./"><img src="assets/logo.svg" alt="">Isora</a>
+      <nav aria-label="Main">
+        <a href="getting-started/">Docs</a>
+        <a class="hide-sm" href="troubleshooting/">Troubleshooting</a>
+        <a class="hide-sm" href="https://pypi.org/project/isora/">PyPI</a>
+        <a href="https://github.com/lmwmason/Isora">GitHub</a>
+        <a class="btn go" href="getting-started/">Get started</a>
+      </nav>
+    </div></div>
+
+    <header class="hero"><div class="wrap"><div class="herogrid"><div class="copy">
+      <h1>Your Python install failed. Find out why.</h1>
+      <p class="lede">Isora reads your <code>pyproject.toml</code> or <code>requirements.txt</code>, names the two requirements that disagree, and lists the smallest edits the resolver accepts. It changes nothing until you say so.</p>
+      <div class="actions">
+        <div class="install"><code>pip install isora</code><button type="button" data-copy="pip install isora" aria-label="Copy the install command">Copy</button></div>
+        <a class="btn go" href="getting-started/">Try the two-minute demo</a>
+        <a class="btn ghost" href="guides/fix-a-conflict/">Fix your own project</a>
+      </div>
+      <p class="trust">Open source under the MIT license. The resolver is checked against pip and uv on generated test cases; <a href="#limits">the limits are listed below</a>.</p>
+      </div>
+      <div class="viz" aria-hidden="true">
+        <svg viewBox="0 0 490 420">
+          <defs>
+            <radialGradient id="glowr"><stop offset="0" stop-color="#ff7a66" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a66" stop-opacity="0"/></radialGradient>
+            <radialGradient id="glowg"><stop offset="0" stop-color="#2fd6c0" stop-opacity=".5"/><stop offset="1" stop-color="#2fd6c0" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle class="halo r" cx="395" cy="210" r="120" fill="url(#glowr)"/>
+          <circle class="halo g" cx="395" cy="210" r="120" fill="url(#glowg)"/>
+          <g class="v-edge"><path d="M70 210H150Q175 210 175 185V110Q175 85 200 85H240"/><path d="M70 210H150Q175 210 175 235V310Q175 335 200 335H240"/><path d="M70 210H240"/></g>
+          <g class="v-edge hot"><path class="e1" d="M330 85H375Q395 85 395 105V165"/><path class="e2" d="M330 335H375Q395 335 395 315V255"/></g>
+          <g class="v-node"><rect x="10" y="190" width="60" height="40" rx="8"/><text x="40" y="215">you</text>
+            <rect x="240" y="65" width="90" height="40" rx="8"/><text x="285" y="90">old-app</text>
+            <rect x="240" y="190" width="90" height="40" rx="8"/><text x="285" y="215">util</text>
+            <rect x="240" y="315" width="90" height="40" rx="8"/><text x="285" y="340">new-app</text></g>
+          <g class="core"><rect class="coreb" x="345" y="170" width="100" height="80" rx="14"/><text class="ct" x="395" y="206">base-lib</text><text class="cs bad" x="395" y="230">&lt;2 vs &gt;=2</text><text class="cs good" x="395" y="230">2.0 fits</text></g>
+        </svg>
+      </div></div>
+
+      <div class="term" role="img" aria-label="Terminal session: isora explain names the conflict between new-app and old-app, then isora repair lists a validated change that relaxes old-app below 2.">
+        <div class="chrome"><i></i><i></i><i></i><span>demo project</span><button type="button" id="replay">Replay</button></div>
+        <pre id="screen" aria-hidden="true"></pre>
+      </div>
+      <div class="stats">
+        <div class="stat"><p class="n">11 of 11</p><p>live PyPI root sets resolved faster than uv by the optional native resolver, with identical pins.</p></div>
+        <div class="stat"><p class="n">220</p><p>automated tests pass, including a differential suite that compares the resolver with pip and uv.</p></div>
+        <div class="stat"><p class="n">0</p><p>files edited until you pass <code>--apply N --yes</code>. A backup is written first.</p></div>
+      </div>
+    </div></header>
+    <div class="marq" aria-hidden="true"><div class="tr"><span>requests</span><span>flask</span><span>fastapi+httpx</span><span>boto3</span><span>pandas+scikit-learn</span><span>uvicorn[standard]</span><span>django+drf</span><span>jupyterlab</span><span>tensorflow</span><span>sqlalchemy+alembic</span><span>pytest-plugins</span><span>requests</span><span>flask</span><span>fastapi+httpx</span><span>boto3</span><span>pandas+scikit-learn</span><span>uvicorn[standard]</span><span>django+drf</span><span>jupyterlab</span><span>tensorflow</span><span>sqlalchemy+alembic</span><span>pytest-plugins</span></div></div>
+  </div>
+
+  <main>
+  <section class="s" aria-labelledby="axis-h"><div class="wrap split">
+    <div class="kicker" style="margin:0">
+      <h2 id="axis-h">Two requirements, one library, no shared version.</h2>
+      <p><code>new-app</code> needs <code>base-lib&gt;=2</code>. <code>old-app&lt;2</code> pulls in a release that needs <code>base-lib&lt;2</code>. Press the button to apply the repair Isora suggests for this demo project.</p>
+    </div>
+    <figure class="axis" id="axis" data-state="conflict">
+      <p class="title">Allowed versions of <code>base-lib</code></p>
+      <div class="scale" aria-hidden="true"><span class="tick" style="--x:25%">1.0</span><span class="tick" style="--x:75%">2.0</span><span class="line"></span></div>
+      <div class="row"><div class="label"><b>new-app 1.0</b> requires <code>base-lib&gt;=2</code></div><div class="track"><span class="bar-r a" style="--from:50%;--to:100%"></span></div></div>
+      <div class="row"><div class="label"><b id="old-name">old-app 1.0</b> requires <code id="old-req">base-lib&lt;2</code></div><div class="track"><span class="bar-r b" id="bar-b" style="--from:0%;--to:50%"></span></div></div>
+      <div class="row shared"><div class="label">Versions both allow</div><div class="track"><span class="none">none</span><span class="hit"><b>2.0</b></span></div></div>
+      <figcaption>
+        <p class="verdict" id="verdict" role="status">No version of <code>base-lib</code> satisfies both.</p>
+        <button type="button" class="toggle" id="toggle" aria-pressed="false">Apply the suggested repair</button>
+      </figcaption>
+      <p class="change" id="change" hidden>Change: <code>old-app&lt;2</code> becomes <code>old-app</code>, which selects <code>old-app==2.0</code>. Validated by a full resolution; nothing was written to your files.</p>
+    </figure>
+  </div></section>
+
+  <section class="s ice" aria-labelledby="drawn"><div class="wrap">
+    <div class="kicker"><h2 id="drawn">See the conflict, then the split.</h2><p>The same demo project drawn as a dependency graph, and as the two environments <code>isora partition</code> proposes when no single environment can work.</p></div>
+    <div class="graphs">
+      <figure>
+        <svg viewBox="0 0 640 290" role="img" aria-label="Dependency graph: your project requires old-app below 2, new-app and neutral. old-app 1.0 needs base-lib below 2, new-app 1.0 needs base-lib 2 or newer, so base-lib has no version that fits both.">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#101b2b"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b8321f"/></marker></defs>
+          <path class="g-edge" d="M106 145H138Q154 145 154 129V64Q154 48 170 48" marker-end="url(#ah)"/>
+          <path class="g-edge" d="M106 145H170" marker-end="url(#ah)"/>
+          <path class="g-edge" d="M106 145H138Q154 145 154 161V226Q154 242 170 242" marker-end="url(#ah)"/>
+          <path class="g-edge" d="M282 48H346" marker-end="url(#ah)"/>
+          <path class="g-edge" d="M282 145H346" marker-end="url(#ah)"/>
+          <path class="g-edge" d="M282 242H346" marker-end="url(#ah)"/>
+          <path class="g-edge r" d="M458 48H480Q496 48 496 64V81Q496 97 512 97" marker-end="url(#ar)"/>
+          <path class="g-edge r" d="M458 145H480Q496 145 496 129V113Q496 97 512 97" marker-end="url(#ar)"/>
+          <rect class="g-node g-root" x="10" y="127" width="96" height="36" rx="4"/><text class="g-text w" x="58" y="150" text-anchor="middle">project</text>
+          <rect class="g-node" x="170" y="30" width="112" height="36" rx="4"/><text class="g-text" x="226" y="53" text-anchor="middle">old-app&lt;2</text>
+          <rect class="g-node" x="170" y="127" width="112" height="36" rx="4"/><text class="g-text" x="226" y="150" text-anchor="middle">new-app</text>
+          <rect class="g-node" x="170" y="224" width="112" height="36" rx="4"/><text class="g-text" x="226" y="247" text-anchor="middle">neutral</text>
+          <rect class="g-node" x="346" y="30" width="112" height="36" rx="4"/><text class="g-text" x="402" y="53" text-anchor="middle">old-app 1.0</text>
+          <rect class="g-node" x="346" y="127" width="112" height="36" rx="4"/><text class="g-text" x="402" y="150" text-anchor="middle">new-app 1.0</text>
+          <rect class="g-node" x="346" y="224" width="112" height="36" rx="4"/><text class="g-text" x="402" y="247" text-anchor="middle">util</text>
+          <rect class="g-bad" x="512" y="79" width="120" height="36" rx="4"/><text class="g-text r" x="572" y="102" text-anchor="middle">base-lib</text>
+          <text class="g-text r" x="478" y="36" text-anchor="middle">&lt;2</text>
+          <text class="g-text r" x="478" y="162" text-anchor="middle">&gt;=2</text>
+          <text class="g-text r" x="572" y="138" text-anchor="middle">no version fits</text>
+        </svg>
+        <figcaption>Before: <code>base-lib</code> is needed at two incompatible ranges.</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 640 290" role="img" aria-label="After partition: environment 1 holds new-app 1.0 with base-lib 2.0 and neutral with util. Environment 2 holds old-app 1.0 with base-lib 1.0.">
+          <defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0e8577"/></marker></defs>
+          <rect class="g-env" x="10" y="8" width="620" height="152" rx="8"/><text class="g-lab" x="24" y="30">env1</text>
+          <rect class="g-env" x="10" y="176" width="620" height="102" rx="8"/><text class="g-lab" x="24" y="198">env2</text>
+          <path class="g-edge" d="M142 68H190" stroke="#0e8577" marker-end="url(#ag)"/><path class="g-edge" d="M302 68H350" stroke="#0e8577" marker-end="url(#ag)"/>
+          <path class="g-edge" d="M142 122H190" stroke="#0e8577" marker-end="url(#ag)"/>
+          <path class="g-edge" d="M142 236H190" stroke="#0e8577" marker-end="url(#ag)"/><path class="g-edge" d="M302 236H350" stroke="#0e8577" marker-end="url(#ag)"/>
+          <rect class="g-ok" x="30" y="50" width="112" height="36" rx="4"/><text class="g-text" x="86" y="73" text-anchor="middle">new-app</text>
+          <rect class="g-ok" x="190" y="50" width="112" height="36" rx="4"/><text class="g-text" x="246" y="73" text-anchor="middle">new-app 1.0</text>
+          <rect class="g-ok" x="350" y="50" width="130" height="36" rx="4"/><text class="g-text" x="415" y="73" text-anchor="middle">base-lib 2.0</text>
+          <rect class="g-ok" x="30" y="104" width="112" height="36" rx="4"/><text class="g-text" x="86" y="127" text-anchor="middle">neutral</text>
+          <rect class="g-ok" x="190" y="104" width="112" height="36" rx="4"/><text class="g-text" x="246" y="127" text-anchor="middle">util</text>
+          <rect class="g-ok" x="30" y="218" width="112" height="36" rx="4"/><text class="g-text" x="86" y="241" text-anchor="middle">old-app&lt;2</text>
+          <rect class="g-ok" x="190" y="218" width="112" height="36" rx="4"/><text class="g-text" x="246" y="241" text-anchor="middle">old-app 1.0</text>
+          <rect class="g-ok" x="350" y="218" width="130" height="36" rx="4"/><text class="g-text" x="415" y="241" text-anchor="middle">base-lib 1.0</text>
+        </svg>
+        <figcaption>After <code>isora partition</code>: two environments, each one consistent.</figcaption>
+      </figure>
+    
+    </div>
+  </div></section>
+
+  <section class="s" aria-labelledby="what"><div class="wrap">
+    <div class="kicker"><h2 id="what">One tool for the moment pip and uv give up.</h2><p>Keep your package manager for installing. Reach for Isora when a resolution fails and you need to know why, or what the smallest change is.</p></div>
+    <div class="bento">
+      <div class="tile a"><div class="art"><svg viewBox="0 0 300 110"><g fill="none" stroke-width="3" stroke-linecap="round"><path d="M20 55H110" stroke="#3b5273"/><path d="M110 55Q140 55 140 30H200" stroke="#ff7a66"/><path d="M110 55Q140 55 140 80H200" stroke="#ff7a66"/></g><g fill="#13213a" stroke="#3b5273"><rect x="8" y="40" width="52" height="30" rx="7"/></g><g fill="#2a1517" stroke="#ff7a66" stroke-width="2"><rect x="200" y="15" width="84" height="30" rx="7"/><rect x="200" y="65" width="84" height="30" rx="7"/></g><g font-family="monospace" font-size="12" fill="#e8eef6" text-anchor="middle"><text x="34" y="60">you</text><text x="242" y="35">base-lib&lt;2</text><text x="242" y="85">base-lib&gt;=2</text></g></svg></div><h3>Explain</h3><p>The smallest set of requirements that cannot hold together, with the chain of dependencies behind each side. <a href="guides/fix-a-conflict/">Fix a conflict</a></p></div>
+      <div class="tile b"><div class="art"><svg viewBox="0 0 300 110"><g font-family="monospace" font-size="13"><rect x="20" y="14" width="260" height="30" rx="7" fill="#fff" stroke="#0e8577" stroke-width="2"/><text x="34" y="34" fill="#101b2b">1. old-app: &lt;2 → (any)</text><text x="262" y="34" fill="#0e8577" text-anchor="end">✓</text><rect x="20" y="56" width="260" height="30" rx="7" fill="#fff" stroke="#b9d9d3"/><text x="34" y="76" fill="#55627a">2. pin base-lib==2.0</text></g></svg></div><h3>Repair</h3><p>Ranked edits, each validated by a full resolution. Nothing is written unless you pass <code>--apply N --yes</code>, and the manifest is backed up first.</p></div>
+      <div class="tile c"><div class="art"><svg viewBox="0 0 300 110"><g stroke-width="2.5" fill="#fff"><rect x="24" y="14" width="112" height="82" rx="12" stroke="#6b4fbb"/><rect x="164" y="14" width="112" height="82" rx="12" stroke="#0e8577"/></g><g font-family="monospace" font-size="12" text-anchor="middle" fill="#101b2b"><text x="80" y="48">new-app</text><text x="80" y="70">base 2.0</text><text x="220" y="48">old-app</text><text x="220" y="70">base 1.0</text></g></svg></div><h3>Partition</h3><p>When no single environment works, the fewest environments in which every requirement fits. <a href="guides/partition-and-isolate/">Partition and isolate</a></p></div>
+      <div class="tile d"><div class="art"><svg viewBox="0 0 300 110"><g fill="none" stroke="#b8321f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="150" cy="55" r="36" fill="#fff"/><path d="M135 55l10 11 20-24" stroke="#0e8577"/></g></svg></div><h3>Verify</h3><p>Install a plan in an isolated environment, then run imports and your tests, only when you authorize it.</p></div>
+      <div class="tile e"><div class="art"><svg viewBox="0 0 300 110"><g font-family="monospace" font-size="13" fill="#101b2b"><rect x="20" y="20" width="120" height="70" rx="10" fill="#fff" stroke="#101b2b" stroke-width="2"/><rect x="160" y="20" width="120" height="70" rx="10" fill="#fff" stroke="#101b2b" stroke-width="2"/><text x="80" y="62" text-anchor="middle">numpy 1.x</text><text x="220" y="62" text-anchor="middle">numpy 2.x</text></g></svg></div><h3>Two versions, one program</h3><p>Load NumPy 1.x and 2.x side by side in separate worker processes. <a href="guides/multiple-versions/">Multiple versions</a></p></div>
+      <div class="tile c" style="background:#e6f4ef"><div class="art"><svg viewBox="0 0 300 110"><g font-family="monospace" font-size="13"><rect x="20" y="12" width="260" height="86" rx="10" fill="#101b2b"/><text x="36" y="40" fill="#2fd6c0">$ isora check --json</text><text x="36" y="62" fill="#e8eef6">{"schema": "isora/v1",</text><text x="36" y="82" fill="#e8eef6"> "exit": 1}</text></g></svg></div><h3>CI and coding agents</h3><p>Read-only commands, versioned JSON and exit codes. <a href="guides/ci/">CI</a> and <a href="agents/">agents</a></p></div>
+    </div>
+  </div></section>
+
+  <section class="s ice" aria-labelledby="speed"><div class="wrap">
+    <div class="speed">
+      <div>
+        <h2 id="speed" style="font-size:clamp(1.9rem,4.4vw,3rem)">How fast is it?</h2>
+        <p class="big" style="margin-top:1.4rem">11 of 11</p>
+        <p class="bigcap">live PyPI root sets where Isora's optional native resolver beat uv, with the same pins, on a cold cache: 127 to 443 ms against 223 to 590 ms.</p>
+        <p>The default <code>pip install isora</code> path uses pip and is slower than uv. These numbers come from one Linux x86-64 machine. <a href="benchmarks/">Benchmarks</a> state the scope and the cases where uv is ahead.</p>
+      </div>
+      <figure class="bars" aria-label="Median resolution time in milliseconds, uv against Isora native, for eleven PyPI root sets">
+        <p class="legend"><span><i class="uv"></i>uv</span><span><i class="is"></i>Isora native</span><span class="unit">median ms, cold cache</span></p>
+        <div class="brow"><span class="bl">requests</span><span class="bb"><i class="uv" style="width:40.8%"></i><b>245</b></span><span class="bb"><i class="is" style="width:30.7%"></i><b>184</b></span></div>
+        <div class="brow"><span class="bl">flask</span><span class="bb"><i class="uv" style="width:37.2%"></i><b>223</b></span><span class="bb"><i class="is" style="width:30.7%"></i><b>184</b></span></div>
+        <div class="brow"><span class="bl">fastapi+httpx</span><span class="bb"><i class="uv" style="width:69.8%"></i><b>419</b></span><span class="bb"><i class="is" style="width:56.0%"></i><b>336</b></span></div>
+        <div class="brow"><span class="bl">boto3</span><span class="bb"><i class="uv" style="width:58.0%"></i><b>348</b></span><span class="bb"><i class="is" style="width:45.2%"></i><b>271</b></span></div>
+        <div class="brow"><span class="bl">pandas+scikit-learn</span><span class="bb"><i class="uv" style="width:54.0%"></i><b>324</b></span><span class="bb"><i class="is" style="width:43.3%"></i><b>260</b></span></div>
+        <div class="brow"><span class="bl">uvicorn[standard]</span><span class="bb"><i class="uv" style="width:49.7%"></i><b>298</b></span><span class="bb"><i class="is" style="width:42.0%"></i><b>252</b></span></div>
+        <div class="brow"><span class="bl">django+drf</span><span class="bb"><i class="uv" style="width:39.0%"></i><b>234</b></span><span class="bb"><i class="is" style="width:21.2%"></i><b>127</b></span></div>
+        <div class="brow"><span class="bl">jupyterlab</span><span class="bb"><i class="uv" style="width:98.3%"></i><b>590</b></span><span class="bb"><i class="is" style="width:73.8%"></i><b>443</b></span></div>
+        <div class="brow"><span class="bl">tensorflow</span><span class="bb"><i class="uv" style="width:90.7%"></i><b>544</b></span><span class="bb"><i class="is" style="width:62.0%"></i><b>372</b></span></div>
+        <div class="brow"><span class="bl">sqlalchemy+alembic</span><span class="bb"><i class="uv" style="width:48.2%"></i><b>289</b></span><span class="bb"><i class="is" style="width:35.3%"></i><b>212</b></span></div>
+        <div class="brow"><span class="bl">pytest-plugins</span><span class="bb"><i class="uv" style="width:49.0%"></i><b>294</b></span><span class="bb"><i class="is" style="width:43.3%"></i><b>260</b></span></div>
+        <figcaption>Median of 15 runs, identical pins in every run. Resolution only, no install.</figcaption>
+      </figure>
+    </div>
+  </div></section>
+
+  <section class="s" id="limits" aria-labelledby="limits-h"><div class="wrap">
+    <div class="kicker"><h2 id="limits-h">What should you know before relying on it?</h2></div>
+    <ul class="limits">
+      <li>Isora is at version 0.x, so the API may still change.</li>
+      <li>General resolution delegates to pip. Isora's own resolvers handle wheels for one environment, and source builds are not evaluated. <a href="concepts/capabilities-and-limits/">Capabilities and limits</a> lists what is and is not supported.</li>
+      <li>If loosening one pin fixes your error, you do not need Isora.</li>
+    </ul>
+  </div></section>
+  </main>
+
+  <div class="night final"><div class="wrap">
+    <h2>Run it on the conflict you have right now.</h2>
+    <div class="actions">
+      <div class="install"><code>pip install isora</code><button type="button" data-copy="pip install isora" aria-label="Copy the install command">Copy</button></div>
+      <a class="btn go" href="getting-started/">Run the demo</a>
+      <a class="btn ghost" href="troubleshooting/">Look up an error message</a>
+    </div>
+  </div></div>
+
+  <footer><div class="wrap">
+    <span>Isora is MIT licensed.</span>
+    <a href="getting-started/">Docs</a><a href="cli/">CLI reference</a><a href="changelog/">Changelog</a>
+    <a href="https://pypi.org/project/isora/">PyPI</a><a href="https://github.com/lmwmason/Isora">GitHub</a><a href="https://github.com/lmwmason/Isora/issues">Issues</a><a href="llms.txt">llms.txt</a>
+  </div></footer>
+
+<script>
+(function () {
+  var axis = document.getElementById("axis"), btn = document.getElementById("toggle");
+  var verdict = document.getElementById("verdict"), change = document.getElementById("change");
+  var barB = document.getElementById("bar-b"), name = document.getElementById("old-name"), req = document.getElementById("old-req");
+  function render(fixed) {
+    axis.setAttribute("data-state", fixed ? "fixed" : "conflict");
+    btn.setAttribute("aria-pressed", fixed ? "true" : "false");
+    btn.textContent = fixed ? "Show the conflict again" : "Apply the suggested repair";
+    barB.style.setProperty("--from", fixed ? "50%" : "0%");
+    barB.style.setProperty("--to", fixed ? "100%" : "50%");
+    name.textContent = fixed ? "old-app 2.0" : "old-app 1.0";
+    req.innerHTML = fixed ? "base-lib&gt;=2" : "base-lib&lt;2";
+    verdict.innerHTML = fixed ? "<code>base-lib 2.0</code> satisfies both." : "No version of <code>base-lib</code> satisfies both.";
+    change.hidden = !fixed;
+  }
+  btn.addEventListener("click", function () { render(axis.getAttribute("data-state") === "conflict"); });
+  if (location.hash === "#repaired") { axis.classList.add("instant"); render(true); }
+
+  document.querySelectorAll("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      navigator.clipboard.writeText(b.getAttribute("data-copy")).then(function () {
+        var t = b.textContent; b.textContent = "Copied"; setTimeout(function () { b.textContent = t; }, 1500);
+      });
+    });
+  });
+
+  /* Terminal: types the commands and prints the real output of the demo project. */
+  var screen = document.getElementById("screen"), replay = document.getElementById("replay");
+  var script = [
+    {cmd: "isora explain --project demo"},
+    {out: '<span class="dim">1 finding(s) (resolved):</span>'},
+    {out: '  <span class="bad">[metadata-conflict]</span> <span class="hl">conflict: new-app, old-app&lt;2 cannot be installed together</span>'},
+    {out: '  base-lib: no version satisfies all of'},
+    {out: '      &gt;=2   root requirement requires new-app -&gt; new-app==1.0 requires base-lib&gt;=2'},
+    {out: '      &lt;2    root requirement requires old-app&lt;2 -&gt; old-app==1.0 requires base-lib&lt;2'},
+    {gap: true},
+    {cmd: "isora repair --project demo"},
+    {out: '<span class="ok">[1]</span> constraint-change (cost 19.00, minimal-change) - <span class="ok">validated by resolver</span>'},
+    {out: '      old-app: &lt;2 -&gt; (any)  [relaxes your constraint] (selects old-app==2.0)'},
+    {gap: true},
+    {out: '<span class="dim">Nothing was changed. Candidates are metadata-validated, not tested;</span>'},
+    {out: '<span class="dim">run your tests against the chosen one.</span>'}
+  ];
+  var timer, run = 0;
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function finalHtml() {
+    return script.map(function (s) { return s.cmd ? '<span class="p">$</span> ' + s.cmd : (s.gap ? "" : s.out); }).join("\n");
+  }
+  function play() {
+    var id = ++run;
+    if (still) { screen.innerHTML = finalHtml(); return; }
+    screen.innerHTML = '<span class="caret"></span>';
+    var html = "", i = 0;
+    function line() {
+      if (id !== run || i >= script.length) { if (id === run) screen.innerHTML = html + '<span class="p">$</span> <span class="caret"></span>'; return; }
+      var s = script[i++];
+      if (s.gap) { html += "\n"; screen.innerHTML = html; timer = setTimeout(line, 350); return; }
+      if (s.out) { html += s.out + "\n"; screen.innerHTML = html + '<span class="caret"></span>'; timer = setTimeout(line, 110); return; }
+      var n = 0, prefix = html + '<span class="p">$</span> ';
+      (function type() {
+        if (id !== run) return;
+        screen.innerHTML = prefix + s.cmd.slice(0, n) + '<span class="caret"></span>';
+        if (n++ < s.cmd.length) { timer = setTimeout(type, 34); }
+        else { html += '<span class="p">$</span> ' + s.cmd + "\n"; timer = setTimeout(line, 420); }
+      })();
+    }
+    line();
+  }
+  var viz=document.querySelector('.viz'); function vz(){ viz.classList.remove('ok'); setTimeout(function(){viz.classList.add('ok');},4200); }
+  vz(); if(location.hash==='#repaired') viz.classList.add('ok');
+  replay.addEventListener("click", function () { clearTimeout(timer); play(); vz(); });
+  if (location.hash === "#repaired" || still) { screen.innerHTML = finalHtml(); } else { play(); }
+})();
+</script>
+</body>
+</html>
