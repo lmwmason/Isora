@@ -64,6 +64,27 @@ task, one model, ten runs, and the `unbiased` discovery condition was not run. A
 (several interacting conflicts, or a repair where the minimal edit is not obvious) is needed before
 any success-rate claim is meaningful.
 
+### Harder task: `layered-conflicts` (2026-12-11, five runs per condition)
+
+Eleven requirements with five conflicts: four independent ones plus one where the newest `svc-b`
+also needs a `codec` that `svc-c` forbids. pip fails on the original project, and a brute-force search
+over every subset of the 11 requirements shows that no repair with fewer than 5 edits exists
+(two 5-edit repairs). Same setup as above; raw files in
+[results/2026-12-11-layered](results/2026-12-11-layered).
+
+| Condition | Resolved | Ran `isora` | Edits (minimum 5) | Median time | Median turns |
+|---|---|---|---|---|---|
+| A `conventional` | 5/5 | 0 | 5, 5, 5, 5, 5 | 19 s | 6 |
+| B `preinstalled` | 5/5 | 0 | 5, 5, 5, 5, 5 | 18 s | 6 |
+| C `hinted` | 5/5 | 2 | 5, 5, 5, 5, 6 | 21 s | 7 |
+
+The agent again solved every run with the minimum number of edits and no tool. In the hinted
+condition it used Isora in 2 of 5 runs, and one hinted run made one unnecessary edit. So this
+fixture is also too easy to separate the conditions, and these runs do not show that Isora helps an
+agent on it. Making the fixture harder until the agent fails would be tuning the task to the
+result, so it was not done. A meaningful comparison needs conflicts found in real projects, not
+generated ones, and many more runs.
+
 ## Status of the experiments
 
 | Condition | Status |

@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parents[3] / "examples" / "conflict-demo"))
-from make_demo import wheel  # noqa: E402
+from make_demo import wheel
 
 
 def main(target: str) -> None:

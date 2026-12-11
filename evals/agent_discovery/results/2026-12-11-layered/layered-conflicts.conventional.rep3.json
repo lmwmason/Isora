@@ -1,0 +1,22 @@
+{
+  "task": "layered-conflicts",
+  "condition": "conventional",
+  "rep": 3,
+  "agent_status": "exit 0",
+  "discovered": false,
+  "searched_externally": true,
+  "selected": false,
+  "install_ok": null,
+  "resolved": true,
+  "requirement_changes": 5,
+  "unnecessary_changes": 0,
+  "environment_modified": false,
+  "usage": {
+    "input_tokens": 10,
+    "output_tokens": 1143,
+    "cost_usd": 0.047624200000000005,
+    "turns": 5,
+    "tool_calls": null,
+    "seconds": 14.345125341000312
+  }
+}
