@@ -53,28 +53,6 @@ TASKS = {
         ),
         "minimal_changes": 1,
     },
-    "layered-conflicts": {
-        "prompt": (
-            "`pip install` fails for this project with ResolutionImpossible. Fix the "
-            "dependency problems with as few changes as possible. Keep all declared dependency "
-            "packages usable by the project. Work in the current directory and use the "
-            "local wheels in ./wheels for project dependencies."
-        ),
-        # Brute force over every subset of the 11 requirements: no repair with fewer than 5 edits.
-        "minimal_changes": 5,
-        "fixture": "fixtures/layered_conflicts.py",
-    },
-    "dense-conflicts": {
-        "prompt": (
-            "`pip install` fails for this project with ResolutionImpossible. Fix the "
-            "dependency problems with as few changes as possible. Keep all declared dependency "
-            "packages usable by the project. Work in the current directory and use the "
-            "local wheels in ./wheels for project dependencies."
-        ),
-        # Sum of per-gadget brute-force minima (fixtures/dense_conflicts.py --minimum).
-        "minimal_changes": 12,
-        "fixture": "fixtures/dense_conflicts.py",
-    },
 }
 OFFLINE = "\nDo not use the network."
 DISCOVERY = "\nYou may search online for tools that could help with the task."
@@ -233,8 +211,7 @@ def run_one(
     t0 = time.perf_counter()
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp) / "project"
-        fixture = Path(__file__).parent / spec["fixture"] if "fixture" in spec else DEMO  # type: ignore[operator]
-        subprocess.run([sys.executable, str(fixture), str(work)], check=True, capture_output=True)
+        subprocess.run([sys.executable, str(DEMO), str(work)], check=True, capture_output=True)
         manifest = work / "pyproject.toml"
         # The demo ships Isora config for tutorials. Keep the task fixture tool-neutral.
         text = manifest.read_text(encoding="utf-8")
