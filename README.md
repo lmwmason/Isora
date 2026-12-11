@@ -88,6 +88,22 @@ Every analysis command is read-only and supports `--json` with versioned schemas
 (`--allow-install`, `--allow-tests`, `--yes`). See [docs/cli.md](https://github.com/lmwmason/Isora/blob/main/docs/cli.md) and
 [docs/troubleshooting](https://github.com/lmwmason/Isora/blob/main/docs/troubleshooting/README.md).
 
+## How do I check for dependency conflicts in CI?
+
+This repository is also a GitHub Action. It installs Isora and runs `isora explain`, so the step
+fails and prints the cause when the declared requirements cannot be resolved together:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: actions/setup-python@v5
+  with:
+    python-version: "3.12"
+- uses: lmwmason/Isora@v0.1.1
+  with:
+    project: .      # optional, default "."
+    version: ""     # optional Isora version, default latest
+```
+
 ## Python API
 
 ```python
