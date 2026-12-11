@@ -20,6 +20,7 @@ General resolution delegates to pip, so markers, extras and constraints are pip'
 Analysis commands never modify files or installed packages. Only `repair --apply N --yes` edits `pyproject.toml`/`requirements.txt`. Verification requires `--allow-install` for installation and `--allow-tests` before executing project tests. Report the evidence level actually obtained.
 
 ## Docs
+- [Documentation site](https://lmwmason.github.io/Isora/)
 - [Troubleshooting index](docs/troubleshooting/README.md)
 - [CLI reference](docs/cli.md)
 - [Agent usage](docs/agents.md)

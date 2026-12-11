@@ -2,7 +2,7 @@ name: docs
 on:
   push:
     branches: [main]
-    paths: [docs/**, mkdocs.yml, llms.txt, .github/workflows/docs.yml]
+    paths: [docs/**, overrides/**, mkdocs.yml, llms.txt, CHANGELOG.md, .github/workflows/docs.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,6 +25,7 @@ jobs:
       - run: pip install mkdocs-material
       # llms.txt links use docs/ paths from the repository root; the site root is docs/.
       - run: sed 's#(docs/#(#g' llms.txt > docs/llms.txt
+      - run: cp CHANGELOG.md docs/changelog.md
       - run: mkdocs build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

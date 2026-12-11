@@ -18,3 +18,6 @@ isora.lock
 .isora/
 benchmarks/results/*.tmp
 .bench-tmp/
+docs/llms.txt
+docs/changelog.md
+site/

@@ -1,16 +1,49 @@
 site_name: Isora
-site_description: Explain Python dependency conflicts, plan minimal-change repairs and partition incompatible requirements.
+site_description: Explain Python dependency conflicts, plan minimal-change repairs and partition incompatible requirements into consistent environments. pip install isora.
 site_url: https://lmwmason.github.io/Isora/
 repo_url: https://github.com/lmwmason/Isora
+repo_name: lmwmason/Isora
+edit_uri: edit/main/docs/
 theme:
   name: material
+  custom_dir: overrides
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.highlight
 nav:
   - Home: index.md
-  - CLI reference: cli.md
-  - Coding agents: agents.md
-  - Use cases: use-cases.md
-  - Architecture: architecture.md
-  - Benchmarks: benchmarks.md
-  - Competitive analysis: competitive-analysis.md
-  - Development status: development-status.md
-  - Security review: security-review.md
+  - Getting started: getting-started.md
+  - Guides:
+      - Fix a dependency conflict: guides/fix-a-conflict.md
+      - Partition and isolate: guides/partition-and-isolate.md
+      - Multiple versions in one program: guides/multiple-versions.md
+      - Dependency checks in CI: guides/ci.md
+      - Coding agents: agents.md
+  - Troubleshooting:
+      - Overview: troubleshooting/README.md
+      - ResolutionImpossible: troubleshooting/resolution-impossible.md
+      - Finding the cause of a conflict: troubleshooting/dependency-conflicts.md
+      - NumPy 1.x and 2.x: troubleshooting/numpy-version-conflicts.md
+      - Transitive dependencies: troubleshooting/transitive-dependencies.md
+      - Incompatible Python versions: troubleshooting/incompatible-python-versions.md
+      - Upgrade breaks something: troubleshooting/incompatible-package-versions.md
+      - Upgrade or bot PR fails: troubleshooting/dependency-upgrade-failures.md
+      - Plugin conflicts: troubleshooting/plugin-dependency-conflicts.md
+  - Reference:
+      - CLI: cli.md
+      - JSON output: reference/json-output.md
+      - Python API: reference/python-api.md
+  - Concepts:
+      - Capabilities and limits: concepts/capabilities-and-limits.md
+      - Isora, pip, uv and Poetry: concepts/vs-pip-uv-poetry.md
+      - Use cases and scope: use-cases.md
+      - Architecture: architecture.md
+  - Performance:
+      - Benchmarks: benchmarks.md
+      - Competitive analysis: competitive-analysis.md
+  - Project:
+      - Development status: development-status.md
+      - Security review: security-review.md
+      - Changelog: changelog.md

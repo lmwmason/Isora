@@ -13,8 +13,8 @@ different rows use different fixtures and timing boundaries.
 
 | Capability | Observed result | Scope and remaining evidence |
 | --- | --- | --- |
-| Explain real conflict reports | Minimal cores rechecked in 32 of 32 reproduced held-out conflicts | Only 32 of 90 reports reproduced as conflicts. The evaluator used pip for both resolution and rechecking. [Held-out report](../benchmarks/results/corpus_heldout_v3_summary.txt) |
-| Repair real conflict reports | 29 of 32 reproduced held-out conflicts yielded a resolver-valid repair | The roots were reconstructed. Application behavior and maintainers' preferred fixes were outside the corpus evaluation. [Corpus protocol](../benchmarks/corpus/README.md) |
+| Explain real conflict reports | Minimal cores rechecked in 32 of 32 reproduced held-out conflicts | Only 32 of 90 reports reproduced as conflicts. The evaluator used pip for both resolution and rechecking. [Held-out report](https://github.com/lmwmason/Isora/blob/main/benchmarks/results/corpus_heldout_v3_summary.txt) |
+| Repair real conflict reports | 29 of 32 reproduced held-out conflicts yielded a resolver-valid repair | The roots were reconstructed. Application behavior and maintainers' preferred fixes were outside the corpus evaluation. [Corpus protocol](https://github.com/lmwmason/Isora/blob/main/benchmarks/corpus/README.md) |
 | Verify a repair at runtime | A Boto3/Botocore repair passed an isolated import and bundled S3 metadata test in a 4.59 s workflow | One constructed project using public wheels. Broader application-level comparisons are pending. [Verified repair](#verified-repair-of-a-boto3botocore-conflict) |
 | Find a repair with several necessary edits | Four edits took 8.26 ms with Isora and 30.70 ms with uv using the same strategy. At 16 edits the medians were 34.41 ms and 37.39 ms | Generated local wheels. pip independently rechecked the pins. [Local repair comparison](#in-process-resolution-against-a-local-wheelhouse) |
 | Find an application-verified repair on public wheels | Isora led the one-edit Boto3 and FastAPI planning comparisons, and both repaired applications passed offline probes | Two previously known conflicts with fixed wheel inventories. The probes and installation were outside the planning timer. [Public wheel repairs](#paired-repair-planning-on-public-wheels) |
@@ -209,7 +209,7 @@ tool after 100 warm-up calls and alternated tool order between repetitions. The 
 include each public API's dispatch and transport costs, including pyisolate's node
 dispatch. They cover warm scalar RPC on one machine. Environment setup, automatic
 partitioning, arrays, GPU transport and other runtime modes are outside this measurement.
-See the [per-run medians and p99s](../benchmarks/results/pyisolate_scalar_rpc.json).
+See the [per-run medians and p99s](https://github.com/lmwmason/Isora/blob/main/benchmarks/results/pyisolate_scalar_rpc.json).
 
 Reproduce from the repository root with a temporary environment and a local seed
 wheelhouse. Downloads occur during setup. The measured workload uses local wheels.
@@ -245,7 +245,7 @@ Each check ran five times per environment with tool order shuffled using seed
 Fixture setup is excluded. The 60 runs per tool measure timing repeatability
 over 12 fixtures. The suite scores the overall health verdict. It does not score
 diagnostic detail, active extras, conflicting duplicate distributions, or
-metadata corruption. [Raw results and first-run output](../benchmarks/results/competitive_installed_checks.json).
+metadata corruption. [Raw results and first-run output](https://github.com/lmwmason/Isora/blob/main/benchmarks/results/competitive_installed_checks.json).
 
 ### Paired installed-check optimization
 
@@ -264,7 +264,7 @@ pip **130.9 ms**. The original unpaired run is reported above.
 The benchmark accepts `--baseline-wheels` alongside `--support-wheels`. For the
 baseline, build Isora's wheel at commit `41c823a` and place it in a separate directory
 with the same pip and packaging wheels. Use the optimized source for the other
-Isora wheel. [Paired raw timings and report comparisons](../benchmarks/results/competitive_installed_checks_optimized.json).
+Isora wheel. [Paired raw timings and report comparisons](https://github.com/lmwmason/Isora/blob/main/benchmarks/results/competitive_installed_checks_optimized.json).
 
 ### Installed check without resolver startup
 
@@ -412,8 +412,8 @@ python benchmarks/competitive/native_installed_checks.py \
 Use a support wheel directory containing Packaging 26.4. The measured
 run also contained Hatchling 1.33.0, Pathspec 1.1.1, Pluggy 1.7.0,
 Tomlkit 0.15.3, and Trove Classifiers 2026.9.21.13.
-[Full-report raw samples](../benchmarks/results/native_installed_checks_full_report.json)
-and [initial findings-only samples](../benchmarks/results/native_installed_checks.json).
+[Full-report raw samples](https://github.com/lmwmason/Isora/blob/main/benchmarks/results/native_installed_checks_full_report.json)
+and [initial findings-only samples](https://github.com/lmwmason/Isora/blob/main/benchmarks/results/native_installed_checks.json).
 
 #### Native installed checks with venv discovery
 
@@ -453,7 +453,7 @@ python benchmarks/competitive/native_installed_checks.py \
 ```
 
 Use the release build command above and put the current Isora wheel
-and Packaging 26.4 in the support directory. [Raw samples](../benchmarks/results/native_installed_checks_discovery.json).
+and Packaging 26.4 in the support directory. [Raw samples](https://github.com/lmwmason/Isora/blob/main/benchmarks/results/native_installed_checks_discovery.json).
 
 #### Launching the installed check as the isora command
 
@@ -496,7 +496,7 @@ install -Dm755 benchmarks/competitive/native_installed_check/target/release/isor
 "$bench_dir/native-bin/isora" check --source installed --json
 ```
 
-[Raw launcher samples](../benchmarks/results/native_installed_checks_launcher.json).
+[Raw launcher samples](https://github.com/lmwmason/Isora/blob/main/benchmarks/results/native_installed_checks_launcher.json).
 
 #### Installing the Linux native wheel
 
@@ -528,7 +528,7 @@ python benchmarks/competitive/native_installed_checks.py \
   --out /tmp/native-installed-wheel.json
 ```
 
-[Raw wheel-install samples](../benchmarks/results/native_installed_checks_wheel.json).
+[Raw wheel-install samples](https://github.com/lmwmason/Isora/blob/main/benchmarks/results/native_installed_checks_wheel.json).
 
 ### Verified repair of a Boto3/Botocore conflict
 
@@ -556,7 +556,7 @@ python -m pip install matplotlib==3.11.2
 python benchmarks/plot_competitive.py
 ```
 
-[Raw repair timings and verification record](../benchmarks/results/verified_repair_boto3.json).
+[Raw repair timings and verification record](https://github.com/lmwmason/Isora/blob/main/benchmarks/results/verified_repair_boto3.json).
 
 ### Paired repair planning on public wheels
 
@@ -600,8 +600,8 @@ python benchmarks/competitive/public_wheel_repair.py --case fastapi \
   --wheelhouse "$bench_dir/workload-wheels" --out /tmp/public-fastapi.json
 ```
 
-[Boto3 raw results](../benchmarks/results/public_wheel_repair_boto.json)
-and [FastAPI raw results](../benchmarks/results/public_wheel_repair_fastapi.json).
+[Boto3 raw results](https://github.com/lmwmason/Isora/blob/main/benchmarks/results/public_wheel_repair_boto.json)
+and [FastAPI raw results](https://github.com/lmwmason/Isora/blob/main/benchmarks/results/public_wheel_repair_fastapi.json).
 
 ## Pip-default performance on everyday and higher-order workloads
 
@@ -649,7 +649,7 @@ machine, using local wheels and small fixture wheelhouses.
 
 ![Fresh install-stage times for the same three workloads and installer configurations.](charts/repair_workload_install.png)
 
-[Raw stage timings, verification records and uv verdicts](../benchmarks/results/repair_workloads_pip_default.json).
+[Raw stage timings, verification records and uv verdicts](https://github.com/lmwmason/Isora/blob/main/benchmarks/results/repair_workloads_pip_default.json).
 
 ### Reproduce the paired workflows
 
@@ -724,8 +724,8 @@ and include process start. Four backtracking root sets (`pytest` with
 pins as uv, and two unsatisfiable sets failed in both tools. These checks
 were not timed. Only eleven root sets were tried, with no
 repository-scale corpus and no other index. Raw data:
-[cold](../benchmarks/results/remote_resolution.json) and
-[warm](../benchmarks/results/remote_resolution_warm.json).
+[cold](https://github.com/lmwmason/Isora/blob/main/benchmarks/results/remote_resolution.json) and
+[warm](https://github.com/lmwmason/Isora/blob/main/benchmarks/results/remote_resolution_warm.json).
 
 ```bash
 cargo build --release --locked --manifest-path benchmarks/competitive/native_remote/Cargo.toml
@@ -781,7 +781,7 @@ python benchmarks/competitive/installed_repair.py --wheelhouse "$bench_dir/workl
   --support-wheels "$bench_dir/check-wheels" --out benchmarks/results/installed_repair_comparison.json
 ```
 
-[Raw installed inventories, per-stage timings and smoke-test outputs](../benchmarks/results/installed_repair_comparison.json).
+[Raw installed inventories, per-stage timings and smoke-test outputs](https://github.com/lmwmason/Isora/blob/main/benchmarks/results/installed_repair_comparison.json).
 
 ## Repair complexity and coverage
 
@@ -816,7 +816,7 @@ python benchmarks/competitive/repair_complexity.py --out benchmarks/results/repa
 python benchmarks/plot_competitive.py
 ```
 
-[Raw complexity results and resolver call counts](../benchmarks/results/repair_complexity.json).
+[Raw complexity results and resolver call counts](https://github.com/lmwmason/Isora/blob/main/benchmarks/results/repair_complexity.json).
 
 ### Reusing conflict cores in ranked repair
 
@@ -906,7 +906,7 @@ initial package installation, and downloads are excluded. Isora installs with pi
 
 ![Three repair-search timings per synthetic fixture, including uv with the same shortcut.](charts/repair_search_comparison.png)
 
-The extended [complexity sweep](../benchmarks/results/repair_complexity_first_valid.json)
+The extended [complexity sweep](https://github.com/lmwmason/Isora/blob/main/benchmarks/results/repair_complexity_first_valid.json)
 validated first-valid repairs through **16 independent conflicts requiring 16
 root edits** with a matching edit limit and a supplied starting version
 reference. These synthetic cases used **two** resolver calls per repair. At
@@ -925,7 +925,7 @@ python benchmarks/plot_competitive.py
 
 Use the same CPython 3.12 and uv 0.13.13 setup as the installed-workload
 comparison. The optional pip wheel is pip 26.3.1 and enables the preinstalled
-4-edit case. [Raw search times, resolver counts and verified pins](../benchmarks/results/repair_search_comparison.json).
+4-edit case. [Raw search times, resolver counts and verified pins](https://github.com/lmwmason/Isora/blob/main/benchmarks/results/repair_search_comparison.json).
 
 ### Faster first-valid search on a local wheelhouse
 
@@ -967,7 +967,7 @@ driver from the optimized environment with uv on PATH.
 python benchmarks/plot_competitive.py
 ```
 
-[Raw timings, resolver calls and returned pins](../benchmarks/results/first_valid_latency.json).
+[Raw timings, resolver calls and returned pins](https://github.com/lmwmason/Isora/blob/main/benchmarks/results/first_valid_latency.json).
 
 ### Cold repair without starting pins
 
@@ -1445,7 +1445,7 @@ probe reads bundled S3 endpoint metadata and makes no AWS calls.
 The NumPy result exercises Depfix's documented one-native-version-per-process
 policy. These checks measure correctness for three workloads. They do not measure
 latency or compare Depfix to Isora when each library is used with separate host processes.
-[Raw results and wheel hashes](../benchmarks/results/competitive_version_isolation.json).
+[Raw results and wheel hashes](https://github.com/lmwmason/Isora/blob/main/benchmarks/results/competitive_version_isolation.json).
 
 ### Reproduce both comparisons
 

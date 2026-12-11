@@ -98,10 +98,10 @@ fails and prints the cause when the declared requirements cannot be resolved tog
 - uses: actions/setup-python@v5
   with:
     python-version: "3.12"
-- uses: lmwmason/isora-action@v0.1.1
+- uses: lmwmason/isora-action@v0.1.2
   with:
-    project: .      # optional, default "."
-    version: ""     # optional Isora version, default latest
+    command: explain   # or repair, partition, check, tree, impact, diff, doctor
+    project: .         # optional, default "."
 ```
 
 ## Python API

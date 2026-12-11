@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  <meta name="google-site-verification" content="odlziQx3lisp35uORaQjOPcr4QS7G7C1U43SmBZ-PBw" />
+  <meta property="og:site_name" content="Isora" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{{ page.title ~ ' - Isora' if page and page.title and not page.is_homepage else 'Isora: fix Python dependency conflicts' }}" />
+  <meta property="og:description" content="{{ page.meta.description if page and page.meta and page.meta.description else config.site_description }}" />
+  <meta property="og:url" content="{{ page.canonical_url if page else config.site_url }}" />
+  {% if page and page.is_homepage %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Isora",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Linux, macOS, Windows",
+    "description": "Explain Python dependency conflicts, plan minimal-change repairs and partition incompatible requirements.",
+    "url": "https://lmwmason.github.io/Isora/",
+    "downloadUrl": "https://pypi.org/project/isora/",
+    "codeRepository": "https://github.com/lmwmason/Isora",
+    "license": "https://github.com/lmwmason/Isora/blob/main/LICENSE"
+  }
+  </script>
+  {% endif %}
+{% endblock %}
