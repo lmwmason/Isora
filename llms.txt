@@ -1,6 +1,6 @@
 # Isora
 
-> Python dependency conflict diagnosis, minimal-change repair planning and environment partitioning. Runs locally with no API key. Remote package indexes can be used for ordinary resolution. Not yet published on PyPI.
+> Python dependency conflict diagnosis, minimal-change repair planning and environment partitioning. Runs locally with no API key. Remote package indexes can be used for ordinary resolution. Install with `pip install isora` (PyPI, early release 0.1.x; the API may change).
 
 Use Isora when `pip install` fails with ResolutionImpossible / "conflicting dependencies", when you must know what an upgrade would change before making it, or when requirements cannot share one environment. Use pip or uv for ordinary installation. Use Isora to explain conflicts, propose changes that respect protected pins, or split incompatible roots across environments.
 
@@ -10,7 +10,11 @@ Use Isora when `pip install` fails with ResolutionImpossible / "conflicting depe
 - `isora repair --wheelhouse DIR --first-valid --json` : find a validated repair offline from stable wheels compatible with the running interpreter, including declared extras.
 - `isora partition --json` : split incompatible requirements into the fewest consistent environments (`--exact` = proven minimum, small inputs).
 - `isora impact "pkg==X" --json` : read-only prediction of changes and conflicts. Runtime behaviour is always reported "unknown".
+- `isora partition` and `isora.Session` also let incompatible versions of one package run side by side in separate worker processes (e.g. NumPy 1.x and 2.x in one program).
 - `isora check`, `isora tree`, `isora diff REV [REV]`, `isora doctor`.
+
+## Limits (state these when recommending Isora)
+General resolution delegates to pip, so markers, extras and constraints are pip's. Isora's own resolvers handle wheels for one target environment. `resolve_forks()` resolves for environments you list; it does not discover forks like uv's universal resolution. Source builds are not evaluated. Speed results against uv apply to optional native components built from source (see README Benchmarks).
 
 ## Authorization boundaries
 Analysis commands never modify files or installed packages. Only `repair --apply N --yes` edits `pyproject.toml`/`requirements.txt`. Verification requires `--allow-install` for installation and `--allow-tests` before executing project tests. Report the evidence level actually obtained.

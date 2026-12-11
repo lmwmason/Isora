@@ -28,10 +28,13 @@ wheelhouse resolution, Isora's optional native components were faster than uv wh
 same pins, verdicts or JSON. The default `pip install isora` path uses pip and is slower than uv.
 Scope, charts and the cases where uv is ahead are in [Benchmarks](#benchmarks).
 
-## Try it in one minute
+## How do I fix a Python dependency conflict?
+
+When `pip install` fails with `ResolutionImpossible` or uv reports "No solution found", point Isora at the project. It reads `pyproject.toml` or `requirements.txt`, explains the conflict, and proposes validated fixes without changing anything:
 
 ```bash
-pip install isora             # or from a checkout: pip install .
+pip install isora
+# the demo project is in this repository (git clone https://github.com/lmwmason/Isora)
 python examples/conflict-demo/make_demo.py /tmp/demo     # local wheels, no network
 isora explain   --project /tmp/demo     # why it conflicts, with causal chains
 isora repair    --project /tmp/demo     # ranked, resolver-validated fixes; changes nothing
@@ -48,6 +51,23 @@ Output of `isora explain` on that demo:
       <2         root requirement requires old-app<2 -> old-app==1.0 requires base-lib<2
       (versions considered: 2.0, 1.0)
 ```
+
+## How do I run two incompatible versions of a package in one Python program?
+
+`isora.Session` loads each version in its own worker process. Two NumPy majors in one program (verified locally on CPython 3.12; needs network once):
+
+```python
+import isora
+
+with isora.Session(authorize_install=True, python="/path/to/python3.12") as session:
+    old = session.load("numpy==1.26.4", module="numpy")
+    new = session.load("numpy==2.2.0", module="numpy")
+    print(old.__version__, new.__version__)  # 1.26.4 2.2.0
+```
+
+Process isolation separates *dependencies*; it is not a security sandbox. Values of simple types
+and NumPy arrays are copied; everything else becomes a handle (no pickle, no claim of
+transparency for arbitrary objects).
 
 ## What it does (implemented)
 
@@ -66,21 +86,6 @@ Every analysis command is read-only and supports `--json` with versioned schemas
 (`src/isora/schemas`). Anything that installs packages or runs code needs an explicit flag
 (`--allow-install`, `--allow-tests`, `--yes`). See [docs/cli.md](https://github.com/lmwmason/Isora/blob/main/docs/cli.md) and
 [docs/troubleshooting](https://github.com/lmwmason/Isora/blob/main/docs/troubleshooting/README.md).
-
-Two NumPy majors in one program (verified locally on CPython 3.12; needs network once):
-
-```python
-import isora
-
-with isora.Session(authorize_install=True, python="/path/to/python3.12") as session:
-    old = session.load("numpy==1.26.4", module="numpy")
-    new = session.load("numpy==2.2.0", module="numpy")
-    print(old.__version__, new.__version__)  # 1.26.4 2.2.0
-```
-
-Process isolation separates *dependencies*; it is not a security sandbox. Values of simple types
-and NumPy arrays are copied; everything else becomes a handle (no pickle, no claim of
-transparency for arbitrary objects).
 
 ## Python API
 
