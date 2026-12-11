@@ -1,6 +1,6 @@
 # Isora
 
-> Python dependency conflict diagnosis, minimal-change repair planning and environment partitioning. Runs locally with no API key. Remote package indexes can be used for ordinary resolution. Install with `pip install isora` (PyPI, early release 0.1.x; the API may change).
+> Python dependency conflict diagnosis, minimal-change repair planning and environment partitioning. Runs locally with no API key. Remote package indexes can be used for ordinary resolution. Install with `pip install isora` (PyPI, version 0.x; the API may change).
 
 Use Isora when `pip install` fails with ResolutionImpossible / "conflicting dependencies", when you must know what an upgrade would change before making it, or when requirements cannot share one environment. Use pip or uv for ordinary installation. Use Isora to explain conflicts, propose changes that respect protected pins, or split incompatible roots across environments.
 

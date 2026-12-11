@@ -14,6 +14,6 @@ isora partition --project .   # fewest consistent environments
 Add `--json` for the versioned machine-readable output. Start with the [CLI reference](cli.md), or
 see [coding agents](agents.md) for the agent workflow. The README on
 [GitHub](https://github.com/lmwmason/Isora#readme) lists what the resolver can and cannot do, and the
-[benchmarks](benchmarks.md) state their scope. Isora is an early release and the API may change.
+[benchmarks](benchmarks.md) state their scope. Isora is at version 0.x, so the API may still change.
 
 A machine-readable summary is available at [llms.txt](llms.txt).
