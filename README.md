@@ -1,6 +1,6 @@
 # Isora
 
-[![PyPI](https://img.shields.io/pypi/v/isora?include_prereleases&cacheSeconds=3600)](https://pypi.org/project/isora/) [![Python](https://img.shields.io/pypi/pyversions/isora?cacheSeconds=3600)](https://pypi.org/project/isora/) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/lmwmason/Isora/blob/main/LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/isora?include_prereleases&cacheSeconds=3600)](https://pypi.org/project/isora/) [![Python](https://img.shields.io/pypi/pyversions/isora?cacheSeconds=3600)](https://pypi.org/project/isora/) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/lmwmason/Isora/blob/main/LICENSE) [![Docs](https://img.shields.io/badge/docs-lmwmason.github.io%2FIsora-blue)](https://lmwmason.github.io/Isora/)
 
 ### When pip or uv says "no solution", Isora finds the smallest change that makes one, and re-checks it.
 
