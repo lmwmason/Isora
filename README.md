@@ -90,7 +90,7 @@ Every analysis command is read-only and supports `--json` with versioned schemas
 
 ## How do I check for dependency conflicts in CI?
 
-This repository is also a GitHub Action. It installs Isora and runs `isora explain`, so the step
+The [`isora-action`](https://github.com/lmwmason/isora-action) GitHub Action installs Isora and runs `isora explain`, so the step
 fails and prints the cause when the declared requirements cannot be resolved together:
 
 ```yaml
@@ -98,7 +98,7 @@ fails and prints the cause when the declared requirements cannot be resolved tog
 - uses: actions/setup-python@v5
   with:
     python-version: "3.12"
-- uses: lmwmason/Isora@v0.1.1
+- uses: lmwmason/isora-action@v0.1.1
   with:
     project: .      # optional, default "."
     version: ""     # optional Isora version, default latest
