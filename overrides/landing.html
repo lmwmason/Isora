@@ -57,6 +57,13 @@
     .top nav a:hover { color:var(--mint); }
     .top nav .btn { padding:.45rem .9rem; font-size:.9rem; color:#04211d; }
     .top nav .btn:hover { color:#04211d; }
+    .menu { display:none; position:relative; }
+    .menu summary { list-style:none; cursor:pointer; width:44px; height:44px; display:grid; place-items:center; border:1px solid var(--edge); border-radius:8px; }
+    .menu summary::-webkit-details-marker { display:none; }
+    .menu svg { stroke:#e8eef6; stroke-width:2; stroke-linecap:round; fill:none; }
+    .menu .sheet { position:absolute; right:0; top:52px; width:min(78vw,16rem); background:var(--panel); border:1px solid var(--edge); border-radius:12px; padding:.5rem; box-shadow:0 20px 50px rgba(0,0,0,.5); z-index:10; }
+    .menu .sheet a { display:block; padding:.85rem 1rem; border-radius:8px; color:#e8eef6; text-decoration:none; font:600 1.05rem var(--display); }
+    .menu .sheet a:active, .menu .sheet a:hover { background:var(--panel2); color:var(--mint); }
     .hero { padding:4.2rem 0 5rem; }
     .hero h1 { font-size:clamp(2.6rem,7vw,5.2rem); font-weight:700; max-width:15ch; color:#fff; }
     .hero .lede { font-size:1.28rem; color:#b3c2d6; margin:1.6rem 0 2rem; max-width:40rem; }
@@ -203,7 +210,11 @@
       .bento { grid-template-columns:1fr; } .tile.a,.tile.b,.tile.c,.tile.d,.tile.e { grid-column:auto; }
       .viz { max-width:22rem; }
       .hero { padding-top:2.6rem; }
-      .top nav .hide-sm { display:none; }
+      .top nav .l { display:none; }
+      .menu { display:block; }
+      .top nav { gap:.7rem; }
+      .actions .btn, .install { min-height:48px; }
+      .actions .btn { display:inline-flex; align-items:center; }
       .axis { box-shadow:6px 6px 0 var(--ink); padding:1.2rem; }
       .term pre { min-height:26rem; font-size:.74rem; }
     }
@@ -216,11 +227,13 @@
     <div class="top"><div class="wrap">
       <a class="brand" href="./"><img src="assets/logo.svg" alt="">Isora</a>
       <nav aria-label="Main">
-        <a href="getting-started/">Docs</a>
-        <a class="hide-sm" href="troubleshooting/">Troubleshooting</a>
-        <a class="hide-sm" href="https://pypi.org/project/isora/">PyPI</a>
-        <a href="https://github.com/lmwmason/Isora">GitHub</a>
+        <a class="l" href="getting-started/">Docs</a>
+        <a class="l" href="troubleshooting/">Troubleshooting</a>
+        <a class="l" href="https://pypi.org/project/isora/">PyPI</a>
+        <a class="l" href="https://github.com/lmwmason/Isora">GitHub</a>
         <a class="btn go" href="getting-started/">Get started</a>
+        <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+          <div class="sheet"><a href="getting-started/">Docs</a><a href="troubleshooting/">Troubleshooting</a><a href="cli/">CLI reference</a><a href="https://pypi.org/project/isora/">PyPI</a><a href="https://github.com/lmwmason/Isora">GitHub</a></div></details>
       </nav>
     </div></div>
 
