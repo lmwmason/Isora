@@ -50,7 +50,10 @@
       linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0/44px 44px;
       mask-image:linear-gradient(#000 55%, transparent); pointer-events:none; }
     .night > * { position:relative; }
-    .top .wrap { display:flex; align-items:center; gap:1.6rem; height:4rem; }
+    .top { padding:1rem 1.5rem 0; z-index:2; }
+    .top .wrap { display:flex; align-items:center; gap:1.6rem; min-height:4rem; max-width:69rem;
+      background:rgba(16,27,46,.76); border:1px solid rgba(143,161,186,.22); border-radius:14px;
+      box-shadow:0 10px 26px rgba(4,9,18,.18); backdrop-filter:blur(12px); }
     .brand { display:flex; align-items:center; gap:.6rem; font:700 1.2rem var(--display); text-decoration:none; color:#fff; margin-right:auto; }
     .brand img { width:1.8rem; height:1.8rem; }
     .top nav { display:flex; align-items:center; gap:1.5rem; font:500 .95rem var(--display); }
@@ -65,7 +68,7 @@
     .menu .sheet { position:absolute; right:0; top:52px; width:min(78vw,16rem); background:var(--panel); border:1px solid var(--edge); border-radius:12px; padding:.5rem; box-shadow:0 20px 50px rgba(0,0,0,.5); z-index:10; }
     .menu .sheet a { display:block; padding:.85rem 1rem; border-radius:8px; color:#e8eef6; text-decoration:none; font:600 1.05rem var(--display); }
     .menu .sheet a:active, .menu .sheet a:hover { background:var(--panel2); color:var(--mint); }
-    .hero { min-height:calc(100svh - 4rem - 6rem); display:flex; align-items:center; padding:2rem 0 2.5rem; }
+    .hero { min-height:calc(100svh - 5rem - 6rem); display:flex; align-items:center; padding:2rem 0 2.5rem; }
     .hero .wrap { width:100%; }
     .more { padding-bottom:5rem; }
     .hero h1 { font-size:clamp(2.6rem,7vw,5.2rem); font-weight:700; max-width:15ch; color:#fff; }
@@ -209,6 +212,8 @@
     footer .wrap { display:flex; flex-wrap:wrap; gap:.6rem 1.6rem; } footer a { color:#b3c2d6; }
 
     @media (max-width:56rem) {
+      .top { padding:.75rem .75rem 0; }
+      .top .wrap { padding:0 .75rem; gap:.75rem; }
       .split, .graphs, .grid, .speed, .herogrid, .stats { grid-template-columns:1fr; }
       .bento { grid-template-columns:1fr; } .tile.a,.tile.b,.tile.c,.tile.d,.tile.e { grid-column:auto; }
       .viz { max-width:22rem; }
