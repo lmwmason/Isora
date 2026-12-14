@@ -50,7 +50,12 @@
       linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0/44px 44px;
       mask-image:linear-gradient(#000 55%, transparent); pointer-events:none; }
     .night > * { position:relative; }
-    .top { padding:1rem 1.5rem 0; z-index:2; }
+    .top { --top-inset:1rem; padding:var(--top-inset) 1.5rem 0; z-index:2; }
+    .top[data-scroll-header] { position:fixed; inset:0 0 auto; transition:transform .22s ease; }
+    .top[data-scroll-header] + .hero { margin-top:calc(4rem + var(--hero-top-inset, 1rem)); }
+    .top[data-scroll-header="hidden"]:not(:has(:focus-visible)) {
+      transform:translateY(calc(-100% - 1rem)); pointer-events:none;
+    }
     .top .wrap { display:flex; align-items:center; gap:1.6rem; min-height:4rem; max-width:69rem;
       background:rgba(16,27,46,.76); border:1px solid rgba(143,161,186,.22); border-radius:14px;
       box-shadow:0 10px 26px rgba(4,9,18,.18); backdrop-filter:blur(12px); }
@@ -212,7 +217,9 @@
     footer .wrap { display:flex; flex-wrap:wrap; gap:.6rem 1.6rem; } footer a { color:#b3c2d6; }
 
     @media (max-width:56rem) {
-      .top { padding:.75rem .75rem 0; }
+      .top { --top-inset:.75rem; padding-inline:.75rem; }
+      .top[data-scroll-header] + .hero { --hero-top-inset:.75rem; }
+      .top[data-scroll-header="hidden"]:has(.menu[open]) { transform:none; pointer-events:auto; }
       .top .wrap { padding:0 .75rem; gap:.75rem; }
       .split, .graphs, .grid, .speed, .herogrid, .stats { grid-template-columns:1fr; }
       .bento { grid-template-columns:1fr; } .tile.a,.tile.b,.tile.c,.tile.d,.tile.e { grid-column:auto; }
@@ -226,7 +233,7 @@
       .axis { box-shadow:6px 6px 0 var(--ink); padding:1.2rem; }
       .term pre { min-height:26rem; font-size:.74rem; }
     }
-    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .bar-r, .hit { transition:none !important; } .term .caret { animation:none; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .bar-r, .hit, .top[data-scroll-header] { transition:none !important; } .term .caret { animation:none; } }
     .instant .bar-r, .instant .hit { transition:none !important; }
   </style>
 </head>
@@ -424,6 +431,33 @@
   </div></footer>
 
 <script>
+(function () {
+  var header = document.querySelector(".top");
+  var anchor = Math.max(0, window.scrollY);
+  var pending = false;
+  header.dataset.scrollHeader = "visible";
+
+  document.addEventListener("scroll", function () {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(function () {
+      pending = false;
+      var current = Math.max(0, window.scrollY);
+      var delta = current - anchor;
+      if (current <= header.offsetHeight) {
+        header.dataset.scrollHeader = "visible";
+      } else if (delta >= 8) {
+        header.dataset.scrollHeader = "hidden";
+      } else if (delta <= -8) {
+        header.dataset.scrollHeader = "visible";
+      } else {
+        return;
+      }
+      anchor = current;
+    });
+  }, { passive:true });
+})();
+
 (function () {
   var axis = document.getElementById("axis"), btn = document.getElementById("toggle");
   var verdict = document.getElementById("verdict"), change = document.getElementById("change");
